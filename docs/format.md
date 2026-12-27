@@ -68,7 +68,9 @@ Until a game is cast, its lines can use these words, where `gus` is any kid's id
 | `{gus.garment}` | "bowling shirt", to fit "It would ruin my ..." |
 | `{gus.remark}` | What a friend says about the hair |
 
-Any name can land on any look, so lines shouldn't call a kid he or she.
+Any name can land on any look, so lines shouldn't call a kid he or she. Any face, haircut and outfit
+can land on any skin color too, so look at a new part in all of them. Jokes are about clothes and silly choices, never about
+skin, bodies or natural hair, and nobody's accent is a joke.
 
 To add a part, add an entry to a list in `src/cast`. Parts paint with ink letters on a 24 by 52 sheet; `painter.ts`
 explains them. Each outfit also picks a way of walking from `gaits.ts`, such as `march` or `waddle`: how far the arms

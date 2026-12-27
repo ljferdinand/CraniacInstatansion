@@ -63,7 +63,7 @@ const crumb: Rule[] = [
   on('whatis', 'ticketBooth', ego('The ticket booth. Mr. Crumb keeps everything he confiscates in there.')),
   on('open', 'ticketBooth', ego('It locks from the inside. So does he.')),
   on('whatis', 'honkSign', ego('A sign. It has strong feelings.')),
-  on('read', 'honkSign', narrator('"NO HORNS! Honkers will be lectured IN PERSON. -W. Crumb, Mgr."'), ego('In person. So he would have to come out.', 'He leaves his booth for that?', 'In person, huh?')),
+  on('read', 'honkSign', narrator('"NO HONKING! Honkers will be lectured IN PERSON. -W. Crumb, Mgr."'), ego('In person. So he would have to come out.', 'He leaves his booth for that?', 'In person, huh?')),
   on('pickup', 'honkSign', ego("It's nailed down. He knew.")),
 ];
 
@@ -253,7 +253,7 @@ const feedClerk: Step[] = [
 const snackBar: Rule[] = [
   ...offer('pickles', 'clerk', ...feedClerk),
   pair('give', 'jar', 'clerk', says('clerk', "Don't show me that. It's a sad jar now.")),
-  pair('bribe', 'clerk', '*', says('clerk', "No thanks. Unless it's a pickle. I'd do anything for a pickle.")),
+  pair('bribe', 'clerk', '*', says('clerk', "No thanks. Unless it's a pickle. I'd trade anything for a pickle.")),
   pair('give', '*', 'clerk', says('clerk', "Is it a pickle? No? Then I'm good.")),
   on('whatis', 'clerk', ego('The snack clerk. Name tag says "ASK ME LATER."', "The snack clerk. They're out of pickles and it shows.", 'The snack clerk. Dead inside, but on time.')),
   on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), says('clerk', "Sorry, I just work here. We're even out of pickles. Some night.")),
