@@ -6,7 +6,7 @@
  */
 import type { Dialog } from '../../../generator/catalog.ts';
 import type { Cond, Fact, Piece, Talk, TalkCond } from '../../../format/types.ts';
-import { KIDS, type Kid, at, flag, state } from '../script.ts';
+import { KIDS, type Kid, at, flag, lost, state } from '../script.ts';
 
 const knows = (fact: string, is = true): TalkCond => ({ knows: fact, is });
 const youKnow = (fact: string, is = true): TalkCond => ({ youKnow: fact, is });
@@ -16,9 +16,18 @@ const warm: TalkCond = { bond: 'warm', is: true };
 const cool: TalkCond = { bond: 'cool', is: true };
 
 type Lines = string | string[];
+/** Nobody talks about a friend as if they were still around once they're gone, unless the piece is about that. */
+const around = (line: string, by: string, when: TalkCond[]): TalkCond[] =>
+  KIDS.filter((k) => k !== by && line.includes(`{${k}`) && !when.some((c) => ('you' in c && c.you === k) || ('flag' in c && c.flag === lost(k)) || ('knows' in c && c.knows === missed(k)) || ('news' in c && c.news === missed(k))))
+    .map((k) => flag(lost(k), false));
 /** Lines for one part of a talk, for one speaker. */
 const lines = (talk: string, part: string, by: string, when: TalkCond[], said: Lines): Piece[] =>
-  [said].flat().map((line) => ({ talk, part, by, ...(when.length ? { when } : {}), line }));
+  [said].flat().map((line) => {
+    const all = [...when, ...around(line, by, when)];
+    return { talk, part, by, ...(all.length ? { when: all } : {}), line };
+  });
+/** The fact that a kid is gone. */
+const missed = (k: Kid): string => `missed${k[0].toUpperCase()}${k.slice(1)}`;
 /** The same, for each kid in turn. */
 const kids = (talk: string, part: string, when: TalkCond[], ...said: [roxy: Lines, gus: Lines, dee: Lines]): Piece[] =>
   KIDS.flatMap((k, i) => lines(talk, part, k, when, said[i]));
@@ -26,6 +35,9 @@ const same = (line: string): [string, string, string] => [line, line, line];
 /** Something one kid can tell another, who then knows it too. */
 export const news = (fact: string, when: Cond[], ...said: [roxy: string, gus: string, dee: string]): Piece[] =>
   kids('chat', 'point', [knows(fact), youKnow(fact, false), ...when], ...said).map((p) => ({ ...p, tells: fact }));
+/** News that used to be one kid's business, now that they're gone. */
+export const recalling = (gone: Kid, fact: string, when: Cond[], line: string): Piece[] =>
+  KIDS.filter((k) => k !== gone).flatMap((k) => lines('chat', 'point', k, [knows(fact), youKnow(fact, false), ...when, flag(lost(gone))], line)).map((p) => ({ ...p, tells: fact }));
 /** What a friend says on seeing something happen. */
 export const aside = (fact: string, ...said: [roxy: Lines, gus: Lines, dee: Lines]): Piece[] => kids('aside', 'point', [{ news: fact }], ...said);
 /** What a grown-up makes of what a kid is wearing. */
@@ -59,6 +71,7 @@ const lectured = (k: Kid) => `lectured${k[0].toUpperCase()}${k.slice(1)}`;
 
 /** The first one on this list that somebody has only just found out is the one they talk about. */
 const facts: Fact[] = [
+  ...KIDS.map((k): Fact => ({ id: missed(k), when: [flag(lost(k))] })),
   { id: 'sawSeven', when: [flag('sevenRunning')], in: 'here' },
   { id: 'sawRuin', when: [flag('ruined')], in: 'here' },
   { id: 'wentHome', when: [state('screen', 2)] },
@@ -251,6 +264,31 @@ const witnesses: Piece[] = [
   ...aside('powerUp', "Listen to it hum. That's the sound of a budget.", 'It hummed at me. Do I hum back?', "There's our thirty amps."),
 ];
 
+// ---- Somebody is missing ----
+
+/** The same line from either of the friends who are left. */
+const without = (talk: string, part: string, when: (gone: Kid) => TalkCond[], roxy: (gone: string) => Lines, gus: (gone: string) => Lines, dee: (gone: string) => Lines): Piece[] =>
+  KIDS.flatMap((gone) => KIDS.flatMap((k, i) => (k === gone ? [] : lines(talk, part, k, when(gone), [roxy, gus, dee][i](`{${gone}}`)))));
+const missing: Piece[] = [
+  ...without('aside', 'point', (k) => [{ news: missed(k) }],
+    (k) => `Where's ${k}? This is the part where somebody says "very funny" and it isn't.`, (k) => `${k}? ...${k}? I don't like this. I don't like this at ALL.`, () => `That's two of us. Count again. ...That's two of us.`),
+  ...without('chat', 'point', (k) => [knows(missed(k)), flag(lost(k))],
+    (k) => [`They always go one at a time, {you}. I've seen it eleven times. Don't go anywhere without telling me.`, `${k} would have loved this part.`, `In the movie, ${k} comes back in the last reel. They always come back in the last reel.`],
+    (k) => [`I saved ${k} half a hot dog. HALF. I'm not going to eat it.`, `What do we say to ${k}'s mom?`, `I keep hearing ${k}. Not close. Do you hear that?`],
+    (k) => [`Nobody just goes, {you}. ${k} is somewhere. Things are always somewhere.`, `We finish this, we find ${k}, we go home. In that order.`, `I went back and looked for ${k}. It wasn't the kind of place you can look in.`]),
+  ...without('greet', 'point', (k) => [knows(missed(k)), flag(lost(k))],
+    () => "Oh, it's you. It's only you. Good.", () => "You're back! You're BACK! Don't do that!", () => "Two. Good. Let's keep it at two."),
+  ...without('arrive', 'point', (k) => [flag(lost(k)), here('lot')],
+    (k) => `Three of us got out of that car. I keep saving a spot for ${k}.`, (k) => `${k}'s soda is still on the roof of the car. The ice hasn't melted.`, () => 'I left the car door how it was. In case somebody needs to find it.'),
+  ...KIDS.flatMap((k) => [
+    ...lines('notice', 'point', 'clerk', [flag(lost(k))], `Weren't there three of you? I'm not asking. I don't get paid to ask.`),
+    ...lines('notice', 'point', 'pell', [flag(lost(k))], `Your friend {${k}} was just at my window, dear. Waving. I said, come in out of the dark. No?`),
+    ...lines('notice', 'point', 'crumb', [flag(lost(k))], "Three kids came in on one ticket stub. I count two. I'm not giving back the difference."),
+  ]),
+  ...without('lookBack', 'point', (k) => [flag(lost(k))],
+    (k) => `We did it, ${k}. You should have seen it.`, (k) => `I'm not hungry. ...I want to go look for ${k}.`, (k) => `One thing left to fix. We're coming back for ${k}.`),
+];
+
 // ---- Grown-ups ----
 
 const grownUps: Piece[] = [
@@ -390,5 +428,5 @@ const lookingBack: Piece[] = [
 
 export const dialog: Dialog = {
   talks, facts, aside: 'aside',
-  pieces: [...beginning, ...mummy, ...eachOther, ...rooms, ...witnesses, ...grownUps, ...shrugs, ...lookingBack],
+  pieces: [...beginning, ...mummy, ...eachOther, ...rooms, ...witnesses, ...missing, ...grownUps, ...shrugs, ...lookingBack],
 };

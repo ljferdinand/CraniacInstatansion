@@ -56,18 +56,45 @@ export function checkNight(seed: string): void {
     }
   });
 
-  test(`every bad ending of night ${seed} plays out, in silence and with one verb left`, () => {
+  test(`night ${seed} can take a kid, and the others can still win`, () => {
+    assert.equal(solution.losses.size, 1);
+    for (const [id, moves] of solution.losses) {
+      const early = act(game, moves.slice(0, -1));
+      const gone = early.state.ego;
+      const held = early.state.held.map((h) => h.object);
+      const world = act(game, moves);
+      assert.deepEqual(world.state.lost, { [gone]: id });
+      assert.notEqual(world.state.ego, gone);
+      // Nothing is lost with them, and the music carries on.
+      assert.deepEqual(world.state.held.map((h) => h.object), held);
+      assert.ok(world.state.held.every((h) => h.by !== gone));
+      assert.equal(world.tune, world.room.tune);
+      // Nobody can switch back to them, also after a reload.
+      const back = new World(game, JSON.parse(JSON.stringify(world.save())));
+      for (let i = 0; i < 3; i++) {
+        play(back, null);
+        assert.notEqual(back.state.ego, gone);
+      }
+    }
+    const world = act(game, solution.without!);
+    assert.equal(world.state.ending, 'theEnd');
+    assert.equal(Object.keys(world.state.lost).length, 1);
+    assert.match(world.state.ended!, /is still out there/);
+  });
+
+  test(`every bad ending of night ${seed} plays out, never to the music of the room, and with one verb left`, () => {
     for (const { id } of game.endings!.filter((e) => !e.good)) {
       const world = act(game, solution.endings.get(id)!);
       assert.equal(world.state.ending, id);
-      assert.equal(world.tune, undefined);
+      assert.equal(world.state.hush, true);
+      assert.equal(world.tune ?? null, world.state.tune);
       assert.equal(world.state.dropped.length, game.verbs.length - 1, id);
       assert.ok(world.before);
     }
   });
 
   test(`every way to ruin night ${seed} has a warning that can be found`, () => {
-    for (const { id, sign } of [...game.dooms!, ...game.endings!.filter((e) => !e.good)]) {
+    for (const { id, sign } of [...game.losses!, ...game.dooms!, ...game.endings!.filter((e) => !e.good)]) {
       if (!sign) continue;
       const rules = game.rules.filter((r) => r.verb === sign.verb && r.a === sign.a);
       assert.ok(rules.some((r) => r.do.some((s) => 'say' in s)), id);

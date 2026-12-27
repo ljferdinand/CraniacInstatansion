@@ -8,9 +8,10 @@ import { scenario } from './catalog/index.ts';
 import list from './demos.json' with { type: 'json' };
 
 export interface Demo {
-  /** The ending it reaches, or the doom it brings about. The one that is only talk gets nowhere. */
+  /** The ending it reaches, the doom it brings about, or the way it loses a kid. The one that is only talk gets nowhere. */
   id: string;
-  kind: 'win' | 'talk' | 'ruin' | 'ending';
+  /** `without` is a win after losing a kid. */
+  kind: 'win' | 'without' | 'talk' | 'loss' | 'ruin' | 'ending';
   seed: string;
   /** Which deal of that seed, so that nobody has to wait for a proof. */
   attempt: number;
@@ -21,8 +22,10 @@ export const demos = list as Demo[];
 
 const names = new Map<string, string>([
   ['theEnd', 'The good ending'],
+  ['without', 'To the good ending, one kid short'],
   ['smallTalk', 'Three kids, one night'],
   ...scenario.ruins.map((r) => [`${r.id}Doom`, r.name] as const),
+  ...scenario.losses.flatMap((l) => [[l.id, l.name] as const, ...l.dooms.map((d) => [d.id, d.name] as const)]),
   ...scenario.endings.flatMap((e) => [[e.id, e.name] as const, ...(e.dooms ?? []).map((d) => [d.id, d.name] as const)]),
 ]);
 export const demoName = (id: string): string => names.get(id) ?? id;

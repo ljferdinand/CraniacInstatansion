@@ -21,6 +21,9 @@ export const kid = (id: Kid, is = true): Cond => ({ kid: id, is });
 export const at = (actor: string, room: string, is = true): Cond => ({ actor, in: room, is });
 export const has = (id: string, is = true): Cond => ({ has: id, is });
 
+/** The flag for a kid who is gone for good, when the night has a way to take one. */
+export const lost = (k: Kid): string => `lost${k[0].toUpperCase()}${k.slice(1)}`;
+
 /** A rule for a verb and one thing. */
 export const on = (verb: string, a: string, ...steps: Step[]): Rule => ({ verb, a, do: steps });
 /** The same, but only sometimes. */

@@ -26,6 +26,10 @@ export interface Solution {
   /** Commands that bring about each doom and each named ending that can be reached. */
   dooms: Map<string, Move[]>;
   endings: Map<string, Move[]>;
+  /** Commands that lose the first kid, for each way that can happen. */
+  losses: Map<string, Move[]>;
+  /** Commands that still win after losing a kid, or null if nobody can be lost or nobody can win after. */
+  without: Move[] | null;
   /** Commands leading to a doom that isn't one, because the player could still win. Only looked for with `pastDoom`. */
   falseAlarm: Move[] | null;
 }
@@ -33,7 +37,7 @@ export interface Solution {
 /** Much faster than structuredClone, and a state is never deeper than this. */
 const copy = (s: State): State => ({
   ...s, rooms: { ...s.rooms }, flags: { ...s.flags }, objects: { ...s.objects }, clocks: { ...s.clocks },
-  held: [...s.held], gone: [...s.gone], hidden: [...s.hidden], dropped: [...s.dropped],
+  lost: { ...s.lost }, held: [...s.held], gone: [...s.gone], hidden: [...s.hidden], dropped: [...s.dropped],
 });
 
 /** A command with every rule that could answer it, in order. */
@@ -73,8 +77,9 @@ interface Group {
 /** Whether steps change the situation, rather than only talk about it. */
 const lasting = (steps: Step[]): boolean =>
   steps.some((s) => ('if' in s ? lasting(s.then) || lasting(s.else ?? [])
-    : !['say', 'talk', 'bond', 'wait', 'walk', 'face', 'cut', 'back'].some((k) => k in s)));
+    : !['say', 'talk', 'bond', 'wait', 'walk', 'face', 'cut', 'back', 'tune'].some((k) => k in s)));
 const moves = (steps: Step[]): boolean => steps.some((s) => 'goto' in s || ('if' in s && (moves(s.then) || moves(s.else ?? []))));
+const loses = (steps: Step[]): boolean => steps.some((s) => 'lost' in s || ('if' in s && (loses(s.then) || loses(s.else ?? []))));
 const handsOver = (steps: Step[]): boolean => steps.some((s) => 'handOver' in s);
 const conditions = (steps: Step[]): Cond[] =>
   steps.flatMap((s) => ('if' in s ? [...s.if, ...conditions(s.then), ...conditions(s.else ?? [])] : []));
@@ -201,6 +206,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     });
   };
   const areaCache = new Map<string, string[]>();
+  const left = (s: State): string[] => kids.filter((k) => !(k in s.lost));
   /** Every room this kid can stroll to and back from. */
   const area = (s: State, kid: string): string[] => {
     const here: State = { ...s, ego: kid };
@@ -236,7 +242,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   const groups = (s: State): Group[] => {
     // Whatever decides who can stroll where. Few of these ever change, so most answers are already known.
     let key = '';
-    for (const k of kids) key += `${s.rooms[k]},`;
+    for (const k of kids) key += `${k in s.lost ? '' : s.rooms[k]},`;
     for (const f of doorFlags) key += s.flags[f] ? 1 : 0;
     for (const o of doorStates) key += `,${s.objects[o]}${s.gone.includes(o) ? 'x' : ''}`;
     for (const a of doorActors) key += `,${actorRoom(ix, s, a)}`;
@@ -244,7 +250,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     if (known) return known;
     const out: Group[] = [];
     groupCache.set(key, out);
-    for (const k of kids) {
+    for (const k of left(s)) {
       const rooms = area(s, k);
       if (watched.some((c) => c.actor === k && rooms.length > 1 && rooms.includes(c.in))) {
         throw new Error(`A rule asks if ${k} is in a room they can stroll out of, which the solver can't follow`);
@@ -290,7 +296,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     out.held.sort((a, b) => (a.object < b.object ? -1 : 1));
     out.gone.sort();
     out.hidden.sort();
-    out.ego = kids[0];
+    out.ego = left(s)[0];
     return out;
   };
 
@@ -314,7 +320,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     for (const a of game.actors) out += `,${s.rooms[a.id] ?? ''}`;
     for (const c in s.clocks) out += `,${s.clocks[c]}`;
     for (const h of s.held) out += `;${h.object},${h.by}`;
-    return `${out};${s.gone.join()};${s.hidden.join()};${s.hush};${s.dropped.join()}`;
+    return `${out};${s.gone.join()};${s.hidden.join()};${Object.values(s.lost).join()};${s.hush};${s.dropped.join()}`;
   };
 
   const start = newState(ix);
@@ -328,6 +334,8 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   /** Where each doom and ending first came up. */
   const doomedAt = new Map<string, number>();
   const endedAt = new Map<string, number>();
+  const lostAt = new Map<string, number>();
+  let wonWithout = -1;
 
   const record = (i: number, reached: State, deed: Deed) => {
     const next = settle(reached);
@@ -346,7 +354,10 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   for (let i = 0; i < states.length; i++) {
     if (states.length > limit) throw new Error(`More than ${limit} situations`);
     const s = states[i];
+    const [lost, ...more] = Object.values(s.lost);
+    if (lost !== undefined && !more.length && !lostAt.has(lost)) lostAt.set(lost, i);
     if (s.ended) {
+      if (wonWithout < 0 && lost !== undefined && isWon(ix, s)) wonWithout = i;
       if (won < 0 && isWon(ix, s)) won = i;
       if (s.ending && !endedAt.has(s.ending)) endedAt.set(s.ending, i);
       continue;
@@ -394,7 +405,9 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
               const note = (next: State | undefined, carry: string[], leave: string[]) =>
                 next && record(i, next, { kid, room, cmd: o.cmd, carry, leave, settings });
               const next = attempt(here);
-              const parting = friend && next && !next.ended && doors.includes(o) && !circles(next).get(kid)!.includes(friend);
+              const parting = friend && next && !next.ended && (doors.includes(o) ? !circles(next).get(kid)!.includes(friend)
+                // Whoever comes next gets what a lost kid had, so it matters who had what if they can't pass it on.
+                : o.rules.some((r) => loses(r.do)) && !circles(next).get(next.ego)!.includes(friend));
               if (!parting) note(next, items, []);
               if (friend && picky.has(o)) note(attempt({ ...here, held: nothing }), [], bag);
               // Going where friends can't follow: what's in this kid's pockets now matters, so try every way to pack.
@@ -439,7 +452,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
       const o = ix.object(w.object);
       const around = switches.find((x) => x.object === o.within?.object);
       if (around) flip(around, o.within!.state, first);
-      const kid = [first, ...kids].find((k) => area(s, k).includes(o.room))!;
+      const kid = [first, ...left(s)].find((k) => area(s, k).includes(o.room))!;
       go(kid, o.room);
       act(w.flips[1 - to].cmd);
     };
@@ -494,6 +507,8 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     situations: states.length,
     dooms: new Map([...doomedAt].map(([id, at]) => [id, path(at)])),
     endings: new Map([...endedAt].map(([id, at]) => [id, path(at)])),
+    losses: new Map([...lostAt].map(([id, at]) => [id, path(at)])),
+    without: wonWithout < 0 ? null : path(wonWithout),
     falseAlarm: alarm < 0 ? null : path(alarm),
   };
 }

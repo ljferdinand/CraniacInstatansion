@@ -16,6 +16,7 @@ export const handmade: Plan = {
     reel: 'boothByHorn', jar: 'clerk', pickles: 'trunk', fuse: 'hood', paper: 'stallMan', token: 'pell', cup: 'cups', quarter: 'coinReturn',
   },
   ruins: [],
+  losses: [],
   endings: [],
   voice: 'handmade',
 };

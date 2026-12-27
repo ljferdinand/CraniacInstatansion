@@ -220,8 +220,15 @@ export type Step =
   | { if: Cond[]; then: Step[]; else?: Step[] }
   /** The game is over. `as` names one of the game's endings; without it, the player won. */
   | { end: string; as?: string }
-  /** Stop the music for good. */
+  /** Stop the music for good, apart from anything `tune` asks for later. */
   | { hush: true }
+  /** Play this tune wherever the kids are, until another step says otherwise. Null goes back to the music of the room. */
+  | { tune: string | null }
+  /**
+   * The kid being played is gone for good, in the way named by `as`. Whatever they carried goes to the next kid, who is played from here on.
+   * From then on, steps that would move or voice a lost kid are skipped.
+   */
+  | { lost: 'ego'; as: string }
   /** Take a verb off the screen for good. */
   | { drop: string };
 
@@ -240,6 +247,13 @@ export interface Ending {
   name: string;
   good: boolean;
   /** Where the player can find out beforehand that this is a bad idea. */
+  sign?: { verb: string; a: string };
+}
+
+/** A way for a kid to be lost. The others play on. */
+export interface Loss {
+  id: string;
+  /** Where the player can find out beforehand. */
   sign?: { verb: string; a: string };
 }
 
@@ -274,6 +288,7 @@ export interface Game {
   finale?: string;
   endings?: Ending[];
   dooms?: Doom[];
+  losses?: Loss[];
   clocks?: Clock[];
   talks?: Talk[];
   pieces?: Piece[];

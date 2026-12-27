@@ -186,6 +186,42 @@ hswesssswesh
 .ssssssssss.
 ..ssssssss..
 ...rrkkrr...`;
+const crumbSide = `
+............
+............
+...ssssss...
+..ssssssss..
+.ssssssssss.
+.hsssssssss.
+.hhsssssshhh
+.hhssssssss.
+.hhssssssse.
+.hhssssssse.
+.sssssssssss
+.ssssshhhhhs
+.sssshhhhhh.
+.sssshhmmmm.
+.ssssssssss.
+..ssssssss..
+...rrrrkk...`;
+const crumbBack = `
+............
+............
+...ssssss...
+..ssssssss..
+.ssssssssss.
+hssssssssssh
+hhsssssssshh
+hhhsssssshhh
+hhhhhhhhhhhh
+hhhhhhhhhhhh
+.hhhhhhhhhh.
+.ssssssssss.
+.ssssssssss.
+.ssssssssss.
+.ssssssssss.
+..ssssssss..
+...rrrrrr...`;
 const pellHead = `
 ...hhhhhh...
 .hhhhhhhhhh.
@@ -319,7 +355,17 @@ export const clerk = sitter(rows(clerkHead), front(18, (y, c) => (c === 'S' && y
 export const pell = sitter(rows(pellHead), front(6), { ...PINK_SKIN, h: [12, 15, 31], S: 4 });
 /** The manager gets legs, because he has to come and shout at people. */
 const crumbFrom = (height: number) => sitter(rows(crumbHead), front(height), { ...PINK_SKIN, h: [12, 15, 31], r: 32, S: [15, 31, 1], p: 6 });
-export const crumb = { seated: crumbFrom(18), full: crumbFrom(35) };
+const CRUMB: Materials = { ...PINK_SKIN, h: [12, 15, 31], r: 32 };
+/** The same shirt, tie and trousers on legs that can storm over. */
+const storming = dress((view, open) => {
+  const head = rows(view === 'side' ? crumbSide : view === 'back' ? crumbBack : crumbHead);
+  return finish(open ? talking(head) : head, CRUMB);
+}, {
+  id: 'manager', label: '', garment: '', gait: 'storm', inks: { a: 'chalk', b: 'blue', c: 'black' },
+  cloth: (a) => (a.region === 'shoe' ? 'c' : a.region === 'leg' ? 'b' : 'a'),
+}, 'pale');
+const standing = crumbFrom(35);
+export const crumb = { seated: crumbFrom(18), full: { ...storming, S: { ...standing.S, walk: storming.S.walk } } };
 
 /** All anybody has ever seen of the man in the stall. */
 const shoes = (tap: boolean) => finish(`

@@ -7,7 +7,7 @@
  *   `{gift.a}`         a word about it, from the item's `words`
  * `$gift` is what a giver hands over. Any other slot is named after a need, such as `light` or `food`.
  */
-import type { Clock, Doom, Ending, Fact, Game, Talk, Piece, Image, Room, RoomObject, Rule } from '../format/types.ts';
+import type { Clock, Doom, Ending, Fact, Game, Loss, Talk, Piece, Image, Room, RoomObject, Rule } from '../format/types.ts';
 
 type Words = Record<string, string>;
 
@@ -77,6 +77,15 @@ export interface Ruin extends NamedDoom {
   rules: Rule[];
 }
 
+/** A way for a night to take one of the kids. It has to leave the others able to win, and give up on winning once only one is left. */
+export interface KidLoss extends Loss {
+  /** For lists of what can go wrong. */
+  name: string;
+  withoutGiver?: string;
+  rules: Rule[];
+  dooms: NamedDoom[];
+}
+
 /** A bad ending, with everything it needs brought along. */
 export interface BadEnding extends Ending {
   /** `always` is in every run. `drift` is where a ruined run ends up, and a run has one. The rest are dealt. */
@@ -108,10 +117,11 @@ export interface Scenario {
   items: Item[];
   givers: Giver[];
   ruins: Ruin[];
+  losses: KidLoss[];
   endings: BadEnding[];
   dialog: Dialog;
   /** How much there is in a run. */
-  size: { givers: [least: number, most: number]; ruins: [least: number, most: number]; dealt: number };
+  size: { givers: [least: number, most: number]; ruins: [least: number, most: number]; losses: number; dealt: number };
 }
 
 /** Everything that was decided for one run. */
@@ -124,6 +134,7 @@ export interface Plan {
   has: Record<string, string>;
   /** Ruins, with the item each one wastes. */
   ruins: { id: string; item: string }[];
+  losses: string[];
   endings: string[];
   /** Decides which of the lines that fit equally well come up first. */
   voice: string;

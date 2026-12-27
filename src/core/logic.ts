@@ -13,6 +13,8 @@ export interface State {
   /** Things a rule removed from the game. */
   gone: string[];
   hidden: string[];
+  /** Kids who are gone for good, and which of the game's losses took them. */
+  lost: Record<string, string>;
   ended: string | null;
   /** Which of the game's endings that was, if it has names for them. */
   ending: string | null;
@@ -20,6 +22,8 @@ export interface State {
   clocks: Record<string, number>;
   /** The music has stopped for good. */
   hush: boolean;
+  /** A tune that plays whatever the room. */
+  tune: string | null;
   /** Verbs that are no longer on the screen. */
   dropped: string[];
 }
@@ -80,10 +84,12 @@ export function newState(ix: Index): State {
     held: [],
     gone: [],
     hidden: [],
+    lost: {},
     ended: null,
     ending: null,
     clocks: {},
     hush: false,
+    tune: null,
     dropped: [],
   };
   for (const k of ix.kids()) state.rooms[k.id] = k.at.room;
@@ -143,8 +149,16 @@ export function needsSecond(ix: Index, verb: string, a: string): boolean {
   return !!v.prep && (v.promptOn ?? []).some((t) => ix.traits(a).includes(t));
 }
 
+/** Whether a step is about a kid who isn't there any more, and so doesn't happen. */
+export const isMoot = (s: State, step: Step): boolean => {
+  const who = 'say' in step ? step.say : 'talk' in step ? step.who : 'walk' in step ? step.walk : 'face' in step ? step.face
+    : 'hide' in step ? step.hide : 'place' in step ? step.place : null;
+  return who !== null && who in s.lost;
+};
+
 /** Apply the lasting effect of one step. Branches are the caller's job. */
-export function applyStep(s: State, step: Step, cmd?: Command): void {
+export function applyStep(ix: Index, s: State, step: Step, cmd?: Command): void {
+  if (isMoot(s, step)) return;
   if ('set' in step) s.flags[step.set] = step.to;
   else if ('state' in step) s.objects[step.state] = step.to;
   else if ('take' in step) {
@@ -167,7 +181,17 @@ export function applyStep(s: State, step: Step, cmd?: Command): void {
   else if ('end' in step) {
     s.ended = step.end;
     s.ending = step.as ?? null;
-  } else if ('hush' in step) s.hush = true;
+  } else if ('hush' in step) {
+    s.hush = true;
+    s.tune = null;
+  } else if ('tune' in step) s.tune = step.tune;
+  else if ('lost' in step) {
+    const gone = s.ego;
+    s.ego = nextKid(ix, s);
+    s.lost[gone] = step.as;
+    if (!s.hidden.includes(gone)) s.hidden.push(gone);
+    s.held = s.held.map((h) => (h.by === gone ? { ...h, by: s.ego } : h));
+  }
   else if ('drop' in step) s.dropped.push(step.drop);
 }
 
@@ -190,11 +214,13 @@ export function runSteps(ix: Index, s: State, steps: Step[], cmd?: Command): voi
   for (const step of steps) {
     if (s.ended) return;
     if ('if' in step) runSteps(ix, s, test(ix, s, step.if) ? step.then : (step.else ?? []), cmd);
-    else applyStep(s, step, cmd);
+    else applyStep(ix, s, step, cmd);
   }
 }
 
+/** Whose turn it is after this kid, passing over any who are lost. The last one left stays. */
 export function nextKid(ix: Index, s: State): string {
   const kids = ix.kids().map((k) => k.id);
-  return kids[(kids.indexOf(s.ego) + 1) % kids.length];
+  const at = kids.indexOf(s.ego);
+  return [...kids.slice(at + 1), ...kids.slice(0, at)].find((k) => !(k in s.lost)) ?? s.ego;
 }

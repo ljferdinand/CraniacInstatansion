@@ -34,9 +34,9 @@ if (flaw) {
 }
 mkdirSync('build', { recursive: true });
 writeFileSync(`build/${game.id}.game.json`, JSON.stringify(game));
-const routes = { ...Object.fromEntries([...solution.dooms, ...solution.endings]), theEnd: !seed || handmade ? playthrough : solution.moves, smallTalk };
+const routes = { ...Object.fromEntries([...solution.losses, ...solution.dooms, ...solution.endings]), ...(solution.without ? { without: solution.without } : {}), theEnd: !seed || handmade ? playthrough : solution.moves, smallTalk };
 writeFileSync(`build/${game.id}.moves.json`, JSON.stringify(routes));
 const list = (moves: typeof solution.moves) => moves!.map((m) => (m ? [m.verb, m.a, m.b].filter(Boolean).join(' ') : 'switch kid')).join('\n    ');
 console.log(`Cast: ${game.actors.filter((a) => a.kid).map((a) => a.name).join(', ')}`);
 console.log(`${game.title}: solvable in ${solution.moves!.length} commands, no unplanned dead ends in ${solution.situations} situations.\n    ${list(solution.moves)}`);
-for (const [id, moves] of [...solution.dooms, ...solution.endings]) if (id !== 'theEnd') console.log(`${id}, ending with: ${list(moves.slice(-3))}`);
+for (const [id, moves] of [...solution.losses, ...solution.dooms, ...solution.endings]) if (id !== 'theEnd') console.log(`${id}, ending with: ${list(moves.slice(-3))}`);

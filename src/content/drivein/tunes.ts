@@ -112,4 +112,111 @@ const happyEnd: Tune = {
   ],
 };
 
-export const tunes: Tune[] = [curse, night, muzak, throughWall, sneak, crypt, happyEnd];
+// ---- When it goes wrong ----
+
+/** Only the first so many bars of a line. */
+const bars = (n: number, notes: string) => notes.split('|').slice(0, n).join(' | ');
+/** Long, slow notes that swell and overlap, so a loop has no seam to hear. */
+const drone: Instrument = { wave: 'saw', volume: 0.7, cutoff: 260, attack: 0.9, decay: 1, sustain: 1, release: 1.1, vibrato: 0.12 };
+const bell: Instrument = { wave: 'triangle', volume: 0.5, decay: 0.5, sustain: 0.05, release: 0.6 };
+const held = (note: string, steps = 16) => [note, ...Array<string>(steps - 1).fill('-')].join(' ');
+
+/** Somebody's heart, and something under it. */
+const dread: Tune = {
+  id: 'dread', step: 12, volume: 0.9,
+  parts: [
+    { ...drone, notes: `${held('A1')} | ${held('A1')} | ${held('Bb1')} | ${held('A1')}` },
+    { ...drone, wave: 'triangle', volume: 0.35, cutoff: 900, vibrato: 0.35, notes: `${held('E3')} | ${held('Eb3')} | ${held('E3')} | ${held('Eb3', 8)} . . . . . . . .` },
+    { ...bell, notes: '. . . . . . . . . . . . . . . . | . . . . . . D#5 - - - . . . . . . | . . . . . . . . . . . . . . . . | . . E5 - - - D#5 - - - . . . . . .' },
+    { ...drums, volume: 0.5, notes: times(4, 'kick . kick . . . . . kick . kick . . . . .') },
+  ],
+};
+
+/** Reel seven, coming through every speaker in the lot: one note, and then not quite one note. */
+const hum: Tune = {
+  id: 'hum', step: 12, volume: 0.6,
+  parts: [
+    { ...drone, cutoff: 500, notes: `${held('A2')} | ${held('A2')}` },
+    { ...drone, wave: 'triangle', volume: 0.5, cutoff: 1200, vibrato: 0.2, notes: `${held('A2')} | ${held('A2')}` },
+  ],
+};
+const loudHum: Tune = {
+  id: 'loudHum', step: 12,
+  parts: [
+    { ...drone, cutoff: 900, notes: `${held('A2')} | ${held('A2')}` },
+    { ...drone, cutoff: 1100, volume: 0.6, vibrato: 0.3, notes: `${held('Bb2')} | ${held('Bb2')}` },
+    { ...drone, wave: 'pulse', cutoff: 1600, volume: 0.25, vibrato: 0.5, notes: `${held('E4')} | ${held('F4')}` },
+    { ...drone, volume: 0.8, notes: `${held('A1')} | ${held('A1')}` },
+  ],
+};
+/** After the light: only the ground. */
+const rumble: Tune = {
+  id: 'rumble', step: 12, volume: 0.9,
+  parts: [
+    { ...drone, wave: 'noise', volume: 1, cutoff: 150, vibrato: 0, notes: `${held('C7')} | ${held('C7')}` },
+    { ...drone, wave: 'triangle', volume: 0.6, cutoff: 200, vibrato: 0.6, notes: `${held('C1')} | ${held('C#1')}` },
+  ],
+};
+/** The snack bar's music on a little kitchen radio, two towns over. */
+const kitchenRadio: Tune = {
+  ...muzak, id: 'kitchenRadio', volume: 0.5,
+  parts: muzak.parts.slice(0, 2).map((p) => ({ ...p, wave: 'pulse' as const, width: 0.15, cutoff: 1500, notes: bars(4, p.notes) })),
+};
+/** The good ending, on the way home, from a dashboard. */
+const carRadio: Tune = { ...happyEnd, id: 'carRadio', volume: 0.45, parts: happyEnd.parts.slice(0, 3).map((p) => ({ ...p, cutoff: 800 })) };
+/** The lot's own tune, much too slow, in somebody else's car. */
+const lateRadio: Tune = {
+  ...night, id: 'lateRadio', step: 16, volume: 0.6,
+  parts: night.parts.slice(0, 3).map((p) => ({ ...p, cutoff: 700, vibrato: 0.6, notes: bars(4, p.notes) })),
+};
+/** The dancing snacks have been dancing for a very long time. */
+const showtime: Tune = {
+  id: 'showtime', step: 12, volume: 0.75,
+  parts: [
+    { ...lead, vibrato: 0.7, notes: `C5 . C5 . E5 . C5 . G4 - - . E4 . G4 . | A4 . A4 . C5 . A4 . F#4 - - - . . . . |
+      C5 . C5 . E5 . C5 . G4 - - . E4 . G4 . | F4 . D#4 . D4 . C#4 . C4 - - - . . . .` },
+    { ...bass, wave: 'triangle', volume: 0.8, cutoff: 900, notes: `C2 . . . G2 . . . C2 . . . G2 . . . | F2 . . . C2 . . . F#2 . . . C2 . . . |
+      C2 . . . G2 . . . C2 . . . G2 . . . | G2 . . . C#2 . . . C2 . . . F#1 . . .` },
+    { ...drums, volume: 0.25, notes: times(4, 'kick . . . tek . . . kick . . . tek . . .') },
+  ],
+};
+/** A music box in a house where nobody knows you. */
+const nobody: Tune = {
+  id: 'nobody', step: 16, volume: 0.6,
+  parts: [
+    { ...bell, notes: 'E5 . . B4 . . C5 . . A4 . . . . . . | F5 . . C5 . . B4 . . G#4 . . . . . . | E5 . . B4 . . C5 . . A4 . . . . . . | D5 . . . B4 . . . . . . . . . . .' },
+    { ...drone, volume: 0.3, wave: 'triangle', notes: `${held('A2')} | ${held('E2')} | ${held('A2')} | ${held('E2')}` },
+  ],
+};
+/** A speaker plugged into nothing. */
+const crackle: Tune = {
+  id: 'crackle', step: 8, volume: 0.5,
+  parts: [
+    { ...drums, notes: 'hat . . . . . hat . . . . . . tek . . | . . . hat . . . . . . hat hat . . . . | . . . . . . . . hat . . . . . . . | tek . . . . hat . . . . . . . hat . .' },
+    { ...lead, width: 0.1, volume: 0.25, cutoff: 900, vibrato: 0.8, notes: '. . . . . . . . . . . . . . . . | E4 - - A4 - - C5 - B4 - . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . E4 - - - - . . .' },
+    { ...drone, volume: 0.35, notes: `${held('E2')} | ${held('E2')} | ${held('E2')} | ${held('E2')}` },
+  ],
+};
+/** A great many small feet. */
+const scurry: Tune = {
+  id: 'scurry', step: 8, volume: 0.8,
+  parts: [
+    { ...drums, volume: 0.35, notes: 'tek tek . tek . . tek tek tek . . . tek . tek . | . tek tek . tek tek . . . tek . tek tek tek . . | tek . tek tek tek . . tek . . tek tek . tek tek . | tek tek tek tek . tek tek tek . tek tek tek tek tek tek .' },
+    { ...drone, notes: `${held('D2')} | ${held('D2')} | ${held('Eb2')} | ${held('Eb2')}` },
+    { ...lead, sustain: 0, decay: 0.12, vibrato: 0, volume: 0.3, notes: '. . . . . . . . G#5 . A5 . . . . . | . . . . . . . . . . . . . . . . | . . A5 . G#5 . . . . . . . Bb5 . A5 . | . . . . . . . . . . . . . . . .' },
+  ],
+};
+/** Mr. Crumb, on his way over. */
+const storming: Tune = {
+  id: 'storming', step: 4,
+  parts: [
+    { ...bass, volume: 0.9, notes: 'E2 - - . E2 - - . G2 - - . E2 - - . | Bb2 - - . A2 - - . G2 - - . F#2 - - .' },
+    { ...lead, wave: 'saw', cutoff: 1500, volume: 0.4, notes: '. . . . E3 - . . . . . . G3 - . . | . . . . Bb3 - . . . . . . A3 - F#3 -' },
+    { ...drums, volume: 0.8, notes: times(2, 'dum . . . snare . . . dum . . . snare . dum .') },
+  ],
+};
+
+export const tunes: Tune[] = [
+  curse, night, muzak, throughWall, sneak, crypt, happyEnd,
+  dread, hum, loudHum, rumble, kitchenRadio, carRadio, lateRadio, showtime, nobody, crackle, scurry, storming,
+];

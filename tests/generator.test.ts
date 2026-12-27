@@ -20,8 +20,8 @@ test('nights differ in more than their cast', () => {
 
 test('every piece of the catalog turns up', () => {
   const plans = Array.from({ length: 600 }, (_, i) => plan(scenario, `S${i}`));
-  const seen = new Set(plans.flatMap((p) => [...Object.values(p.meets), ...Object.values(p.has), ...p.ruins.map((r) => r.id), ...p.endings, ...p.spared]));
-  const all = [...scenario.items, ...scenario.givers, ...scenario.ruins, ...scenario.endings, ...scenario.needs.filter((n) => n.spare)].map((x) => x.id);
+  const seen = new Set(plans.flatMap((p) => [...Object.values(p.meets), ...Object.values(p.has), ...p.ruins.map((r) => r.id), ...p.losses, ...p.endings, ...p.spared]));
+  const all = [...scenario.items, ...scenario.givers, ...scenario.ruins, ...scenario.losses, ...scenario.endings, ...scenario.needs.filter((n) => n.spare)].map((x) => x.id);
   assert.deepEqual(all.filter((id) => !seen.has(id)), []);
 });
 

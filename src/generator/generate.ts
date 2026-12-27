@@ -19,7 +19,7 @@ class Misdeal extends Error {}
 /** One try at a plan, working backward from what the ending needs. */
 function deal(scenario: Scenario, roll: () => number): Plan {
   const { items, givers, needs, size } = scenario;
-  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], endings: [], voice: '' };
+  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], losses: [], endings: [], voice: '' };
   const pick = <T>(from: T[]): T => {
     if (!from.length) throw new Misdeal();
     return from[Math.floor(roll() * from.length)];
@@ -72,6 +72,8 @@ function deal(scenario: Scenario, roll: () => number): Plan {
     plan.ruins.push({ id: r.id, item });
   }
   if (plan.ruins.length < size.ruins[0]) throw new Misdeal();
+
+  plan.losses = shuffled(scenario.losses.filter((l) => !l.withoutGiver || !present.has(l.withoutGiver))).slice(0, size.losses).map((l) => l.id);
 
   const fits = shuffled(scenario.endings.filter((e) => !e.withGiver || present.has(e.withGiver)));
   plan.endings = [
@@ -142,6 +144,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
 
   const givers = Object.entries(plan.has).map(([gift, id]) => ({ giver: find(scenario.givers, id, 'giver'), gift }));
   const endings = plan.endings.map((id) => find(scenario.endings, id, 'ending'));
+  const losses = plan.losses.map((id) => find(scenario.losses, id, 'loss'));
   const ruins = plan.ruins.map((r) => ({ ruin: find(scenario.ruins, r.id, 'ruin'), item: r.item }));
   const dealt = [...new Set(Object.values(plan.meets))].map(item);
   const met = Object.keys(plan.meets).map((key) => ({ key, need: find(scenario.needs, key.split('.').at(-1)!, 'need') }));
@@ -149,6 +152,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   // The first rule that fits wins, so the most particular pieces go first.
   const rules: Rule[] = [
     ...endings.flatMap((e) => fillIn(e.rules, shared)),
+    ...losses.flatMap((l) => fillIn(l.rules, shared)),
     ...ruins.flatMap(({ ruin, item: id }) => fillIn(ruin.rules, { ...shared, item: slot(id) })),
     ...met.flatMap(({ key, need }) => fillIn(need.rules ?? [], { ...shared, [need.id]: slot(plan.meets[key]) })),
     ...givers.flatMap(({ giver, gift }) => fillIn([...(giver.holding?.[gift] ?? []), ...giver.rules], slotsOf(giver, gift))),
@@ -186,6 +190,8 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   }));
   const start = fillIn({ ...base.start, do: [...flags.map((f): Step => ({ set: f, to: true })), ...base.start.do] }, shared);
   const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: `${ruin.id}Doom`, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? []).map(({ id, when, sign }) => ({ id, when, ...(sign ? { sign } : {}) }))];
+  const alone = new Map(losses.flatMap((l) => l.dooms).map((d) => [d.id, d]));
+  for (const { id, when, sign } of alone.values()) dooms.push({ id, when, ...(sign ? { sign } : {}) });
   const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
   const known = new Set([...base.actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
   const live = tidy(rules, known, { start, clocks });
@@ -199,6 +205,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
     ...base, ...talk, rooms, start, clocks, dooms,
     rules: live,
     flags: [...flagsIn({ live, start, clocks, dooms })],
+    ...(losses.length ? { losses: losses.map(({ id, sign }) => ({ id, ...(sign ? { sign } : {}) })) } : {}),
     endings: [...(base.endings ?? []), ...endings.map(({ id, name, good, sign }) => ({ id, name, good, ...(sign ? { sign } : {}) }))],
   };
 }
@@ -275,7 +282,9 @@ export function flaw(game: Game, solution: Solution): string | null {
   if (!solution.moves) return 'It cannot be won.';
   if (solution.deadEnd) return `There is an unplanned dead end: ${JSON.stringify(solution.deadEnd.at(-1))}`;
   if (solution.unanswered.length) return `Nothing answers ${JSON.stringify(solution.unanswered[0])}`;
-  const missing = [...(game.dooms ?? []).filter((d) => !solution.dooms.has(d.id)), ...(game.endings ?? []).filter((e) => !solution.endings.has(e.id))];
+  const missing = [...(game.dooms ?? []).filter((d) => !solution.dooms.has(d.id)), ...(game.endings ?? []).filter((e) => !solution.endings.has(e.id)),
+    ...(game.losses ?? []).filter((l) => !solution.losses.has(l.id))];
+  if (game.losses?.length && !solution.without) return 'It cannot be won once a kid is lost.';
   if (missing.length) return `${missing[0].id} can never happen`;
   return null;
 }
@@ -296,19 +305,19 @@ export function plan(scenario: Scenario, seed: string, attempt = 0): Plan {
 /**
  * Deals runs until one can be proven winnable, with no dead ends but the planted ones. The same seed always gives the same run.
  *
- * To be quick enough to do while somebody waits, the proof leaves out the bad endings. `prove` checks those too.
+ * To be quick enough to do while somebody waits, the proof leaves out the bad endings and losing kids. `prove` checks those too.
  */
 export function generate(scenario: Scenario, seed: string): Run {
   for (let attempt = 0; attempt < 20; attempt++) {
     const p = plan(scenario, seed, attempt);
-    const solution = solve(assemble(scenario, { ...p, endings: [] }));
+    const solution = solve(assemble(scenario, { ...p, losses: [], endings: [] }));
     if (!flaw({ ...scenario.base, dooms: [], endings: [] }, solution)) return { seed, attempt, plan: p, game: assemble(scenario, p), solution };
   }
   throw new Error(`No good run for ${seed}`);
 }
 
-/** Tries everything a player could do in a run, bad endings included. Takes a while. */
+/** Tries everything a player could do in a run, bad endings and lost kids included. Takes a while. */
 export function prove(game: Game): { flaw: string | null; solution: Solution } {
-  const solution = solve(game);
+  const solution = solve(game, { limit: 1_000_000 });
   return { flaw: flaw(game, solution), solution };
 }

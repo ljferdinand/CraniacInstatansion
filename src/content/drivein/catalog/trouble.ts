@@ -1,7 +1,7 @@
 /** Ways to ruin a night, and the bad endings. Every one has a warning somewhere, named in its `sign`. */
 import type { BadEnding, Ruin } from '../../../generator/catalog.ts';
 import type { Facing, Image, Room, RoomObject, Rule, Step } from '../../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, has, kid, narrator, on, pair, says, state, when } from '../script.ts';
+import { KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, on, pair, says, state, when } from '../script.ts';
 import { SCREEN_X } from '../rules.ts';
 import { verbs } from '../verbs.ts';
 import * as art from '../rooms/endings.ts';
@@ -69,7 +69,7 @@ export const ruins: Ruin[] = [
 // ---- How a bad ending goes ----
 
 /**
- * The music stops, and the verbs leave the screen a few at a time until only one is left. `last` is that one.
+ * The room's music stops, for the ending to bring its own once it has been quiet for a while, and the verbs leave the screen a few at a time until only one is left. `last` is that one.
  */
 function scene(last: string, ...steps: Step[]): Step[] {
   const leaving = verbs.map((v) => v.id).filter((v) => v !== last);
@@ -106,6 +106,7 @@ const nowShowing: BadEnding = {
       put('dee', 'tomb', 160, 116, 'E'),
       show('tomb'),
       { wait: 90 },
+      { tune: 'crypt' },
       says('roxy', '{gus}? {dee}? Why are we gray?'),
       says('dee', 'There is glass here. I can feel it. It is warm.'),
       { walk: 'gus', to: { x: 280, y: 122 } },
@@ -117,11 +118,13 @@ const nowShowing: BadEnding = {
       show('dark'),
       narrator('STARRING {roxy}. {gus}. {dee}. As themselves.'),
       narrator('Somebody yawns, reaches over, and switches the projector off.'),
+      { hush: true },
       { wait: 90 }), { end: 'NOW SHOWING. Every night at nine.', as: 'nowShowing' })),
   ],
 };
 
 const others = (k: Kid) => KIDS.filter((o) => o !== k);
+const WE_DID_IT = 'We did it. Come on. The car is right over there, with the door open.';
 const theBackSeat: BadEnding = {
   id: 'theBackSeat', name: 'The Back Seat', good: false, kind: 'dealt',
   sign: { verb: 'read', a: 'windshield' },
@@ -139,19 +142,38 @@ const theBackSeat: BadEnding = {
       put(others(k)[1], 'lot', SCREEN_X + 44, 116, 'W'),
       { state: 'screen', to: 3 },
       { wait: 90 },
-      says(others(k)[0], 'We did it. Come on. The car is right over there, with the door open.'),
+      { if: [flag(lost(others(k)[0]))], then: [says(others(k)[1], WE_DID_IT)], else: [says(others(k)[0], WE_DID_IT)] },
       ...scene('close',
         show('ride'),
+        { tune: 'carRadio' },
         { wait: 60 },
         narrator('The drive home is warm, and everybody talks at once.'),
-        { state: 'mirrorGlass', to: 1 },
-        narrator('The driver looks in the mirror and counts heads. One. Two. Three.'),
-        { wait: 120 },
-        { state: 'mirrorGlass', to: 2 },
-        { wait: 60 },
-        narrator('One. Two. Three.'),
-        { wait: 60 },
-        narrator('Four.'),
+        {
+          if: [flag('lostOne')],
+          then: [
+            narrator('Well, nearly everybody. The driver looks in the mirror and counts heads. One. Two.'),
+            { wait: 90 },
+            { hush: true },
+            { state: 'mirrorGlass', to: 1 },
+            { wait: 60 },
+            narrator('One. Two.'),
+            { wait: 60 },
+            { tune: 'dread' },
+            narrator('Three.'),
+          ],
+          else: [
+            { state: 'mirrorGlass', to: 1 },
+            narrator('The driver looks in the mirror and counts heads. One. Two. Three.'),
+            { wait: 90 },
+            { hush: true },
+            { state: 'mirrorGlass', to: 2 },
+            { wait: 60 },
+            narrator('One. Two. Three.'),
+            { wait: 60 },
+            { tune: 'dread' },
+            narrator('Four.'),
+          ],
+        },
         { wait: 90 }), { end: 'THE BACK SEAT. Nobody remembers shutting the car door.', as: 'theBackSeat' }))),
   ],
 };
@@ -167,14 +189,20 @@ const audioOnly: BadEnding = {
       { wait: 90 },
       narrator('Weeks later it sits on a shelf, plugged into nothing.'),
       { state: 'speakerGlow', to: 1 },
+      { tune: 'crackle' },
       { wait: 60 },
       narrator('"This picture is TERRIBLE," it says, one night. Then: "Is he with the snack bar?"'),
       narrator('It plays everything you all said, in order, very quietly.'),
       { wait: 60 },
       narrator('Tonight it gets to the end, and keeps going.'),
       { wait: 90 },
-      narrator('"{roxy}? {roxy}, wake up," it says, in your voice. "It is in the room."'),
+      {
+        if: [flag('lostOne')],
+        then: KIDS.map((k): Step => ({ if: [flag(lost(k))], then: [narrator(`"It's me," it says, in {${k}}'s voice. "I found the way back. I'm in the room."`)] })),
+        else: [narrator('"{roxy}? {roxy}, wake up," it says, in your voice. "It is in the room."')],
+      },
       { state: 'speakerGlow', to: 0 },
+      { hush: true },
       { wait: 90 }), { end: 'AUDIO ONLY. You have not said that yet.', as: 'audioOnly' }),
   ],
 };
@@ -191,9 +219,14 @@ const longVersion: BadEnding = {
       says('crumbOut', "Then we're starting at the beginning. In 1931 my grandfather bought a field."),
       { wait: 60 },
       show('dark'),
+      { tune: 'muzak' },
       narrator('Four hours later, he is up to 1938.'),
       { wait: 60 },
-      narrator('Forty years later the lot is a parking garage. {roxy} has a cane. {gus} has grandchildren.'),
+      {
+        if: [flag('lostOne')],
+        then: [narrator('Forty years later the lot is a parking garage. Everybody has a cane.')],
+        else: [narrator('Forty years later the lot is a parking garage. {roxy} has a cane. {gus} has grandchildren.')],
+      },
       narrator('He is up to 1952.'),
       { wait: 60 }), { end: 'THE LONG VERSION. There are slides.', as: 'longVersion' }))),
   ],
@@ -212,6 +245,7 @@ const madeToMeasure: BadEnding = {
       { cut: 'behind', x: 160 },
       vanish(k),
       { wait: 90 },
+      { tune: 'dread' },
       narrator('It is a perfect fit. It only goes forward.'),
       { wait: 120 },
       narrator('In the morning a worker comes to patch the screen, and walks around to see the other side.'),
@@ -232,6 +266,7 @@ const headcount: BadEnding = {
       show('eyes'),
       { wait: 90 },
       narrator('One raccoon.'),
+      { tune: 'scurry' },
       { state: 'moreEyes', to: 1 },
       { wait: 60 },
       narrator('That is not one raccoon.'),
@@ -254,6 +289,7 @@ const theLift: BadEnding = {
     on('walk', 'road', ego("It's only two miles."), ...scene('open',
       show('highway'),
       { wait: 90 },
+      { tune: 'lateRadio' },
       { state: 'headlights', to: 1 },
       { wait: 60 },
       narrator('Nobody has put a thumb out. The car slows down anyway.'),
@@ -263,7 +299,11 @@ const theLift: BadEnding = {
       narrator('"Get in," says the driver. "You must be frozen, {gus}."'),
       { wait: 60 },
       narrator('It is warm in there. It smells of popcorn. It goes right past your street.'),
-      narrator('"That was us," says {dee}. "That was our house."'),
+      {
+        if: [flag(lost('dee'))],
+        then: [narrator('"That was our house," says somebody in the back.')],
+        else: [narrator('"That was us," says {dee}. "That was our house."')],
+      },
       { wait: 60 },
       narrator('"I know," says the driver.'),
       { wait: 90 }), { end: 'A LIFT HOME. Nobody had told him your names.', as: 'theLift' }),
@@ -298,6 +338,7 @@ const intermission: BadEnding = {
         { wait: 90 },
         narrator('"It\'s SHOWTIME!"'),
         { wait: 90 },
+        { tune: 'showtime' },
         narrator('Nothing comes on. Then: "TEN MINUTES TO SHOWTIME!"'),
         vanish('dee'),
         { wait: 90 },
@@ -306,6 +347,7 @@ const intermission: BadEnding = {
         { wait: 90 },
         narrator('"ONE MINUTE TO SHOWTIME!"'),
         { wait: 120 },
+        { hush: true },
         vanish('roxy'),
         { wait: 90 }), { end: 'INTERMISSION. Please remain in your cars.', as: 'intermission' }],
     ],
@@ -338,6 +380,7 @@ const lostAndFound: BadEnding = {
         narrator('They look left. They look right. They look straight through you.'),
         narrator('They wait a while, trying to remember what for. Then they drive home.'),
         show('dark'),
+        { tune: 'nobody' },
         { wait: 60 },
         narrator('At home, your room is a sewing room. It has always been a sewing room.'),
         { wait: 90 }), { end: 'LOST AND FOUND. Nobody has reported you missing.', as: 'lostAndFound' }],
@@ -375,7 +418,7 @@ const reelSeven: BadEnding = {
 
     when([running, flag('leverBroke')], on('turnoff', 'projector', ego("The lever is on the floor. There's nothing left to turn."))),
     when([running], on('turnoff', 'projector',
-      { set: 'sevenRunning', to: false }, { state: 'sevenOn', to: 0 }, { state: 'gauge', to: 1 },
+      { set: 'sevenRunning', to: false }, { set: 'sevenHum', to: false }, { tune: null }, { state: 'sevenOn', to: 0 }, { state: 'gauge', to: 1 },
       narrator('*clack* ...*tick* ...*tick* ...*tick*'),
       ego("It stopped. The film crumbled when I touched it. I think that's the best thing it could have done."))),
     when([running], on('turnon', 'projector', ego("It is ON. That's the problem."))),
@@ -404,10 +447,10 @@ const reelSeven: BadEnding = {
       quiet,
       [{ state: 'gauge', to: 3 }, narrator('Every cricket for a mile stops at the same moment. In the booth, a needle moves to HOT.')],
       quiet,
-      [narrator('All the speakers in the lot start to hum one note. Somebody should turn that projector off. Now.')],
+      [{ set: 'sevenHum', to: true }, { tune: 'hum' }, narrator('All the speakers in the lot start to hum one note. Somebody should turn that projector off. Now.')],
       quiet, quiet,
       [{ cut: 'booth', x: 160 }, { state: 'gauge', to: 4 }, { wait: 60 }, narrator('*tink*'), narrator('The projector\'s lever drops off, glowing, and rolls under the shelf.'), { set: 'leverBroke', to: true }, { back: true }],
-      [narrator('The hum gets louder. Every gate is open. Nothing is stopping you from running.')],
+      [{ tune: 'loudHum' }, narrator('The hum gets louder. Every gate is open. Nothing is stopping you from running.')],
       quiet,
       [{ cut: 'lot', x: SCREEN_X }, { state: 'screen', to: 4 }, { wait: 90 }, narrator('The screen has gone white, and it is still getting brighter.'), { back: true }],
       quiet,
@@ -420,24 +463,32 @@ const reelSeven: BadEnding = {
         { cut: 'glare2', x: 160 },
         { wait: 120 },
         { cut: 'glare3', x: 160 },
-        narrator('{dee} takes your hand. {gus} has stopped chewing.'),
+        {
+          if: [flag('lostOne')],
+          then: [narrator('Somebody takes your hand. You do not look to see who.')],
+          else: [narrator('{dee} takes your hand. {gus} has stopped chewing.')],
+        },
         { wait: 90 },
         { cut: 'glare4', x: 160 },
         { wait: 120 },
         show('white'),
         { wait: 180 },
         show('kitchen'),
+        { tune: 'kitchenRadio' },
         { wait: 120 },
         narrator('Two towns over, somebody is washing the dishes. They look up.'),
         { state: 'kitchenLight', to: 1 },
         { wait: 120 },
-        narrator('The birds outside start singing. Then they stop.'),
+        narrator('The birds outside start singing. Then they stop. So does the radio.'),
+        { hush: true },
         { state: 'kitchenLight', to: 2 },
         { wait: 90 },
         narrator('There is just time to put down the plate.'),
         { state: 'kitchenLight', to: 3 },
         { wait: 120 },
         show('white'),
+        { wait: 90 },
+        { tune: 'rumble' },
         { wait: 240 }), { end: 'REEL SEVEN. It was not a movie.', as: 'reelSeven' }],
     ],
   },
