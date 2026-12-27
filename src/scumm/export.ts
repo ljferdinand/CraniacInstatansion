@@ -1,11 +1,12 @@
 /** Turns a game into ScummC source files. ScummC then compiles those into a game ScummVM can run. */
 import type { Actor, Cond, Facing, FrameSet, Game, Image, Line, Rule, Step } from '../format/types.ts';
 import {
-  ACTOR_COLS, COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
+  ACTOR_COLS, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
   VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
 } from '../format/screen.ts';
+import { ARROW_DOWN, ARROW_UP } from '../format/font.ts';
 import { paginate } from '../format/text.ts';
-import { Index } from '../core/logic.ts';
+import { Index, arrival } from '../core/logic.ts';
 import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
 
 const DIR: Record<Facing, string> = { N: 'NORTH', E: 'EAST', S: 'SOUTH', W: 'WEST' };
@@ -43,6 +44,8 @@ export function exportScumm(game: Game): Export {
   const cond = (c: Cond): string => {
     if ('flag' in c) return `${f(c.flag)} == ${c.is ? 1 : 0}`;
     if ('state' in c) return `getObjectState(${thing(c.state)}) == ${c.is}`;
+    if ('kid' in c) return `VAR_EGO ${c.is ? '==' : '!='} ${thing(c.kid)}`;
+    if ('actor' in c) return `getActorRoom(${thing(c.actor)}) ${c.is ? '==' : '!='} ${r(c.in)}`;
     return `getObjectOwner(${thing(c.has)}) ${c.is ? '==' : '!='} VAR_EGO`;
   };
   /** ScummC's && works on whole expressions, so chain conditions as nested ifs. */
@@ -60,12 +63,13 @@ export function exportScumm(game: Game): Export {
     if ('say' in s) return speech(s.say, s.line);
     if ('set' in s) return [`${f(s.set)} = ${s.to ? 1 : 0};`];
     if ('state' in s) return [`setObjectState(${thing(s.state)}, ${s.to});`];
-    if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(0);'];
+    if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(1);'];
     if ('lose' in s) return [`setObjectOwner(${thing(s.lose)}, 0);`, 'showInventory(0);'];
     if ('handOver' in s) return ['setObjectOwner(a, b);', 'showInventory(0);'];
     if ('goto' in s) {
       return [
-        `putActorAt(VAR_EGO, ${s.at.x}, ${s.at.y}, ${r(s.goto)});`, 'cameraFollowActor(VAR_EGO);',
+        ...kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], [`putActorAt(VAR_EGO, ${arrival(ix, k, s.at).x}, ${s.at.y}, ${r(s.goto)});`])),
+        'cameraFollowActor(VAR_EGO);',
         'setCurrentActor(VAR_EGO);', `setActorDirection(${ANGLE[s.at.face]});`, 'breakScript();',
       ];
     }
@@ -75,16 +79,29 @@ export function exportScumm(game: Game): Export {
     }
     if ('face' in s) return [`setCurrentActor(${s.face === 'ego' ? 'VAR_EGO' : thing(s.face)});`, `setActorDirection(${ANGLE[s.to]});`];
     if ('hide' in s) return [`putActorAt(${thing(s.hide)}, 0, 0, 0);`];
+    if ('place' in s) {
+      return [
+        `putActorAt(${thing(s.place)}, ${s.at.x}, ${s.at.y}, ${r(s.room)});`,
+        `setCurrentActor(${thing(s.place)});`, `setActorDirection(${ANGLE[s.at.face]});`,
+      ];
+    }
+    if ('cut' in s) return [`startRoom(${r(s.cut)});`, `setCameraAt(${s.x});`, 'breakScript();'];
+    if ('back' in s) return ['cameraFollowActor(VAR_EGO);', 'breakScript();'];
     if ('wait' in s) return [`delay(${s.wait});`];
     if ('end' in s) return ['ended = 1;', 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
-    const n = branches++;
-    return [
+    const n = depth++;
+    branches = Math.max(branches, depth);
+    const code = [
       `taken${n} = 0;`,
       ...guarded(s.if.map(cond), [`taken${n} = 1;`]),
       `if(taken${n}) {`, ...s.then.flatMap(step).map((l) => `    ${l}`), '}',
       ...(s.else ? [`unless(taken${n}) {`, ...s.else.flatMap(step).map((l) => `    ${l}`), '}'] : []),
     ];
+    depth--;
+    return code;
   };
+  /** How many ifs deep the current step is, and the deepest any step in this script goes. Each level needs a variable. */
+  let depth = 0;
   let branches = 0;
   const script = (head: string, body: () => string[]): string => {
     branches = 0;
@@ -112,7 +129,7 @@ export function exportScumm(game: Game): Export {
         w = ${o.w};
         h = ${o.h};
         dir = ${DIR[o.stand.face]};
-${o.offstage ? '        class = { ClassUntouchable };\n' : ''}${states.length ? `        states = {\n${states.join(',\n')}\n        };\n        state = ${o.state ?? 0};\n` : ''}${
+${o.offstage || o.scenery ? '        class = { ClassUntouchable };\n' : ''}${states.length ? `        states = {\n${states.join(',\n')}\n        };\n        state = ${o.state ?? 0};\n` : ''}${
   o.within ? `        parent = o_${o.within.object};\n        parent_state = ${o.within.state};\n` : ''}    }`;
     });
     return `room ${r(room.id)} {
@@ -122,7 +139,7 @@ ${o.offstage ? '        class = { ClassUntouchable };\n' : ''}${states.length ? 
 
 ${room.objects.map((o) => `    object o_${o.id};`).join('\n')}
 
-${objects.join('\n\n')}
+${objects.join('\n\n') || '    // ScummC has no word for a room with nothing in it.\n    script nothing() { breakScript(); }'}
 }`;
   });
 
@@ -171,12 +188,14 @@ ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, 
 ${game.verbs.map((x) => `verb ${v(x.id)};`).join('\n')}
 verb SentenceLine;
 ${Array.from({ length: INV_SLOTS }, (_, i) => `verb slot${i} @ ${100 + i};`).join('\n')}
+verb arrowUp @ ${100 + INV_SLOTS};
+verb arrowDown @ ${101 + INV_SLOTS};
 
 ${game.actors.map((a) => `actor a_${a.id};`).join('\n')}
 
 ${game.flags.map((x) => `bit ${f(x)};`).join('\n')}
 bit locked, wantsSecond, ended;
-int verbNow, firstThing, secondThing;
+int verbNow, firstThing, secondThing, invTop, invMax;
 ${Array.from({ length: INV_SLOTS }, (_, i) => `int inv${i};`).join('\n')}
 char *prepo;
 
@@ -189,7 +208,20 @@ room Main {
 ${game.actors.map((a) => `    cost c_${a.id} = "${a.id}.cost";`).join('\n')}
 
     script showInventory(int obj) {
-${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(VAR_EGO, ${i + 1});\n        setCurrentVerb(slot${i});\n        redrawVerb();`).join('\n')}
+        invMax = ((getInventoryCount(VAR_EGO) + ${INV_COLS - 1}) / ${INV_COLS}) * ${INV_COLS} - ${INV_SLOTS};
+        if(invMax < 0) invMax = 0;
+        // Something new: scroll to it.
+        if(obj) invTop = invMax;
+        if(invTop > invMax) invTop = invMax;
+${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(VAR_EGO, invTop + ${i + 1});\n        setCurrentVerb(slot${i});\n        redrawVerb();`).join('\n')}
+        setCurrentVerb(arrowUp);
+        if(invTop > 0) setVerbOn();
+        unless(invTop > 0) setVerbOff();
+        redrawVerb();
+        setCurrentVerb(arrowDown);
+        if(invTop < invMax) setVerbOn();
+        unless(invTop < invMax) setVerbOff();
+        redrawVerb();
     }
 
     script selectVerb(int vrb) {
@@ -289,6 +321,7 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `            case slot${i}:\n     
 ${kids.map((k, i) => `        case ${thing(k)}:\n            VAR_EGO = ${thing(kids[(i + 1) % kids.length])};\n            break;`).join('\n')}
         }
         setObjectClass(VAR_EGO, [ 0x80 + ClassUntouchable ]);
+        invTop = 0;
         cameraFollowActor(VAR_EGO);
         showInventory(0);
         selectVerb(${v('walk')});
@@ -313,6 +346,12 @@ ${lines(prompts, 3)}
         int obj;
 
         if(locked || area == 4) return;
+        if(area == 1) if(cmd == arrowUp || cmd == arrowDown) {
+            if(cmd == arrowUp) invTop -= ${INV_COLS};
+            if(cmd == arrowDown) invTop += ${INV_COLS};
+            showInventory(0);
+            return;
+        }
         if(area == 1 && cmd < slot0) {
             if(cmd == ${v('newkid')}) {
                 stopSentence();
@@ -357,6 +396,11 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `        setCurrentVerb(slot${i});
         setVerbXY(${(i % INV_COLS) * INV_COL_W}, ${INV_Y + Math.floor(i / INV_COLS) * 8});
         setVerbColor(${FIRST_COLOR + COLOR.inventory});
         setVerbOn();`).join('\n')}
+${[['arrowUp', ARROW_UP, 0], ['arrowDown', ARROW_DOWN, 8]].map(([name, glyph, y]) => `        setCurrentVerb(${name});
+        initVerb();
+        setVerbName("${glyph}");
+        setVerbXY(${INV_ARROW_X}, ${INV_Y + Number(y)});
+        setVerbColor(${FIRST_COLOR + COLOR.verb});`).join('\n')}
     }
 
     script setupActors() {

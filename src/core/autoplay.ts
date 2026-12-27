@@ -1,6 +1,7 @@
 /** Plays commands through mouse clicks, the way a person would. Used by tests and the ScummVM comparison. */
-import { INV_Y, ROOM_H, ROOM_TOP, SCREEN_W, VERB_COLS, VERB_COL_W, VERB_Y } from '../format/screen.ts';
+import { INV_ARROW_X, INV_Y, ROOM_H, ROOM_TOP, SCREEN_W, VERB_COLS, VERB_COL_W, VERB_Y } from '../format/screen.ts';
 import type { Move } from './solver.ts';
+import { holder } from './logic.ts';
 import type { World } from './world.ts';
 
 export interface Click {
@@ -44,7 +45,7 @@ export function play(world: World, move: Move, after: (click: Click, what: strin
   const things = [move.a, ...(move.b ? [move.b] : [])];
   // Scroll until everything named is on screen. Each kid's own things are always in reach.
   for (const id of things) {
-    for (let tries = 0; !thingSpot(world, id); tries++) {
+    for (let tries = 0; !thingSpot(world, id) && holder(world.state, id) !== world.state.ego; tries++) {
       const object = world.ix.objects.get(id);
       const x = object ? object.x + object.w / 2 : world.bodies.get(id)!.x;
       if (tries > 8) throw new Error(`Can't get ${id} on screen`);
@@ -57,5 +58,11 @@ export function play(world: World, move: Move, after: (click: Click, what: strin
     }
   }
   if (move.verb !== 'walk') click(verbSpot(world, move.verb), world.ix.verb(move.verb).name);
-  for (const id of things) click(thingSpot(world, id)!, world.ix.thing(id).name);
+  for (const id of things) {
+    // Scroll the inventory to it: all the way up, then down until it shows.
+    for (const way of [-1, 1] as const) {
+      while (!thingSpot(world, id) && world.canScroll(way)) click({ x: INV_ARROW_X + 4, y: INV_Y + (way < 0 ? 4 : 12) }, 'scroll');
+    }
+    click(thingSpot(world, id)!, world.ix.thing(id).name);
+  }
 }

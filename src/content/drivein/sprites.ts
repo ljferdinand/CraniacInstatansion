@@ -109,6 +109,97 @@ skkkkkkkkkks
 .ssssssssss.
 ..ssssssss..
 ....ssss....`;
+const deeFront = `
+............
+.kk......kk.
+kkkk.kk.kkkk
+kkkkkkkkkkkk
+kkkkkkkkkkkk
+.khhhhhhhhk.
+.khhhhhhhhk.
+.kssssssssk.
+.ssssssssss.
+.sskksskkss.
+.sskksskkss.
+.ssssssssss.
+.ssssskssss.
+.ssskkkksss.
+.ssssssssss.
+..ssssssss..
+....ssss....`;
+const deeSide = `
+............
+..kkkk......
+.kkkkkkkk...
+.kkkkkkkkkk.
+.kkkkkkkkkk.
+..khhhhhhhh.
+..khhhhhhhh.
+..kkkssssss.
+..kkksssss..
+..kssssksk..
+..kssssksk..
+..ssssssssss
+..ssssssssss
+..sssssskkk.
+..ssssssss..
+...ssssss...
+....ssss....`;
+const deeBack = `
+............
+.kk......kk.
+kkkk.kk.kkkk
+kkkkkkkkkkkk
+kkkkkkkkkkkk
+.khhhhhhhhk.
+.khhhhhhhhk.
+.kkkkkkkkkk.
+.kkkkkkkkkk.
+.kkkkkkkkkk.
+.kkkkkkkkkk.
+.skkkkkkkks.
+.sskkkkkkss.
+.ssssssssss.
+.ssssssssss.
+..ssssssss..
+....ssss....`;
+/** Three hairs, combed with purpose. */
+const crumbHead = `
+............
+............
+....kkkk....
+...ssssssk..
+..ssssssss..
+.ssssssssss.
+.sskkssskks.
+.ssssssssss.
+hskksssskksh
+hssksssskssh
+.ssssssssss.
+.sssssksss..
+.shhhhhhhhs.
+.hhskkkkshh.
+.ssssssssss.
+..ssssssss..
+...kksskk...`;
+const pellHead = `
+...hhhhhh...
+.hhhhhhhhhh.
+hhhhhhhhhhhh
+hhhhhhhhhhhh
+hhhhhhhhhhhh
+hhhsssssshhh
+hhsssssssshh
+.kkkkkkkkkk.
+.kkkksskkkk.
+.skkksskkks.
+.ssssssssss.
+.ssssskssss.
+..ssssssss..
+..ssskksss..
+..ssssssss..
+...ssssss...
+....ssss....`;
 const mummyHead = `
 ...hhhhhh...
 ..hhhhhhhh..
@@ -225,6 +316,7 @@ function kid(front: string, side: string, back: string, look: Look): { S: FrameS
 
 export const roxy = kid(roxyFront, roxySide, roxyBack, { skin: 10, hair: 8, shirt: 4, pants: 14 });
 export const gus = kid(gusFront, gusSide, gusBack, { skin: 10, hair: 2, shirt: 7, pants: 5 });
+export const dee = kid(deeFront, deeSide, deeBack, { skin: 8, hair: 2, shirt: 3, pants: 12 });
 
 function wrapped(): string[] {
   const legs = body('front', 'stand');
@@ -237,16 +329,36 @@ function wrapped(): string[] {
 const loose = wrapped().map((r, y) => (y > 8 && y < 26 ? r.slice(0, 11) + (y % 3 ? 'h' : 's') : r));
 
 const mummyColors = { k: 0, s: 12, h: 15 };
-const mummyPicture = (head: string[]) => [...head, ...loose].map((r) => ink(r, mummyColors));
-export const mummy: { S: FrameSet } = {
-  S: { stand: mummyPicture(rows(mummyHead)), walk: [mummyPicture(rows(mummyHead))], talk: mummyPicture(talking(rows(mummyHead))) },
+const wrappedUp = (cloth: string[], colors: Record<string, number>): { S: FrameSet } => {
+  const picture = (head: string[]) => [...head, ...cloth].map((r) => ink(r, colors));
+  const still = picture(rows(mummyHead));
+  return { S: { stand: still, walk: [still], talk: picture(talking(rows(mummyHead))) } };
 };
+export const mummy = wrappedUp(loose, mummyColors);
+/** Back in the film: neatly wound, and lit like a star. */
+export const filmMummy = wrappedUp(wrapped(), { k: 0, s: 12, h: 1 });
 
-/** The clerk only exists from the counter up. */
-const clerkPicture = (head: string[]) => [
-  ...head.map((r) => ink(r, { k: 0, s: 10, h: 1 })),
-  ...body('front', 'stand').slice(0, 18).map((r, y) => ink(r.replaceAll('S', y < 14 && y > 1 ? 'w' : 'c'), { k: 0, s: 1, w: 1, c: 3 })),
-];
-export const clerk: { S: FrameSet } = {
-  S: { stand: clerkPicture(rows(clerkHead)), walk: [clerkPicture(rows(clerkHead))], talk: clerkPicture(talking(rows(clerkHead))) },
+/** Somebody who only exists from the counter up, or the car door. */
+const seated = (head: string, height: number, skin: number, hair: number, shirt: (y: number) => string, cloth: Record<string, number>): { S: FrameSet } => {
+  const picture = (h: string[]) => [
+    ...h.map((r) => ink(r, { k: 0, s: skin, h: hair })),
+    ...body('front', 'stand').slice(0, height).map((r, y) => ink(r.replaceAll('S', shirt(y)), { k: 0, s: skin, ...cloth })),
+  ];
+  const still = picture(rows(head));
+  return { S: { stand: still, walk: [still], talk: picture(talking(rows(head))) } };
 };
+export const clerk = seated(clerkHead, 18, 10, 1, (y) => (y < 14 && y > 1 ? 'w' : 'c'), { s: 1, w: 1, c: 3 });
+export const pell = seated(pellHead, 6, 10, 15, () => 'c', { c: 4 });
+/** The manager gets legs, because he has to come and shout at people. */
+const crumbFrom = (height: number) => seated(crumbHead, height, 10, 12, (y) => (y < 3 ? 'w' : 'c'), { s: 1, w: 1, c: 2, p: 6 });
+export const crumb = { seated: crumbFrom(18), full: crumbFrom(35) };
+
+/** All anybody has ever seen of the man in the stall. */
+const shoes = (tap: boolean): Image => `
+...6666.6666
+...6666.6666
+...ffff.ffff
+...8888.8888
+${tap ? '88888888888.' : '.888888.8888'}
+${tap ? '............' : '.888888.8888'}`.trim().split('\n').map((r) => r.padStart(12, '.'));
+export const stallShoes: { S: FrameSet } = { S: { stand: shoes(false), walk: [shoes(false)], talk: shoes(true) } };

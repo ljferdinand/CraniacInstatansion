@@ -6,7 +6,9 @@ const TINY: Record<string, string> = {
   A: '757755', B: '656656', C: '744447', D: '655556', E: '746447', F: '746444', G: '744557', H: '557555', I: '722227',
   J: '311157', K: '556655', L: '444447', M: '577555', N: '675555', O: '755557', P: '755744', Q: '755571', R: '755655',
   S: '743117', T: '722222', U: '555557', V: '555552', W: '555775', X: '552255', Y: '557222', Z: '712447',
-  '2': '711747', '-': '007000', '!': '222202', ' ': '000000',
+  '0': '755557', '1': '262227', '2': '711747', '3': '713117', '4': '555711', '5': '744717', '6': '744757', '7': '711222',
+  '8': '755757', '9': '755711', '-': '007000', '!': '222202', '?': '711202', '.': '000002', "'": '220000', '/': '112244',
+  '<': '124421', '>': '421124', ' ': '000000',
 };
 
 /** A picture in double-wide pixels. x counts double-wide pixels, y counts rows. */
@@ -54,12 +56,21 @@ export class Canvas {
     return this;
   }
 
-  text(x: number, y: number, s: string, c: number): this {
+  /** Lettering, optionally blown up by whole numbers of pixels across and down. */
+  text(x: number, y: number, s: string, c: number, across = 1, down = 1): this {
     [...s].forEach((ch, i) => {
       [...TINY[ch]].forEach((bits, row) => {
-        for (let b = 0; b < 3; b++) if ((parseInt(bits, 16) >> (2 - b)) & 1) this.dot(x + i * 4 + b, y + row, c);
+        for (let b = 0; b < 3; b++) {
+          if ((parseInt(bits, 16) >> (2 - b)) & 1) this.rect(x + (i * 4 + b) * across, y + row * down, across, down, c);
+        }
       });
     });
+    return this;
+  }
+
+  line(x1: number, y1: number, x2: number, y2: number, c: number, w = 1): this {
+    const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1), 1);
+    for (let i = 0; i <= n; i++) this.rect(Math.round(x1 + ((x2 - x1) * i) / n), Math.round(y1 + ((y2 - y1) * i) / n), w, 1, c);
     return this;
   }
 

@@ -16,8 +16,10 @@ export const VERB_ROWS = 3;
 export const INV_Y = 184;
 export const INV_COLS = 2;
 export const INV_SLOTS = 4;
-export const INV_COL_W = 160;
-export const INV_NAME_MAX = 19;
+export const INV_COL_W = 168;
+export const INV_NAME_MAX = 18;
+/** Scroll arrows sit between the columns, one per row, when a kid carries more than fits. */
+export const INV_ARROW_X = 152;
 
 /** VICE's "Pepto" measurements of the C64 palette. */
 export const PALETTE: [number, number, number][] = [
@@ -40,3 +42,5 @@ export const TALK_PER_CHAR = 3;
 export const ACTOR_COLS = 12;
 /** How far apart two kids stand when one hands something over. */
 export const KID_GAP = 28;
+/** Kids coming through the same door stop this far apart, so nobody ends up hidden behind a friend. */
+export const KID_SPREAD = 14;

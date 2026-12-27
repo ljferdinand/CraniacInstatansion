@@ -5,12 +5,12 @@
  */
 import type { Facing, Game, Line, Point, Room, Step } from '../format/types.ts';
 import {
-  COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
+  COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
   TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_COLS,
 } from '../format/screen.ts';
 import { paginate } from '../format/text.ts';
 import {
-  type Command, type State, Index, actorRoom, applyStep, findRule, inPlace, inventory, needsSecond, newState, nextKid, test,
+  type Command, type State, Index, actorRoom, applyStep, arrival, findRule, inPlace, inventory, needsSecond, newState, nextKid, test,
 } from './logic.ts';
 
 type Script = Generator<void, void, void>;
@@ -24,6 +24,11 @@ export interface Body {
   /** Frames spent on the current walk, for the walking pictures. */
   steps: number;
   leg: { from: Point; to: Point; dx: number; dy: number; fx: number; fy: number } | null;
+}
+
+export interface Save {
+  state: State;
+  bodies: Pick<Body, 'id' | 'room' | 'x' | 'y' | 'face'>[];
 }
 
 /** Left edge of an actor's picture. SCUMM's mirrored pictures land one pixel further right. */
@@ -52,16 +57,33 @@ export class World {
   private script: Script | null;
   private cameraDest = 160;
   private cameraChasing = false;
+  /** A cutscene is looking somewhere else, so the camera ignores the kid. */
+  private cutaway = false;
+  /** First inventory slot on screen. */
+  invTop = 0;
 
-  constructor(game: Game) {
+  constructor(game: Game, save?: Save) {
     this.ix = new Index(game);
     this.state = newState(this.ix);
     for (const a of game.actors) {
       this.bodies.set(a.id, { id: a.id, room: a.at.room, x: a.at.x, y: a.at.y, face: a.at.face, steps: 0, leg: null });
     }
+    if (save) {
+      this.state = structuredClone(save.state);
+      for (const b of save.bodies) Object.assign(this.bodies.get(b.id)!, b);
+    }
     this.room = this.ix.room(this.ego.room);
     this.lookAtEgo();
-    this.script = this.opening();
+    this.script = save ? null : this.opening();
+    this.locked = !save;
+  }
+
+  /** Everything needed to carry on later. Only complete while the player is free to act. */
+  save(): Save {
+    return {
+      state: structuredClone(this.state),
+      bodies: [...this.bodies.values()].map(({ id, room, x, y, face }) => ({ id, room, x, y, face })),
+    };
   }
 
   get ego(): Body {
@@ -103,6 +125,11 @@ export class World {
     if (this.locked) return;
     const verb = this.verbAt(x, y);
     if (verb) return this.chooseVerb(verb);
+    const arrow = this.arrowAt(x, y);
+    if (arrow) {
+      this.invTop += arrow * INV_COLS;
+      return;
+    }
     if (right) this.selectVerb('whatis');
     // Interrupt whatever walk the last command started.
     this.script = null;
@@ -120,6 +147,7 @@ export class World {
     if (verb === 'newkid') {
       this.script = null;
       this.state.ego = nextKid(this.ix, this.state);
+      this.invTop = 0;
       this.lookAtEgo();
       this.selectVerb('walk');
     }
@@ -164,10 +192,27 @@ export class World {
     return v && y < INV_Y && x - col * VERB_COL_W < v.name.length * 8 ? v.id : null;
   }
 
+  /** The furthest the inventory scrolls: just enough to show the last thing. */
+  private get invMax(): number {
+    const rows = Math.ceil(inventory(this.state, this.state.ego).length / INV_COLS);
+    return Math.max(0, rows * INV_COLS - INV_SLOTS);
+  }
+
+  /** Whether there is more inventory above (-1) or below (1) what's showing. */
+  canScroll(way: -1 | 1): boolean {
+    return way < 0 ? this.invTop > 0 : this.invTop < this.invMax;
+  }
+
+  arrowAt(x: number, y: number): -1 | 1 | null {
+    if (x < INV_ARROW_X || x >= INV_ARROW_X + 8 || y < INV_Y) return null;
+    const way = y < INV_Y + 8 ? -1 : 1;
+    return this.canScroll(way) ? way : null;
+  }
+
   thingAt(x: number, y: number): string | null {
     if (y >= INV_Y) {
       const slot = Math.floor((y - INV_Y) / 8) * INV_COLS + Math.floor(x / INV_COL_W);
-      const item = slot < INV_SLOTS ? inventory(this.state, this.state.ego)[slot] : undefined;
+      const item = slot < INV_SLOTS ? inventory(this.state, this.state.ego)[slot + this.invTop] : undefined;
       return item && x % INV_COL_W < this.ix.object(item).name.length * 8 ? item : null;
     }
     const ry = y - ROOM_TOP;
@@ -182,7 +227,7 @@ export class World {
     }
     const rx = x + this.scroll;
     const hit = this.room.objects.find(
-      (o) => inPlace(this.ix, this.state, o.id) && rx >= o.x && rx < o.x + o.w && ry >= o.y && ry < o.y + o.h);
+      (o) => !o.scenery && inPlace(this.ix, this.state, o.id) && rx >= o.x && rx < o.x + o.w && ry >= o.y && ry < o.y + o.h);
     return hit?.id ?? null;
   }
 
@@ -236,10 +281,12 @@ export class World {
     for (const step of steps) {
       if (this.state.ended) return;
       if ('if' in step) {
-        yield* this.run(test(this.state, step.if) ? step.then : (step.else ?? []), cmd);
+        yield* this.run(test(this.ix, this.state, step.if) ? step.then : (step.else ?? []), cmd);
         continue;
       }
       applyStep(this.state, step, cmd);
+      if ('take' in step) this.invTop = this.invMax;
+      this.invTop = Math.min(this.invTop, this.invMax);
       if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line);
       else if ('wait' in step) for (let t = 0; t < step.wait; t += TICKS_PER_FRAME) yield;
       else if ('walk' in step) {
@@ -248,7 +295,19 @@ export class World {
         while (b.leg) yield;
       } else if ('face' in step) this.bodies.get(step.face === 'ego' ? this.state.ego : step.face)!.face = step.to;
       else if ('goto' in step) {
-        Object.assign(this.ego, { room: step.goto, x: step.at.x, y: step.at.y, face: step.at.face, leg: null });
+        Object.assign(this.ego, { room: step.goto, ...arrival(this.ix, this.state.ego, step.at), leg: null });
+        this.lookAtEgo();
+        yield;
+      } else if ('place' in step) {
+        Object.assign(this.bodies.get(step.place)!, { room: step.room, x: step.at.x, y: step.at.y, face: step.at.face, leg: null });
+      } else if ('cut' in step) {
+        this.cutaway = true;
+        this.room = this.ix.room(step.cut);
+        this.cameraX = this.cameraDest = this.clampCamera(step.x);
+        this.cameraChasing = false;
+        yield;
+      } else if ('back' in step) {
+        this.cutaway = false;
         this.lookAtEgo();
         yield;
       } else if ('end' in step) for (;;) yield* this.say('narrator', step.end);
@@ -324,7 +383,7 @@ export class World {
   private moveCamera(): void {
     this.cameraX &= ~7;
     const strip = (this.ego.x >> 3) - (this.scroll >> 3);
-    if (strip < 10 || strip > 30) this.cameraChasing = true;
+    if (!this.cutaway && (strip < 10 || strip > 30)) this.cameraChasing = true;
     if (this.cameraChasing) this.cameraDest = this.ego.x;
     this.cameraDest = this.clampCamera(this.cameraDest);
     const before = this.cameraX;

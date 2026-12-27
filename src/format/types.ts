@@ -59,6 +59,8 @@ export interface RoomObject {
   within?: { object: string; state: number };
   /** Never clickable in the room. It can still be handed to a kid by a rule. */
   offstage?: boolean;
+  /** Drawn like any other object, but the pointer passes through it. */
+  scenery?: boolean;
 }
 
 export interface Room {
@@ -78,7 +80,11 @@ export type Line = string | Record<string, string>;
 export type Cond =
   | { flag: string; is: boolean }
   | { state: string; is: number }
-  | { has: string; is: boolean };
+  | { has: string; is: boolean }
+  /** Which kid the player is controlling, for things only one of them can do. */
+  | { kid: string; is: boolean }
+  /** Whether a character is in a room. */
+  | { actor: string; in: string; is: boolean };
 
 export type Step =
   /** `ego` is whichever kid the player is controlling; `narrator` has no body. */
@@ -93,6 +99,11 @@ export type Step =
   | { walk: string; to: Point }
   | { face: string; to: Facing }
   | { hide: string }
+  /** Put any character somewhere, in any room. */
+  | { place: string; room: string; at: Spot }
+  /** Look at another place for a while. The camera stays there until `back`. */
+  | { cut: string; x: number }
+  | { back: true }
   | { wait: number }
   | { if: Cond[]; then: Step[]; else?: Step[] }
   | { end: string };

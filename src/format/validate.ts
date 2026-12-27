@@ -1,8 +1,9 @@
 /** Finds mistakes in a game before either player sees it. Returns readable messages. */
 import type { Cond, FrameSet, Game, Image, Line, Point, Room, Step } from './types.ts';
-import { ACTOR_COLS, INV_NAME_MAX, INV_SLOTS, ROOM_H, VERB_COLS, VERB_ROWS } from './screen.ts';
+import { ACTOR_COLS, INV_NAME_MAX, ROOM_H, VERB_COLS, VERB_ROWS } from './screen.ts';
 import { FONT_FIRST, FONT_LAST } from './font.ts';
 import { paginate } from './text.ts';
+import { Index, arrival } from '../core/logic.ts';
 
 /** Actor pictures are drawn in three parts, like stacked C64 sprites, with three colors each. */
 export const SPRITE_PARTS = [17, 35, Infinity];
@@ -16,6 +17,7 @@ export function validate(game: Game): string[] {
   const rooms = new Map(game.rooms.map((r) => [r.id, r]));
   const objects = new Map(game.rooms.flatMap((r) => r.objects.map((o) => [o.id, o] as const)));
   const flags = new Set(game.flags);
+  const ix = new Index(game);
   const kids = game.actors.filter((a) => a.kid);
 
   const ids = [...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags];
@@ -60,7 +62,6 @@ export function validate(game: Game): string[] {
       }
     }
   }
-  if ([...objects.values()].filter((o) => o.traits.includes('item')).length > INV_SLOTS) err(`At most ${INV_SLOTS} items fit the inventory`);
 
   for (const a of game.actors) {
     const room = rooms.get(a.at.room);
@@ -85,7 +86,11 @@ export function validate(game: Game): string[] {
 
   const conds = (where: string, list: Cond[] = []) => {
     for (const c of list) {
-      if ('flag' in c ? !flags.has(c.flag) : !objects.has('state' in c ? c.state : c.has)) err(`${where}: condition on something unknown`);
+      const known = 'flag' in c ? flags.has(c.flag)
+        : 'kid' in c ? kids.some((k) => k.id === c.kid)
+        : 'actor' in c ? actors.has(c.actor) && rooms.has(c.in)
+        : objects.has('state' in c ? c.state : c.has);
+      if (!known) err(`${where}: condition on something unknown`);
     }
   };
   const line = (where: string, l: Line) => {
@@ -104,8 +109,13 @@ export function validate(game: Game): string[] {
       else if ('state' in s && (!objects.has(s.state) || s.to > (objects.get(s.state)!.images?.length ?? 0))) err(`${where}: bad state for ${s.state}`);
       else if ('take' in s && !objects.get(s.take)?.traits.includes('item')) err(`${where}: ${s.take} isn't an item`);
       else if ('lose' in s && !objects.has(s.lose)) err(`${where}: unknown object ${s.lose}`);
-      else if ('goto' in s && !(rooms.has(s.goto) && inside(rooms.get(s.goto)!, s.at))) err(`${where}: bad destination ${s.goto}`);
+      else if ('goto' in s && !(rooms.has(s.goto) && kids.every((k) => inside(rooms.get(s.goto)!, arrival(ix, k.id, s.at))))) err(`${where}: bad destination ${s.goto}`);
       else if (('walk' in s && !actors.has(s.walk) && s.walk !== 'ego') || ('hide' in s && !actors.has(s.hide))) err(`${where}: unknown character`);
+      else if ('place' in s) {
+        const room = rooms.get(s.room);
+        if (!actors.has(s.place) || !room) err(`${where}: can't place ${s.place} in ${s.room}`);
+        else if (actors.get(s.place)!.kid && !inside(room, s.at)) err(`${where}: puts ${s.place} off the floor`);
+      } else if ('cut' in s && !(rooms.has(s.cut) && s.x >= 0 && s.x < rooms.get(s.cut)!.image[0].length * 2)) err(`${where}: can't look at ${s.cut}`);
       else if ('if' in s) {
         conds(where, s.if);
         steps(where, s.then);

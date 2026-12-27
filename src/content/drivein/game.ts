@@ -1,179 +1,156 @@
-import type { Game, Rule, Step } from '../../format/types.ts';
-import { LOT_SHARED, SNACK_SHARED, images, lotImage, snackImage } from './art.ts';
-import { clerk, gus, mummy, roxy } from './sprites.ts';
+import type { Facing, Game, Image, Room, RoomObject, Spot } from '../../format/types.ts';
+import * as behind from './rooms/behind.ts';
+import * as booth from './rooms/booth.ts';
+import * as gate from './rooms/gate.ts';
+import * as lot from './rooms/lot.ts';
+import { NIGHT } from './rooms/palette.ts';
+import * as playground from './rooms/playground.ts';
+import * as restroom from './rooms/restroom.ts';
+import * as snackbar from './rooms/snackbar.ts';
+import * as title from './rooms/title.ts';
+import * as tomb from './rooms/tomb.ts';
+import { rules } from './rules.ts';
+import { KIDS, narrator, says } from './script.ts';
+import { clerk, crumb, dee, filmMummy, gus, mummy, pell, roxy, stallShoes } from './sprites.ts';
 
-/** What the kid being played says: one line for both, or one each. */
-const ego = (roxyLine: string, gusLine?: string): Step =>
-  ({ say: 'ego', line: gusLine === undefined ? roxyLine : { roxy: roxyLine, gus: gusLine } });
-const says = (who: string, line: string): Step => ({ say: who, line });
+type Extra = Partial<Pick<RoomObject, 'traits' | 'images' | 'state' | 'within' | 'offstage' | 'scenery'>> & { stand?: Spot };
 
-const sendMummyHome: Step[] = [
-  ego('Hold still. This is two-ply.', 'Arms up, big guy. This is the good stuff.'),
-  { lose: 'napkins' },
-  { wait: 40 },
-  says('mummy', 'Oh. OH. That is so supportive.'),
-  says('mummy', 'Forget the refund. I have a third act to get to.'),
-  { walk: 'mummy', to: { x: 536, y: 96 } },
-  { hide: 'mummy' },
-  { wait: 40 },
-  ego('He fixed the plot hole. By standing in it.', 'Nobody tell him how it ends.'),
-  { end: 'THE END. The mummy got his closure, and the snack bar is out of napkins.' },
-];
+/** An object, with the kid standing in front of its middle unless told otherwise. Listed front to back. */
+const thing = (id: string, name: string, [x, y, w, h]: [number, number, number, number], extra: Extra = {}): RoomObject =>
+  ({ id, name, x, y, w, h, traits: [], stand: spot(x + w / 2, 110, 'N'), ...extra });
+const spot = (x: number, y: number, face: Facing): Spot => ({ x, y, face });
+/** Something only ever seen in a kid's pockets. */
+const pocket = (id: string, name: string, x: number): RoomObject => thing(id, name, [x, 0, 8, 8], { traits: ['item'], offstage: true });
+/** Something lying around, or inside something else, until a kid takes it. */
+const loose = (id: string, name: string, box: [number, number, number, number], picture: Image, object: string): RoomObject =>
+  thing(id, name, box, { traits: ['item'], images: [picture], state: 1, within: { object, state: 1 } });
+const floor = (width: number) => ({ x1: 24, y1: 108, x2: width - 24, y2: 130 });
 
-const clerkTrade: Step[] = [
-  says('clerk', 'Are those... dills?'),
-  ego('They were in a hot car.', 'It hurts me to do this.'),
-  says('clerk', "That's how I like them."),
-  { lose: 'pickles' },
-  { take: 'key' },
-  says('clerk', 'Here. Supply cabinet. Take whatever. I was never here.'),
-];
-
-const rules: Rule[] = [
-  // Getting around.
-  { verb: 'walk', a: 'snackDoor', do: [{ goto: 'snackBar', at: { x: 48, y: 112, face: 'E' } }] },
-  { verb: 'open', a: 'snackDoor', do: [ego("It's open. The hinges gave up in '79.")] },
-  { verb: 'close', a: 'snackDoor', do: [ego('It has forgotten how.')] },
-  { verb: 'walk', a: 'lotDoor', do: [{ goto: 'lot', at: { x: 112, y: 108, face: 'S' } }] },
-
-  // The winning move, three ways to say it.
-  { verb: 'rewind', a: 'mummy', b: 'napkins', do: sendMummyHome },
-  { verb: 'give', a: 'napkins', b: 'mummy', do: sendMummyHome },
-  { verb: 'use', a: 'napkins', b: 'mummy', do: sendMummyHome },
-
-  // The mummy.
+const rooms: Room[] = [
   {
-    verb: 'whatis', a: 'mummy',
-    do: [
-      ego('Okay, no. That mummy keeps tucking itself in.', "He's leaving bits of himself everywhere."),
-      ego("He's coming undone, and he knows it.", 'Dibs on not cleaning that up.'),
+    id: 'lot', name: 'The lot', shared: NIGHT, image: lot.image, walk: floor(960),
+    objects: [
+      loose('pickles', 'jar of pickles', [568, 64, 16, 24], lot.parts.pickles, 'trunk'),
+      loose('fuse', 'glass fuse', [456, 72, 16, 16], lot.parts.fuse, 'hood'),
+      thing('horn', 'horn', [472, 72, 16, 16], { traits: ['car'], images: [lot.parts.horn], state: 1, within: { object: 'frontDoor', state: 1 } }),
+      thing('tire', 'front tire', [448, 88, 24, 24], { traits: ['car'] }),
+      thing('rearTire', 'back tire', [552, 88, 24, 24], { traits: ['car'] }),
+      thing('windshield', 'windshield', [464, 56, 16, 16], { traits: ['car'] }),
+      thing('hood', 'hood', [440, 56, 32, 40], { traits: ['car'], images: [lot.parts.hoodOpen] }),
+      thing('frontDoor', 'car door', [472, 64, 40, 40], { traits: ['car'], images: [lot.parts.doorOpen] }),
+      thing('backDoor', 'back seat', [512, 64, 40, 40], { traits: ['car'] }),
+      thing('trunk', 'trunk', [552, 56, 40, 40], { traits: ['car'], images: [lot.parts.trunkOpen] }),
+      thing('roofRack', 'roof rack', [472, 56, 80, 8], { traits: ['car'] }),
+      thing('gateRoad', 'way to the gate', [0, 56, 32, 48], { traits: ['lotExit', 'way'], stand: spot(24, 114, 'W') }),
+      thing('ladder', 'ladder', [32, 16, 16, 80], { traits: ['lotExit', 'way'] }),
+      thing('snackDoor', 'snack bar', [104, 40, 32, 56], { traits: ['lotExit', 'way'], stand: spot(120, 108, 'N') }),
+      thing('restroomDoor', 'restroom', [168, 32, 56, 64], { traits: ['lotExit', 'lockable', 'way'], stand: spot(192, 108, 'N') }),
+      thing('convertible', 'convertible', [256, 64, 120, 48]),
+      thing('deadSpeaker', 'dead speaker', [384, 56, 16, 16], { images: [lot.parts.coneIn] }),
+      thing('speaker', 'speaker', [416, 56, 16, 48]),
+      thing('screen', 'movie screen', [672, 8, 160, 72], { traits: ['lotExit'], stand: spot(752, 108, 'N'), images: [lot.parts.film, lot.parts.sulking, lot.parts.theEnd] }),
+      thing('swingsPath', 'playground path', [904, 56, 56, 48], { traits: ['lotExit', 'way'], stand: spot(930, 114, 'E') }),
+      pocket('token', 'restroom token', 320),
     ],
   },
-  { verb: 'heckle', a: 'mummy', do: [ego('Down in front!', 'Hey! You make a better door than a window!'), says('mummy', 'I am AWARE that I am unraveling, thank you.')] },
-  { verb: 'rewind', a: 'mummy', b: 'pickles', do: [ego('He needs wrapping, not brining.', "He's already preserved.")] },
-  { verb: 'rewind', a: 'mummy', b: '*', do: [ego('Right idea. Wrong material.')] },
-  { verb: 'bribe', a: 'mummy', b: '*', do: [says('mummy', 'I was buried with better.')] },
-  { verb: 'give', a: '*', b: 'mummy', do: [says('mummy', 'Will that hold me together? No? Then no.')] },
-  { verb: 'open', a: 'mummy', do: [says('mummy', 'Excuse me!')] },
-  { verb: 'pickup', a: 'mummy', do: [ego('He comes away in my hand. A little.', 'He sheds.'), says('mummy', 'Put that BACK.')] },
-  { verb: 'read', a: 'mummy', do: [ego('It says "Dry clean only."')] },
-
-  // The trunk and what's in it.
-  { verb: 'open', a: 'trunk', when: [{ state: 'trunk', is: 0 }], do: [{ state: 'trunk', to: 1 }, ego("It wasn't even locked.")] },
-  { verb: 'open', a: 'trunk', do: [ego("It's open.")] },
-  { verb: 'close', a: 'trunk', when: [{ state: 'trunk', is: 1 }], do: [{ state: 'trunk', to: 0 }] },
-  { verb: 'close', a: 'trunk', do: [ego("It's closed.")] },
-  { verb: 'unlock', a: 'trunk', do: [ego("It isn't locked. Nobody steals a wagon.")] },
-  { verb: 'whatis', a: 'trunk', do: [ego('The trunk of a wagon. Somebody left in a hurry.', "A trunk. Trunks have snacks. That's science.")] },
-  { verb: 'pickup', a: 'pickles', when: [{ has: 'pickles', is: false }], do: [{ take: 'pickles' }, ego('Warm pickles. My night is complete.', 'Come to papa.')] },
-  { verb: 'whatis', a: 'pickles', do: [ego('A jar of dills. Best before last summer.', 'A whole jar. Unattended. In this economy.')] },
-  { verb: 'open', a: 'pickles', do: [ego('If I open it, Gus will hear.', 'If I open it, there will be no pickles.')] },
-  { verb: 'read', a: 'pickles', do: [ego('"Property of the night shift. Yes, YOU."')] },
-
-  // The speaker gives one clue.
   {
-    verb: 'turnon', a: 'speaker',
-    do: [
-      { set: 'speakerOn', to: true },
-      says('narrator', '"Professor! He is unraveling! Only a fresh wrapping can send him back!"'),
-      ego('Subtle.', 'Fresh wrap? Now I want a burrito.'),
+    id: 'gate', name: 'The front gate', shared: NIGHT, image: gate.image, walk: floor(480),
+    objects: [
+      thing('coinReturn', 'coin return', [96, 72, 16, 8]),
+      thing('phone', 'pay phone', [80, 40, 48, 64]),
+      thing('marquee', 'marquee', [136, 0, 152, 64]),
+      loose('reel', 'reel three', [360, 40, 24, 24], gate.parts.reel, 'ticketWindow'),
+      thing('ticketWindow', 'ticket window', [320, 40, 88, 32], { images: [gate.parts.empty] }),
+      thing('honkSign', 'sign', [424, 56, 48, 24]),
+      thing('lotRoad', 'way to the lot', [432, 32, 48, 72], { traits: ['way'], stand: spot(456, 114, 'E') }),
+      thing('ticketBooth', 'ticket booth', [304, 16, 120, 88]),
+      thing('road', 'road home', [0, 88, 56, 48], { traits: ['way'], stand: spot(32, 114, 'W') }),
+      pocket('quarter', 'quarter', 104),
     ],
   },
-  { verb: 'use', a: 'speaker', do: [ego('It has a knob. I should turn it on.')] },
-  { verb: 'turnoff', a: 'speaker', when: [{ flag: 'speakerOn', is: true }], do: [{ set: 'speakerOn', to: false }, says('narrator', '*click*')] },
-  { verb: 'turnoff', a: 'speaker', do: [ego("It's off. That's just the wind.")] },
-  { verb: 'whatis', a: 'speaker', do: [ego('A drive-in speaker. Mono, and proud of it.', "It's a tiny drive-thru that never takes your order.")] },
-  { verb: 'heckle', a: 'speaker', do: [ego('Get to the plot!', 'Nobody talks like that!')] },
-  { verb: 'rewind', a: 'speaker', do: [says('narrator', '"!kcab mih dnes nac gnipparw hserf a ylnO"')] },
-
-  // The screen.
-  { verb: 'whatis', a: 'screen', do: [ego('"Curse of the Loose Thread." It has a mummy-shaped hole in it.', 'A movie screen. The mummy part is missing.')] },
-  { verb: 'walk', a: 'screen', do: [ego("The hole isn't my size.")] },
-  { verb: 'heckle', a: 'screen', do: [ego('The book was better!', 'More explosions!')] },
-  { verb: 'rewind', a: 'screen', do: [ego("You can't rewind a movie from out here. I've tried.", 'I missed the start too.')] },
-
-  // The clerk.
-  { verb: 'give', a: 'pickles', b: 'clerk', do: clerkTrade },
-  { verb: 'bribe', a: 'clerk', b: 'pickles', do: clerkTrade },
-  { verb: 'use', a: 'pickles', b: 'clerk', do: clerkTrade },
-  { verb: 'bribe', a: 'clerk', b: '*', do: [says('clerk', 'I do not want that. I want pickles. I always want pickles.')] },
-  { verb: 'give', a: '*', b: 'clerk', do: [says('clerk', 'Is it a pickle? Then no.')] },
   {
-    verb: 'whatis', a: 'clerk',
-    do: [ego('The snack clerk. Name tag says "ASK ME LATER."', "The snack clerk. They're out of pickles and it shows.")],
+    id: 'snackBar', name: 'The snack bar', shared: snackbar.shared, image: snackbar.image, walk: floor(320),
+    objects: [
+      thing('cups', 'paper cones', [120, 40, 24, 32]),
+      thing('cabinet', 'supply cabinet', [248, 40, 64, 64], { images: [snackbar.parts.cabinetOpen] }),
+      thing('lotDoor', 'way out', [8, 32, 40, 72], { traits: ['way'], stand: spot(32, 110, 'W') }),
+      thing('poster', 'poster', [56, 24, 56, 40]),
+      thing('menu', 'menu', [136, 8, 88, 24]),
+      thing('popcorn', 'popcorn machine', [200, 32, 32, 40]),
+      pocket('cup', 'paper cone', 128),
+      pocket('jar', 'empty jar', 168),
+    ],
   },
   {
-    verb: 'heckle', a: 'clerk',
-    do: [ego('Is there any service here?', 'Hey! My nachos had a hair in them!'), says('clerk', 'No questions. No refunds. No pickles, either. Some night.')],
+    id: 'restroom', name: 'The restroom', shared: restroom.shared, image: restroom.image, walk: floor(320),
+    objects: [
+      thing('restroomOut', 'way out', [8, 32, 40, 72], { traits: ['way'], stand: spot(32, 110, 'W') }),
+      thing('mirror', 'mirror', [64, 16, 40, 40]),
+      thing('sink', 'sink', [56, 56, 56, 48]),
+      thing('dryer', 'hand dryer', [120, 40, 32, 32]),
+      thing('graffiti', 'graffiti', [176, 32, 56, 24]),
+      thing('stall', 'occupied stall', [168, 16, 72, 88]),
+      thing('otherStall', 'other stall', [240, 16, 72, 88]),
+      pocket('paper', 'toilet paper', 208),
+    ],
   },
-  { verb: 'rewind', a: 'clerk', do: [says('clerk', 'Please. Any earlier in this shift and I scream.')] },
-  { verb: 'pickup', a: 'clerk', do: [says('clerk', 'I get off at never.')] },
-
-  // The poster gives the other clue.
   {
-    verb: 'read', a: 'poster',
-    do: [says('narrator', '"NEW! Jumbo napkin roll. Now 2-PLY! Holds ANYTHING together!"'), ego('Bold claim for a napkin.', 'It has never met my nachos.')],
+    id: 'booth', name: 'The projection booth', shared: booth.shared, image: booth.image, walk: floor(320),
+    objects: [
+      thing('lamp', 'lamp', [176, 48, 32, 16], { scenery: true, images: [booth.parts.lamp] }),
+      thing('reelOn', 'film', [168, 8, 32, 40], { scenery: true, images: [booth.parts.reelOn] }),
+      thing('beam', 'beam', [256, 48, 16, 16], { scenery: true, images: [booth.parts.beam] }),
+      thing('hatch', 'ladder down', [8, 72, 48, 32], { traits: ['way'], stand: spot(32, 110, 'W') }),
+      thing('shelf', 'shelf of reels', [64, 16, 96, 40]),
+      thing('note', 'note', [72, 56, 32, 24]),
+      thing('boothWindow', 'window', [264, 24, 48, 40]),
+      thing('projector', 'projector', [168, 8, 96, 96]),
+    ],
   },
-  { verb: 'whatis', a: 'poster', do: [ego('A poster about napkins. There is small print to read.', 'Napkins got a poster. I never got a poster.')] },
-  { verb: 'pickup', a: 'poster', do: [ego("It's load-bearing.")] },
-
-  // The popcorn machine.
-  { verb: 'turnon', a: 'popcorn', do: [ego("It's on. It has been on since Tuesday.")] },
-  { verb: 'turnoff', a: 'popcorn', do: [says('clerk', 'Touch that and we both go up.')] },
-  { verb: 'open', a: 'popcorn', do: [says('clerk', 'Do not let them out.')] },
-  { verb: 'whatis', a: 'popcorn', do: [ego('Popcorn. It moves when I look away.', 'Popcorn! ...It blinked at me.')] },
-
-  // The cabinet and the napkins.
-  { verb: 'unlock', a: 'cabinet', b: 'key', when: [{ flag: 'unlocked', is: false }], do: [{ set: 'unlocked', to: true }, ego('Click. I feel like a manager.', 'Click. Snack vault, here I come.')] },
-  { verb: 'use', a: 'key', b: 'cabinet', when: [{ flag: 'unlocked', is: false }], do: [{ set: 'unlocked', to: true }, ego('Click. I feel like a manager.', 'Click. Snack vault, here I come.')] },
-  { verb: 'unlock', a: 'cabinet', b: 'key', do: [ego("It's already unlocked.")] },
-  { verb: 'use', a: 'key', b: 'cabinet', do: [ego("It's already unlocked.")] },
-  { verb: 'unlock', a: 'cabinet', b: '*', do: [ego("That's not a key. I checked with my eyes.")] },
-  { verb: 'open', a: 'cabinet', when: [{ flag: 'unlocked', is: false }], do: [ego('Locked.'), says('clerk', 'Staff only. I am staff. I also may not.')] },
-  { verb: 'open', a: 'cabinet', when: [{ state: 'cabinet', is: 0 }], do: [{ state: 'cabinet', to: 1 }, ego('Napkins. Nothing but napkins and regret.', 'This is the worst vault.')] },
-  { verb: 'open', a: 'cabinet', do: [ego("It's open.")] },
-  { verb: 'close', a: 'cabinet', when: [{ state: 'cabinet', is: 1 }], do: [{ state: 'cabinet', to: 0 }] },
-  { verb: 'close', a: 'cabinet', do: [ego("It's closed.")] },
-  { verb: 'whatis', a: 'cabinet', do: [ego('The supply cabinet. The clerk guards it by not caring.', 'If I were a snack, I would hide in there.')] },
-  { verb: 'pickup', a: 'napkins', when: [{ has: 'napkins', is: false }], do: [{ take: 'napkins' }, ego('Jumbo. Two-ply. I feel powerful.', 'This is as big as my head.')] },
-  { verb: 'whatis', a: 'napkins', do: [ego('A jumbo roll of two-ply. You could wrap a car.', 'A roll of napkins the size of a ham.')] },
-  { verb: 'rewind', a: 'napkins', do: [ego("It's rolled already. Something else here isn't.")] },
-  { verb: 'whatis', a: 'key', do: [ego('A key on a pickle-shaped fob.')] },
-
-  // The other kid.
-  { verb: 'give', a: '#item', b: '#kid', do: [{ handOver: true }, ego('Here. Hold this.', "Hold this. Don't eat it.")] },
-  { verb: 'whatis', a: 'roxy', do: [ego('Roxy. She has seen this one eleven times.')] },
-  { verb: 'whatis', a: 'gus', do: [ego('Gus. He came for the food.')] },
-  { verb: 'heckle', a: '#kid', do: [ego('Nice hat, Gus.', 'Nice glasses, Rox.')] },
-  { verb: 'bribe', a: '#kid', b: '*', do: [ego("Gus can be bought. I'd rather not start.", 'Roxy only takes film trivia.')] },
-  { verb: 'rewind', a: '#kid', do: [ego('We have all said things tonight.')] },
-
-  // Nothing special: wrong answers still earn a joke.
-  { verb: 'whatis', a: '*', do: [ego('Exactly what it looks like.')] },
-  { verb: 'pickup', a: '#person', do: [ego('We are not on those terms.')] },
-  { verb: 'pickup', a: '#item', do: [ego('I already have it.')] },
-  { verb: 'pickup', a: '*', do: [ego('It would ruin the line of my jacket.', "I'm saving my arms for snacks.")] },
-  { verb: 'open', a: '*', do: [ego("That doesn't open. Not twice, anyway.")] },
-  { verb: 'close', a: '*', do: [ego("It's as closed as it gets.")] },
-  { verb: 'read', a: '*', do: [ego("I'll wait for the movie.", 'No menu on it. Not interested.')] },
-  { verb: 'unlock', a: '*', do: [ego('No keyhole. I looked.')] },
-  { verb: 'turnon', a: '#person', do: [ego('This is not that kind of movie.')] },
-  { verb: 'turnon', a: '*', do: [ego('No switch.')] },
-  { verb: 'turnoff', a: '*', do: [ego("It's as off as it's going to be.")] },
-  { verb: 'heckle', a: '*', do: [ego('Boo! ...It takes it well.')] },
-  { verb: 'rewind', a: '*', do: [ego("I can't take that back.")] },
-  { verb: 'bribe', a: '*', do: [ego('It has principles.')] },
-  { verb: 'give', a: '*', do: [ego("That isn't mine to give.")] },
-  { verb: 'give', a: '*', b: '*', do: [ego("It doesn't want that. Nobody does.")] },
-  { verb: 'use', a: '*', do: [ego('Use it how?')] },
-  { verb: 'use', a: '*', b: '*', do: [ego('In the sequel, maybe.', 'I tried that once. Never again.')] },
+  {
+    id: 'playground', name: 'The playground', shared: NIGHT, image: playground.image, walk: floor(480),
+    objects: [
+      thing('fireflies', 'fireflies', [240, 40, 56, 40], { images: [playground.parts.fireflies], state: 1, within: { object: 'darkness', state: 1 } }),
+      thing('floodlight', 'floodlight', [248, 8, 32, 16]),
+      thing('darkness', 'darkness', [200, 0, 128, 104], { scenery: true, images: [playground.parts.dark] }),
+      thing('lotPath', 'way to the lot', [0, 56, 40, 48], { traits: ['way'], stand: spot(24, 114, 'W') }),
+      thing('swings', 'swings', [56, 32, 128, 72]),
+      thing('backPath', 'back of the screen', [440, 16, 40, 88], { traits: ['way'], stand: spot(456, 114, 'E') }),
+      thing('slide', 'slide', [360, 24, 88, 80]),
+      pocket('glowJar', 'jar of fireflies', 264),
+    ],
+  },
+  {
+    id: 'behind', name: 'Behind the screen', shared: behind.shared, image: behind.image, walk: floor(320),
+    objects: [
+      thing('playSwitch', 'switch', [72, 48, 24, 24], { images: [behind.parts.switchOff], within: { object: 'breakers', state: 1 } }),
+      thing('fuseSocket', 'fuse socket', [96, 48, 24, 24], { images: [behind.parts.fuseIn], within: { object: 'breakers', state: 1 } }),
+      thing('breakers', 'breaker box', [72, 32, 56, 40], { images: [behind.parts.boxOpen] }),
+      thing('playPath', 'way out', [0, 40, 32, 64], { traits: ['way'], stand: spot(24, 114, 'W') }),
+      thing('hole', 'hole', [176, 16, 48, 64]),
+      thing('crate', 'crate', [256, 72, 56, 32]),
+    ],
+  },
+  {
+    id: 'tomb', name: 'Reel three', shared: tomb.shared, image: tomb.image, walk: floor(320),
+    objects: [
+      thing('hieroglyphs', 'hieroglyphs', [88, 8, 152, 40]),
+      thing('torch', 'torch', [32, 24, 16, 40]),
+      thing('sarcophagus', 'sarcophagus', [104, 56, 120, 48], { images: [tomb.parts.closed] }),
+      thing('audience', 'audience', [280, 24, 40, 80], { stand: spot(288, 114, 'E') }),
+    ],
+  },
+  { id: 'title', name: 'Title', shared: NIGHT, image: title.image, walk: floor(320), objects: [] },
 ];
 
 export const drivein: Game = {
   format: 1,
   id: 'drivein',
   title: 'Drive-In of the Damned',
-  flags: ['speakerOn', 'unlocked'],
+  flags: [
+    'speakerOn', 'sawBooth', 'restroomOpen', 'gotCup', 'gotRoll', 'gotQuarter', 'gotReel', 'caught', 'wrapped', 'settled',
+    'lecturedRoxy', 'lecturedGus', 'lecturedDee',
+  ],
   // Drawn in reading order, five to a row.
   verbs: [
     { id: 'open', name: 'Open', key: 'q' },
@@ -193,51 +170,31 @@ export const drivein: Game = {
     { id: 'bribe', name: 'Bribe', key: 'b', prep: 'with', promptOn: ['person'] },
   ],
   actors: [
-    { id: 'roxy', name: 'Roxy', color: 14, traits: ['person', 'kid'], kid: true, at: { room: 'lot', x: 232, y: 116, face: 'S' }, costume: roxy },
-    { id: 'gus', name: 'Gus', color: 7, traits: ['person', 'kid'], kid: true, at: { room: 'lot', x: 184, y: 120, face: 'S' }, costume: gus },
-    { id: 'mummy', name: 'mummy', color: 15, traits: ['person', 'unwound'], at: { room: 'lot', x: 568, y: 112, face: 'S' }, stand: { x: 528, y: 114, face: 'E' }, costume: mummy },
-    { id: 'clerk', name: 'snack clerk', color: 13, traits: ['person'], at: { room: 'snackBar', x: 168, y: 73, face: 'S' }, stand: { x: 168, y: 110, face: 'N' }, costume: clerk },
+    { id: 'roxy', name: 'Roxy', color: 14, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(612, 118, 'E') }, costume: roxy },
+    { id: 'gus', name: 'Gus', color: 7, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(700, 116, 'W') }, costume: gus },
+    { id: 'dee', name: 'Dee', color: 3, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(736, 122, 'W') }, costume: dee },
+    { id: 'mummy', name: 'mummy', color: 15, traits: ['person', 'unwound'], at: { room: 'lot', ...spot(656, 112, 'S') }, stand: spot(624, 114, 'E'), costume: mummy },
+    { id: 'pell', name: 'Mrs. Pell', color: 4, traits: ['person'], at: { room: 'lot', ...spot(320, 82, 'S') }, stand: spot(320, 112, 'N'), costume: pell },
+    { id: 'crumbOut', name: 'Mr. Crumb', color: 10, traits: ['person'], at: { room: 'lot', ...spot(440, 112, 'S') }, stand: spot(408, 114, 'E'), costume: crumb.full },
+    { id: 'crumb', name: 'Mr. Crumb', color: 10, traits: ['person'], at: { room: 'gate', ...spot(364, 74, 'S') }, stand: spot(364, 110, 'N'), costume: crumb.seated },
+    { id: 'clerk', name: 'snack clerk', color: 13, traits: ['person'], at: { room: 'snackBar', ...spot(168, 73, 'S') }, stand: spot(168, 110, 'N'), costume: clerk },
+    { id: 'stallMan', name: 'shoes', color: 5, traits: ['person'], at: { room: 'restroom', ...spot(208, 101, 'S') }, stand: spot(208, 112, 'N'), costume: stallShoes },
+    { id: 'filmMummy', name: 'mummy', color: 15, traits: ['person', 'unwound'], at: { room: 'tomb', ...spot(72, 114, 'S') }, stand: spot(108, 116, 'W'), costume: filmMummy },
   ],
-  rooms: [
-    {
-      id: 'lot',
-      name: 'The lot',
-      shared: LOT_SHARED,
-      image: lotImage,
-      walk: { x1: 16, y1: 106, x2: 624, y2: 130 },
-      objects: [
-        // Listed front to back: the first one under the pointer wins.
-        { id: 'pickles', name: 'jar of pickles', x: 392, y: 80, w: 16, h: 16, traits: ['item'], stand: { x: 420, y: 108, face: 'W' }, images: [images.pickles], state: 1, within: { object: 'trunk', state: 1 } },
-        { id: 'trunk', name: 'trunk', x: 392, y: 64, w: 32, h: 40, traits: [], stand: { x: 420, y: 108, face: 'W' }, images: [images.trunkOpen] },
-        { id: 'snackDoor', name: 'snack bar', x: 96, y: 40, w: 32, h: 56, traits: [], stand: { x: 112, y: 106, face: 'N' } },
-        { id: 'speaker', name: 'speaker', x: 272, y: 56, w: 16, h: 48, traits: [], stand: { x: 280, y: 110, face: 'N' } },
-        { id: 'screen', name: 'movie screen', x: 464, y: 8, w: 160, h: 72, traits: [], stand: { x: 488, y: 106, face: 'N' } },
-      ],
-    },
-    {
-      id: 'snackBar',
-      name: 'The snack bar',
-      shared: SNACK_SHARED,
-      image: snackImage,
-      walk: { x1: 24, y1: 108, x2: 304, y2: 130 },
-      objects: [
-        { id: 'napkins', name: 'jumbo napkins', x: 272, y: 64, w: 16, h: 24, traits: ['item'], stand: { x: 280, y: 110, face: 'N' }, images: [images.napkins], state: 1, within: { object: 'cabinet', state: 1 } },
-        { id: 'cabinet', name: 'supply cabinet', x: 248, y: 40, w: 64, h: 64, traits: ['lockable'], stand: { x: 280, y: 110, face: 'N' }, images: [images.cabinetOpen] },
-        { id: 'lotDoor', name: 'way out', x: 8, y: 32, w: 40, h: 72, traits: [], stand: { x: 32, y: 108, face: 'W' } },
-        { id: 'poster', name: 'poster', x: 56, y: 24, w: 56, h: 40, traits: [], stand: { x: 88, y: 108, face: 'N' } },
-        { id: 'popcorn', name: 'popcorn machine', x: 200, y: 32, w: 32, h: 40, traits: [], stand: { x: 216, y: 110, face: 'N' } },
-        { id: 'key', name: 'cabinet key', x: 152, y: 72, w: 8, h: 8, traits: ['item'], stand: { x: 168, y: 110, face: 'N' }, offstage: true },
-      ],
-    },
-  ],
+  rooms,
   rules,
   start: {
-    kid: 'roxy',
+    kid: KIDS[0],
     do: [
-      says('narrator', 'DRIVE-IN OF THE DAMNED'),
-      says('mummy', 'I want my money back!'),
+      { hide: 'crumbOut' },
+      { cut: 'title', x: 160 },
+      { wait: 240 },
+      narrator('Tonight only: "CURSE OF THE LOOSE THREAD"'),
+      { back: true },
+      says('mummy', 'This picture is TERRIBLE. I was IN it, and I want my money back!'),
       says('gus', 'Is he with the snack bar?'),
-      says('roxy', 'He climbed out of reel three. We have to get him back in.'),
+      says('roxy', 'He climbed out of reel three! And the whole movie went dark!'),
+      says('dee', 'Then we fix the movie, fix the mummy and put him back.'),
     ],
   },
 };

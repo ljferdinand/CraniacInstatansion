@@ -1,9 +1,9 @@
 /** Draws a world into a 320 by 200 buffer of C64 color numbers. */
 import type { Image } from '../format/types.ts';
 import {
-  COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y,
+  ACTOR_COLS, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y,
 } from '../format/screen.ts';
-import { glyphPixel } from '../format/font.ts';
+import { ARROW_DOWN, ARROW_UP, glyphPixel } from '../format/font.ts';
 import { actorRoom, inPlace, inventory } from './logic.ts';
 import { type Body, type World, actorLeft } from './world.ts';
 
@@ -50,9 +50,16 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
     if (img && inPlace(ix, state, o.id)) picture(img, o.x - scroll, o.y);
   }
   const present = [...world.bodies.values()].filter((b) => actorRoom(ix, state, b.id) === room.id);
-  for (const b of present.sort((a, c) => a.y - c.y)) {
+  // SCUMM's own sort, which decides who is in front when two stand level.
+  for (let j = 0; j < present.length; j++) {
+    for (let i = 0; i < present.length; i++) if (present[j].y < present[i].y) [present[i], present[j]] = [present[j], present[i]];
+  }
+  for (const b of present) {
     const img = pose(world, b);
-    picture(img, actorLeft(b) - scroll, b.y - img.length, b.face === 'W');
+    let left = actorLeft(b) - scroll;
+    // SCUMM loses that extra pixel again when a mirrored picture runs off the right of the screen.
+    if (b.face === 'W' && left + ACTOR_COLS * 2 - 1 > SCREEN_W) left--;
+    picture(img, left, b.y - img.length, b.face === 'W');
   }
 
   if (world.speech) text(world.speech.text, 0, 0, world.speech.color);
@@ -61,9 +68,12 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
   ix.game.verbs.forEach((v, i) => {
     text(v.name, (i % VERB_COLS) * VERB_COL_W, VERB_Y + Math.floor(i / VERB_COLS) * 8, v.id === hot ? COLOR.hot : COLOR.verb);
   });
-  inventory(state, state.ego).slice(0, INV_SLOTS).forEach((id, i) => {
+  inventory(state, state.ego).slice(world.invTop, world.invTop + INV_SLOTS).forEach((id, i) => {
     text(ix.object(id).name, (i % INV_COLS) * INV_COL_W, INV_Y + Math.floor(i / INV_COLS) * 8, COLOR.inventory);
   });
+
+  if (world.canScroll(-1)) text(ARROW_UP, INV_ARROW_X, INV_Y, COLOR.verb);
+  if (world.canScroll(1)) text(ARROW_DOWN, INV_ARROW_X, INV_Y + 8, COLOR.verb);
 
   if (!world.locked) {
     CURSOR.forEach((row, j) => [...row].forEach((c, i) => {

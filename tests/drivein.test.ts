@@ -18,15 +18,17 @@ test('the game is valid and is nothing but data', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(drivein)), drivein);
 });
 
+const solution = solve(drivein);
+
 test('the game can be won from every situation, and every command gets an answer', () => {
-  const { moves, deadEnd, unanswered } = solve(drivein);
+  const { moves, deadEnd, unanswered } = solution;
   assert.ok(moves);
   assert.equal(deadEnd, null);
   assert.deepEqual(unanswered, []);
 });
 
 test('the solver notices a game that cannot be won', () => {
-  const { moves } = solve(altered((rules) => rules.filter((r) => !(r.verb === 'pickup' && r.a === 'napkins'))));
+  const { moves } = solve(altered((rules) => rules.filter((r) => !(r.verb === 'pickup' && r.a === 'cups'))));
   assert.equal(moves, null);
 });
 
@@ -40,7 +42,7 @@ test('the solver notices a way to get stuck', () => {
 test('the solver’s own answer wins when played with the mouse', () => {
   const world = new World(drivein);
   settle(world);
-  for (const move of solve(drivein).moves!) play(world, move);
+  for (const move of solution.moves!) play(world, move);
   assert.ok(world.state.ended);
 });
 
@@ -57,10 +59,11 @@ test('clicking elsewhere calls off a command before it happens', () => {
   const world = new World(drivein);
   settle(world);
   world.chooseVerb('turnon');
-  world.click(280, 60);
+  const speaker = drivein.rooms[0].objects.find((o) => o.id === 'speaker')!;
+  world.click(speaker.x + 8 - world.scroll, 100);
   world.tick();
   assert.ok(world.ego.leg);
-  world.click(100, 140);
+  world.click(300, 148);
   settle(world);
   assert.equal(world.state.flags.speakerOn, false);
 });
@@ -84,4 +87,32 @@ test('the export has a script for every rule and a picture for every state', () 
   const source = files.get('game.scc') as string;
   for (const v of drivein.verbs) if (v.id !== 'newkid') assert.ok(source.includes(`script rules_${v.id}(int a, int b)`));
   for (const o of drivein.rooms.flatMap((r) => r.objects)) (o.images ?? []).forEach((_, i) => assert.ok(files.has(`${o.id}_${i + 1}.bmp`)));
+});
+
+test('a saved game carries on exactly where it stopped', () => {
+  const world = new World(drivein);
+  settle(world);
+  const half = playthrough.length >> 1;
+  for (const move of playthrough.slice(0, half)) play(world, move);
+  const resumed = new World(drivein, JSON.parse(JSON.stringify(world.save())));
+  assert.ok(resumed.idle);
+  for (const move of playthrough.slice(half)) play(resumed, move);
+  assert.ok(resumed.state.ended);
+});
+
+test('a kid caught honking is free again once a friend takes the reel', () => {
+  const world = new World(drivein);
+  settle(world);
+  assert.equal(world.state.ego, 'roxy');
+  play(world, { verb: 'open', a: 'frontDoor' });
+  play(world, { verb: 'use', a: 'horn' });
+  play(world, { verb: 'walk', a: 'gateRoad' });
+  assert.equal(world.ego.room, 'lot');
+  play(world, null);
+  play(world, { verb: 'walk', a: 'gateRoad' });
+  play(world, { verb: 'pickup', a: 'reel' });
+  play(world, null);
+  play(world, null);
+  play(world, { verb: 'walk', a: 'gateRoad' });
+  assert.equal(world.ego.room, 'gate');
 });

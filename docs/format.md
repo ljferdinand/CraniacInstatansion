@@ -17,7 +17,8 @@ or `.` for see-through in characters.
 
 Positions and sizes are multiples of 8 pixels. State 0 shows the room behind the object; states 1, 2
 and so on show its pictures. Objects are listed front to back. An object can be `within` another
-object's state, such as a jar inside an open trunk.
+object's state, such as a jar inside an open trunk. An `offstage` object is never seen in a room, only
+in a kid's pockets. A `scenery` object is drawn but can't be clicked, such as the dark when a light goes off.
 
 An object's traits are plain words, such as `item` or `person`, that rules and verbs refer to.
 
@@ -35,7 +36,11 @@ special cases above general ones.
 ```
 
 `a` and `b` can be an id, a trait such as `#person`, or `*` for anything. A line can be one text for
-everybody or one per kid: `{ "roxy": "...", "gus": "..." }`.
+everybody or one per kid: `{ "roxy": "...", "gus": "...", "dee": "..." }`.
+
+`when` can ask about a flag, an object's state, what the kid carries, which kid it is, or whether a
+character is in a room. Two steps make cutscenes: `cut` looks at another place, and `back` returns to
+the kid. `place` moves any character to any room.
 
 ## What gets checked
 
@@ -43,9 +48,12 @@ The build stops if a picture breaks the color rules, a rule names something that
 text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, or if the player could ever get stuck.
 
+The solver treats situations as the same when kids could simply walk, trade items or shut a door to get
+from one to the other. For that to be true, a rule for walking between rooms can't depend on what a kid
+carries or on something kids can open and close, and any kid must be able to give any item to another.
+
 ## Current limits
 
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
-- Four items in the whole game, so the inventory never scrolls.
 - Two or more kids work, but "New kid" steps through them in order.
-- No sound, and the browser player has no saved games.
+- No sound. The browser player keeps one saved game, and a new version of a game starts over.

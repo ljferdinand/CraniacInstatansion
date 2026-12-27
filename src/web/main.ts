@@ -1,6 +1,6 @@
 import type { Game } from '../format/types.ts';
 import { PALETTE, SCREEN_H, SCREEN_W, TICKS_PER_FRAME } from '../format/screen.ts';
-import { World } from '../core/world.ts';
+import { type Save, World } from '../core/world.ts';
 import { render } from '../core/render.ts';
 
 declare const GAME: Game;
@@ -10,7 +10,30 @@ const context = canvas.getContext('2d')!;
 const image = context.createImageData(SCREEN_W, SCREEN_H);
 const buffer = new Uint8Array(SCREEN_W * SCREEN_H);
 
-let world = new World(GAME);
+/** The game saves itself after every move. Storage can be switched off, and then a reload starts over. */
+const SAVE_KEY = `craniac:${GAME.id}`;
+/** Saves only fit the exact game they came from. */
+const EDITION = JSON.stringify(GAME).length;
+function load(): World {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null') as { edition: number; save: Save } | null;
+    if (saved?.edition === EDITION) return new World(GAME, saved.save);
+  } catch {
+    // No storage, or nothing usable in it.
+  }
+  return new World(GAME);
+}
+function store(save: Save | null): void {
+  try {
+    if (save) localStorage.setItem(SAVE_KEY, JSON.stringify({ edition: EDITION, save }));
+    else localStorage.removeItem(SAVE_KEY);
+  } catch {
+    // Playing on without saves is fine.
+  }
+}
+
+let world = load();
+let saved = true;
 
 function draw(): void {
   render(world, buffer);
@@ -49,9 +72,19 @@ document.addEventListener('keydown', (e) => {
   const verb = GAME.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
 });
-document.querySelector('button')!.addEventListener('click', (e) => {
+const restart = document.querySelector('button')!;
+let sure = false;
+const ask = (now: boolean) => {
+  sure = now;
+  restart.textContent = sure ? 'Lose this game? Click again' : 'Start over';
+};
+restart.addEventListener('blur', () => ask(false));
+restart.addEventListener('click', () => {
+  if (!sure) return ask(true);
+  store(null);
   world = new World(GAME);
-  (e.currentTarget as HTMLButtonElement).blur();
+  ask(false);
+  restart.blur();
 });
 
 const frameTime = (1000 / 60) * TICKS_PER_FRAME;
@@ -65,6 +98,12 @@ function loop(now: number): void {
   for (; owed >= frameTime; owed -= frameTime) {
     world.tick();
     moved = true;
+    if (world.state.ended) store(null);
+    else if (!world.idle) saved = false;
+    else if (!saved) {
+      store(world.save());
+      saved = true;
+    }
   }
   if (moved) draw();
   requestAnimationFrame(loop);
