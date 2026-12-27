@@ -4,6 +4,7 @@
  *
  *   npm run compare                 wins the night
  *   npm run compare -- reelSeven    plays one of its other endings, or one way to ruin it
+ *   npm run compare -- smallTalk    goes round talking to everybody
  *
  * Several can run at once, each with a COMPARE_DISPLAY of its own.
  */

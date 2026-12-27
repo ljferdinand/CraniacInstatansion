@@ -1,5 +1,5 @@
 /** Turns a game into ScummC source files. ScummC then compiles those into a game ScummVM can run. */
-import type { Actor, Cond, Facing, FrameSet, Game, Image, Line, Rule, Step } from '../format/types.ts';
+import type { Actor, Cond, Facing, FrameSet, Game, Image, Line, Piece, Rule, Step, Talk, TalkCond } from '../format/types.ts';
 import {
   ACTOR_W, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
   VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, colorOf,
@@ -10,6 +10,7 @@ import { Index, arrival } from '../core/logic.ts';
 import { SYLLABLES, SYLLABLE_FRAMES, babble, renderSyllable, renderTune, tuneFrames } from '../core/synth.ts';
 import { SCUMMVM_FRAME, soundFile } from './sound.ts';
 import { DOOMED } from '../core/world.ts';
+import { BOND_FELT, BOND_MOST, pairOf } from '../core/talk.ts';
 import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
 
 const DIR: Record<Facing, string> = { N: 'NORTH', E: 'EAST', S: 'SOUTH', W: 'WEST' };
@@ -19,6 +20,9 @@ const v = (id: string) => `v_${id}`;
 const f = (id: string) => `f_${id}`;
 const r = (id: string) => `r_${id}`;
 const rules = (id: string) => `rules_${id}`;
+const talk = (id: string) => `talk_${id}`;
+/** What a kid knows is kept as bits, this many to a number. */
+const BITS = 14;
 
 export interface Export {
   files: Map<string, string | Buffer>;
@@ -28,7 +32,7 @@ export interface Export {
 
 /** With `tell`, the game says so when it can no longer be won. Going back a step isn't possible there, but ScummVM has its own saves. */
 export function exportScumm(game: Game, tell = true): Export {
-  const { endings = [], clocks = [], dooms = [] } = game;
+  const { endings = [], clocks = [], dooms = [], talks = [], pieces = [], facts = [] } = game;
   const ix = new Index(game);
   const files = new Map<string, string | Buffer>();
   const all = [...ix.actors.keys(), ...ix.objects.keys()];
@@ -63,13 +67,13 @@ export function exportScumm(game: Game, tell = true): Export {
    * of speech is at most 80 letters, or 27 syllables.
    */
   const chatter = (who: string, page: string): string[] => {
-    if (who === 'narrator' || (who !== 'ego' && !ix.actor(who).voice)) return [];
+    if (who === 'narrator' || (who !== 'ego' && who !== 'who' && !ix.actor(who).voice)) return [];
     const sounds = babble(page);
     const flags = (from: number) => sounds.slice(from, from + 14).reduce<number>((all, x, i) => all + (x === null ? 2 ** i : 0), 0);
-    return [`babble(${who === 'ego' ? 'VAR_EGO' : thing(who)}, ${sounds.length}, ${page.length}, ${flags(0)}, ${flags(14)});`];
+    return [`babble(${who === 'who' ? who : who === 'ego' ? 'VAR_EGO' : thing(who)}, ${sounds.length}, ${page.length}, ${flags(0)}, ${flags(14)});`];
   };
   const say = (who: string, line: string): string[] => {
-    const speaker = who === 'ego' ? 'VAR_EGO' : who === 'narrator' ? '255' : thing(who);
+    const speaker = who === 'who' ? who : who === 'ego' ? 'VAR_EGO' : who === 'narrator' ? '255' : thing(who);
     return paginate(line).flatMap((page) => {
       const sounds = chatter(who, page);
       return [...sounds, `actorSay(${speaker}, ${str(page)});`, 'waitForMessage();', ...(sounds.length ? ['stopScript(babble);'] : [])];
@@ -78,8 +82,112 @@ export function exportScumm(game: Game, tell = true): Export {
   const speech = (who: string, line: Line): string[] =>
     typeof line === 'string' ? say(who, line) : kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line[k])));
 
+  // ---- Talk put together from pieces. See core/talk.ts, which this has to match ----
+
+  const words = Math.ceil(facts.length / BITS);
+  const know = (kid: string, w: number) => `know_${kid}_${w}`;
+  const factAt = (id: string) => facts.findIndex((x) => x.id === id);
+  const bitOf = (id: string) => 2 ** (factAt(id) % BITS);
+  const wordOf = (id: string) => Math.floor(factAt(id) / BITS);
+  const bondOf = (a: string, b: string) => `bond_${pairOf(a, b).replace('+', '_')}`;
+  const pairs = kids.flatMap((a, i) => kids.slice(i + 1).map((b): [string, string] => [a, b]));
+  const discuss = (id: string, who: string, you: string): string[] => [`${talk(id)}(${who}, ${you});`, `while(isScriptRunning(${talk(id)})) breakScript();`];
+  /** Turns one kid's bit on, if it isn't yet. */
+  const learn = (kid: string, fact: string, then: string[] = []) =>
+    guarded([`!(${know(kid, wordOf(fact))} & ${bitOf(fact)})`], [`${know(kid, wordOf(fact))} = ${know(kid, wordOf(fact))} + ${bitOf(fact)};`, ...then]);
+  const talkCond = (c: TalkCond): string => {
+    const not = (is: boolean, t: string) => (is ? t : `!${t}`);
+    if ('knows' in c) return not(c.is, `(mine${wordOf(c.knows)} & ${bitOf(c.knows)})`);
+    if ('youKnow' in c) return not(c.is, `(yours${wordOf(c.youKnow)} & ${bitOf(c.youKnow)})`);
+    if ('news' in c) return `news == ${factAt(c.news) + 1}`;
+    if ('you' in c) return `you ${c.is ? '==' : '!='} ${thing(c.you)}`;
+    if ('here' in c) return `getActorRoom(VAR_EGO) ${c.is ? '==' : '!='} ${r(c.here)}`;
+    if ('with' in c) return `getActorRoom(${thing(c.with)}) ${c.is ? '==' : '!='} getActorRoom(VAR_EGO)`;
+    if ('bond' in c) return c.bond === 'warm' ? `bond ${c.is ? '>=' : '<'} ${BOND_FELT}` : `bond ${c.is ? '<=' : '>'} -${BOND_FELT}`;
+    return cond(c);
+  };
+  const talkScript = (t: Talk): string => {
+    const body = t.parts.flatMap((part) => {
+      const mine = pieces.flatMap((p, i) => (p.talk === t.id && p.part === part.id ? [{ p, n: i }] : []));
+      /** Code for every line this part could be. */
+      const each = (what: (x: { p: Piece; n: number }) => string[]) => mine.flatMap(what);
+      return mine.length ? [
+        'pick = 0;', 'pass = 0;',
+        `while(pick == 0 && pass < ${part.again ? 2 : 1}) {`,
+        ...each(({ p, n }) => guarded(
+          [...(p.by ? [`who == ${thing(p.by)}`] : []), ...(p.when ?? []).map(talkCond)],
+          [`if(pass) said_${n} = 0;`, ...guarded([`said_${n} == 0`, 'pick == 0'], [`pick = ${n + 1};`])],
+        )).map((l) => `    ${l}`),
+        '    pass++;',
+        '}',
+        ...each(({ p, n }) => guarded([`pick == ${n + 1}`], [
+          `said_${n} = 1;`,
+          ...(p.tells ? [
+            ...kids.flatMap((k) => guarded([`you == ${thing(k)}`], learn(k, p.tells!, [`yours${wordOf(p.tells!)} = ${know(k, wordOf(p.tells!))};`]))),
+          ] : []),
+          ...say('who', p.line),
+          ...(p.last ? ['return;'] : []),
+        ])),
+      ] : [];
+    });
+    const w = Array.from({ length: words }, (_, i) => i);
+    return `    script ${talk(t.id)}(int who, int you) {
+        int pick, pass, bond${w.map((i) => `, mine${i}, yours${i}`).join('')};
+
+${[
+    ...kids.flatMap((k) => [
+      ...(w.length ? guarded([`who == ${thing(k)}`], w.map((i) => `mine${i} = ${know(k, i)};`)) : []),
+      ...(w.length ? guarded([`you == ${thing(k)}`], w.map((i) => `yours${i} = ${know(k, i)};`)) : []),
+    ]),
+    ...pairs.flatMap(([a, b]) => guarded([`(who == ${thing(a)} && you == ${thing(b)}) || (who == ${thing(b)} && you == ${thing(a)})`], [`bond = ${bondOf(a, b)};`])),
+    ...body,
+  ].map((l) => `        ${l}`).join('\n')}
+    }
+`;
+  };
+  /** Another kid in the room, starting with the one after the kid being played. */
+  const findFriend = `    script findFriend() {
+        friend = 0;
+${kids.flatMap((k, i) => guarded([`VAR_EGO == ${thing(k)}`], [...kids.slice(i + 1), ...kids.slice(0, i)].toReversed().flatMap((o) =>
+    guarded([`getActorRoom(${thing(o)}) == getActorRoom(VAR_EGO)`], [`friend = ${thing(o)};`])))).map((l) => `        ${l}`).join('\n')}
+    }
+`;
+  /** Everybody takes in what they can see. */
+  const notice = `    script notice() {
+        news = 0;
+        witness = 0;
+${facts.flatMap((x, n) => guarded([...(x.in === 'here' ? [`over_${x.id} == 0`] : []), ...x.when.map(cond)], [
+    ...(x.in === 'here' ? [`over_${x.id} = 1;`] : []),
+    ...kids.flatMap((k) => guarded(
+      x.in ? [`getActorRoom(${thing(k)}) == ${x.in === 'here' ? 'getActorRoom(VAR_EGO)' : r(x.in)}`] : [],
+      learn(k, x.id, guarded(['news == 0', `VAR_EGO != ${thing(k)}`, `getActorRoom(${thing(k)}) == getActorRoom(VAR_EGO)`], [`news = ${n + 1};`, `witness = ${thing(k)};`])))),
+  ])).map((l) => `        ${l}`).join('\n')}
+    }
+`;
+  const converse = talks.length ? `${findFriend}
+${notice}
+${talks.map(talkScript).join('\n')}` : '';
+
   const step = (s: Step): string[] => {
     if ('say' in s) return speech(s.say, s.line);
+    if ('talk' in s) {
+      // Only a rule about a character has anybody to call `it`.
+      const it = about && ix.actors.has(about) ? thing(about) : about?.startsWith('#') && all.some((id) => ix.actors.has(id) && ix.traits(id).includes(about!.slice(1))) ? 'a' : null;
+      if (s.who === 'it') return it ? discuss(s.talk, it, 'VAR_EGO') : [];
+      if (s.who === 'friend') return ['findFriend();', ...guarded(['friend'], discuss(s.talk, 'friend', 'VAR_EGO'))];
+      if (s.who !== 'ego') return discuss(s.talk, thing(s.who), 'VAR_EGO');
+      if (about && kids.includes(about)) return discuss(s.talk, 'VAR_EGO', thing(about));
+      const maybe = about === '*' || about?.startsWith('#');
+      return ['findFriend();', ...(maybe ? guarded([`(${kids.map((k) => `a == ${thing(k)}`).join(' || ')})`], ['friend = a;']) : []), ...discuss(s.talk, 'VAR_EGO', 'friend')];
+    }
+    if ('bond' in s) {
+      const to = s.to === 'it' ? 'a' : s.to === 'other' ? 'b' : thing(s.to);
+      return pairs.flatMap(([a, b]) => guarded([`(VAR_EGO == ${thing(a)} && ${to} == ${thing(b)}) || (VAR_EGO == ${thing(b)} && ${to} == ${thing(a)})`], [
+        `${bondOf(a, b)} = ${bondOf(a, b)} + ${s.bond};`,
+        `if(${bondOf(a, b)} > ${BOND_MOST}) ${bondOf(a, b)} = ${BOND_MOST};`,
+        `if(${bondOf(a, b)} < -${BOND_MOST}) ${bondOf(a, b)} = -${BOND_MOST};`,
+      ]));
+    }
     if ('set' in s) return [`${f(s.set)} = ${s.to ? 1 : 0};`];
     if ('state' in s) return [`setObjectState(${thing(s.state)}, ${s.to});`];
     if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(1);'];
@@ -128,13 +236,20 @@ export function exportScumm(game: Game, tell = true): Export {
   /** How many ifs deep the current step is, and the deepest any step in this script goes. Each level needs a variable. */
   let depth = 0;
   let branches = 0;
+  /** What the rule being written is about: its first thing. */
+  let about: string | undefined;
   const script = (head: string, body: () => string[]): string => {
     branches = 0;
     const lines = body();
     const locals = Array.from({ length: branches }, (_, i) => `int taken${i};`);
     return `    script ${head} {\n${[...locals, ...lines].map((l) => `        ${l}`).join('\n')}\n    }\n`;
   };
-  const rule = (x: Rule): string[] => guarded([...matches('a', x.a), ...matches('b', x.b), ...(x.when ?? []).map(cond)], [...x.do.flatMap(step), 'return;']);
+  const rule = (x: Rule): string[] => {
+    about = x.a;
+    const code = guarded([...matches('a', x.a), ...matches('b', x.b), ...(x.when ?? []).map(cond)], [...x.do.flatMap(step), 'return;']);
+    about = undefined;
+    return code;
+  };
   const active = game.verbs.filter((x) => x.id !== 'newkid');
 
   // ---- Rooms ----
@@ -291,6 +406,11 @@ ${game.flags.map((x) => `bit ${f(x)};`).join('\n')}
 bit locked, wantsSecond, hushed, doomed;
 int ended;
 ${clocks.map((c) => `int clock_${c.id};\nbit was_${c.id}, is_${c.id};`).join('\n')}
+${pieces.map((_, i) => `bit said_${i};`).join('\n')}
+${facts.filter((x) => x.in === 'here').map((x) => `bit over_${x.id};`).join('\n')}
+${kids.flatMap((k) => Array.from({ length: words }, (_, i) => `int ${know(k, i)};`)).join('\n')}
+${pairs.map(([a, b]) => `int ${bondOf(a, b)};`).join('\n')}
+int friend, news, witness;
 int verbNow, firstThing, secondThing, invTop, invMax;
 ${Array.from({ length: INV_SLOTS }, (_, i) => `int inv${i};`).join('\n')}
 char *prepo;
@@ -304,7 +424,7 @@ room Main {
 ${game.actors.map((a) => `    cost c_${a.id} = "${a.id}.cost";`).join('\n')}
 ${tunes.flatMap((t) => [0, 1].map((i) => `    sound t_${t.id}_${i} = "${t.id}_${i}.soun";`)).join('\n')}
 ${talkers.flatMap((a) => Array.from({ length: SYLLABLES }, (_, i) => `    sound s_${a.id}_${i} = "${a.id}_${i}.soun";`)).join('\n')}
-${chatterbox}${jukebox}
+${chatterbox}${jukebox}${converse}
     script showInventory(int obj) {
         invMax = ((getInventoryCount(VAR_EGO) + ${INV_COLS - 1}) / ${INV_COLS}) * ${INV_COLS} - ${INV_SLOTS};
         if(invMax < 0) invMax = 0;
@@ -376,7 +496,11 @@ ${clocks.length ? '        checkClocks();\n        while(isScriptRunning(checkCl
             beats_${c.id}();
             while(isScriptRunning(beats_${c.id})) breakScript();
         }
-`).join('')}${dooms.length ? '        checkDoom();\n        while(isScriptRunning(checkDoom)) breakScript();\n' : ''}        unlock();
+`).join('')}${talks.length ? `        notice();\n${game.aside ? `        if(witness) {
+            ${talk(game.aside)}(witness, VAR_EGO);
+            while(isScriptRunning(${talk(game.aside)})) breakScript();
+        }
+` : ''}` : ''}${dooms.length ? '        checkDoom();\n        while(isScriptRunning(checkDoom)) breakScript();\n' : ''}        unlock();
     }
 
     script thingUnderMouse() {
@@ -545,7 +669,7 @@ ${tunes.length ? '        jukebox();\n' : ''}        lock();
         selectVerb(${v('walk')});
         opening();
         while(isScriptRunning(opening)) breakScript();
-        unlock();
+${talks.length ? '        notice();\n' : ''}        unlock();
     }
 }
 `);

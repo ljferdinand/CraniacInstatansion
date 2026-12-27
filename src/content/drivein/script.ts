@@ -12,6 +12,8 @@ export function ego(roxy: string, gus?: string, dee?: string): Step {
 }
 export const says = (who: string, line: string): Step => ({ say: who, line });
 export const narrator = (line: string): Step => says('narrator', line);
+/** Something put together from the pieces in catalog/dialog.ts. */
+export const talk = (id: string, who = 'ego'): Step => ({ talk: id, who });
 
 export const flag = (id: string, is = true): Cond => ({ flag: id, is });
 export const state = (id: string, is: number): Cond => ({ state: id, is });

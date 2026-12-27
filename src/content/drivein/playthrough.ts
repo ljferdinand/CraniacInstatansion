@@ -88,3 +88,48 @@ export const playthrough: Move[] = moves(`
   next kid
   rewind projector
 `);
+
+/**
+ * A stroll around the lot on any night, only to hear people talk: the same things seen by different kids, news passed on, friends
+ * falling out, and answers that change when somebody asks again. It solves nothing.
+ */
+export const smallTalk: Move[] = moves(`
+  whatis mummy
+  next kid
+  whatis mummy
+  next kid
+  whatis mummy
+  next kid
+  heckle mummy
+  heckle pell
+  walk snackDoor
+  heckle clerk
+  heckle clerk
+  pickup menu
+  pickup menu
+  next kid
+  walk snackDoor
+  whatis roxy
+  heckle roxy
+  heckle roxy
+  whatis roxy
+  walk lotDoor
+  walk gateRoad
+  heckle crumb
+  heckle crumb
+  pickup marquee
+  walk lotRoad
+  whatis dee
+  next kid
+  walk swingsPath
+  open swings
+  walk backPath
+  heckle hole
+  walk playPath
+  walk lotPath
+  whatis gus
+  whatis gus
+  walk snackDoor
+  whatis roxy
+  heckle clerk
+`);

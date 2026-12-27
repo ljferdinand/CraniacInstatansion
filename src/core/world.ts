@@ -13,6 +13,7 @@ import { SYLLABLE_FRAMES, babble } from './synth.ts';
 import {
   type Command, type State, Index, actorRoom, applyStep, arrival, beat, doomOf, findRule, isWon, inPlace, inventory, needsSecond, newState, nextKid, test, ticking,
 } from './logic.ts';
+import { type Mind, addBond, choose, friendOf, newMind, notice } from './talk.ts';
 
 type Script = Generator<void, void, void>;
 
@@ -33,6 +34,7 @@ export const DOOMED = 'You can no longer win.';
 
 export interface Save {
   state: State;
+  mind?: Mind;
   bodies: Pick<Body, 'id' | 'room' | 'x' | 'y' | 'face'>[];
 }
 
@@ -51,6 +53,8 @@ export function pose(world: World, b: Body): Image {
 export class World {
   readonly ix: Index;
   state: State;
+  /** What the kids know and feel, and what's been said. */
+  mind: Mind;
   readonly bodies = new Map<string, Body>();
   room: Room;
   cameraX = 160;
@@ -91,6 +95,7 @@ export class World {
     this.ix = new Index(game);
     this.warn = warn;
     this.state = newState(this.ix);
+    this.mind = newMind(this.ix);
     for (const a of game.actors) {
       this.bodies.set(a.id, { id: a.id, room: a.at.room, x: a.at.x, y: a.at.y, face: a.at.face, steps: 0, leg: null });
     }
@@ -99,6 +104,7 @@ export class World {
       const { flags, objects, clocks } = this.state;
       const kept = structuredClone(save.state);
       this.state = { ...this.state, ...kept, flags: { ...flags, ...kept.flags }, objects: { ...objects, ...kept.objects }, clocks: { ...clocks, ...kept.clocks } };
+      if (save.mind) this.mind = structuredClone(save.mind);
       for (const b of save.bodies) Object.assign(this.bodies.get(b.id)!, b);
     }
     this.doomed = !!doomOf(this.ix, this.state);
@@ -112,6 +118,7 @@ export class World {
   save(): Save {
     return {
       state: structuredClone(this.state),
+      mind: structuredClone(this.mind),
       bodies: [...this.bodies.values()].map(({ id, room, x, y, face }) => ({ id, room, x, y, face })),
     };
   }
@@ -289,6 +296,8 @@ export class World {
 
   private *opening(): Script {
     yield* this.run(this.ix.game.start.do);
+    // Whatever is there from the start is no news to anybody.
+    notice(this.ix, this.state, this.mind);
     this.unlock();
   }
 
@@ -306,6 +315,8 @@ export class World {
     const rule = findRule(this.ix, this.state, cmd);
     if (rule) yield* this.run(rule.do, cmd);
     for (const c of ticking(this.ix, this.state)) if (running.includes(c)) yield* this.run(beat(this.state, c));
+    const news = this.state.ended ? null : notice(this.ix, this.state, this.mind);
+    if (news && this.ix.game.aside) yield* this.discuss(this.ix.game.aside, news.who, this.state.ego, news.fact);
     if (!this.doomed && doomOf(this.ix, this.state)) {
       this.doomed = true;
       this.before = this.last;
@@ -344,7 +355,16 @@ export class World {
       if ('take' in step) this.invTop = this.invMax;
       this.invTop = Math.min(this.invTop, this.invMax);
       if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line);
-      else if ('wait' in step) for (let t = 0; t < step.wait; t += TICKS_PER_FRAME) yield;
+      else if ('talk' in step) {
+        const { ego } = this.state;
+        const friend = friendOf(this.ix, this.state);
+        const it = cmd && this.ix.actors.has(cmd.a) ? cmd.a : null;
+        const who = step.who === 'ego' ? ego : step.who === 'friend' ? friend : step.who === 'it' ? it : step.who;
+        if (who) yield* this.discuss(step.talk, who, step.who !== 'ego' ? ego : it && this.ix.actor(it).kid ? it : friend);
+      } else if ('bond' in step) {
+        const to = step.to === 'it' ? cmd?.a : step.to === 'other' ? cmd?.b : step.to;
+        if (to) addBond(this.mind, this.state.ego, to, step.bond);
+      } else if ('wait' in step) for (let t = 0; t < step.wait; t += TICKS_PER_FRAME) yield;
       else if ('walk' in step) {
         const b = this.bodies.get(step.walk === 'ego' ? this.state.ego : step.walk)!;
         this.walkTo(b, step.to, !this.ix.actor(b.id).kid);
@@ -370,6 +390,16 @@ export class World {
         if (this.last && !isWon(this.ix, this.state)) this.before = this.last;
         for (;;) yield* this.say('narrator', step.end);
       }
+    }
+  }
+
+  /** Says something put together from whatever pieces fit. */
+  private *discuss(talk: string, who: string, you: string | null, news?: string): Script {
+    for (const part of this.ix.game.talks!.find((t) => t.id === talk)!.parts) {
+      const piece = choose(this.ix, this.state, this.mind, talk, part, { who, you, news });
+      if (!piece) continue;
+      yield* this.say(who, piece.line);
+      if (piece.last) return;
     }
   }
 

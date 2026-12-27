@@ -17,6 +17,7 @@ export const handmade: Plan = {
   },
   ruins: [],
   endings: [],
+  voice: 'handmade',
 };
 /** Nobody is cast yet. */
 export const night: Game = assemble(scenario, handmade);

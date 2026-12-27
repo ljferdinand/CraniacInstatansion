@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { validate } from '../src/format/validate.ts';
 import { scenario } from '../src/content/drivein/catalog/index.ts';
 import { drivein as original, night } from '../src/content/drivein/night.ts';
-import { playthrough } from '../src/content/drivein/playthrough.ts';
+import { playthrough, smallTalk } from '../src/content/drivein/playthrough.ts';
 import { generate, prove } from '../src/generator/generate.ts';
 import { readSeed, recast } from '../src/cast/cast.ts';
 
@@ -34,7 +34,7 @@ if (flaw) {
 }
 mkdirSync('build', { recursive: true });
 writeFileSync(`build/${game.id}.game.json`, JSON.stringify(game));
-const routes = { ...Object.fromEntries([...solution.dooms, ...solution.endings]), theEnd: !seed || handmade ? playthrough : solution.moves };
+const routes = { ...Object.fromEntries([...solution.dooms, ...solution.endings]), theEnd: !seed || handmade ? playthrough : solution.moves, smallTalk };
 writeFileSync(`build/${game.id}.moves.json`, JSON.stringify(routes));
 const list = (moves: typeof solution.moves) => moves!.map((m) => (m ? [m.verb, m.a, m.b].filter(Boolean).join(' ') : 'switch kid')).join('\n    ');
 console.log(`Cast: ${game.actors.filter((a) => a.kid).map((a) => a.name).join(', ')}`);

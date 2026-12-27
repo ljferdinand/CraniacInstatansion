@@ -54,7 +54,34 @@ character is in a room. Two steps make cutscenes: `cut` looks at another place, 
 the kid. `place` moves any character to any room. Only a character in the room on screen can speak;
 anyone else needs a `narrator` line, because ScummVM drops their color.
 
-## Endings, ruined games and clocks
+## Talk
+
+The step `{ "talk": "chat", "who": "gus" }` says something that depends on what has happened in this run. A **talk** has up to a few parts,
+such as an opener, a point and a kicker. Each part is filled by a **piece**: one line, and when it fits.
+
+```json
+{ "talk": "chat", "part": "point", "by": "gus", "when": [{ "knows": "clerkWants", "is": true }, { "youKnow": "clerkWants", "is": false }],
+  "line": "The snack bar's out of pickles.", "tells": "clerkWants" }
+```
+
+Pieces are listed best first, and the first that fits and hasn't been said is used. Said pieces rest. A part marked `again` starts
+over when it runs out, and the others fall silent. Every piece has to make sense after any piece of the part before it, or say `last`.
+
+| A piece can ask | Meaning |
+| --- | --- |
+| Anything a rule can | Flags, states, who is where |
+| `knows`, `youKnow` | Whether the speaker, or the listener, knows a **fact** |
+| `news` | What a friend has just seen happen |
+| `bond` | Whether two kids are getting along: `warm` or `cool` |
+| `with`, `here`, `you` | Who is around, where, and who is listening |
+
+Facts are things that can happen, with where they can be seen. A kid knows one after seeing it, or after hearing a piece that `tells` it.
+The step `{ "bond": 1, "to": "gus" }` moves a friendship up or down. When a kid sees something new happen next to a friend, the game's `aside` talk runs.
+
+Rules can't ask about any of this. So the solver ignores talk, and nothing anybody says can change whether a game can be won. It also means a clue
+that a player can't do without belongs in a rule, not in a piece.
+
+
 
 `endings` lists how a game can end, good and bad. The step `{ "end": "THE END.", "as": "theEnd" }` reaches one.
 
@@ -82,6 +109,7 @@ definition, and `src/content/drivein/catalog` is the Drive-In's. A catalog is da
 | Giver | Somebody or something that hands over one item, and what they want first |
 | Ruin | A way to waste an item, with its doom and its sign |
 | Ending | A bad ending, with the rooms, rules and clock it brings along |
+| Dialog | The talks, facts and pieces above. Givers can bring their own. Pieces about things that aren't in a run are left out |
 
 The generator deals backward from the goals: pick an item for each need, a giver for each item, then an item for whatever
 that giver wants. Rules leave blanks for what was dealt: `$gift` is the id of the thing a giver has, and `{gift.a}` is a word about it, such as "a jar of
@@ -103,6 +131,9 @@ Until a game is cast, its lines can use these words, where `gus` is any kid's id
 | `{gus.wearing}` | "a bowling shirt" |
 | `{gus.garment}` | "bowling shirt", to fit "It would ruin my ..." |
 | `{gus.remark}` | What a friend says about the hair |
+| `{you}`, `{you.wearing}` | The same, for whichever kid is listening. Only in dialog pieces |
+
+A dialog piece can also be for one outfit only, with `"wearing": "hotdog"`.
 
 Any name can land on any look, so lines shouldn't call a kid he or she. Any face, haircut and outfit
 can land on any skin color too, so look at a new part in all of them. Jokes are about clothes and silly choices, never about
@@ -137,8 +168,8 @@ Lines get one syllable for every three letters, and a breath at punctuation.
 
 ## What gets checked
 
-The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, or
-text won't fit. A solver then tries every command from every situation. The build also stops if the
+The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, a blank was never filled in, a talk
+could leave somebody with nothing to say, or text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
 or if a ruined game doesn't reach a bad ending. In the browser, a night gets a quicker proof as it is dealt: everything but the endings.
 `npm run build:data -- K7Q2M` does the full one.

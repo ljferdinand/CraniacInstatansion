@@ -21,6 +21,8 @@ export interface Member {
   garment: string;
   /** What a friend says about their hair. */
   remark: string;
+  /** Which outfit that is, if it's one from the catalog. */
+  outfit?: string;
 }
 /** Who plays each kid in a game, by the kid's id. */
 export type Cast = Record<string, Member>;
@@ -104,7 +106,7 @@ export function dress(head: (view: View, talking: boolean) => Image, outfit: Out
 }
 
 export const member = (parts: Parts): Member => ({
-  name: parts.name, costume: costume(parts), wearing: parts.outfit.label, garment: parts.outfit.garment, remark: parts.hair.remark,
+  name: parts.name, costume: costume(parts), wearing: parts.outfit.label, garment: parts.outfit.garment, remark: parts.hair.remark, outfit: parts.outfit.id,
 });
 
 // ---- Rolling ----
@@ -160,9 +162,15 @@ export function fill(game: Game, cast: Cast): Game {
     typeof value === 'string' ? words(value)
       : Array.isArray(value) ? value.map(walk)
         : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v)])) : value;
+  // Remarks about whoever is listening become one for each kid they fit.
+  const pieces = game.pieces?.flatMap(({ wearing, ...p }) => (!wearing && !p.line.includes('{you') ? [p]
+    : Object.keys(cast).filter((k) => k !== p.by && (!wearing || cast[k].outfit === wearing))
+      .map((k) => ({ ...p, when: [...(p.when ?? []), { you: k, is: true }], line: p.line.replaceAll('{you', `{${k}`) }))));
   return {
     ...game,
     rules: walk(game.rules) as Game['rules'],
+    ...(pieces ? { pieces: walk(pieces) as Game['pieces'] } : {}),
+    ...(game.clocks ? { clocks: walk(game.clocks) as Game['clocks'] } : {}),
     start: walk(game.start) as Game['start'],
     actors: game.actors.map((a) => (cast[a.id] ? { ...a, name: cast[a.id].name, costume: cast[a.id].costume } : a)),
   };
