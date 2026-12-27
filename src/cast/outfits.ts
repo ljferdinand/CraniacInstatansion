@@ -1,9 +1,10 @@
-/** Sixteen outfits, all cut to one body so any of them walks. */
+/** Sixteen outfits. Each is a pattern for the one body in body.ts, and a way of walking. */
 import type { ColorName } from './colors.ts';
-import { NECK, type Painter, type Pose, type View } from './painter.ts';
+import type { GaitName } from './gaits.ts';
+import { NECK, type Painter, type View } from './painter.ts';
 
-type Region = 'torso' | 'sleeve' | 'leg' | 'shoe' | 'skirt';
-interface At {
+export type Region = 'torso' | 'sleeve' | 'leg' | 'shoe' | 'skirt';
+export interface At {
   region: Region;
   view: View;
   /** Dots from the left of the sheet, and rows down from the neck. */
@@ -20,27 +21,27 @@ export interface Outfit {
   /** Fits "It would ruin my ___." */
   garment: string;
   inks: Record<string, ColorName>;
+  gait: GaitName;
   /** Skirts, coats and long shirts hang over the legs down to this row below the neck. */
   hem?: number;
   /** Which ink goes on each dot. Edges are lit afterwards. */
   cloth: (at: At) => string;
-  /** Collars, logos and other details drawn on top. */
+  /** Collars, logos and other details drawn on top. They move with the chest, so nothing here should reach far down the legs. */
   trim?: (p: Painter, view: View) => void;
 }
 
 const row = NECK;
-const dark = (ink: string) => ink.toUpperCase();
 const front = (a: At) => a.view !== 'back';
 
 export const outfits: Outfit[] = [
   {
-    id: 'purplejacket', label: 'a purple jacket', garment: 'jacket', inks: { a: 'purple', b: 'white', c: 'lilac', d: 'black' },
+    id: 'purplejacket', label: 'a purple jacket', garment: 'jacket', inks: { a: 'purple', b: 'white', c: 'lilac', d: 'black' }, gait: 'strut',
     cloth: (a) => a.region === 'torso' ? (front(a) && a.v < 11 && (a.view === 'side' ? a.x > 14 : a.x > 9 && a.x < 14) ? 'b' : a.v > 15 ? 'd' : 'a')
       : a.region === 'sleeve' ? 'a' : a.region === 'leg' ? 'c' : 'd',
     trim: (p, view) => { if (view === 'front') p.both(9, row, 9, row + 11, 'A').both(6, row, 8, row + 1, 'A').dot(7, row + 5, 'y'); },
   },
   {
-    id: 'bowling', label: 'a bowling shirt', garment: 'bowling shirt', inks: { a: 'yellow', b: 'red', c: 'green', d: 'brown' },
+    id: 'bowling', label: 'a bowling shirt', garment: 'bowling shirt', inks: { a: 'yellow', b: 'red', c: 'green', d: 'brown' }, gait: 'bowl',
     cloth: (a) => a.region === 'torso' ? (a.view !== 'side' && (a.x < 8 || a.x > 15) && a.v > 1 ? 'b' : 'a') : a.region === 'sleeve' ? (a.v < 6 ? 'b' : 's') : a.region === 'leg' ? 'c' : 'd',
     trim: (p, view) => {
       if (view === 'front') { p.both(9, row, 10, row + 1, 'b'); for (let y = 3; y < 17; y += 4) p.dot(12, row + y, 'k'); }
@@ -48,15 +49,15 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'coveralls', label: 'mechanic\'s coveralls', garment: 'coveralls', inks: { a: 'cyan', b: 'gray', c: 'red', d: 'black' },
-    cloth: (a) => a.region === 'shoe' ? 'd' : a.region === 'torso' && a.v === 14 ? 'A' : 'a',
+    id: 'coveralls', label: 'mechanic\'s coveralls', garment: 'coveralls', inks: { a: 'cyan', b: 'gray', c: 'red', d: 'black' }, gait: 'trudge',
+    cloth: (a) => a.region === 'shoe' ? 'd' : a.region === 'torso' && a.v === 14 ? 'A' : a.region === 'leg' && a.view === 'back' && a.x > 13 && a.v < 5 ? 'c' : 'a',
     trim: (p, view) => {
-      if (view === 'front') p.box(12, row, 12, row + 21, 'A').box(7, row + 4, 9, row + 5, 'w').box(14, row + 4, 16, row + 7, 'A').box(15, row + 2, 15, row + 4, 'b').both(9, row, 10, row + 1, 'A');
-      if (view === 'back') p.box(7, row + 4, 16, row + 6, 'w').box(8, row + 5, 15, row + 5, 'c').box(14, row + 18, 17, row + 22, 'c');
+      if (view === 'front') p.box(12, row, 12, row + 17, 'A').box(7, row + 4, 9, row + 5, 'w').box(14, row + 4, 16, row + 7, 'A').box(15, row + 2, 15, row + 4, 'b').both(9, row, 10, row + 1, 'A');
+      if (view === 'back') p.box(7, row + 4, 16, row + 6, 'w').box(8, row + 5, 15, row + 5, 'c');
     },
   },
   {
-    id: 'letterman', label: 'a letterman jacket', garment: 'letterman jacket', inks: { a: 'red', b: 'bone', c: 'blue', d: 'white' },
+    id: 'letterman', label: 'a letterman jacket', garment: 'letterman jacket', inks: { a: 'red', b: 'bone', c: 'blue', d: 'white' }, gait: 'swagger',
     cloth: (a) => a.region === 'torso' ? (a.v > 14 ? (a.v % 2 ? 'b' : 'a') : 'a') : a.region === 'sleeve' ? (a.v > 10 ? 'a' : 'b') : a.region === 'leg' ? 'c' : 'd',
     trim: (p, view) => {
       if (view === 'front') p.box(12, row + 1, 12, row + 14, 'A').box(7, row + 4, 7, row + 8, 'b').box(7, row + 4, 9, row + 4, 'b').box(7, row + 8, 9, row + 8, 'b').box(9, row, 14, row, 'b');
@@ -64,7 +65,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'tracksuit', label: 'a tracksuit', garment: 'tracksuit', inks: { a: 'blue', b: 'white', c: 'cyan' },
+    id: 'tracksuit', label: 'a tracksuit', garment: 'tracksuit', inks: { a: 'blue', b: 'white', c: 'cyan' }, gait: 'jog',
     cloth: (a) => {
       if (a.region === 'shoe') return 'b';
       if (a.region === 'torso') return a.v < 4 ? 'c' : a.v === 4 ? 'b' : 'a';
@@ -74,7 +75,7 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view === 'front') p.box(12, row, 12, row + 16, 'w').both(8, row, 9, row + 1, 'c'); },
   },
   {
-    id: 'overalls', label: 'overalls', garment: 'overalls', inks: { a: 'blue', b: 'orange', c: 'yellow', d: 'brown' },
+    id: 'overalls', label: 'overalls', garment: 'overalls', inks: { a: 'blue', b: 'orange', c: 'yellow', d: 'brown' }, gait: 'skip',
     cloth: (a) => {
       if (a.region === 'shoe') return 'd';
       if (a.region === 'leg') return a.v > 11 ? 'A' : 'a';
@@ -86,13 +87,13 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view === 'front') p.both(9, row + 5, 9, row + 5, 'c').box(10, row + 7, 13, row + 10, 'A'); },
   },
   {
-    id: 'plaid', label: 'a flannel shirt', garment: 'flannel', inks: { a: 'red', b: 'black', c: 'blue', d: 'brown' }, hem: 21,
+    id: 'plaid', label: 'a flannel shirt', garment: 'flannel', inks: { a: 'red', b: 'black', c: 'blue', d: 'brown' }, gait: 'slouch', hem: 21,
     cloth: (a) => a.region === 'leg' ? (a.v === 6 && a.x % 6 < 3 ? 's' : 'c') : a.region === 'shoe' ? 'd'
       : (a.x % 5 === 0) !== (a.y % 5 === 0) ? 'A' : a.x % 5 === 0 ? 'b' : 'a',
     trim: (p, view) => { if (view === 'front') p.box(10, row, 13, row + 16, 'w').box(13, row, 13, row + 16, 'W'); },
   },
   {
-    id: 'raincoat', label: 'a yellow raincoat', garment: 'raincoat', inks: { a: 'yellow', b: 'black', c: 'blue', d: 'red' }, hem: 27,
+    id: 'raincoat', label: 'a yellow raincoat', garment: 'raincoat', inks: { a: 'yellow', b: 'black', c: 'blue', d: 'red' }, gait: 'stomp', hem: 27,
     cloth: (a) => a.region === 'shoe' ? 'd' : a.region === 'leg' ? (a.v > 9 ? 'd' : 'c') : 'a',
     trim: (p, view) => {
       if (view === 'front') { p.box(12, row + 1, 12, row + 27, 'A'); for (const y of [3, 9, 15, 21]) p.box(10, row + y, 13, row + y, 'b'); p.both(7, row, 9, row + 1, 'A').both(6, row + 17, 8, row + 17, 'A'); }
@@ -100,7 +101,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'scout', label: 'a scout uniform', garment: 'uniform', inks: { a: 'khaki', b: 'red', c: 'green', d: 'brown' },
+    id: 'scout', label: 'a scout uniform', garment: 'uniform', inks: { a: 'khaki', b: 'red', c: 'green', d: 'brown' }, gait: 'hike',
     cloth: (a) => a.region === 'torso' ? (a.v === 16 ? 'd' : a.view !== 'back' && a.view !== 'side' && Math.abs(a.x + a.v - 18) < 2 ? 'c' : 'a')
       : a.region === 'sleeve' ? (a.v < 6 ? 'a' : 's') : a.region === 'leg' ? (a.v < 6 ? 'c' : a.v > 9 ? 'w' : 's') : 'd',
     trim: (p, view) => {
@@ -110,7 +111,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'marching', label: 'half a marching band uniform', garment: 'epaulets', inks: { a: 'blue', b: 'gold', c: 'white', d: 'black' },
+    id: 'marching', label: 'half a marching band uniform', garment: 'epaulets', inks: { a: 'blue', b: 'gold', c: 'white', d: 'black' }, gait: 'march',
     cloth: (a) => a.region === 'torso' ? (a.view === 'front' && a.x > 7 && a.x < 16 && a.v > 1 && a.v % 4 === 1 && a.v < 15 ? 'b' : a.v === 16 ? 'c' : 'a')
       : a.region === 'sleeve' ? (a.v < 2 || a.v === 10 ? 'b' : 'a') : a.region === 'leg' ? (a.view !== 'side' && (a.x === 6 || a.x === 17) ? 'b' : 'c') : 'd',
     trim: (p, view) => {
@@ -119,7 +120,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'prom', label: 'a prom dress and sneakers', garment: 'only good dress', inks: { a: 'pink', b: 'red', c: 'white' }, hem: 27,
+    id: 'prom', label: 'a prom dress and sneakers', garment: 'only good dress', inks: { a: 'pink', b: 'red', c: 'white' }, gait: 'swish', hem: 27,
     cloth: (a) => a.region === 'sleeve' ? (a.v < 4 ? 'a' : 's') : a.region === 'leg' ? (a.v > 10 ? 'w' : 's') : a.region === 'shoe' ? 'b'
       : a.region === 'torso' ? (a.v < 2 && (a.view === 'side' || (a.x > 7 && a.x < 16)) ? 's' : a.v > 13 ? 'b' : 'a') : (a.v % 4 === 3 ? 'A' : 'a'),
     trim: (p, view) => {
@@ -129,7 +130,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'hawaiian', label: 'a loud vacation shirt', garment: 'vacation shirt', inks: { a: 'red', b: 'yellow', c: 'bone', d: 'brown', e: 'green' }, hem: 20,
+    id: 'hawaiian', label: 'a loud vacation shirt', garment: 'vacation shirt', inks: { a: 'red', b: 'yellow', c: 'bone', d: 'brown', e: 'green' }, gait: 'amble', hem: 20,
     cloth: (a) => {
       if (a.region === 'leg') return a.v < 7 ? 'c' : a.v > 10 ? 'w' : 's';
       if (a.region === 'shoe') return 'd';
@@ -140,7 +141,7 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view === 'front') p.both(9, row, 10, row, 'A').spans(row, [[11, 12], [11, 12], [11, 12]], 's').box(12, row + 3, 12, row + 20, 'A'); },
   },
   {
-    id: 'skeleton', label: 'a skeleton costume', garment: 'skeleton costume', inks: { a: 'ink', b: 'white' },
+    id: 'skeleton', label: 'a skeleton costume', garment: 'skeleton costume', inks: { a: 'ink', b: 'white' }, gait: 'rattle',
     cloth: (a) => {
       if (a.region === 'shoe') return 'a';
       if (a.region === 'torso') {
@@ -154,7 +155,7 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view !== 'side') p.both(8, row + 15, 11, row + 16, 'b').both(9, row + 17, 10, row + 17, 'b'); },
   },
   {
-    id: 'mascot', label: 'a gorilla suit, no head', garment: 'fur', inks: { a: 'brown', b: 'bone', c: 'black' },
+    id: 'mascot', label: 'a gorilla suit, no head', garment: 'fur', inks: { a: 'brown', b: 'bone', c: 'black' }, gait: 'lumber',
     cloth: (a) => a.region === 'shoe' ? 'c' : a.region === 'torso' && a.view === 'front' && a.x > 7 && a.x < 16 && a.v > 1 && a.v < 15 && !((a.v < 3 || a.v > 13) && (a.x < 9 || a.x > 14)) ? 'b' : (a.x * 3 + a.y * 5) % 7 === 0 ? 'A' : 'a',
     trim: (p, view) => {
       if (view === 'front') p.box(8, row + 7, 10, row + 7, 'B').box(13, row + 7, 15, row + 7, 'B').box(11, row + 6, 12, row + 6, 'B').box(11, row + 11, 12, row + 11, 'B');
@@ -162,7 +163,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'karate', label: 'a karate suit', garment: 'dojo\'s good name', inks: { a: 'white', b: 'black' }, hem: 21,
+    id: 'karate', label: 'a karate suit', garment: 'dojo\'s good name', inks: { a: 'white', b: 'black' }, gait: 'prowl', hem: 21,
     cloth: (a) => a.region === 'shoe' || (a.region === 'leg' && a.v > 11) ? 's' : a.region === 'sleeve' && a.v > 10 ? 's' : 'a',
     trim: (p, view) => {
       p.box(view === 'side' ? 7 : 5, row + 13, view === 'side' ? 16 : 18, row + 14, 'b');
@@ -170,7 +171,7 @@ export const outfits: Outfit[] = [
     },
   },
   {
-    id: 'hotdog', label: 'a hot dog costume', garment: 'bun', inks: { a: 'bun', b: 'red', c: 'yellow', d: 'black' }, hem: 25,
+    id: 'hotdog', label: 'a hot dog costume', garment: 'bun', inks: { a: 'bun', b: 'red', c: 'yellow', d: 'black' }, gait: 'waddle', hem: 25,
     cloth: (a) => {
       if (a.region === 'sleeve') return 's';
       if (a.region === 'leg') return 'd';
@@ -184,59 +185,3 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view === 'back') p.box(12, row + 2, 12, row + 24, 'A'); },
   },
 ];
-
-/** The shared body: which dot belongs to which part, for a view and a step. */
-export function paintOutfit(p: Painter, o: Outfit, view: View, pose: Pose): void {
-  const put = (region: Region, x1: number, v1: number, x2: number, v2: number, from = v1) => {
-    for (let v = v1; v <= v2; v++) for (let x = x1; x <= x2; x++) p.dot(x, NECK + v, o.cloth({ region, view, x, y: v, v: v - from }));
-  };
-  if (view === 'side') {
-    const swing = pose === 'stepA' ? 3 : pose === 'stepB' ? -3 : 0;
-    if (pose === 'stand') {
-      put('leg', 8, 18, 15, 31);
-      put('shoe', 8, 32, 18, 34);
-    } else {
-      const back = pose === 'stepA' ? 0 : 1;
-      put('leg', 8, 18, 15, 22);
-      for (let k = 0; k < 9; k++) {
-        const out = Math.round(k * 0.55);
-        put('leg', 6 - out + 1, 23 + k, 11 - out, 23 + k, 18);
-        put('leg', 12 + out - 1, 23 + k, 16 + out, 23 + k, 18);
-      }
-      put('shoe', 1 + back, 30, 6 + back, 32, 30);
-      put('shoe', 15, 32, 22, 34);
-    }
-    put('torso', 7, 0, 16, 17);
-    if (o.hem) for (let v = 17; v <= o.hem; v++) put('skirt', 7 - ((v - 17) >> 2), v, 16 + ((v - 17) >> 2), v, 17);
-    o.trim?.(p, view);
-    // The near arm goes on last, over everything. A shaded edge keeps it apart from the shirt.
-    for (let v = 2; v <= 13; v++) {
-      const x = 10 + Math.round((swing * (v - 2)) / 11);
-      p.dot(x - 1, NECK + v, dark(p.get(x - 1, NECK + v)));
-      put('sleeve', x, v, x + 3, v, 2);
-      p.dot(x + 3, NECK + v, dark(p.get(x + 3, NECK + v)));
-    }
-    p.box(10 + swing, NECK + 14, 13 + swing, NECK + 16, 's').dot(13 + swing, NECK + 16, 'S');
-    return;
-  }
-  const left = pose === 'stepA' ? 3 : 0;
-  const right = pose === 'stepB' ? 3 : 0;
-  put('leg', 6, 18, 17, 21);
-  put('leg', 6, 22, 11, 31 - left, 18);
-  put('leg', 12, 22, 17, 31 - right, 18);
-  put('shoe', 4, 32 - left, 10, 34 - left);
-  put('shoe', 13, 32 - right, 19, 34 - right);
-  p.box(11, NECK + 22, 12, NECK + 31, '.');
-  put('leg', 11, 22, 11, 31 - left, 18);
-  put('leg', 12, 22, 12, 31 - right, 18);
-  p.box(11, NECK + 21, 11, NECK + 31 - left, 'k');
-  put('torso', 5, 0, 18, 17);
-  if (o.hem) for (let v = 17; v <= o.hem; v++) put('skirt', 5 - ((v - 17) >> 2), v, 18 + ((v - 17) >> 2), v, 17);
-  put('sleeve', 1, 1, 4, 12);
-  put('sleeve', 19, 1, 22, 12);
-  for (let v = 4; v <= 12; v++) for (const x of [5, 18]) p.dot(x, NECK + v, dark(p.get(x, NECK + v)));
-  p.both(1, NECK + 13, 3, NECK + 15, 's').dot(22, NECK + 15, 'S');
-  o.trim?.(p, view);
-  // Round shoulders.
-  p.both(1, NECK, 2, NECK + 1, '.').both(3, NECK, 3, NECK, '.').both(1, NECK + 2, 1, NECK + 2, '.');
-}

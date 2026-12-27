@@ -34,7 +34,7 @@ button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); 
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 .grid button { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 6px 8px; font: 14px/1.2 system-ui, sans-serif; background: #34305f; border-color: transparent; }
 .grid button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); }
-.grid canvas { width: 72px; }
+.grid canvas { width: 84px; }
 .grid.words button { min-height: 52px; align-content: center; font: 500 20px/1 'Pixelify Sans', monospace; }
 /* On a phone the kids stay in view while you scroll through the parts. */
 @media (max-width: 899px) {
@@ -51,6 +51,7 @@ button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); 
     <h1>Casting call</h1>
     <p>Every new game picks three kids from the parts below. Pick a kid, then tap any part to try it on.</p>
     <output id="who"></output>
+    <p id="gait"></p>
     <div class="row" id="kids"></div>
     <div class="row"><button id="roll" type="button">Roll three kids</button></div>
     <div class="row" id="moves"></div>

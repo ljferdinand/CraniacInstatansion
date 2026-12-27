@@ -1,5 +1,6 @@
 /** The cast sheet: every part to look at, and three kids to try them on. */
 import { type Parts, costume, draw, newSeed, roll } from '../cast/cast.ts';
+import { GAITS } from '../cast/gaits.ts';
 import { hair } from '../cast/hair.ts';
 import { heads } from '../cast/heads.ts';
 import { names } from '../cast/names.ts';
@@ -30,8 +31,8 @@ let looks = cast.map(costume);
 /** Whether the three are just as the seed rolled them. */
 let mixed = false;
 let chosen = 0;
-let facing = 0;
-let doing: 'stand' | 'walk' | 'talk' = 'talk';
+let facing = 1;
+let doing: 'stand' | 'walk' | 'talk' = 'walk';
 const FACINGS = [['S', false], ['E', false], ['N', false], ['E', true]] as const;
 
 const backdrop = document.createElement('canvas');
@@ -53,7 +54,7 @@ function show(): void {
       context.fillStyle = '#f0e2aa';
       context.fillRect(SPOTS[i] - 10, FEET + 3, 20, 2);
     }
-    paint(stage, img, SPOTS[i] - 12, FEET - img.length, mirror);
+    paint(stage, img, SPOTS[i] - img[0].length / 2, FEET - img.length, mirror);
   });
 }
 
@@ -64,6 +65,7 @@ const kinds = Object.keys(KINDS) as Kind[];
 function refresh(): void {
   const who = cast.map((p) => p.name);
   $('who').textContent = `${who[0]}, ${who[1]} and ${who[2]}. ${mixed ? 'Mixed by hand.' : `Cast ${seed}.`}`;
+  $('gait').textContent = `${who[chosen]} wears ${cast[chosen].outfit.label}. Kids in that ${GAITS[cast[chosen].outfit.gait].label}.`;
   Array.from($('kids').children).forEach((b, i) => {
     b.textContent = who[i];
     b.setAttribute('aria-pressed', String(i === chosen));
@@ -118,10 +120,11 @@ for (const kind of kinds) {
     });
     if (typeof part === 'string') return;
     const canvas = document.createElement('canvas');
+    const img = draw({ ...plain, [kind]: part }, 'front');
     const rows = kind === 'outfit' ? 52 : kind === 'hair' ? 28 : 18;
-    canvas.width = 24;
+    canvas.width = 28;
     canvas.height = rows;
-    paint(canvas, draw({ ...plain, [kind]: part }, 'front').slice(0, rows), 0, 0);
+    paint(canvas, img, (canvas.width - img[0].length) / 2, 0);
     b.prepend(canvas);
   });
 }

@@ -3,10 +3,10 @@
  * Movement and camera follow ScummVM's SCUMM v6 engine step for step, so a run ends up
  * looking the same in both players. No browser APIs here; tests run it directly.
  */
-import type { Facing, Game, Line, Point, Room, Step } from '../format/types.ts';
+import type { Facing, Game, Line, Point, Room, Step, Image } from '../format/types.ts';
 import {
   COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
-  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_W,
+  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
 } from '../format/screen.ts';
 import { paginate } from '../format/text.ts';
 import {
@@ -32,7 +32,16 @@ export interface Save {
 }
 
 /** Left edge of an actor's picture. SCUMM's mirrored pictures land one pixel further right. */
-export const actorLeft = (b: Body): number => b.x - ACTOR_W / 2 + (b.face === 'W' ? 1 : 0);
+export const actorLeft = (b: Body, img: Image): number => b.x - img[0].length / 2 + (b.face === 'W' ? 1 : 0);
+
+/** The picture an actor shows right now. */
+export function pose(world: World, b: Body): Image {
+  const { costume } = world.ix.actor(b.id);
+  const set = (b.face === 'N' ? costume.N : b.face === 'S' ? costume.S : costume.E) ?? costume.S;
+  if (b.leg) return set.walk[(b.steps >> 1) % set.walk.length];
+  if (world.speech?.who === b.id && (world.frame >> 1) % 2) return set.talk;
+  return set.stand;
+}
 
 export class World {
   readonly ix: Index;
@@ -221,9 +230,10 @@ export class World {
     for (const a of this.ix.game.actors) {
       const b = this.bodies.get(a.id)!;
       if (a.id === this.state.ego || actorRoom(this.ix, this.state, a.id) !== this.room.id) continue;
-      const left = actorLeft(b);
+      const img = pose(this, b);
+      const left = actorLeft(b, img);
       const height = a.costume.S.stand.length;
-      if (strip >= left >> 3 && strip <= (left + ACTOR_W - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
+      if (strip >= left >> 3 && strip <= (left + img[0].length - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
     }
     const rx = x + this.scroll;
     const hit = this.room.objects.find(

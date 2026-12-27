@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { costume, fill, member, newSeed, readSeed, recast, roll } from '../src/cast/cast.ts';
+import { GAITS } from '../src/cast/gaits.ts';
 import { hair } from '../src/cast/hair.ts';
 import { heads } from '../src/cast/heads.ts';
 import { names } from '../src/cast/names.ts';
@@ -48,6 +49,24 @@ test('haircuts leave the eyes and mouth showing from the front', () => {
     const bare = face(hair.find((c) => c.id === 'buzz')!);
     for (const cut of hair) for (const y of [8, 9, 12, 13]) assert.equal(face(cut)[y].slice(7, 17), bare[y].slice(7, 17), `${cut.id} on ${head.id}, row ${y}`);
   }
+});
+
+test('every outfit walks its own way, inside its pictures and with a foot on the ground', () => {
+  assert.equal(new Set(outfits.map((o) => o.gait)).size, Object.keys(GAITS).length);
+  const cycles = outfits.map((outfit) => {
+    const look = costume({ head: heads[0], hair: hair[0], outfit });
+    for (const [side, set] of Object.entries(look)) {
+      assert.ok(set.walk.length >= 8);
+      set.walk.forEach((img, i) => {
+        const where = `${outfit.id} ${side} ${i}`;
+        assert.equal(img.length, 52, where);
+        assert.match(img[51], /[^.]/, `${where} floats`);
+        assert.ok(img.every((row) => row.length < 36 || (row[0] === '.' && row[35] === '.')), `${where} touches the edge`);
+      });
+    }
+    return JSON.stringify(look.E!.walk);
+  });
+  assert.equal(new Set(cycles).size, outfits.length);
 });
 
 test('any cast makes a valid game that plays through to the end', () => {

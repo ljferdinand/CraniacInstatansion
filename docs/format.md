@@ -13,7 +13,8 @@ see-through in characters. `0` to `f` are the sixteen C64 colors. `g` to `z` are
 such as night blue, brick and cream; `src/format/screen.ts` lists them all.
 
 - **Rooms** are 136 rows high and 320 to 1,280 pixels wide.
-- **Characters** are 24 wide, drawn facing front, back and right. Left is a mirror image. Walking and
+- **Characters** are 24 wide, or up to 40 in a picture that needs room for a stride or a swinging arm, and drawn
+  facing front, back and right. Left is a mirror image. Walking and
   standing figures are 52 high: 17 rows of head and 35 of body. A picture is centered on where the
   character stands, and its bottom row is on the ground. One character may use 31 colors.
 
@@ -70,7 +71,8 @@ Until a game is cast, its lines can use these words, where `gus` is any kid's id
 Any name can land on any look, so lines shouldn't call a kid he or she.
 
 To add a part, add an entry to a list in `src/cast`. Parts paint with ink letters on a 24 by 52 sheet; `painter.ts`
-explains them. Adding a part changes which cast each old seed gives.
+explains them. Each outfit also picks a way of walking from `gaits.ts`, such as `march` or `waddle`: how far the arms
+swing, how bent the elbows are, how high the knees come up. `body.ts` draws the walk from those numbers. Adding a part changes which cast each old seed gives.
 
 ## What gets checked
 

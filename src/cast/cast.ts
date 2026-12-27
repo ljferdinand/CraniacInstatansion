@@ -2,12 +2,14 @@
 import type { Actor, FrameSet, Game, Image } from '../format/types.ts';
 import { step } from '../content/canvas.ts';
 import { colorCode } from '../format/screen.ts';
+import { type Pose, headShift, paintBody } from './body.ts';
 import { COLORS, SHARED, SKIN, type ColorName } from './colors.ts';
+import { GAITS, type Gait } from './gaits.ts';
 import { hair, type Hair } from './hair.ts';
 import { heads, paintHead, type Head } from './heads.ts';
 import { names } from './names.ts';
-import { outfits, paintOutfit, type Outfit } from './outfits.ts';
-import { CLEAR, Painter, type Pose, type View } from './painter.ts';
+import { outfits, type Outfit } from './outfits.ts';
+import { CLEAR, MARGIN, Painter, type View } from './painter.ts';
 
 /** Everything about a kid that can change between runs. What they can do and how they talk stays with the role. */
 export interface Member {
@@ -48,26 +50,31 @@ function layer(rows: string[][], inks: Record<string, ColorName>, head: Head): s
 
 /** One picture: hair that hangs behind, then the body, the head, and the rest of the hair. */
 export function draw({ head, hair: cut, outfit }: Omit<Parts, 'name'>, view: View, pose: Pose = 'stand', talking = false): Image {
-  const behind = new Painter();
-  if (view === 'front') cut.behind?.(behind);
+  const loose = new Painter();
+  if (view === 'front') cut.behind?.(loose);
   const body = new Painter();
-  paintOutfit(body, outfit, view, pose);
+  paintBody(body, outfit, view, pose);
   const face = new Painter();
   paintHead(face, head, view, talking);
-  const top = new Painter();
   // Haircuts look at the face they sit on, to clear a parting or shade a shaved side.
-  face.rows.forEach((row, y) => row.forEach((ink, x) => top.dot(x, y, ink)));
-  cut.paint(top, view);
+  cut.paint(face, view);
+  const shift = headShift(outfit, view, pose);
+  const top = new Painter().stamp(face, () => shift);
+  const behind = new Painter().stamp(loose, () => shift);
   const layers = [layer(top.rows, cut.inks, head), layer(body.rows, outfit.inks, head), layer(behind.rows, cut.inks, head)];
-  return layers[0].map((row, y) => row.map((_, x) => layers.map((l) => l[y][x]).find((c) => c !== CLEAR) ?? CLEAR).join(''));
+  const img = layers[0].map((row, y) => row.map((_, x) => layers.map((l) => l[y][x]).find((c) => c !== CLEAR) ?? CLEAR).join(''));
+  // Only a picture that needs the margins keeps them, so standing kids are no wider to click on.
+  const margin = CLEAR.repeat(MARGIN);
+  return img.every((row) => row.startsWith(margin) && row.endsWith(margin)) ? img.map((row) => row.slice(MARGIN, -MARGIN)) : img;
 }
 
 export function costume(parts: Omit<Parts, 'name'>): Actor['costume'] {
   const set = (view: View): FrameSet => {
     const stand = draw(parts, view);
+    const beats = (GAITS[parts.outfit.gait] as Gait).beats ?? 8;
     return {
       stand,
-      walk: [draw(parts, view, 'stepA'), stand, draw(parts, view, 'stepB'), stand],
+      walk: Array.from({ length: beats }, (_, i) => draw(parts, view, i / beats)),
       talk: view === 'back' ? stand : draw(parts, view, 'stand', true),
     };
   };

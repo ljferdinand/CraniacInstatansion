@@ -1,6 +1,6 @@
 /** Finds mistakes in a game before either player sees it. Returns readable messages. */
 import type { Cond, FrameSet, Game, Image, Line, Point, Room, Step } from './types.ts';
-import { ACTOR_W, INV_NAME_MAX, PALETTE, ROOM_H, colorOf, VERB_COLS, VERB_ROWS } from './screen.ts';
+import { ACTOR_W, ACTOR_W_MAX, INV_NAME_MAX, PALETTE, ROOM_H, colorOf, VERB_COLS, VERB_ROWS } from './screen.ts';
 import { FONT_FIRST, FONT_LAST } from './font.ts';
 import { paginate } from './text.ts';
 import { Index, arrival } from '../core/logic.ts';
@@ -74,7 +74,9 @@ export function validate(game: Game): string[] {
     const sets = Object.values(a.costume) as FrameSet[];
     const height = a.costume.S.stand.length;
     for (const img of sets.flatMap((f) => [f.stand, f.talk, ...f.walk])) {
-      if (img.length !== height || img.some((row) => row.length !== ACTOR_W)) err(`${a.id}: pictures must all be ${ACTOR_W} by ${height}`);
+      const width = img[0].length;
+      if (img.length !== height || img.some((row) => row.length !== width)) err(`${a.id}: pictures must all be ${height} high with even rows`);
+      if (width % 2 || width < ACTOR_W || width > ACTOR_W_MAX) err(`${a.id}: pictures must be an even width from ${ACTOR_W} to ${ACTOR_W_MAX}`);
       checkColors(a.id, img, true, err);
     }
     if (new Set(sets.flatMap((f) => [f.stand, f.talk, ...f.walk]).flat().join('').replaceAll('.', '')).size > ACTOR_COLORS) err(`${a.id}: more than ${ACTOR_COLORS} colors`);
