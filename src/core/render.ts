@@ -67,6 +67,7 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
   text(world.sentence(), 0, SENTENCE_Y, COLOR.sentence);
   const hot = world.locked ? null : world.verbAt(world.mouse.x, world.mouse.y);
   ix.game.verbs.forEach((v, i) => {
+    if (state.dropped.includes(v.id)) return;
     text(v.name, (i % VERB_COLS) * VERB_COL_W, VERB_Y + Math.floor(i / VERB_COLS) * 8, v.id === hot ? COLOR.hot : COLOR.verb);
   });
   inventory(state, state.ego).slice(world.invTop, world.invTop + INV_SLOTS).forEach((id, i) => {

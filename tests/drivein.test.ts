@@ -8,7 +8,7 @@ import { World } from '../src/core/world.ts';
 import { RATE, babble, renderTune, tuneFrames } from '../src/core/synth.ts';
 import { play, settle } from '../src/core/autoplay.ts';
 import { exportScumm } from '../src/scumm/export.ts';
-import { drivein } from '../src/content/drivein/game.ts';
+import { drivein } from '../src/content/drivein/night.ts';
 import { playthrough } from '../src/content/drivein/playthrough.ts';
 
 /** The Drive-In with some rules changed. */

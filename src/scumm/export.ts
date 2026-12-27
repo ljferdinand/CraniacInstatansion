@@ -9,6 +9,7 @@ import { paginate } from '../format/text.ts';
 import { Index, arrival } from '../core/logic.ts';
 import { SYLLABLES, SYLLABLE_FRAMES, babble, renderSyllable, renderTune, tuneFrames } from '../core/synth.ts';
 import { SCUMMVM_FRAME, soundFile } from './sound.ts';
+import { DOOMED } from '../core/world.ts';
 import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
 
 const DIR: Record<Facing, string> = { N: 'NORTH', E: 'EAST', S: 'SOUTH', W: 'WEST' };
@@ -25,7 +26,9 @@ export interface Export {
   costumes: string[];
 }
 
-export function exportScumm(game: Game): Export {
+/** With `tell`, the game says so when it can no longer be won. Going back a step isn't possible there, but ScummVM has its own saves. */
+export function exportScumm(game: Game, tell = true): Export {
+  const { endings = [], clocks = [], dooms = [] } = game;
   const ix = new Index(game);
   const files = new Map<string, string | Buffer>();
   const all = [...ix.actors.keys(), ...ix.objects.keys()];
@@ -104,7 +107,9 @@ export function exportScumm(game: Game): Export {
     if ('cut' in s) return [`startRoom(${r(s.cut)});`, `setCameraAt(${s.x});`, 'breakScript();'];
     if ('back' in s) return ['cameraFollowActor(VAR_EGO);', 'breakScript();'];
     if ('wait' in s) return [`delay(${s.wait});`];
-    if ('end' in s) return ['ended = 1;', 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
+    if ('hush' in s) return ['hushed = 1;'];
+    if ('drop' in s) return [`setCurrentVerb(${v(s.drop)});`, 'setVerbOff();', 'redrawVerb();'];
+    if ('end' in s) return [`ended = ${endings.find((e) => e.id === s.as)?.good ?? true ? 1 : 2};`, 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
     const n = depth++;
     branches = Math.max(branches, depth);
     const code = [
@@ -194,7 +199,8 @@ ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, 
             switch(VAR_ROOM) {
 ${game.rooms.filter((x) => x.tune).map((x) => `            case ${r(x.id)}:\n                tune = t_${x.tune}_0;\n                break;`).join('\n')}
             }
-${game.finale ? `            if(ended) tune = t_${game.finale}_0;\n` : ''}            if(tune != playing) {
+${game.finale ? `            if(ended == 1) tune = t_${game.finale}_0;\n` : ''}            if(hushed) tune = 0;
+            if(tune != playing) {
                 if(playing) {
                     stopSound(playing);
                     stopSound(playing + 1);
@@ -278,7 +284,9 @@ verb arrowDown @ ${101 + INV_SLOTS};
 ${game.actors.map((a) => `actor a_${a.id};`).join('\n')}
 
 ${game.flags.map((x) => `bit ${f(x)};`).join('\n')}
-bit locked, wantsSecond, ended;
+bit locked, wantsSecond, hushed, doomed;
+int ended;
+${clocks.map((c) => `int clock_${c.id};\nbit was_${c.id}, is_${c.id};`).join('\n')}
 int verbNow, firstThing, secondThing, invTop, invMax;
 ${Array.from({ length: INV_SLOTS }, (_, i) => `int inv${i};`).join('\n')}
 char *prepo;
@@ -334,6 +342,11 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(V
     }
 
 ${active.map((x) => script(`${rules(x.id)}(int a, int b)`, () => game.rules.filter((y) => y.verb === x.id).flatMap(rule))).join('\n')}
+${clocks.length ? script('checkClocks()', () => clocks.flatMap((c) =>
+    [`is_${c.id} = 0;`, ...guarded([`clock_${c.id} < ${c.beats.length}`, ...c.when.map(cond)], [`is_${c.id} = 1;`])])) : ''}
+${clocks.map((c) => script(`beats_${c.id}()`, () => [`clock_${c.id}++;`, ...c.beats.flatMap((b, i) => (b.length ? guarded([`clock_${c.id} == ${i + 1}`], [...b.flatMap(step), 'return;']) : []))])).join('\n')}
+${dooms.length ? script('checkDoom()', () => ['if(doomed) return;', ...dooms.flatMap((d) => guarded(d.when.map(cond), ['doomed = 1;'])),
+    ...(tell ? guarded(['doomed'], say('narrator', DOOMED)) : [])]) : ''}
     // Walk over, then do what the rules say.
     script perform(int vrb, int a, int b) {
         int target, x, y, face;
@@ -352,10 +365,14 @@ ${lines(spots, 3)}
             setActorDirection(face);
         }
         lock();
-        switch(vrb) {
+${clocks.length ? '        checkClocks();\n        while(isScriptRunning(checkClocks)) breakScript();\n' : ''}${clocks.map((c) => `        was_${c.id} = is_${c.id};\n`).join('')}        switch(vrb) {
 ${active.map((x) => `        case ${v(x.id)}:\n            ${rules(x.id)}(a, b);\n            while(isScriptRunning(${rules(x.id)})) breakScript();\n            break;`).join('\n')}
         }
-        unlock();
+${clocks.length ? '        checkClocks();\n        while(isScriptRunning(checkClocks)) breakScript();\n' : ''}${clocks.map((c) => `        if(was_${c.id}) if(is_${c.id}) {
+            beats_${c.id}();
+            while(isScriptRunning(beats_${c.id})) breakScript();
+        }
+`).join('')}${dooms.length ? '        checkDoom();\n        while(isScriptRunning(checkDoom)) breakScript();\n' : ''}        unlock();
     }
 
     script thingUnderMouse() {

@@ -11,7 +11,7 @@ import {
 import { paginate } from '../format/text.ts';
 import { SYLLABLE_FRAMES, babble } from './synth.ts';
 import {
-  type Command, type State, Index, actorRoom, applyStep, arrival, findRule, inPlace, inventory, needsSecond, newState, nextKid, test,
+  type Command, type State, Index, actorRoom, applyStep, arrival, beat, doomOf, findRule, isWon, inPlace, inventory, needsSecond, newState, nextKid, test, ticking,
 } from './logic.ts';
 
 type Script = Generator<void, void, void>;
@@ -26,6 +26,10 @@ export interface Body {
   steps: number;
   leg: { from: Point; to: Point; dx: number; dy: number; fx: number; fy: number } | null;
 }
+
+/** What the player hears about it when they can no longer win. */
+export type Warn = 'quiet' | 'tell' | 'undo';
+export const DOOMED = 'You can no longer win.';
 
 export interface Save {
   state: State;
@@ -64,19 +68,29 @@ export class World {
   private cameraChasing = false;
   /** A cutscene is looking somewhere else, so the camera ignores the kid. */
   private cutaway = false;
+  /** With `undo`, the game as it was just before the command that ruined it. */
+  before: Save | null = null;
+  warn: Warn;
+  /** The player has been told, or chose not to be. */
+  private doomed = false;
+  /** The game before the latest command, until it's ruined. */
+  private last: Save | null = null;
   /** First inventory slot on screen. */
   invTop = 0;
 
-  constructor(game: Game, save?: Save) {
+  constructor(game: Game, save?: Save, warn: Warn = 'tell') {
     this.ix = new Index(game);
+    this.warn = warn;
     this.state = newState(this.ix);
     for (const a of game.actors) {
       this.bodies.set(a.id, { id: a.id, room: a.at.room, x: a.at.x, y: a.at.y, face: a.at.face, steps: 0, leg: null });
     }
     if (save) {
-      this.state = structuredClone(save.state);
+      // A save may be older than some of what a state holds now.
+      this.state = { ...this.state, ...structuredClone(save.state) };
       for (const b of save.bodies) Object.assign(this.bodies.get(b.id)!, b);
     }
+    this.doomed = !!doomOf(this.ix, this.state);
     this.room = this.ix.room(this.ego.room);
     this.lookAtEgo();
     this.script = save ? null : this.opening();
@@ -97,7 +111,8 @@ export class World {
 
   /** The tune that should be playing. */
   get tune(): string | undefined {
-    return this.state.ended && this.ix.game.finale ? this.ix.game.finale : this.room.tune;
+    if (this.state.hush) return undefined;
+    return isWon(this.ix, this.state) && this.ix.game.finale ? this.ix.game.finale : this.room.tune;
   }
 
   /** Nothing is happening and the player can act. */
@@ -162,7 +177,7 @@ export class World {
   }
 
   chooseVerb(verb: string): void {
-    if (this.locked) return;
+    if (this.locked || this.state.dropped.includes(verb)) return;
     this.selectVerb(verb);
     if (verb === 'newkid') {
       this.script = null;
@@ -209,7 +224,7 @@ export class World {
     const row = Math.floor((y - VERB_Y) / 8);
     const col = Math.floor(x / VERB_COL_W);
     const v = row >= 0 ? this.ix.game.verbs[row * VERB_COLS + col] : undefined;
-    return v && y < INV_Y && x - col * VERB_COL_W < v.name.length * 8 ? v.id : null;
+    return v && !this.state.dropped.includes(v.id) && y < INV_Y && x - col * VERB_COL_W < v.name.length * 8 ? v.id : null;
   }
 
   /** The furthest the inventory scrolls: just enough to show the last thing. */
@@ -273,8 +288,16 @@ export class World {
       this.ego.face = spot.face;
     }
     this.locked = true;
+    if (!this.doomed) this.last = this.save();
+    const running = ticking(this.ix, this.state);
     const rule = findRule(this.ix, this.state, cmd);
     if (rule) yield* this.run(rule.do, cmd);
+    for (const c of ticking(this.ix, this.state)) if (running.includes(c)) yield* this.run(beat(this.state, c));
+    if (!this.doomed && doomOf(this.ix, this.state)) {
+      this.doomed = true;
+      this.before = this.last;
+      if (this.warn !== 'quiet') yield* this.say('narrator', DOOMED);
+    }
     this.unlock();
   }
 
@@ -330,7 +353,10 @@ export class World {
         this.cutaway = false;
         this.lookAtEgo();
         yield;
-      } else if ('end' in step) for (;;) yield* this.say('narrator', step.end);
+      } else if ('end' in step) {
+        if (this.last && !isWon(this.ix, this.state)) this.before = this.last;
+        for (;;) yield* this.say('narrator', step.end);
+      }
     }
   }
 

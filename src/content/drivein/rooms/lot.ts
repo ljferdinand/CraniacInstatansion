@@ -129,5 +129,7 @@ const theEnd = new Canvas(80, 72, BLACK);
 theEnd.frame(3, 5, 74, 62, WHITE).shade(4, 6, 72, 60, 1).text(18.5, 11, 'THE', RED, 4, 3).text(18.5, 32, 'END', RED, 4, 3).text(18, 9, 'THE', WHITE, 4, 3).text(18, 30, 'END', WHITE, 4, 3);
 
 export const image = lot.toImage();
-export const parts = Object.fromEntries(Object.entries({ coneIn, hoodOpen, fuse, doorOpen, horn, trunkOpen, pickles, film, sulking, theEnd })
+/** For drawing something else on them. */
+export const canvases = { lot, hoodOpen, trunkOpen };
+export const parts = Object.fromEntries(Object.entries({ coneIn, hoodOpen, fuse, doorOpen, horn, trunkOpen, pickles, film, sulking, theEnd, blank: new Canvas(80, 72, WHITE) })
   .map(([k, c]) => [k, c.toImage()]));

@@ -46,4 +46,6 @@ reel.oval(6, 13, 5, 10, BLACK).oval(6, 13, 4, 8, CYAN).oval(5.5, 12, 3, 6, PALE)
 signpost(gate, 217, 34, '>LOT', 40);
 
 export const image = gate.toImage();
+/** For drawing something else on them. */
+export const canvases = { empty };
 export const parts = { empty: empty.toImage(), reel: reel.toImage() };

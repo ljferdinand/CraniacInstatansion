@@ -1,0 +1,265 @@
+/** Deals a new run from a scenario's catalog, and proves it before anybody plays it. */
+import { dice } from '../cast/cast.ts';
+import type { Cond, Game, Rule, RoomObject, Step } from '../format/types.ts';
+import { type Solution, solve } from '../core/solver.ts';
+import type { Giver, Item, Plan, Scenario, Setup } from './catalog.ts';
+
+const find = <T extends { id: string }>(list: T[], id: string, kind: string): T => {
+  const found = list.find((x) => x.id === id);
+  if (!found) throw new Error(`The catalog has no ${kind} called ${id}`);
+  return found;
+};
+
+/** Raised when a hand of pieces doesn't work out, to be dealt again. */
+class Misdeal extends Error {}
+
+// ---- Dealing ----
+
+/** One try at a plan, working backward from what the ending needs. */
+function deal(scenario: Scenario, roll: () => number): Plan {
+  const { items, givers, needs, size } = scenario;
+  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], endings: [] };
+  const pick = <T>(from: T[]): T => {
+    if (!from.length) throw new Misdeal();
+    return from[Math.floor(roll() * from.length)];
+  };
+  const shuffled = <T>(from: T[]): T[] => {
+    const left = [...from];
+    return from.map(() => left.splice(Math.floor(roll() * left.length), 1)[0]);
+  };
+  const between = ([least, most]: [number, number]) => least + Math.floor(roll() * (most - least + 1));
+
+  const used = new Set<string>();
+  const busy = new Set<string>();
+  const place = (g: Giver) => g.place ?? g.id;
+  const meet = (key: string, need: string): void => {
+    const { spare } = find(needs, need, 'need');
+    if (spare && roll() < spare.chance) {
+      plan.spared.push(need);
+      return;
+    }
+    const reachable = items.filter((i) => i.serves.includes(need) && !used.has(i.id) &&
+      (i.madeFrom || givers.some((g) => g.holds[i.id] !== undefined && !busy.has(place(g)))));
+    const item = pick(reachable);
+    used.add(item.id);
+    plan.meets[key] = item.id;
+    if (item.madeFrom) {
+      for (const n of item.madeFrom) meet(`${item.id}.${n}`, n);
+      return;
+    }
+    const giver = pick(givers.filter((g) => g.holds[item.id] !== undefined && !busy.has(place(g))));
+    busy.add(place(giver));
+    plan.has[item.id] = giver.id;
+    for (const n of giver.needs) meet(`${giver.id}.${n}`, n);
+    const only = giver.only?.[item.id];
+    if (only && plan.meets[`${giver.id}.${only.need}`] !== only.item) throw new Misdeal();
+  };
+  for (const goal of shuffled(scenario.goals)) meet(goal, goal);
+
+  const present = new Set(Object.values(plan.has));
+  if (present.size < size.givers[0] || present.size > size.givers[1]) throw new Misdeal();
+
+  const wasted = new Set<string>();
+  const count = between(size.ruins);
+  for (const r of shuffled(scenario.ruins)) {
+    if (plan.ruins.length === count) break;
+    if ((r.withGiver && !present.has(r.withGiver)) || (r.withoutGiver && present.has(r.withoutGiver))) continue;
+    const wanted = Object.entries(plan.meets).flatMap(([key, item]) => (key.startsWith(`${r.wantedBy}.`) ? [item] : []));
+    const item = r.items.find((i) => used.has(i) && !wasted.has(i) && (!r.wantedBy || wanted.includes(i)));
+    if (!item) continue;
+    wasted.add(item);
+    plan.ruins.push({ id: r.id, item });
+  }
+  if (plan.ruins.length < size.ruins[0]) throw new Misdeal();
+
+  const fits = shuffled(scenario.endings.filter((e) => !e.withGiver || present.has(e.withGiver)));
+  plan.endings = [
+    ...fits.filter((e) => e.kind === 'always'),
+    ...fits.filter((e) => e.kind === 'drift').slice(0, 1),
+    ...fits.filter((e) => e.kind === 'dealt').slice(0, size.dealt),
+  ].map((e) => e.id);
+  return plan;
+}
+
+// ---- Putting a run together ----
+
+type Slots = Record<string, { id?: string; words: Record<string, string> }>;
+
+/** Fills in `$slot` and `{slot.word}`. Words about slots that aren't here are left for the cast. */
+function fillIn<T>(value: T, slots: Slots): T {
+  const text = (s: string): string => {
+    const id = /^\$(\w+)$/.exec(s);
+    if (id) {
+      const found = slots[id[1]]?.id;
+      if (!found) throw new Error(`Nothing fills ${s}`);
+      return found;
+    }
+    return s.replace(/\{(\w+)\.(\w+)\}/g, (all, slot: string, word: string) => {
+      if (!slots[slot]) return all;
+      const found = slots[slot].words[word];
+      if (found === undefined) throw new Error(`No word "${word}" for ${slots[slot].id ?? slot} in "${s}"`);
+      return found;
+    });
+  };
+  const walk = (v: unknown): unknown =>
+    typeof v === 'string' ? text(v)
+      : Array.isArray(v) ? v.map(walk)
+        : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;
+  return walk(value) as T;
+}
+
+const flagsIn = (value: unknown, out = new Set<string>()): Set<string> => {
+  if (Array.isArray(value)) for (const v of value) flagsIn(v, out);
+  else if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      if ((k === 'flag' || k === 'set') && typeof v === 'string') out.add(v);
+      else flagsIn(v, out);
+    }
+  }
+  return out;
+};
+
+/** Builds the game a plan describes. Nobody is cast yet. */
+export function assemble(scenario: Scenario, plan: Plan): Game {
+  const { base } = scenario;
+  const item = (id: string) => find(scenario.items, id, 'item');
+  const wordsOf = (i: Item) => ({ name: i.name, Name: i.name[0].toUpperCase() + i.name.slice(1), ...i.words });
+  const slot = (id: string) => ({ id, words: wordsOf(item(id)) });
+
+  /** Slots anybody can mention. */
+  const shared: Slots = {};
+  /** Needs that are no trouble tonight, or that nothing in this run has. */
+  const quiet = scenario.needs.filter((n) => n.spare && !Object.keys(plan.meets).some((key) => key.split('.').at(-1) === n.id));
+  for (const n of quiet) shared[n.id] = { words: n.spare!.words };
+  for (const goal of scenario.goals) if (plan.meets[goal]) shared[goal] = slot(plan.meets[goal]);
+  /** Slots that belong to one giver or one item that is made. */
+  const own = (id: string): Slots =>
+    Object.fromEntries(Object.entries(plan.meets).flatMap(([key, i]) => (key.startsWith(`${id}.`) ? [[key.slice(id.length + 1), slot(i)]] : [])));
+
+  const givers = Object.entries(plan.has).map(([gift, id]) => ({ giver: find(scenario.givers, id, 'giver'), gift }));
+  const endings = plan.endings.map((id) => find(scenario.endings, id, 'ending'));
+  const ruins = plan.ruins.map((r) => ({ ruin: find(scenario.ruins, r.id, 'ruin'), item: r.item }));
+  const dealt = [...new Set(Object.values(plan.meets))].map(item);
+  const met = Object.keys(plan.meets).map((key) => ({ key, need: find(scenario.needs, key.split('.').at(-1)!, 'need') }));
+
+  // The first rule that fits wins, so the most particular pieces go first.
+  const rules: Rule[] = [
+    ...endings.flatMap((e) => fillIn(e.rules, shared)),
+    ...ruins.flatMap(({ ruin, item: id }) => fillIn(ruin.rules, { ...shared, item: slot(id) })),
+    ...met.flatMap(({ key, need }) => fillIn(need.rules ?? [], { ...shared, [need.id]: slot(plan.meets[key]) })),
+    ...givers.flatMap(({ giver, gift }) => {
+      const it = item(gift);
+      const slots = { ...shared, ...own(giver.id), gift: { id: gift, words: { ...wordsOf(it), line: giver.holds[gift] } } };
+      return fillIn([...(giver.holding?.[gift] ?? []), ...giver.rules], slots);
+    }),
+    ...dealt.flatMap((i) => fillIn(i.rules, { ...shared, ...own(i.id) })),
+    ...fillIn(base.rules, shared),
+  ];
+
+  const setups: Setup[] = [
+    ...givers.map(({ giver }) => giver.setup),
+    ...met.map(({ need }) => need.setup),
+    ...quiet.map((n) => n.spare!.setup),
+  ].filter((s) => s !== undefined);
+  const states = Object.assign({}, ...setups.map((s) => s.states)) as Record<string, number>;
+  const flags = setups.flatMap((s) => s.flags ?? []);
+
+  /** Things that are in this run only, by room. The front of the list is drawn on top. */
+  const extra = new Map<string, RoomObject[]>();
+  const add = (room: string, o: RoomObject) => extra.set(room, [...(extra.get(room) ?? []), o]);
+  for (const i of dealt) {
+    const { shows } = givers.find((g) => g.gift === i.id)?.giver ?? {};
+    const picture = shows?.pictures[i.id];
+    if (shows && !picture) throw new Error(`No picture of ${i.id} for whoever has it`);
+    if (shows) {
+      const [x, y, w, h] = shows.box;
+      add(shows.room, { id: i.id, name: i.name, x, y, w, h, traits: ['item'], stand: shows.stand, images: [picture!], state: 1, within: { object: shows.within, state: 1 } });
+    } else {
+      const { id: room, walk } = base.rooms[0];
+      add(room, { id: i.id, name: i.name, x: 0, y: 0, w: 8, h: 8, traits: ['item'], stand: { x: walk.x1, y: walk.y1, face: 'N' }, offstage: true });
+    }
+  }
+  for (const e of endings) for (const { room, object } of e.objects ?? []) add(room, object);
+
+  const rooms = [...base.rooms, ...new Map(endings.flatMap((e) => e.rooms ?? []).map((r) => [r.id, r])).values()].map((r) => ({
+    ...r, objects: [...(extra.get(r.id) ?? []), ...r.objects].map((o) => (states[o.id] === undefined ? o : { ...o, state: states[o.id] })),
+  }));
+  const start = fillIn({ ...base.start, do: [...flags.map((f): Step => ({ set: f, to: true })), ...base.start.do] }, shared);
+  const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: ruin.id, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? [])];
+  const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
+  const known = new Set([...base.actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
+  const live = tidy(rules, known, { start, clocks });
+  return {
+    ...base, rooms, start, clocks, dooms,
+    rules: live,
+    flags: [...flagsIn({ live, start, clocks, dooms })],
+    endings: [...(base.endings ?? []), ...endings.map(({ id, name, good, sign }) => ({ id, name, good, ...(sign ? { sign } : {}) }))],
+  };
+}
+
+/** Leaves out rules about things that aren't in this run, and rules waiting for something that never happens. */
+function tidy(rules: Rule[], known: Set<string>, rest: unknown): Rule[] {
+  const mentions = (p: string | undefined) => !p || p === '*' || p.startsWith('#') || known.has(p);
+  let live = rules.filter((r) => mentions(r.a) && mentions(r.b));
+  for (;;) {
+    const happens = new Set<string>();
+    const look = (v: unknown): void => {
+      if (Array.isArray(v)) v.forEach(look);
+      else if (v && typeof v === 'object') {
+        if ('set' in v && 'to' in v && v.to) happens.add(v.set as string);
+        Object.values(v).forEach(look);
+      }
+    };
+    look([live.map((r) => r.do), rest]);
+    const never = (c: Cond) => ('flag' in c && c.is && !happens.has(c.flag)) || ('has' in c && !known.has(c.has) && c.is) || ('state' in c && !known.has(c.state));
+    const left = live.filter((r) => !r.when?.some(never));
+    if (left.length === live.length) return live;
+    live = left;
+  }
+}
+
+// ---- A whole run ----
+
+export interface Run {
+  seed: string;
+  plan: Plan;
+  /** Not cast yet. */
+  game: Game;
+  solution: Solution;
+}
+
+/** What's wrong with a run that was built, or null if it's ready to play. */
+export function flaw(game: Game, solution: Solution): string | null {
+  if (!solution.moves) return 'It cannot be won.';
+  if (solution.deadEnd) return `There is an unplanned dead end: ${JSON.stringify(solution.deadEnd.at(-1))}`;
+  if (solution.unanswered.length) return `Nothing answers ${JSON.stringify(solution.unanswered[0])}`;
+  const missing = [...(game.dooms ?? []).filter((d) => !solution.dooms.has(d.id)), ...(game.endings ?? []).filter((e) => !solution.endings.has(e.id))];
+  if (missing.length) return `${missing[0].id} can never happen`;
+  return null;
+}
+
+/** Works out what happens in a run without building it. Always the same for the same seed and attempt. */
+export function plan(scenario: Scenario, seed: string, attempt = 0): Plan {
+  const roll = dice(seed, attempt ? `night ${attempt}` : 'night');
+  for (let hands = 0; hands < 5000; hands++) {
+    try {
+      return deal(scenario, roll);
+    } catch (e) {
+      if (!(e instanceof Misdeal)) throw e;
+    }
+  }
+  throw new Error('This catalog never makes a run of the right size');
+}
+
+/** Deals runs until one can be proven. The same seed always gives the same one. */
+export function generate(scenario: Scenario, seed: string, onFlaw: (flaw: string, plan: Plan) => void = () => {}): Run {
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const p = plan(scenario, seed, attempt);
+    const game = assemble(scenario, p);
+    const solution = solve(game);
+    const wrong = flaw(game, solution);
+    if (!wrong) return { seed, plan: p, game, solution };
+    onFlaw(wrong, p);
+  }
+  throw new Error(`No good run for ${seed}`);
+}

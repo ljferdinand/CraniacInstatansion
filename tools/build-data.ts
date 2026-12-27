@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { validate } from '../src/format/validate.ts';
 import { solve } from '../src/core/solver.ts';
-import { drivein as original, night, originals } from '../src/content/drivein/game.ts';
+import { drivein as original, night, originals } from '../src/content/drivein/night.ts';
 import { readSeed, recast } from '../src/cast/cast.ts';
 
 const asked = process.argv[2];

@@ -1,0 +1,110 @@
+/**
+ * What a scenario is made of, as plain data. The generator knows nothing about any particular scenario, so new pieces, or a
+ * whole new scenario, can be added by handing it a bigger catalog.
+ *
+ * Rules in a catalog can leave blanks, which are filled in once a run has been dealt:
+ *   `$gift`, `$food`   the id of whatever ended up in that slot
+ *   `{gift.a}`         a word about it, from the item's `words`
+ * `$gift` is what a giver hands over. Any other slot is named after a need, such as `light` or `food`.
+ */
+import type { Clock, Doom, Ending, Game, Image, Room, RoomObject, Rule } from '../format/types.ts';
+
+type Words = Record<string, string>;
+
+/** How the night starts out differently because of something. */
+export interface Setup {
+  states?: Record<string, number>;
+  flags?: string[];
+}
+
+/** Something a kid can carry. */
+export interface Item {
+  id: string;
+  name: string;
+  /** Needs this meets. */
+  serves: string[];
+  words: Words;
+  rules: Rule[];
+  /** Things that must be found first, for an item that is made instead of given. Such an item has no giver. */
+  madeFrom?: string[];
+}
+
+/** Somebody or something that hands over one item, usually at a price. */
+export interface Giver {
+  id: string;
+  /** Only one giver per place, e.g. two ways to get into the same ticket booth. */
+  place?: string;
+  needs: string[];
+  /** What it can hold, with a line for handing over each. The rules use it as `{gift.line}`. */
+  holds: Record<string, string>;
+  /** Items it can only hold when one of its needs is met by a certain item, e.g. an empty jar only comes from a full one. */
+  only?: Record<string, { need: string; item: string }>;
+  /** Shown lying there, instead of only turning up in a pocket. */
+  shows?: { room: string; box: [x: number, y: number, w: number, h: number]; stand: RoomObject['stand']; within: string; pictures: Record<string, Image> };
+  setup?: Setup;
+  rules: Rule[];
+  /** Extra rules for when it holds a certain item. */
+  holding?: Record<string, Rule[]>;
+}
+
+/** Something a run can need. */
+export interface Need {
+  id: string;
+  /** Rules for meeting it. */
+  rules?: Rule[];
+  setup?: Setup;
+  /** How often it's no trouble at all tonight, and how that looks. */
+  spare?: { chance: number; setup: Setup; words: Words };
+}
+
+/** A way to make a run impossible by wasting something it needs. */
+export interface Ruin extends Doom {
+  /** Items this can waste. `$item` in the rules. */
+  items: string[];
+  /** Only for the item that this giver wants. */
+  wantedBy?: string;
+  /** Only when this giver is, or isn't, in the run. */
+  withGiver?: string;
+  withoutGiver?: string;
+  rules: Rule[];
+}
+
+/** A bad ending, with everything it needs brought along. */
+export interface BadEnding extends Ending {
+  /** `always` is in every run. `drift` is where a ruined run ends up, and a run has one. The rest are dealt. */
+  kind: 'always' | 'drift' | 'dealt';
+  withGiver?: string;
+  rules: Rule[];
+  flags?: string[];
+  rooms?: Room[];
+  objects?: { room: string; object: RoomObject }[];
+  clock?: Clock;
+  dooms?: Doom[];
+}
+
+export interface Scenario {
+  /** Everything that is there every time, with rules for when nothing special applies. */
+  base: Game;
+  /** Needs that every run has to meet. */
+  goals: string[];
+  needs: Need[];
+  items: Item[];
+  givers: Giver[];
+  ruins: Ruin[];
+  endings: BadEnding[];
+  /** How much there is in a run. */
+  size: { givers: [least: number, most: number]; ruins: [least: number, most: number]; dealt: number };
+}
+
+/** Everything that was decided for one run. */
+export interface Plan {
+  /** Which needs are no trouble tonight. */
+  spared: string[];
+  /** The item meeting each need: goals by name, and what a giver wants or an item is made from as `giver.need`. */
+  meets: Record<string, string>;
+  /** Who has each item. Items that are made aren't listed. */
+  has: Record<string, string>;
+  /** Ruins, with the item each one wastes. */
+  ruins: { id: string; item: string }[];
+  endings: string[];
+}

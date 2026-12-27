@@ -1,14 +1,15 @@
 /**
- * Proves a game can be won, and that no choice ever makes it unwinnable.
+ * Proves a game can be won, and that no choice makes it unwinnable except those the game owns up to: its
+ * dooms, and endings that aren't good ones.
  *
  * Trying every kid in every room with every item would take billions of situations. But kids can
  * walk back and forth, hand things to each other, and open and close a trunk as often as they like,
  * so situations that differ only in those ways are counted as one. What's left is the story: which
  * flags are set, what's been found and used, and which kids are cut off from the rest.
  */
-import type { Cond, Game, Rule, Step } from '../format/types.ts';
+import type { Clock, Cond, Game, Rule, Step } from '../format/types.ts';
 import {
-  type Command, type State, Index, actorRoom, holder, inPlace, matches, needsSecond, newState, nextKid, runSteps, test,
+  type Command, type State, Index, actorRoom, beat, doomOf, findRule, holder, inPlace, isWon, matches, needsSecond, newState, nextKid, runSteps, test, ticking,
 } from './logic.ts';
 
 /** `null` means switching to the next kid. */
@@ -17,12 +18,23 @@ export type Move = Command | null;
 export interface Solution {
   /** A list of commands that reaches an ending, or null if there is none. */
   moves: Move[] | null;
-  /** Commands leading to a situation the player can never win from, or null if there is none. */
+  /** Commands leading to a situation the player can never win from, though no doom says so, or null if there is none. */
   deadEnd: Move[] | null;
   /** Commands that might find no rule to answer them. */
   unanswered: Command[];
   situations: number;
+  /** Commands that bring about each doom and each named ending that can be reached. */
+  dooms: Map<string, Move[]>;
+  endings: Map<string, Move[]>;
+  /** Commands leading to a doom that isn't one, because the player could still win. Only looked for with `pastDoom`. */
+  falseAlarm: Move[] | null;
 }
+
+/** Much faster than structuredClone, and a state is never deeper than this. */
+const copy = (s: State): State => ({
+  ...s, rooms: { ...s.rooms }, flags: { ...s.flags }, objects: { ...s.objects }, clocks: { ...s.clocks },
+  held: s.held.map((h) => ({ ...h })), gone: [...s.gone], hidden: [...s.hidden], dropped: [...s.dropped],
+});
 
 /** A command with every rule that could answer it, in order. */
 interface Option {
@@ -48,6 +60,8 @@ interface Deed {
   carry: string[];
   leave: string[];
   settings: [Switch, number][];
+  /** Not a deed at all, but standing around until this clock has done its worst. */
+  waiting?: Clock;
 }
 
 /** Kids who can all go to the same rooms. */
@@ -66,7 +80,7 @@ const conditions = (steps: Step[]): Cond[] =>
   steps.flatMap((s) => ('if' in s ? [...s.if, ...conditions(s.then), ...conditions(s.else ?? [])] : []));
 const allConditions = (r: Rule): Cond[] => [...(r.when ?? []), ...conditions(r.do)];
 
-export function solve(game: Game, limit = 200_000): Solution {
+export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): Solution {
   const ix = new Index(game);
   const kids = ix.kids().map((k) => k.id);
   const isItem = (id: string) => ix.objects.has(id) && ix.traits(id).includes('item');
@@ -128,7 +142,8 @@ export function solve(game: Game, limit = 200_000): Solution {
     o.switches = switches.filter((w) => w.flips[0].sets.some((s) => seen.includes(s.state)));
   }
   /** Flags that only ever matter to themselves, like a radio being on. */
-  const idle = game.flags.filter((f) => options.every((o) =>
+  const watchedFlags = [...(game.dooms ?? []), ...(game.clocks ?? [])].flatMap((x) => x.when).flatMap((c) => ('flag' in c ? [c.flag] : []));
+  const idle = game.flags.filter((f) => !watchedFlags.includes(f) && options.every((o) =>
     !o.rules.flatMap(allConditions).some((c) => 'flag' in c && c.flag === f) ||
     o.rules.every((r) => r.do.every((s) => !lasting([s]) || ('set' in s && s.set === f)))));
 
@@ -139,7 +154,7 @@ export function solve(game: Game, limit = 200_000): Solution {
   const answer = (s: State, { cmd, rules }: Option): Rule | undefined =>
     present(s, cmd.a) && (!cmd.b || present(s, cmd.b)) ? rules.find((r) => test(ix, s, r.when)) : undefined;
   const after = (s: State, cmd: Command, rule: Rule): State => {
-    const next = structuredClone(s);
+    const next = copy(s);
     runSteps(ix, next, rule.do, cmd);
     return next;
   };
@@ -169,10 +184,10 @@ export function solve(game: Game, limit = 200_000): Solution {
   const areaCache = new Map<string, string[]>();
   /** Every room this kid can stroll to and back from. */
   const area = (s: State, kid: string): string[] => {
-    const key = [
-      kid, s.rooms[kid], ...doorConds.map((c) => test(ix, { ...s, ego: kid }, [c])),
-      ...[...doorObjects].map((id) => `${s.objects[id]}${s.gone.includes(id)}`),
-    ].join();
+    const here: State = { ...s, ego: kid };
+    let key = `${kid} ${s.rooms[kid]} `;
+    for (const c of doorConds) key += test(ix, here, [c]) ? 1 : 0;
+    for (const id of doorObjects) key += `,${s.objects[id]}${s.gone.includes(id) ? 'x' : ''}`;
     let found = areaCache.get(key);
     if (!found) {
       const ways = new Map<string, string[]>();
@@ -229,7 +244,7 @@ export function solve(game: Game, limit = 200_000): Solution {
   };
   /** The same situation with everybody back in the first room they can reach, one kid holding the bags, and everything shut. */
   const settle = (s: State): State => {
-    const out = structuredClone(s);
+    const out = copy(s);
     const all = groups(s);
     const friends = circles(s, all);
     for (const g of all) for (const k of g.kids) out.rooms[k] = g.rooms[0];
@@ -249,6 +264,9 @@ export function solve(game: Game, limit = 200_000): Solution {
   const nearby = new Map(game.rooms.map((r) => [r.id, deeds.filter((o) =>
     [o.cmd.a, o.cmd.b].every((id) => !id || !ix.objects.has(id) || isItem(id) || ix.object(id).room === r.id))]));
 
+  const personal = new Set(deeds.filter((o) => doors.includes(o) || kids.includes(o.cmd.a) || kids.includes(o.cmd.b ?? '') ||
+    o.rules.flatMap(allConditions).some((c) => 'kid' in c)));
+
   const start = newState(ix);
   runSteps(ix, start, game.start.do);
   const first = settle(start);
@@ -257,6 +275,9 @@ export function solve(game: Game, limit = 200_000): Solution {
   const from: ({ at: number; deed: Deed } | null)[] = [null];
   const parents: number[][] = [[]];
   let won = -1;
+  /** Where each doom and ending first came up. */
+  const doomedAt = new Map<string, number>();
+  const endedAt = new Map<string, number>();
 
   const record = (i: number, reached: State, deed: Deed) => {
     const next = settle(reached);
@@ -276,9 +297,22 @@ export function solve(game: Game, limit = 200_000): Solution {
     if (states.length > limit) throw new Error(`More than ${limit} situations`);
     const s = states[i];
     if (s.ended) {
-      if (won < 0) won = i;
+      if (won < 0 && isWon(ix, s)) won = i;
+      if (s.ending && !endedAt.has(s.ending)) endedAt.set(s.ending, i);
       continue;
     }
+    const doom = doomOf(ix, s);
+    if (doom) {
+      if (!doomedAt.has(doom.id)) doomedAt.set(doom.id, i);
+    }
+    // How far a clock has got only matters once it has done something that can't be undone, so waiting goes straight there.
+    for (const clock of ticking(ix, s)) {
+      const later = copy(s);
+      while (!later.ended && !(doomOf(ix, later) && !doom) && ticking(ix, later).includes(clock)) runSteps(ix, later, beat(later, clock));
+      record(i, later, { kid: s.ego, room: s.rooms[s.ego], cmd: { verb: 'whatis', a: '' }, carry: [], leave: [], settings: [], waiting: clock });
+    }
+    // From here there's only waiting for the end.
+    if (doom && !pastDoom) continue;
     const all = groups(s);
     const friends = circles(s, all);
     const free = switches.filter((w) => inReach(all, w));
@@ -293,6 +327,9 @@ export function solve(game: Game, limit = 200_000): Solution {
         for (const room of g.rooms) {
           const base: State = { ...s, ego: kid, rooms: { ...s.rooms, [kid]: room }, held: everything };
           for (const o of nearby.get(room)!) {
+            // Friends who roam the same rooms share everything, so if it doesn't matter who does it, one of them will do.
+            if (kid !== g.kids[0] && !personal.has(o)) continue;
+            if (![o.cmd.a, o.cmd.b].every((id) => !id || (ix.actors.has(id) ? id !== kid && actorRoom(ix, base, id) === room : !isItem(id) || bag.includes(id) || !s.held.some((h) => h.object === id)))) continue;
             const asked = [o.cmd.a, o.cmd.b, ...o.rules.flatMap(allConditions).map((c) => ('has' in c ? c.has : undefined))];
             const items = bag.filter((id) => asked.includes(id));
             const loose = o.switches.filter((w) => free.includes(w));
@@ -329,12 +366,13 @@ export function solve(game: Game, limit = 200_000): Solution {
   const path = (at: number): Move[] => {
     const deedsDone: Deed[] = [];
     for (let step = from[at]; step; step = from[step.at]) deedsDone.unshift(step.deed);
-    const s = structuredClone(start);
+    const s = copy(start);
     const out: Move[] = [];
     const act = (cmd: Command) => {
-      const rule = game.rules.find((r) => r.verb === cmd.verb && matches(ix, r.a, cmd.a) && matches(ix, r.b, cmd.b) && test(ix, s, r.when))!;
+      const running = ticking(ix, s);
       out.push(cmd);
-      runSteps(ix, s, rule.do, cmd);
+      runSteps(ix, s, findRule(ix, s, cmd)!.do, cmd);
+      for (const c of ticking(ix, s)) if (running.includes(c)) runSteps(ix, s, beat(s, c));
     };
     const go = (kid: string, room: string) => {
       while (s.ego !== kid) {
@@ -355,6 +393,13 @@ export function solve(game: Game, limit = 200_000): Solution {
       act(w.flips[1 - to].cmd);
     };
     for (const d of deedsDone) {
+      if (d.waiting) {
+        // Look at something harmless until it's over.
+        const a = things.find((id) => present(s, id) && !lasting(findRule(ix, s, { verb: 'whatis', a: id })?.do ?? []))!;
+        const before = doomOf(ix, s);
+        while (!s.ended && !(doomOf(ix, s) && !before) && ticking(ix, s).includes(d.waiting)) act({ verb: 'whatis', a });
+        continue;
+      }
       // Settings only matter where the rule looks, but a closed box hides what's in it, so do outer ones last.
       for (const [w, to] of d.settings.toReversed()) flip(w, to, d.kid);
       for (const [w, to] of d.settings) flip(w, to, d.kid);
@@ -376,8 +421,8 @@ export function solve(game: Game, limit = 200_000): Solution {
     return out;
   };
 
-  // Walk back from every ending. Whatever is never reached is a dead end.
-  const winnable = new Set(states.flatMap((s, i) => (s.ended ? [i] : [])));
+  // Walk back from every good ending. Whatever is never reached is a dead end, unless the game says so itself.
+  const winnable = new Set(states.flatMap((s, i) => (isWon(ix, s) ? [i] : [])));
   const queue = [...winnable];
   for (let i = queue.pop(); i !== undefined; i = queue.pop()) {
     for (const p of parents[i]) {
@@ -387,12 +432,16 @@ export function solve(game: Game, limit = 200_000): Solution {
       }
     }
   }
-  const stuck = states.findIndex((_, i) => !winnable.has(i));
+  const stuck = states.findIndex((s, i) => !winnable.has(i) && !s.ended && !doomOf(ix, s));
+  const alarm = states.findIndex((s, i) => winnable.has(i) && !!doomOf(ix, s));
 
   return {
     moves: won < 0 ? null : path(won),
     deadEnd: stuck < 0 ? null : path(stuck),
     unanswered,
     situations: states.length,
+    dooms: new Map([...doomedAt].map(([id, at]) => [id, path(at)])),
+    endings: new Map([...endedAt].map(([id, at]) => [id, path(at)])),
+    falseAlarm: alarm < 0 ? null : path(alarm),
   };
 }
