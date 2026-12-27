@@ -3,24 +3,40 @@
  * the part names, its capital is the same color in shadow. `k` is black, `w` white, `s` skin and `h` hair.
  */
 export const CAST_W = 24;
+/** Room on each side for elbows, knees and toes. Dots go from -MARGIN to CAST_W + MARGIN - 1. */
+export const MARGIN = 8;
 export const CAST_H = 52;
 /** The body starts on this row; the head and most hair sit above it. */
 export const NECK = 17;
 
 export type View = 'front' | 'side' | 'back';
-export type Pose = 'stand' | 'stepA' | 'stepB';
 export const CLEAR = '.';
 
 export class Painter {
-  readonly rows: string[][] = Array.from({ length: CAST_H }, () => Array<string>(CAST_W).fill(CLEAR));
+  readonly rows: string[][] = Array.from({ length: CAST_H }, () => Array<string>(CAST_W + MARGIN * 2).fill(CLEAR));
 
   get(x: number, y: number): string {
-    return this.rows[y]?.[x] ?? CLEAR;
+    return this.rows[y]?.[x + MARGIN] ?? CLEAR;
   }
 
   dot(x: number, y: number, ink: string): this {
-    if (x >= 0 && y >= 0 && x < CAST_W && y < CAST_H) this.rows[y][x] = ink;
+    if (x >= -MARGIN && y >= 0 && x < CAST_W + MARGIN && y < CAST_H) this.rows[y][x + MARGIN] = ink;
     return this;
+  }
+
+  each(act: (ink: string, x: number, y: number) => void): this {
+    this.rows.forEach((row, y) => row.forEach((ink, i) => {
+      if (ink !== CLEAR) act(ink, i - MARGIN, y);
+    }));
+    return this;
+  }
+
+  /** Lay another sheet on top, moved by however much `shift` says for each row. */
+  stamp(other: Painter, shift: (y: number) => [number, number]): this {
+    return other.each((ink, x, y) => {
+      const [dx, dy] = shift(y);
+      this.dot(x + dx, y + dy, ink);
+    }), this;
   }
 
   /** Both corners are included. */

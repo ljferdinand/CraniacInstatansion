@@ -5,7 +5,7 @@ game that builds a new, solvable story each time you play, in the browser or in 
 
 So far there is one handmade night of **Drive-In of the Damned**: three kids, nine places and one
 unraveling mummy. The puzzles are the same every time for now, but each new game casts
-three different kids from 16 heads, 16 haircuts, 16 outfits and 16 names.
+three different kids from 16 heads, 5 skin colors, 16 haircuts, 16 outfits and 16 names.
 The browser player and the ScummVM export both read the same game file.
 
 ## Play it

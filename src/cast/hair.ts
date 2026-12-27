@@ -95,7 +95,7 @@ export const hair: Hair[] = [
     },
   },
   {
-    id: 'afro', label: 'Afro with a pick', inks: { h: 'black', c: 'yellow' }, remark: 'There is a comb in there somewhere.',
+    id: 'afro', label: 'Afro with a pick', inks: { h: 'black', c: 'yellow' }, remark: 'Best hair at the drive-in. No contest.',
     paint(p, view) {
       const runs = [[6, 17], [4, 19], [2, 21], [1, 22], [0, 23], [0, 23]] as [number, number][];
       p.spans(0, runs, 'h');
@@ -146,7 +146,7 @@ export const hair: Hair[] = [
     },
   },
   {
-    id: 'braids', label: 'Long braids', inks: { h: 'red', c: 'yellow' }, remark: 'Those braids have hit people.',
+    id: 'braids', label: 'Long braids', inks: { h: 'red', c: 'yellow' }, remark: 'Those braids took all day. Worth it.',
     paint(p, view) {
       dome(p, view, { fringe: 5, sides: 11, nape: 13 });
       const braid = (x: number) => {

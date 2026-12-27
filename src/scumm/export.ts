@@ -555,7 +555,7 @@ function costume(a: Actor, files: Map<string, string | Buffer>): string {
   const codes = [...new Set(Object.values(a.costume).flatMap((set) => [set.stand, set.talk, ...set.walk]).flat().join('').replaceAll('.', ''))];
   const add = (name: string, img: Image) => {
     files.set(`${a.id}_${name}.bmp`, costumeBmp(img, codes));
-    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-ACTOR_W / 2}, ${-height} } };`);
+    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-img[0].length / 2}, ${-height} } };`);
   };
   const frames = (dir: string, set: FrameSet) => {
     add(`stand${dir}`, set.stand);

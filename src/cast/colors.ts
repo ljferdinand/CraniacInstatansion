@@ -34,6 +34,9 @@ export const SKIN = {
   deep: [2, 19],
 } as const satisfies Record<string, Pair>;
 export type SkinTone = keyof typeof SKIN;
+export const skins = Object.keys(SKIN) as SkinTone[];
+/** Lips, a little rosier than the skin around them. */
+export const LIPS: Record<SkinTone, number> = { pale: 33, peach: 2, tan: 2, brown: 35, deep: 35 };
 
 /** Inks that mean the same thing in every part. */
 export const SHARED: Record<string, Pair> = { k: [0, 0], w: COLORS.white, r: COLORS.red, g: COLORS.gray, y: COLORS.gold };

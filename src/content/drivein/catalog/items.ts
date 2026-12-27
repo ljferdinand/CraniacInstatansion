@@ -25,7 +25,7 @@ const foods: Item[] = [
       mine('sardines'),
       on('pickup', 'sardines', { take: 'sardines' }, ego('I can smell them through the metal.', 'Tiny fish. Tiny bed. I respect it.', 'Sealed tight. Good. Let us keep it that way.')),
       on('whatis', 'sardines', ego('Sardines. A sleepover nobody wanted.', 'Twelve fish, one room, no complaints.', 'Sardines. The tin is better built than our car.')),
-      on('open', 'sardines', ego('In front of everybody? I have a reputation.', 'If I pull that key, I will not stop.', 'The key is right there. The answer is still no.')),
+      on('open', 'sardines', ego('In front of everybody? I have a reputation.', "If I pull that key, I'll not stop.", 'The key is right there. The answer is still no.')),
       on('read', 'sardines', ego('"PACKED IN OIL. PACKED IN 1971."')),
     ],
   },
@@ -36,7 +36,7 @@ const foods: Item[] = [
       mine('marshmallows'),
       on('pickup', 'marshmallows', { take: 'marshmallows' }, ego('A pillow fight you can eat.', 'Hello, my soft friends.', 'They have fused into one big one. Impressive.')),
       on('whatis', 'marshmallows', ego('Marshmallows. They bounce back. Good for them.', "Marshmallows. I'm being very brave right now.", 'Marshmallows. You could caulk a window with these.')),
-      on('open', 'marshmallows', ego("Not without a fire, and we've had enough excitement.", 'If I open the bag, it is over for the bag.', 'My hands would be sticky until August.')),
+      on('open', 'marshmallows', ego("Not without a fire, and we've had enough excitement.", "If I open the bag, it's over for the bag.", 'My hands would be sticky until August.')),
       on('read', 'marshmallows', ego('"MAY CONTAIN MARSHMALLOW."')),
     ],
   },
@@ -47,9 +47,9 @@ const foods: Item[] = [
       mine('licorice'),
       on('pickup', 'licorice', { take: 'licorice' }, ego('Black licorice. Somebody was being punished.', "It's candy's scary uncle. I'll take it.", 'You could tow something with this.')),
       on('whatis', 'licorice', ego('Six feet of black licorice. Nobody buys it twice.', 'Licorice rope. It fights back. I like that in a snack.', 'Licorice. Good tensile strength.')),
-      on('open', 'licorice', ego('It has no wrapper. That explains the lint.', 'If I start at one end, I wake up at the other.', 'It is already as open as rope gets.')),
+      on('open', 'licorice', ego('It has no wrapper. That explains the lint.', 'If I start at one end, I wake up at the other.', "It's already as open as rope gets.")),
       on('read', 'licorice', ego('"NOT FOR CLIMBING."')),
-      pair('rewind', 'mummy', 'licorice', ego('Long enough. Far too delicious.', 'I would follow him around with a fork.', 'It would hold. He would attract ants.')),
+      pair('rewind', 'mummy', 'licorice', ego('Long enough. Far too delicious.', "I'd follow him around with a fork.", 'It would hold. He would attract ants.')),
     ],
   },
 ];
@@ -67,7 +67,7 @@ const lights: Item[] = [
       ...[when([has('$jar')], on('pickup', 'fireflies')), pair('use', '$jar', 'fireflies')].map((r) => ({
         ...r, do: [
           { lose: '$jar' }, { take: 'glowJar' }, { set: 'caught', to: true },
-          ego("In you go. You're going to be in pictures.", 'Come on, guys. It only smells odd for a while.', 'That is brighter than any bulb I ever paid for.'),
+          ego("In you go. You're going to be in pictures.", 'Come on, guys. It only smells odd for a while.', "That's brighter than any bulb I ever paid for."),
         ],
       })),
       when([flag('caught')], on('pickup', 'fireflies', ego('We have plenty. These ones are understudies.'))),
@@ -84,7 +84,7 @@ const lights: Item[] = [
     words: {
       a: 'a flashlight',
       fitRoxy: 'Stick it in on high. There. Lights!', fitGus: 'It looks like the projector swallowed it. Same, buddy.', fitDee: 'Taped it in pointing the right way. Mostly.',
-      liveRoxy: 'It lives! On two batteries!', liveGus: "It's going! It's a very big flashlight now!", liveDee: 'Two batteries and some tape. Do not tell anyone how movies work.',
+      liveRoxy: 'It lives! On two batteries!', liveGus: "It's going! It's a very big flashlight now!", liveDee: "Two batteries and some tape. Don't tell anyone how movies work.",
       on: 'On two batteries.', thanks: 'And the batteries are STILL going. I want to write to the company.',
     },
     rules: [
@@ -104,7 +104,7 @@ const lights: Item[] = [
     },
     rules: [
       when([has('headlight')], on('pickup', 'headlight', ego('I already have it.'))),
-      on('whatis', 'headlight', ego('Half of the car\'s face.', 'It is like carrying a very bright pie.', 'A sealed beam. Twice as bright as it needs to be. My favorite kind.')),
+      on('whatis', 'headlight', ego('Half of the car\'s face.', "It's like carrying a very bright pie.", 'A sealed beam. Twice as bright as it needs to be. My favorite kind.')),
       on('read', 'headlight', ego('"SEALED BEAM. OPEN IT AND IT IS JUST GLASS."')),
       on('turnon', 'headlight', ego('It needs something to plug into.')),
       on('open', 'headlight', ego("It says sealed. I'm choosing to believe it.")),
@@ -130,7 +130,7 @@ const wraps: Item[] = [
     id: 'tickets', name: 'roll of tickets', serves: ['wrap'],
     words: {
       a: 'a whole roll of tickets', graffiti: 'ANYTHING that comes on a ROLL.', poster: "We're out of two-ply. It must be the idea that counts.",
-      wrapRoxy: 'Admit one. Admit one. Admit one. Admit one...', wrapGus: 'Congratulations. You are now four hundred people.', wrapDee: 'Perforated. That is handy for the elbows.',
+      wrapRoxy: 'Admit one. Admit one. Admit one. Admit one...', wrapGus: "Congratulations. You're now four hundred people.", wrapDee: "Perforated. That's handy for the elbows.",
       ahh: 'ADMIT ONE. All over me. I have never felt so welcome.',
     },
     rules: [
@@ -149,7 +149,7 @@ const wraps: Item[] = [
       ahh: 'It is WARM. Three thousand years, and nobody ever thought of warm.',
     },
     rules: [
-      on('whatis', 'scarf', ego('Forty feet of scarf, and one loose thread. If anybody pulls that, it is over.', 'You could wrap a whole person in this. Or me.', 'One continuous strand. One loose end. Nobody touch the loose end.')),
+      on('whatis', 'scarf', ego("Forty feet of scarf, and one loose thread. If anybody pulls that, it's over.", 'You could wrap a whole person in this. Or me.', 'One continuous strand. One loose end. Nobody touch the loose end.')),
       on('rewind', 'scarf', ego("That's how you un-knit a scarf. No.")),
       on('open', 'scarf', ego('It has been open since 1961.')),
       pair('give', 'scarf', 'pell', ego('She said to keep it.')),
@@ -165,7 +165,7 @@ const payments: Item[] = [
       opening: 'This picture is TERRIBLE. I was IN it, and I want my money back!',
       gripe: 'I paid one quarter for a front seat, and I want it BACK.', wrong: 'That is not twenty-five cents.', glyph: 'A coin', marquee: 'KIDS 1 QUARTER.', marqueeEgo: 'One quarter. You get what you pay for.',
       later: 'Out here? In front of everyone? Later. In my own tomb.',
-      payRoxy: "One quarter. Kid's admission. Paid in full.", payGus: "Here. It's the only money I've ever given anybody.", payDee: 'Your refund, sir. Do not tell Mr. Crumb.',
+      payRoxy: "One quarter. Kid's admission. Paid in full.", payGus: "Here. It's the only money I've ever given anybody.", payDee: "Your refund, sir. Don't tell Mr. Crumb.",
       ahh: 'My... my money back.', never: 'Three thousand years, and nobody ever once gave me my money back.',
       crumb: 'Did somebody give out a REFUND?', end: 'The mummy got his money back. Nobody else ever has.',
     },
@@ -174,8 +174,8 @@ const payments: Item[] = [
       on('read', 'quarter', ego('"In God We Trust." Everybody else pays cash.')),
       pair('use', 'quarter', 'restroomDoor', ego("It spits it out. Tokens only. Even the door won't take money.")),
       pair('unlock', 'restroomDoor', 'quarter', ego("It spits it out. Tokens only. Even the door won't take money.")),
-      pair('use', 'quarter', 'fuseSocket', ego('That is how barns burn down. It needs a real fuse.')),
-      pair('bribe', 'crumb', 'quarter', says('crumb', 'I accept money. I do not give it back. Think hard.')),
+      pair('use', 'quarter', 'fuseSocket', ego("That's how barns burn down. It needs a real fuse.")),
+      pair('bribe', 'crumb', 'quarter', says('crumb', "I'll take it, but you won't get it back. Think hard, pal.")),
     ],
   },
   {
@@ -185,13 +185,13 @@ const payments: Item[] = [
       opening: 'This picture is TERRIBLE. I was IN it, and nobody ever brought me my popcorn!',
       gripe: 'Everybody out there is EATING. I can hear them. For three thousand years.', wrong: 'That is not buttered.', glyph: 'A puffy cloud in a box', marquee: 'FREE POPCORN FOR THE CAST.', marqueeEgo: 'For the cast? Somebody is owed a snack.',
       later: 'Out here? With these FINGERS? They would come off. Later, in my own tomb.',
-      payRoxy: 'One box. Extra butter. On the house.', payGus: 'Take it. Take it before I change my mind.', payDee: 'Popcorn for the cast. It is in the contract.',
+      payRoxy: 'One box. Extra butter. On the house.', payGus: 'Take it. Take it before I change my mind.', payDee: "Popcorn for the cast. It's in the contract.",
       ahh: 'My... my popcorn.', never: 'It is stale. It is PERFECT.',
       crumb: 'Did somebody give away POPCORN?', end: 'The mummy got his popcorn. He says it needs salt.',
     },
     rules: [
       on('whatis', 'popcornBox', ego("A box of popcorn. It's still warm. It shouldn't be.", "Popcorn, and it isn't for me. This is what growing up feels like.", 'Popcorn. It shifts when I tilt it. It also shifts when I don\'t.')),
-      on('open', 'popcornBox', ego('It is open. It is looking at me.', 'If I start, there will be no box. Somebody hold this.', 'It is open. I have counted it. {gus} knows I counted it.')),
+      on('open', 'popcornBox', ego("It's open. It's looking at me.", 'If I start, there will be no box. Somebody hold this.', "It's open. I've counted it. {gus} knows I counted it.")),
       on('read', 'popcornBox', ego('"FRESH." It has quotation marks on the box, too.')),
     ],
   },
@@ -245,8 +245,8 @@ const others: Item[] = [
     id: 'jar', name: 'empty jar', serves: ['jar'], words: { a: 'an empty jar' },
     rules: [
       on('whatis', 'jar', ego('An empty jar, with a lid. It still has a smell.', 'The saddest jar in the world.', 'An empty jar with a good tight lid.')),
-      on('open', 'jar', ego('Best kept shut until there is something in it.')),
-      pair('give', 'jar', 'clerk', says('clerk', 'Do not show me that. It is a sad jar now.')),
+      on('open', 'jar', ego("Best kept shut until there's something in it.")),
+      pair('give', 'jar', 'clerk', says('clerk', "Don't show me that. It's a sad jar now.")),
       pair('use', 'jar', 'projector', ego("It would fit where the bulb goes. But it's an empty jar. No light in it.")),
     ],
   },
@@ -259,10 +259,10 @@ const others: Item[] = [
   {
     id: 'hat', name: 'party hat', serves: ['cone'], words: { a: 'a party hat', fix: 'It sounds like a birthday in there now.' },
     rules: [
-      on('whatis', 'hat', ego('A party hat. The saddest cone in show business.', 'A party hat. Where there is a hat, there was cake.', 'A paper cone with an elastic. Same shape as what is inside a speaker.')),
+      on('whatis', 'hat', ego('A party hat. The saddest cone in show business.', "A party hat. Where there's a hat, there was cake.", 'A paper cone with an elastic. Same shape as what is inside a speaker.')),
       on('use', 'hat', ego('Woo.')),
       pair('give', 'hat', 'mummy', says('mummy', 'It is not my birthday. I do not REMEMBER my birthday.')),
-      on('pickup', 'cups', says('clerk', 'Display only. Somebody wore the rest home as hats.')),
+      on('pickup', 'cups', says('clerk', 'Sorry, those are display only. Somebody wore the rest home as hats.')),
       on('whatis', 'cups', ego('Paper cones, glued to the counter. A cone like that would come in handy.')),
     ],
   },

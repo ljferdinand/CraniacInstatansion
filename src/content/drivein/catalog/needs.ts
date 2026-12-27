@@ -49,7 +49,7 @@ export const needs: Need[] = [
     id: 'reel',
     rules: [
       pair('use', '$reel', 'projector', { lose: '$reel' }, { state: 'reelOn', to: 1 },
-        ego('Over, under, through the gate. I have read about this.', 'I just kept looping it until it stopped falling off.', 'Threaded. It is only a sewing machine for light.')),
+        ego('Over, under, through the gate. I have read about this.', 'I just kept looping it until it stopped falling off.', "Threaded. It's only a sewing machine for light.")),
     ],
   },
   {

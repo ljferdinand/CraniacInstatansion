@@ -34,8 +34,7 @@ gate.rect(162, 40, 40, 34, BLACK).ramp(164, 42, 36, 32, [CREAM, YELLOW, YELLOW, 
 for (let x = 162; x < 206; x += 6) gate.rect(x, 82, 1, 14, MAROON).rect(x + 1, 82, 0.5, 14, BRICK);
 gate.pool(182, 100, 34, 10, 1);
 // The rules, posted.
-gate.rect(212, 58, 24, 22, BLACK).rect(213, 59, 22, 20, WHITE).rect(213, 78, 22, 1, LIGHT).rect(234.5, 59, 0.5, 20, LIGHT).text(220, 61, 'NO', RED).text(214, 70, 'HONK', BLACK).rect(223, 80, 2, 20, BLACK);
-gate.text(230, 70, '!', BLACK);
+gate.rect(209, 58, 31, 22, BLACK).rect(210, 59, 29, 20, WHITE).rect(210, 78, 29, 1, LIGHT).rect(238.5, 59, 0.5, 20, LIGHT).text(221, 61, 'NO', RED).text(211, 70, 'HONKING', BLACK).rect(224, 80, 2, 20, BLACK);
 
 /** With Mr. Crumb out, the reel shows on the shelf behind him. */
 const empty = gate.cut(160, 40, 44, 32);

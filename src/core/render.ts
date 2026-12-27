@@ -1,11 +1,11 @@
 /** Draws a world into a 320 by 200 buffer of C64 color numbers. */
 import type { Image } from '../format/types.ts';
 import {
-  ACTOR_W, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y, colorOf,
+  COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y, colorOf,
 } from '../format/screen.ts';
 import { ARROW_DOWN, ARROW_UP, glyphPixel } from '../format/font.ts';
 import { actorRoom, inPlace, inventory } from './logic.ts';
-import { type Body, type World, actorLeft } from './world.ts';
+import { type World, actorLeft, pose } from './world.ts';
 
 /** SCUMM v6's built-in crosshair: 1 is white, 0 is black, blank is see-through. */
 const CURSOR = [...Array(5).fill('      010       '), '000000010000000 ', '111111111111111 ', '000000010000000 ', ...Array(5).fill('      010       ')];
@@ -57,9 +57,9 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
   }
   for (const b of present) {
     const img = pose(world, b);
-    let left = actorLeft(b) - scroll;
+    let left = actorLeft(b, img) - scroll;
     // SCUMM loses that extra pixel again when a mirrored picture runs off the right of the screen.
-    if (b.face === 'W' && left + ACTOR_W - 1 > SCREEN_W) left--;
+    if (b.face === 'W' && left + img[0].length - 1 > SCREEN_W) left--;
     picture(img, left, b.y - img.length, b.face === 'W');
   }
 
@@ -83,12 +83,4 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
     }));
   }
   return out;
-}
-
-function pose(world: World, b: Body): Image {
-  const { costume } = world.ix.actor(b.id);
-  const set = (b.face === 'N' ? costume.N : b.face === 'S' ? costume.S : costume.E) ?? costume.S;
-  if (b.leg) return set.walk[(b.steps >> 1) % set.walk.length];
-  if (world.speech?.who === b.id && (world.frame >> 1) % 2) return set.talk;
-  return set.stand;
 }

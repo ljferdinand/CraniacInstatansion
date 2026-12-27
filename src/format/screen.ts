@@ -51,8 +51,9 @@ export const WALK_SPEED = { x: 6, y: 3 };
 export const TALK_BASE = 60;
 export const TALK_PER_CHAR = 3;
 
-/** Actor pictures are this wide, centered on the actor's position. */
+/** Actor pictures are this wide, centered on the actor's position. A stride or a swinging arm may take a wider one. */
 export const ACTOR_W = 24;
+export const ACTOR_W_MAX = 40;
 /** How far apart two kids stand when one hands something over. */
 export const KID_GAP = 28;
 /** Kids coming through the same door stop this far apart, so nobody ends up hidden behind a friend. */
