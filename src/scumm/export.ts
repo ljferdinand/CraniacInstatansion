@@ -1,11 +1,15 @@
 /** Turns a game into ScummC source files. ScummC then compiles those into a game ScummVM can run. */
 import type { Actor, Cond, Facing, FrameSet, Game, Image, Line, Rule, Step } from '../format/types.ts';
 import {
-  ACTOR_COLS, COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
-  VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
+  ACTOR_W, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
+  VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, colorOf,
 } from '../format/screen.ts';
+import { ARROW_DOWN, ARROW_UP } from '../format/font.ts';
 import { paginate } from '../format/text.ts';
-import { Index } from '../core/logic.ts';
+import { Index, arrival } from '../core/logic.ts';
+import { SYLLABLES, SYLLABLE_FRAMES, babble, renderSyllable, renderTune, tuneFrames } from '../core/synth.ts';
+import { SCUMMVM_FRAME, soundFile } from './sound.ts';
+import { DOOMED } from '../core/world.ts';
 import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
 
 const DIR: Record<Facing, string> = { N: 'NORTH', E: 'EAST', S: 'SOUTH', W: 'WEST' };
@@ -22,7 +26,9 @@ export interface Export {
   costumes: string[];
 }
 
-export function exportScumm(game: Game): Export {
+/** With `tell`, the game says so when it can no longer be won. Going back a step isn't possible there, but ScummVM has its own saves. */
+export function exportScumm(game: Game, tell = true): Export {
+  const { endings = [], clocks = [], dooms = [] } = game;
   const ix = new Index(game);
   const files = new Map<string, string | Buffer>();
   const all = [...ix.actors.keys(), ...ix.objects.keys()];
@@ -43,15 +49,31 @@ export function exportScumm(game: Game): Export {
   const cond = (c: Cond): string => {
     if ('flag' in c) return `${f(c.flag)} == ${c.is ? 1 : 0}`;
     if ('state' in c) return `getObjectState(${thing(c.state)}) == ${c.is}`;
+    if ('kid' in c) return `VAR_EGO ${c.is ? '==' : '!='} ${thing(c.kid)}`;
+    if ('actor' in c) return `getActorRoom(${thing(c.actor)}) ${c.is ? '==' : '!='} ${r(c.in)}`;
     return `getObjectOwner(${thing(c.has)}) ${c.is ? '==' : '!='} VAR_EGO`;
   };
   /** ScummC's && works on whole expressions, so chain conditions as nested ifs. */
   const guarded = (tests: string[], body: string[]): string[] =>
     tests.reduceRight<string[]>((inner, t) => [`if(${t}) {`, ...inner.map((l) => `    ${l}`), '}'], body);
 
+  const talkers = game.actors.filter((a) => a.voice);
+  /**
+   * Starts a page's syllables. ScummC numbers have 16 bits, so breaths go in as two sets of 14 flags: a page
+   * of speech is at most 80 letters, or 27 syllables.
+   */
+  const chatter = (who: string, page: string): string[] => {
+    if (who === 'narrator' || (who !== 'ego' && !ix.actor(who).voice)) return [];
+    const sounds = babble(page);
+    const flags = (from: number) => sounds.slice(from, from + 14).reduce<number>((all, x, i) => all + (x === null ? 2 ** i : 0), 0);
+    return [`babble(${who === 'ego' ? 'VAR_EGO' : thing(who)}, ${sounds.length}, ${page.length}, ${flags(0)}, ${flags(14)});`];
+  };
   const say = (who: string, line: string): string[] => {
     const speaker = who === 'ego' ? 'VAR_EGO' : who === 'narrator' ? '255' : thing(who);
-    return paginate(line).flatMap((page) => [`actorSay(${speaker}, ${str(page)});`, 'waitForMessage();']);
+    return paginate(line).flatMap((page) => {
+      const sounds = chatter(who, page);
+      return [...sounds, `actorSay(${speaker}, ${str(page)});`, 'waitForMessage();', ...(sounds.length ? ['stopScript(babble);'] : [])];
+    });
   };
   const speech = (who: string, line: Line): string[] =>
     typeof line === 'string' ? say(who, line) : kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line[k])));
@@ -60,12 +82,17 @@ export function exportScumm(game: Game): Export {
     if ('say' in s) return speech(s.say, s.line);
     if ('set' in s) return [`${f(s.set)} = ${s.to ? 1 : 0};`];
     if ('state' in s) return [`setObjectState(${thing(s.state)}, ${s.to});`];
-    if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(0);'];
-    if ('lose' in s) return [`setObjectOwner(${thing(s.lose)}, 0);`, 'showInventory(0);'];
+    if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(1);'];
+    if ('lose' in s) {
+      // It may never have been picked up, so it has to leave its room as well.
+      const o = thing(s.lose);
+      return [`setObjectOwner(${o}, 0);`, `setObjectState(${o}, 0);`, `setObjectClass(${o}, [ 0x80 + ClassUntouchable ]);`, 'showInventory(0);'];
+    }
     if ('handOver' in s) return ['setObjectOwner(a, b);', 'showInventory(0);'];
     if ('goto' in s) {
       return [
-        `putActorAt(VAR_EGO, ${s.at.x}, ${s.at.y}, ${r(s.goto)});`, 'cameraFollowActor(VAR_EGO);',
+        ...kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], [`putActorAt(VAR_EGO, ${arrival(ix, k, s.at).x}, ${s.at.y}, ${r(s.goto)});`])),
+        'cameraFollowActor(VAR_EGO);',
         'setCurrentActor(VAR_EGO);', `setActorDirection(${ANGLE[s.at.face]});`, 'breakScript();',
       ];
     }
@@ -75,16 +102,31 @@ export function exportScumm(game: Game): Export {
     }
     if ('face' in s) return [`setCurrentActor(${s.face === 'ego' ? 'VAR_EGO' : thing(s.face)});`, `setActorDirection(${ANGLE[s.to]});`];
     if ('hide' in s) return [`putActorAt(${thing(s.hide)}, 0, 0, 0);`];
+    if ('place' in s) {
+      return [
+        `putActorAt(${thing(s.place)}, ${s.at.x}, ${s.at.y}, ${r(s.room)});`,
+        `setCurrentActor(${thing(s.place)});`, `setActorDirection(${ANGLE[s.at.face]});`,
+      ];
+    }
+    if ('cut' in s) return [`startRoom(${r(s.cut)});`, `setCameraAt(${s.x});`, 'breakScript();'];
+    if ('back' in s) return ['cameraFollowActor(VAR_EGO);', 'breakScript();'];
     if ('wait' in s) return [`delay(${s.wait});`];
-    if ('end' in s) return ['ended = 1;', 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
-    const n = branches++;
-    return [
+    if ('hush' in s) return ['hushed = 1;'];
+    if ('drop' in s) return [`setCurrentVerb(${v(s.drop)});`, 'setVerbOff();', 'redrawVerb();'];
+    if ('end' in s) return [`ended = ${endings.find((e) => e.id === s.as)?.good ?? true ? 1 : 2};`, 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
+    const n = depth++;
+    branches = Math.max(branches, depth);
+    const code = [
       `taken${n} = 0;`,
       ...guarded(s.if.map(cond), [`taken${n} = 1;`]),
       `if(taken${n}) {`, ...s.then.flatMap(step).map((l) => `    ${l}`), '}',
       ...(s.else ? [`unless(taken${n}) {`, ...s.else.flatMap(step).map((l) => `    ${l}`), '}'] : []),
     ];
+    depth--;
+    return code;
   };
+  /** How many ifs deep the current step is, and the deepest any step in this script goes. Each level needs a variable. */
+  let depth = 0;
   let branches = 0;
   const script = (head: string, body: () => string[]): string => {
     branches = 0;
@@ -112,7 +154,7 @@ export function exportScumm(game: Game): Export {
         w = ${o.w};
         h = ${o.h};
         dir = ${DIR[o.stand.face]};
-${o.offstage ? '        class = { ClassUntouchable };\n' : ''}${states.length ? `        states = {\n${states.join(',\n')}\n        };\n        state = ${o.state ?? 0};\n` : ''}${
+${o.offstage || o.scenery ? '        class = { ClassUntouchable };\n' : ''}${states.length ? `        states = {\n${states.join(',\n')}\n        };\n        state = ${o.state ?? 0};\n` : ''}${
   o.within ? `        parent = o_${o.within.object};\n        parent_state = ${o.within.state};\n` : ''}    }`;
     });
     return `room ${r(room.id)} {
@@ -122,7 +164,7 @@ ${o.offstage ? '        class = { ClassUntouchable };\n' : ''}${states.length ? 
 
 ${room.objects.map((o) => `    object o_${o.id};`).join('\n')}
 
-${objects.join('\n\n')}
+${objects.join('\n\n') || '    // ScummC has no word for a room with nothing in it.\n    script nothing() { breakScript(); }'}
 }`;
   });
 
@@ -138,10 +180,79 @@ ${objects.join('\n\n')}
         setActorName(${str(a.name)});
         setActorWalkSpeed(${WALK_SPEED.x}, ${WALK_SPEED.y});
         setActorTalkColor(${FIRST_COLOR + a.color});
-        setActorWidth(${ACTOR_COLS * 2});
+        setActorWidth(${ACTOR_W});
         setActorAnimSpeed(1);
 ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, ${a.at.x}, ${a.at.y}, ${r(a.at.room)});
         setActorDirection(${ANGLE[a.at.face]});`;
+
+  // ---- Sound ----
+
+  const tunes = game.tunes ?? [];
+  // ScummVM won't start a sound that is still playing, so a tune is two halves that take turns.
+  for (const t of tunes) renderTune(t, 2, SCUMMVM_FRAME).samples.forEach((half, i) => files.set(`${t.id}_${i}.soun`, soundFile(half)));
+  for (const a of talkers) {
+    for (let i = 0; i < SYLLABLES; i++) files.set(`${a.id}_${i}.soun`, soundFile(renderSyllable(a.voice!, i)));
+  }
+  const jukebox = tunes.length ? `
+    // Plays the tune of the room on screen. Each half starts while the last notes of the one before ring on.
+    script jukebox() {
+        int tune, playing, half, left, length;
+
+        while(1) {
+            tune = 0;
+            switch(VAR_ROOM) {
+${game.rooms.filter((x) => x.tune).map((x) => `            case ${r(x.id)}:\n                tune = t_${x.tune}_0;\n                break;`).join('\n')}
+            }
+${game.finale ? `            if(ended == 1) tune = t_${game.finale}_0;\n` : ''}            if(hushed) tune = 0;
+            if(tune != playing) {
+                if(playing) {
+                    stopSound(playing);
+                    stopSound(playing + 1);
+                }
+                playing = tune;
+                half = 1;
+                left = 0;
+                switch(tune) {
+${tunes.map((t) => `                case t_${t.id}_0:\n                    length = ${tuneFrames(t) / 2};\n                    break;`).join('\n')}
+                }
+            }
+            if(playing) {
+                // A loaded game comes back silent, so start again.
+                unless(isSoundRunning(playing + half)) left = 0;
+                if(left <= 0) {
+                    half = 1 - half;
+                    startSound(playing + half);
+                    left = length;
+                }
+                left--;
+            }
+            breakScript();
+        }
+    }
+` : '';
+  const chatterbox = talkers.length ? `
+    // The sound of somebody talking. Each bit of the two rests is a breath.
+    script babble(int who, int count, int seed, int rests, int moreRests) {
+        int k, which, wait;
+
+        while(k < count) {
+            if(k == 14) rests = moreRests;
+            unless(rests & 1) {
+                which = (seed + (k * (k + 1)) / 2) & ${SYLLABLES - 1};
+                switch(who) {
+${talkers.map((a) => `                case ${thing(a.id)}:\n                    startSound(s_${a.id}_0 + which);\n                    break;`).join('\n')}
+                }
+            }
+            rests = rests / 2;
+            k++;
+            wait = ${SYLLABLE_FRAMES};
+            while(wait) {
+                breakScript();
+                wait--;
+            }
+        }
+    }
+` : '';
 
   // ---- Where to stand for each thing ----
 
@@ -171,12 +282,16 @@ ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, 
 ${game.verbs.map((x) => `verb ${v(x.id)};`).join('\n')}
 verb SentenceLine;
 ${Array.from({ length: INV_SLOTS }, (_, i) => `verb slot${i} @ ${100 + i};`).join('\n')}
+verb arrowUp @ ${100 + INV_SLOTS};
+verb arrowDown @ ${101 + INV_SLOTS};
 
 ${game.actors.map((a) => `actor a_${a.id};`).join('\n')}
 
 ${game.flags.map((x) => `bit ${f(x)};`).join('\n')}
-bit locked, wantsSecond, ended;
-int verbNow, firstThing, secondThing;
+bit locked, wantsSecond, hushed, doomed;
+int ended;
+${clocks.map((c) => `int clock_${c.id};\nbit was_${c.id}, is_${c.id};`).join('\n')}
+int verbNow, firstThing, secondThing, invTop, invMax;
 ${Array.from({ length: INV_SLOTS }, (_, i) => `int inv${i};`).join('\n')}
 char *prepo;
 
@@ -187,9 +302,24 @@ ${rooms.join('\n\n')}
 room Main {
     chset letters @ 1 = "font.char";
 ${game.actors.map((a) => `    cost c_${a.id} = "${a.id}.cost";`).join('\n')}
-
+${tunes.flatMap((t) => [0, 1].map((i) => `    sound t_${t.id}_${i} = "${t.id}_${i}.soun";`)).join('\n')}
+${talkers.flatMap((a) => Array.from({ length: SYLLABLES }, (_, i) => `    sound s_${a.id}_${i} = "${a.id}_${i}.soun";`)).join('\n')}
+${chatterbox}${jukebox}
     script showInventory(int obj) {
-${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(VAR_EGO, ${i + 1});\n        setCurrentVerb(slot${i});\n        redrawVerb();`).join('\n')}
+        invMax = ((getInventoryCount(VAR_EGO) + ${INV_COLS - 1}) / ${INV_COLS}) * ${INV_COLS} - ${INV_SLOTS};
+        if(invMax < 0) invMax = 0;
+        // Something new: scroll to it.
+        if(obj) invTop = invMax;
+        if(invTop > invMax) invTop = invMax;
+${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(VAR_EGO, invTop + ${i + 1});\n        setCurrentVerb(slot${i});\n        redrawVerb();`).join('\n')}
+        setCurrentVerb(arrowUp);
+        if(invTop > 0) setVerbOn();
+        unless(invTop > 0) setVerbOff();
+        redrawVerb();
+        setCurrentVerb(arrowDown);
+        if(invTop < invMax) setVerbOn();
+        unless(invTop < invMax) setVerbOff();
+        redrawVerb();
     }
 
     script selectVerb(int vrb) {
@@ -216,6 +346,11 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(V
     }
 
 ${active.map((x) => script(`${rules(x.id)}(int a, int b)`, () => game.rules.filter((y) => y.verb === x.id).flatMap(rule))).join('\n')}
+${clocks.length ? script('checkClocks()', () => clocks.flatMap((c) =>
+    [`is_${c.id} = 0;`, ...guarded([`clock_${c.id} < ${c.beats.length}`, ...c.when.map(cond)], [`is_${c.id} = 1;`])])) : ''}
+${clocks.map((c) => script(`beats_${c.id}()`, () => [`clock_${c.id}++;`, ...c.beats.flatMap((b, i) => (b.length ? guarded([`clock_${c.id} == ${i + 1}`], [...b.flatMap(step), 'return;']) : []))])).join('\n')}
+${dooms.length ? script('checkDoom()', () => ['if(doomed) return;', ...dooms.flatMap((d) => guarded(d.when.map(cond), ['doomed = 1;'])),
+    ...(tell ? guarded(['doomed'], say('narrator', DOOMED)) : [])]) : ''}
     // Walk over, then do what the rules say.
     script perform(int vrb, int a, int b) {
         int target, x, y, face;
@@ -234,10 +369,14 @@ ${lines(spots, 3)}
             setActorDirection(face);
         }
         lock();
-        switch(vrb) {
+${clocks.length ? '        checkClocks();\n        while(isScriptRunning(checkClocks)) breakScript();\n' : ''}${clocks.map((c) => `        was_${c.id} = is_${c.id};\n`).join('')}        switch(vrb) {
 ${active.map((x) => `        case ${v(x.id)}:\n            ${rules(x.id)}(a, b);\n            while(isScriptRunning(${rules(x.id)})) breakScript();\n            break;`).join('\n')}
         }
-        unlock();
+${clocks.length ? '        checkClocks();\n        while(isScriptRunning(checkClocks)) breakScript();\n' : ''}${clocks.map((c) => `        if(was_${c.id}) if(is_${c.id}) {
+            beats_${c.id}();
+            while(isScriptRunning(beats_${c.id})) breakScript();
+        }
+`).join('')}${dooms.length ? '        checkDoom();\n        while(isScriptRunning(checkDoom)) breakScript();\n' : ''}        unlock();
     }
 
     script thingUnderMouse() {
@@ -289,6 +428,7 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `            case slot${i}:\n     
 ${kids.map((k, i) => `        case ${thing(k)}:\n            VAR_EGO = ${thing(kids[(i + 1) % kids.length])};\n            break;`).join('\n')}
         }
         setObjectClass(VAR_EGO, [ 0x80 + ClassUntouchable ]);
+        invTop = 0;
         cameraFollowActor(VAR_EGO);
         showInventory(0);
         selectVerb(${v('walk')});
@@ -313,6 +453,12 @@ ${lines(prompts, 3)}
         int obj;
 
         if(locked || area == 4) return;
+        if(area == 1) if(cmd == arrowUp || cmd == arrowDown) {
+            if(cmd == arrowUp) invTop -= ${INV_COLS};
+            if(cmd == arrowDown) invTop += ${INV_COLS};
+            showInventory(0);
+            return;
+        }
         if(area == 1 && cmd < slot0) {
             if(cmd == ${v('newkid')}) {
                 stopSentence();
@@ -357,6 +503,11 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `        setCurrentVerb(slot${i});
         setVerbXY(${(i % INV_COLS) * INV_COL_W}, ${INV_Y + Math.floor(i / INV_COLS) * 8});
         setVerbColor(${FIRST_COLOR + COLOR.inventory});
         setVerbOn();`).join('\n')}
+${[['arrowUp', ARROW_UP, 0], ['arrowDown', ARROW_DOWN, 8]].map(([name, glyph, y]) => `        setCurrentVerb(${name});
+        initVerb();
+        setVerbName("${glyph}");
+        setVerbXY(${INV_ARROW_X}, ${INV_Y + Number(y)});
+        setVerbColor(${FIRST_COLOR + COLOR.verb});`).join('\n')}
     }
 
     script setupActors() {
@@ -383,7 +534,7 @@ ${script('opening()', () => game.start.do.flatMap(step))}
         printEnd();
         VAR_CHARINC = ${TALK_PER_CHAR};
 
-        lock();
+${tunes.length ? '        jukebox();\n' : ''}        lock();
         verbNow = ${v('walk')};
         setupActors();
         VAR_EGO = ${thing(game.start.kid)};
@@ -405,9 +556,10 @@ ${script('opening()', () => game.start.do.flatMap(step))}
 function costume(a: Actor, files: Map<string, string | Buffer>): string {
   const height = a.costume.S.stand.length;
   const pictures: string[] = [];
+  const codes = [...new Set(Object.values(a.costume).flatMap((set) => [set.stand, set.talk, ...set.walk]).flat().join('').replaceAll('.', ''))];
   const add = (name: string, img: Image) => {
-    files.set(`${a.id}_${name}.bmp`, costumeBmp(img));
-    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-ACTOR_COLS}, ${-height} } };`);
+    files.set(`${a.id}_${name}.bmp`, costumeBmp(img, codes));
+    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-img[0].length / 2}, ${-height} } };`);
   };
   const frames = (dir: string, set: FrameSet) => {
     add(`stand${dir}`, set.stand);
@@ -421,7 +573,7 @@ function costume(a: Actor, files: Map<string, string | Buffer>): string {
   const count = (dir: string) => a.costume[dir as 'S' | 'N' | 'E']!.walk.length;
   const anim = (name: string, limbs: (from: string) => string) =>
     `anim ${name} = {\n${views.map(([to, from]) => `    ${to} = { ${limbs(from)} };`).join('\n')}\n};`;
-  return `palette([0-31]);
+  return `palette(${Array.from({ length: 32 }, (_, i) => (i && codes[i - 1] ? FIRST_COLOR + colorOf(codes[i - 1]) : 0)).join(',')});
 flags = FLIP;
 
 ${pictures.join('\n')}

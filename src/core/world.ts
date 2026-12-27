@@ -3,14 +3,15 @@
  * Movement and camera follow ScummVM's SCUMM v6 engine step for step, so a run ends up
  * looking the same in both players. No browser APIs here; tests run it directly.
  */
-import type { Facing, Game, Line, Point, Room, Step } from '../format/types.ts';
+import type { Facing, Game, Line, Point, Room, Step, Image } from '../format/types.ts';
 import {
-  COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
-  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_COLS,
+  COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
+  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
 } from '../format/screen.ts';
 import { paginate } from '../format/text.ts';
+import { SYLLABLE_FRAMES, babble } from './synth.ts';
 import {
-  type Command, type State, Index, actorRoom, applyStep, findRule, inPlace, inventory, needsSecond, newState, nextKid, test,
+  type Command, type State, Index, actorRoom, applyStep, arrival, beat, doomOf, findRule, isWon, inPlace, inventory, needsSecond, newState, nextKid, test, ticking,
 } from './logic.ts';
 
 type Script = Generator<void, void, void>;
@@ -26,8 +27,26 @@ export interface Body {
   leg: { from: Point; to: Point; dx: number; dy: number; fx: number; fy: number } | null;
 }
 
+/** What the player hears about it when they can no longer win. */
+export type Warn = 'quiet' | 'tell' | 'undo';
+export const DOOMED = 'You can no longer win.';
+
+export interface Save {
+  state: State;
+  bodies: Pick<Body, 'id' | 'room' | 'x' | 'y' | 'face'>[];
+}
+
 /** Left edge of an actor's picture. SCUMM's mirrored pictures land one pixel further right. */
-export const actorLeft = (b: Body): number => b.x - ACTOR_COLS + (b.face === 'W' ? 1 : 0);
+export const actorLeft = (b: Body, img: Image): number => b.x - img[0].length / 2 + (b.face === 'W' ? 1 : 0);
+
+/** The picture an actor shows right now. */
+export function pose(world: World, b: Body): Image {
+  const { costume } = world.ix.actor(b.id);
+  const set = (b.face === 'N' ? costume.N : b.face === 'S' ? costume.S : costume.E) ?? costume.S;
+  if (b.leg) return set.walk[(b.steps >> 1) % set.walk.length];
+  if (world.speech?.who === b.id && (world.frame >> 1) % 2) return set.talk;
+  return set.stand;
+}
 
 export class World {
   readonly ix: Index;
@@ -38,6 +57,10 @@ export class World {
   mouse = { x: 160, y: 100 };
   /** Speech on screen, or null. */
   speech: { who: string; text: string; color: number; ticks: number } | null = null;
+  /** The syllable somebody starts on this frame, for the sound of talking. */
+  syllable: { who: string; which: number } | null = null;
+  /** What's left of the page being spoken. */
+  private babble: { who: string; frame: number; sounds: (number | null)[] } | null = null;
   /** Every page of speech so far. */
   readonly transcript: { text: string; color: number }[] = [];
   verb = 'walk';
@@ -52,20 +75,55 @@ export class World {
   private script: Script | null;
   private cameraDest = 160;
   private cameraChasing = false;
+  /** A cutscene is looking somewhere else, so the camera ignores the kid. */
+  private cutaway = false;
+  /** With `undo`, the game as it was just before the command that ruined it. */
+  before: Save | null = null;
+  warn: Warn;
+  /** The player has been told, or chose not to be. */
+  private doomed = false;
+  /** The game before the latest command, until it's ruined. */
+  private last: Save | null = null;
+  /** First inventory slot on screen. */
+  invTop = 0;
 
-  constructor(game: Game) {
+  constructor(game: Game, save?: Save, warn: Warn = 'tell') {
     this.ix = new Index(game);
+    this.warn = warn;
     this.state = newState(this.ix);
     for (const a of game.actors) {
       this.bodies.set(a.id, { id: a.id, room: a.at.room, x: a.at.x, y: a.at.y, face: a.at.face, steps: 0, leg: null });
     }
+    if (save) {
+      // A save may be older than some of what a state holds now.
+      const { flags, objects, clocks } = this.state;
+      const kept = structuredClone(save.state);
+      this.state = { ...this.state, ...kept, flags: { ...flags, ...kept.flags }, objects: { ...objects, ...kept.objects }, clocks: { ...clocks, ...kept.clocks } };
+      for (const b of save.bodies) Object.assign(this.bodies.get(b.id)!, b);
+    }
+    this.doomed = !!doomOf(this.ix, this.state);
     this.room = this.ix.room(this.ego.room);
     this.lookAtEgo();
-    this.script = this.opening();
+    this.script = save ? null : this.opening();
+    this.locked = !save;
+  }
+
+  /** Everything needed to carry on later. Only complete while the player is free to act. */
+  save(): Save {
+    return {
+      state: structuredClone(this.state),
+      bodies: [...this.bodies.values()].map(({ id, room, x, y, face }) => ({ id, room, x, y, face })),
+    };
   }
 
   get ego(): Body {
     return this.bodies.get(this.state.ego)!;
+  }
+
+  /** The tune that should be playing. */
+  get tune(): string | undefined {
+    if (this.state.hush) return undefined;
+    return isWon(this.ix, this.state) && this.ix.game.finale ? this.ix.game.finale : this.room.tune;
   }
 
   /** Nothing is happening and the player can act. */
@@ -86,9 +144,19 @@ export class World {
     this.frame++;
     if (this.speech && (this.speech.ticks -= TICKS_PER_FRAME) <= 0) this.speech = null;
     if (this.script?.next().done) this.script = null;
+    this.talk();
     for (const b of this.bodies.values()) if (b.leg) this.stepWalk(b);
     this.moveCamera();
     this.hover();
+  }
+
+  private talk(): void {
+    this.syllable = null;
+    if (!this.speech || !this.babble) return;
+    const { who, sounds, frame } = this.babble;
+    const which = frame % SYLLABLE_FRAMES ? null : sounds[frame / SYLLABLE_FRAMES];
+    this.babble.frame++;
+    if (which != null) this.syllable = { who, which };
   }
 
   // ---- Input ----
@@ -103,6 +171,11 @@ export class World {
     if (this.locked) return;
     const verb = this.verbAt(x, y);
     if (verb) return this.chooseVerb(verb);
+    const arrow = this.arrowAt(x, y);
+    if (arrow) {
+      this.invTop += arrow * INV_COLS;
+      return;
+    }
     if (right) this.selectVerb('whatis');
     // Interrupt whatever walk the last command started.
     this.script = null;
@@ -115,11 +188,12 @@ export class World {
   }
 
   chooseVerb(verb: string): void {
-    if (this.locked) return;
+    if (this.locked || this.state.dropped.includes(verb)) return;
     this.selectVerb(verb);
     if (verb === 'newkid') {
       this.script = null;
       this.state.ego = nextKid(this.ix, this.state);
+      this.invTop = 0;
       this.lookAtEgo();
       this.selectVerb('walk');
     }
@@ -161,13 +235,30 @@ export class World {
     const row = Math.floor((y - VERB_Y) / 8);
     const col = Math.floor(x / VERB_COL_W);
     const v = row >= 0 ? this.ix.game.verbs[row * VERB_COLS + col] : undefined;
-    return v && y < INV_Y && x - col * VERB_COL_W < v.name.length * 8 ? v.id : null;
+    return v && !this.state.dropped.includes(v.id) && y < INV_Y && x - col * VERB_COL_W < v.name.length * 8 ? v.id : null;
+  }
+
+  /** The furthest the inventory scrolls: just enough to show the last thing. */
+  private get invMax(): number {
+    const rows = Math.ceil(inventory(this.state, this.state.ego).length / INV_COLS);
+    return Math.max(0, rows * INV_COLS - INV_SLOTS);
+  }
+
+  /** Whether there is more inventory above (-1) or below (1) what's showing. */
+  canScroll(way: -1 | 1): boolean {
+    return way < 0 ? this.invTop > 0 : this.invTop < this.invMax;
+  }
+
+  arrowAt(x: number, y: number): -1 | 1 | null {
+    if (x < INV_ARROW_X || x >= INV_ARROW_X + 8 || y < INV_Y) return null;
+    const way = y < INV_Y + 8 ? -1 : 1;
+    return this.canScroll(way) ? way : null;
   }
 
   thingAt(x: number, y: number): string | null {
     if (y >= INV_Y) {
       const slot = Math.floor((y - INV_Y) / 8) * INV_COLS + Math.floor(x / INV_COL_W);
-      const item = slot < INV_SLOTS ? inventory(this.state, this.state.ego)[slot] : undefined;
+      const item = slot < INV_SLOTS ? inventory(this.state, this.state.ego)[slot + this.invTop] : undefined;
       return item && x % INV_COL_W < this.ix.object(item).name.length * 8 ? item : null;
     }
     const ry = y - ROOM_TOP;
@@ -176,13 +267,14 @@ export class World {
     for (const a of this.ix.game.actors) {
       const b = this.bodies.get(a.id)!;
       if (a.id === this.state.ego || actorRoom(this.ix, this.state, a.id) !== this.room.id) continue;
-      const left = actorLeft(b);
+      const img = pose(this, b);
+      const left = actorLeft(b, img);
       const height = a.costume.S.stand.length;
-      if (strip >= left >> 3 && strip <= (left + ACTOR_COLS * 2 - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
+      if (strip >= left >> 3 && strip <= (left + img[0].length - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
     }
     const rx = x + this.scroll;
     const hit = this.room.objects.find(
-      (o) => inPlace(this.ix, this.state, o.id) && rx >= o.x && rx < o.x + o.w && ry >= o.y && ry < o.y + o.h);
+      (o) => !o.scenery && inPlace(this.ix, this.state, o.id) && rx >= o.x && rx < o.x + o.w && ry >= o.y && ry < o.y + o.h);
     return hit?.id ?? null;
   }
 
@@ -208,8 +300,17 @@ export class World {
       this.ego.face = spot.face;
     }
     this.locked = true;
+    const running = ticking(this.ix, this.state);
+    // Once a clock is ticking, the choice to go back to is the one that started it.
+    if (!this.doomed && !(running.length && this.last)) this.last = this.save();
     const rule = findRule(this.ix, this.state, cmd);
     if (rule) yield* this.run(rule.do, cmd);
+    for (const c of ticking(this.ix, this.state)) if (running.includes(c)) yield* this.run(beat(this.state, c));
+    if (!this.doomed && doomOf(this.ix, this.state)) {
+      this.doomed = true;
+      this.before = this.last;
+      if (this.warn !== 'quiet') yield* this.say('narrator', DOOMED);
+    }
     this.unlock();
   }
 
@@ -236,10 +337,12 @@ export class World {
     for (const step of steps) {
       if (this.state.ended) return;
       if ('if' in step) {
-        yield* this.run(test(this.state, step.if) ? step.then : (step.else ?? []), cmd);
+        yield* this.run(test(this.ix, this.state, step.if) ? step.then : (step.else ?? []), cmd);
         continue;
       }
       applyStep(this.state, step, cmd);
+      if ('take' in step) this.invTop = this.invMax;
+      this.invTop = Math.min(this.invTop, this.invMax);
       if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line);
       else if ('wait' in step) for (let t = 0; t < step.wait; t += TICKS_PER_FRAME) yield;
       else if ('walk' in step) {
@@ -248,10 +351,25 @@ export class World {
         while (b.leg) yield;
       } else if ('face' in step) this.bodies.get(step.face === 'ego' ? this.state.ego : step.face)!.face = step.to;
       else if ('goto' in step) {
-        Object.assign(this.ego, { room: step.goto, x: step.at.x, y: step.at.y, face: step.at.face, leg: null });
+        Object.assign(this.ego, { room: step.goto, ...arrival(this.ix, this.state.ego, step.at), leg: null });
         this.lookAtEgo();
         yield;
-      } else if ('end' in step) for (;;) yield* this.say('narrator', step.end);
+      } else if ('place' in step) {
+        Object.assign(this.bodies.get(step.place)!, { room: step.room, x: step.at.x, y: step.at.y, face: step.at.face, leg: null });
+      } else if ('cut' in step) {
+        this.cutaway = true;
+        this.room = this.ix.room(step.cut);
+        this.cameraX = this.cameraDest = this.clampCamera(step.x);
+        this.cameraChasing = false;
+        yield;
+      } else if ('back' in step) {
+        this.cutaway = false;
+        this.lookAtEgo();
+        yield;
+      } else if ('end' in step) {
+        if (this.last && !isWon(this.ix, this.state)) this.before = this.last;
+        for (;;) yield* this.say('narrator', step.end);
+      }
     }
   }
 
@@ -259,6 +377,7 @@ export class World {
     const color = who === 'narrator' ? COLOR.narrator : this.ix.actor(who).color;
     for (const text of paginate(typeof line === 'string' ? line : line[this.state.ego])) {
       this.speech = { who, text, color, ticks: TALK_BASE + TALK_PER_CHAR * text.length };
+      this.babble = who !== 'narrator' && this.ix.actor(who).voice ? { who, frame: 0, sounds: babble(text) } : null;
       this.transcript.push({ text, color });
       while (this.speech) yield;
     }
@@ -304,7 +423,7 @@ export class World {
   // ---- Camera: ScummEngine::setCameraFollows and ScummEngine::moveCamera ----
 
   private clampCamera(x: number): number {
-    return Math.min(this.room.image[0].length * 2 - 160, Math.max(160, x));
+    return Math.min(this.room.image[0].length - 160, Math.max(160, x));
   }
 
   private lookAtEgo(): void {
@@ -324,7 +443,7 @@ export class World {
   private moveCamera(): void {
     this.cameraX &= ~7;
     const strip = (this.ego.x >> 3) - (this.scroll >> 3);
-    if (strip < 10 || strip > 30) this.cameraChasing = true;
+    if (!this.cutaway && (strip < 10 || strip > 30)) this.cameraChasing = true;
     if (this.cameraChasing) this.cameraDest = this.ego.x;
     this.cameraDest = this.clampCamera(this.cameraDest);
     const before = this.cameraX;

@@ -1,11 +1,11 @@
 /** Draws a world into a 320 by 200 buffer of C64 color numbers. */
 import type { Image } from '../format/types.ts';
 import {
-  COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y,
+  COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y, colorOf,
 } from '../format/screen.ts';
-import { glyphPixel } from '../format/font.ts';
+import { ARROW_DOWN, ARROW_UP, glyphPixel } from '../format/font.ts';
 import { actorRoom, inPlace, inventory } from './logic.ts';
-import { type Body, type World, actorLeft } from './world.ts';
+import { type World, actorLeft, pose } from './world.ts';
 
 /** SCUMM v6's built-in crosshair: 1 is white, 0 is black, blank is see-through. */
 const CURSOR = [...Array(5).fill('      010       '), '000000010000000 ', '111111111111111 ', '000000010000000 ', ...Array(5).fill('      010       ')];
@@ -35,9 +35,10 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
   const picture = (img: Image, x: number, y: number, mirror = false) => {
     img.forEach((row, j) => {
       if (y + j < 0 || y + j >= ROOM_H) return;
-      for (let i = 0; i < row.length * 2; i++) {
-        const c = row[(mirror ? row.length * 2 - 1 - i : i) >> 1];
-        if (c !== '.') put(x + i, ROOM_TOP + y + j, parseInt(c, 16));
+      // Skip what's off screen: rooms can be three screens wide.
+      for (let i = Math.max(0, -x); i < Math.min(row.length, SCREEN_W - x); i++) {
+        const c = row[mirror ? row.length - 1 - i : i];
+        if (c !== '.') put(x + i, ROOM_TOP + y + j, colorOf(c));
       }
     });
   };
@@ -50,20 +51,31 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
     if (img && inPlace(ix, state, o.id)) picture(img, o.x - scroll, o.y);
   }
   const present = [...world.bodies.values()].filter((b) => actorRoom(ix, state, b.id) === room.id);
-  for (const b of present.sort((a, c) => a.y - c.y)) {
+  // SCUMM's own sort, which decides who is in front when two stand level.
+  for (let j = 0; j < present.length; j++) {
+    for (let i = 0; i < present.length; i++) if (present[j].y < present[i].y) [present[i], present[j]] = [present[j], present[i]];
+  }
+  for (const b of present) {
     const img = pose(world, b);
-    picture(img, actorLeft(b) - scroll, b.y - img.length, b.face === 'W');
+    let left = actorLeft(b, img) - scroll;
+    // SCUMM loses that extra pixel again when a mirrored picture runs off the right of the screen.
+    if (b.face === 'W' && left + img[0].length - 1 > SCREEN_W) left--;
+    picture(img, left, b.y - img.length, b.face === 'W');
   }
 
   if (world.speech) text(world.speech.text, 0, 0, world.speech.color);
   text(world.sentence(), 0, SENTENCE_Y, COLOR.sentence);
   const hot = world.locked ? null : world.verbAt(world.mouse.x, world.mouse.y);
   ix.game.verbs.forEach((v, i) => {
+    if (state.dropped.includes(v.id)) return;
     text(v.name, (i % VERB_COLS) * VERB_COL_W, VERB_Y + Math.floor(i / VERB_COLS) * 8, v.id === hot ? COLOR.hot : COLOR.verb);
   });
-  inventory(state, state.ego).slice(0, INV_SLOTS).forEach((id, i) => {
+  inventory(state, state.ego).slice(world.invTop, world.invTop + INV_SLOTS).forEach((id, i) => {
     text(ix.object(id).name, (i % INV_COLS) * INV_COL_W, INV_Y + Math.floor(i / INV_COLS) * 8, COLOR.inventory);
   });
+
+  if (world.canScroll(-1)) text(ARROW_UP, INV_ARROW_X, INV_Y, COLOR.verb);
+  if (world.canScroll(1)) text(ARROW_DOWN, INV_ARROW_X, INV_Y + 8, COLOR.verb);
 
   if (!world.locked) {
     CURSOR.forEach((row, j) => [...row].forEach((c, i) => {
@@ -71,12 +83,4 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
     }));
   }
   return out;
-}
-
-function pose(world: World, b: Body): Image {
-  const { costume } = world.ix.actor(b.id);
-  const set = (b.face === 'N' ? costume.N : b.face === 'S' ? costume.S : costume.E) ?? costume.S;
-  if (b.leg) return set.walk[(b.steps >> 1) % set.walk.length];
-  if (world.speech?.who === b.id && (world.frame >> 1) % 2) return set.talk;
-  return set.stand;
 }

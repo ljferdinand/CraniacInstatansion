@@ -5,19 +5,31 @@ definition; this page explains the ideas. `npm run build:data` checks a game and
 
 ## Pictures
 
-Pictures are rows of text. Each character is one double-wide pixel: a C64 color from `0` to `f`,
-or `.` for see-through in characters.
+The look is a C64 game as people remember it: chunky shapes and the C64's own colors, but with finer
+pixels, in-between shades, and more light and shadow than the machine could manage.
 
-- **Rooms** are 136 rows high and 160 to 640 characters wide (320 to 1,280 pixels).
-- **Room colors:** a room names three colors any 8 by 8 tile may use. Each tile can add one more, from colors 0 to 7.
-- **Characters** are 12 wide, drawn facing front, back and right. Left is a mirror image. The head,
-  body and legs may each use three colors.
+Pictures are rows of text, one character per pixel: a color from `0` to `9` or `a` to `z`, or `.` for
+see-through in characters. `0` to `f` are the sixteen C64 colors. `g` to `z` are shades between them,
+such as night blue, brick and cream; `src/format/screen.ts` lists them all.
+
+- **Rooms** are 136 rows high and 320 to 1,280 pixels wide.
+- **Characters** are 24 wide, or up to 40 in a picture that needs room for a stride or a swinging arm, and drawn
+  facing front, back and right. Left is a mirror image. Walking and
+  standing figures are 52 high: 17 rows of head and 35 of body. A picture is centered on where the
+  character stands, and its bottom row is on the ground. One character may use 31 colors.
+
+Nobody types those by hand. Rooms are drawn with `src/content/canvas.ts`, which works in the C64's
+double-wide pixels and shades in real ones. Characters start as heads 12 letters wide, where a letter
+is a material such as skin or hair; `src/content/figure.ts` adds a body, rounds the corners and lights
+them from the left. Anybody who walks gets the cast's jointed body and one of its walks through `dress` in
+`src/cast/cast.ts`.
 
 ## Objects
 
 Positions and sizes are multiples of 8 pixels. State 0 shows the room behind the object; states 1, 2
 and so on show its pictures. Objects are listed front to back. An object can be `within` another
-object's state, such as a jar inside an open trunk.
+object's state, such as a jar inside an open trunk. An `offstage` object is never seen in a room, only
+in a kid's pockets. A `scenery` object is drawn but can't be clicked, such as the dark when a light goes off.
 
 An object's traits are plain words, such as `item` or `person`, that rules and verbs refer to.
 
@@ -35,17 +47,110 @@ special cases above general ones.
 ```
 
 `a` and `b` can be an id, a trait such as `#person`, or `*` for anything. A line can be one text for
-everybody or one per kid: `{ "roxy": "...", "gus": "..." }`.
+everybody or one per kid: `{ "roxy": "...", "gus": "...", "dee": "..." }`.
+
+`when` can ask about a flag, an object's state, what the kid carries, which kid it is, or whether a
+character is in a room. Two steps make cutscenes: `cut` looks at another place, and `back` returns to
+the kid. `place` moves any character to any room. Only a character in the room on screen can speak;
+anyone else needs a `narrator` line, because ScummVM drops their color.
+
+## Endings, ruined games and clocks
+
+`endings` lists how a game can end, good and bad. The step `{ "end": "THE END.", "as": "theEnd" }` reaches one.
+
+`dooms` lists the situations a game can't be won from, each as a condition the player can check while playing, such as
+"the food is gone". The player can be told, or offered a way back. An ending or a doom can have a `sign`: the thing
+to read or look at that warns about it. A ruined game has to drift to a bad ending, which is what clocks are for.
+
+A `clock` runs while its conditions hold. After each command the player gives, its next beat runs.
+
+```json
+{ "id": "lights", "when": [{ "flag": "lateNow", "is": true }], "beats": [[], [{ "say": "narrator", "line": "..." }], [{ "end": "...", "as": "dark" }]] }
+```
+
+Two steps are for dread: `{ "hush": true }` stops the music for good, and `{ "drop": "open" }` takes a verb off the screen.
+
+## The catalog
+
+A scenario can be one handmade game, or a catalog that nights are dealt from. `src/generator/catalog.ts` is the full
+definition, and `src/content/drivein/catalog` is the Drive-In's. A catalog is data too, so that people can add to it one day.
+
+| Piece | What it is |
+| --- | --- |
+| Need | Something the night takes, such as light, and how things that meet it are used. `goals` are the needs of every night |
+| Item | Something to carry, the needs it serves, and words about it |
+| Giver | Somebody or something that hands over one item, and what they want first |
+| Ruin | A way to waste an item, with its doom and its sign |
+| Ending | A bad ending, with the rooms, rules and clock it brings along |
+
+The generator deals backward from the goals: pick an item for each need, a giver for each item, then an item for whatever
+that giver wants. Rules leave blanks for what was dealt: `$gift` is the id of the thing a giver has, and `{gift.a}` is a word about it, such as "a jar of
+fireflies". Any giver's lines have to make sense with everything it can hold.
+
+A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
+
+## The cast
+
+Kids are cast separately from the story. A kid's id is a role: what they can do and how they talk, which
+puzzles depend on. A cast gives each role a name, a head, a haircut and an outfit, rolled from a five-letter
+seed. The same seed always gives the same cast, and two kids in one game never share a part.
+
+Until a game is cast, its lines can use these words, where `gus` is any kid's id:
+
+| Write | Get |
+| --- | --- |
+| `{gus}` | The name |
+| `{gus.wearing}` | "a bowling shirt" |
+| `{gus.garment}` | "bowling shirt", to fit "It would ruin my ..." |
+| `{gus.remark}` | What a friend says about the hair |
+
+Any name can land on any look, so lines shouldn't call a kid he or she. Any face, haircut and outfit
+can land on any skin color too, so look at a new part in all of them. Jokes are about clothes and silly choices, never about
+skin, bodies or natural hair, and nobody's accent is a joke.
+
+To add a part, add an entry to a list in `src/cast`. Parts paint with ink letters on a 24 by 52 sheet; `painter.ts`
+explains them. Each outfit also picks a way of walking from `gaits.ts`, such as `march` or `waddle`: how far the arms
+swing, how bent the elbows are, how high the knees come up. `body.ts` draws the walk from those numbers. Adding a part changes which cast each old seed gives.
+
+## Sound
+
+A tune is a few lines of notes, written as text, that a small built-in synthesizer plays in a loop. A room
+names its `tune`, and the game's `finale` plays over the ending. Rooms that share a tune don't restart it.
+
+```json
+{
+  "id": "sneak", "step": 8,
+  "parts": [
+    { "wave": "pulse", "volume": 0.5, "notes": "A3 . C4 - | D#4 . D4 ." },
+    { "wave": "noise", "volume": 0.3, "notes": "hat . kick . | snare . hat hat" }
+  ]
+}
+```
+
+Each word is one step, and `step` is how long that lasts in sixtieths of a second. `C4` or `F#3` plays a note,
+`-` holds it and `.` is silence. `A3m` is a chord: `M` major, `m` minor, `7` seventh, `d` diminished. The drums are `kick`,
+`snare`, `hat`, `dum` and `tek`. A tune has one to four parts, all the same length.
+
+A character's `voice` is the babble they make while talking: a kind of wave, a middle `pitch` (60 is middle C), how
+far it strays (`spread`) and how hoarse it is (`rasp`). Characters without one, and the narrator, are silent.
+Lines get one syllable for every three letters, and a breath at punctuation.
 
 ## What gets checked
 
-The build stops if a picture breaks the color rules, a rule names something that doesn't exist, or
+The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, or
 text won't fit. A solver then tries every command from every situation. The build also stops if the
-game can't be won, or if the player could ever get stuck.
+game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
+or if a ruined game doesn't reach a bad ending. In the browser, a night gets a quicker proof as it is dealt: everything but the endings.
+`npm run build:data -- K7Q2M` does the full one.
+
+The solver treats situations as the same when kids could simply walk, trade items or shut a door to get
+from one to the other. For that to be true, a rule for walking between rooms can't depend on what a kid
+carries or on something kids can open and close, and any kid must be able to give any item to another.
 
 ## Current limits
 
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
-- Four items in the whole game, so the inventory never scrolls.
 - Two or more kids work, but "New kid" steps through them in order.
-- No sound, and the browser player has no saved games.
+- Nothing takes a kid out of the game yet, short of an ending.
+- All good endings share the `finale`, and bad ones are silent.
+- Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game, and a new version of a game starts over.

@@ -3,7 +3,7 @@
  * exporter both read it, and neither knows anything about a particular game.
  */
 
-/** Rows of double-wide pixels. Each character is a C64 color in hex, or "." for transparent. */
+/** Rows of pixels. Each character is a color code from the palette, or "." for transparent. */
 export type Image = string[];
 
 export type Facing = 'N' | 'E' | 'S' | 'W';
@@ -29,11 +29,61 @@ export interface FrameSet {
   talk: Image;
 }
 
+/** How a tune's part or a character's voice makes its sound. */
+export type Wave = 'pulse' | 'saw' | 'triangle' | 'noise';
+
+export interface Instrument {
+  wave: Wave;
+  /** Loudness next to the tune's other parts. */
+  volume: number;
+  /** How lopsided a pulse wave is, 0.5 being square, and how far it drifts from that. */
+  width?: number;
+  sweep?: number;
+  /** Seconds to reach full loudness, to fall to the held level, and to fade once let go. */
+  attack?: number;
+  decay?: number;
+  release?: number;
+  /** Held level, from 0 to 1. */
+  sustain?: number;
+  /** Semitones of wobble. */
+  vibrato?: number;
+  /** Muffle everything above this many hertz. */
+  cutoff?: number;
+}
+
+/**
+ * Notes are words, one per step: "C4", "F#3" or "Bb2" plays, "-" holds, "." is silence. A letter after the
+ * octave makes a chord: M major, m minor, 7 seventh, d diminished. Drums are kick, snare, hat, dum and tek.
+ * Bars ("|") are only for reading.
+ */
+export interface Tune {
+  id: string;
+  /** Sixtieths of a second per step. */
+  step: number;
+  /** Loudness next to other tunes, 1 being normal. */
+  volume?: number;
+  parts: (Instrument & { notes: string })[];
+}
+
+/** The noise a character makes while talking. */
+export interface Voice {
+  wave: Wave;
+  /** Middle pitch, where 60 is middle C, and how many semitones it strays. */
+  pitch: number;
+  spread: number;
+  /** How hoarse, from 0. */
+  rasp?: number;
+  cutoff?: number;
+  volume?: number;
+}
+
 export interface Actor {
   id: string;
   name: string;
   /** Text color when speaking. */
   color: number;
+  /** Without one, this character talks in silence. */
+  voice?: Voice;
   traits: string[];
   kid?: boolean;
   at: Spot & { room: string };
@@ -59,17 +109,19 @@ export interface RoomObject {
   within?: { object: string; state: number };
   /** Never clickable in the room. It can still be handed to a kid by a rule. */
   offstage?: boolean;
+  /** Drawn like any other object, but the pointer passes through it. */
+  scenery?: boolean;
 }
 
 export interface Room {
   id: string;
   name: string;
-  /** Three C64 colors every tile may use. Each tile gets one more, from colors 0 to 7. */
-  shared: [number, number, number];
   image: Image;
   /** The floor. Kids can stand anywhere inside it. */
   walk: { x1: number; y1: number; x2: number; y2: number };
   objects: RoomObject[];
+  /** Plays while this room is on screen. Rooms that share a tune don't restart it. */
+  tune?: string;
 }
 
 /** One line for everybody, or a line per kid. */
@@ -78,7 +130,11 @@ export type Line = string | Record<string, string>;
 export type Cond =
   | { flag: string; is: boolean }
   | { state: string; is: number }
-  | { has: string; is: boolean };
+  | { has: string; is: boolean }
+  /** Which kid the player is controlling, for things only one of them can do. */
+  | { kid: string; is: boolean }
+  /** Whether a character is in a room. */
+  | { actor: string; in: string; is: boolean };
 
 export type Step =
   /** `ego` is whichever kid the player is controlling; `narrator` has no body. */
@@ -93,9 +149,19 @@ export type Step =
   | { walk: string; to: Point }
   | { face: string; to: Facing }
   | { hide: string }
+  /** Put any character somewhere, in any room. */
+  | { place: string; room: string; at: Spot }
+  /** Look at another place for a while. The camera stays there until `back`. */
+  | { cut: string; x: number }
+  | { back: true }
   | { wait: number }
   | { if: Cond[]; then: Step[]; else?: Step[] }
-  | { end: string };
+  /** The game is over. `as` names one of the game's endings; without it, the player won. */
+  | { end: string; as?: string }
+  /** Stop the music for good. */
+  | { hush: true }
+  /** Take a verb off the screen for good. */
+  | { drop: string };
 
 /** The first rule that matches a command runs. "#trait" matches by trait, "*" matches anything. */
 export interface Rule {
@@ -104,6 +170,32 @@ export interface Rule {
   b?: string;
   when?: Cond[];
   do: Step[];
+}
+
+/** A way for the story to finish. */
+export interface Ending {
+  id: string;
+  name: string;
+  good: boolean;
+  /** Where the player can find out beforehand that this is a bad idea. */
+  sign?: { verb: string; a: string };
+}
+
+/** A choice that leaves the game impossible to win, and how to tell it was made. */
+export interface Doom {
+  id: string;
+  when: Cond[];
+  sign?: { verb: string; a: string };
+}
+
+/**
+ * Something that moves on by itself. After each of the player's commands, if `when` was true both before and after it, the
+ * next beat runs. A clock that stops and starts again carries on where it was.
+ */
+export interface Clock {
+  id: string;
+  when: Cond[];
+  beats: Step[][];
 }
 
 export interface Game {
@@ -115,5 +207,11 @@ export interface Game {
   actors: Actor[];
   rooms: Room[];
   rules: Rule[];
+  tunes?: Tune[];
+  /** The tune for the ending. */
+  finale?: string;
+  endings?: Ending[];
+  dooms?: Doom[];
+  clocks?: Clock[];
   start: { kid: string; do: Step[] };
 }

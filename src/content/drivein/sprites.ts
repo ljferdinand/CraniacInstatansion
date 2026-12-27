@@ -1,6 +1,10 @@
-import type { FrameSet, Image } from '../../format/types.ts';
+import type { FrameSet } from '../../format/types.ts';
+import { dress } from '../../cast/cast.ts';
+import type { SkinTone } from '../../cast/colors.ts';
+import type { Outfit } from '../../cast/outfits.ts';
+import { body, finish, rows, sitter, talking, type Materials } from '../figure.ts';
 
-/** Heads are 12 by 17: k black, s skin, h hair or hat. The talking mouth is swapped in on row 13. */
+/** Heads, in the letters `finish` understands. Also: h hair or hat, a black hair, c cap brim, d loose strands. */
 const roxyFront = `
 ...hhhhhh...
 ..hhhhhhhh..
@@ -13,9 +17,9 @@ hhkkkkkkkkhh
 hhkskkkskkhh
 hhkkkskkkkhh
 hhssssssssh.
-hhssskkssshh
+hhsssnnssshh
 hhsssssssshh
-hhsskkkksshh
+hhssmmmmsshh
 .hhsssssshh.
 .h..ssss..h.
 ....ssss....`;
@@ -33,7 +37,7 @@ hhhhhsskkkk.
 hhhhhssssss.
 hhhhhsssssss
 hhhhhssssss.
-hhhhhssskkk.
+hhhhhsssmmm.
 .hhhhsssss..
 .hhhsssss...
 ....ssss....`;
@@ -44,14 +48,14 @@ const roxyBack = `
 .hhhhhhhhhh.
 .hhhhhhhhhh.
 hhhhhhhhhhhh
-hhhhhkhhhhhh
-hhhhhkhhhhhh
-hhhhhhhkhhhh
-hhkhhhhkhhhh
-hhkhhhhhhhhh
-hhhhhhhhhkhh
-hhhhkhhhhkhh
-hhhhkhhhhhhh
+hhhhhdhhhhhh
+hhhhhdhhhhhh
+hhhhhhhdhhhh
+hhdhhhhdhhhh
+hhdhhhhhhhhh
+hhhhhhhhhdhh
+hhhhdhhhhdhh
+hhhhdhhhhhhh
 .hhhhhhhhhh.
 .hhhhhhhhhh.
 ....ssss....`;
@@ -61,15 +65,15 @@ const gusFront = `
 ..hhhhhhhh..
 ..hhhhhhhh..
 .hhhhhhhhhh.
-.kkkkkkkkkk.
+.cccccccccc.
 ..ssssssss..
 .ssssssssss.
-sssksssskss.
-sssksssskss.
+sssessssess.
+sssessssess.
 .ssssssssss.
-.sssskkssss.
+.ssssnnssss.
 .ssssssssss.
-.ssskkkksss.
+.sssmmmmsss.
 .ssssssssss.
 ..ssssssss..
 ....ssss....`;
@@ -79,15 +83,15 @@ const gusSide = `
 ..hhhhhhhh..
 ..hhhhhhhh..
 ..hhhhhhhhh.
-..hhkkkkkkkk
-..kksssssss.
-.kkkssssss..
-.kksssssks..
-.ksssssskss.
+..hhcccccccc
+..aasssssss.
+.aaassssss..
+.aassssses..
+.assssssess.
 ..ssssssssss
 ..sssssssss.
 ..ssssssss..
-..ssssskkk..
+..sssssmmm..
 ..ssssssss..
 ...ssssss...
 ....ssss....`;
@@ -97,17 +101,108 @@ const gusBack = `
 ..hhhhhhhh..
 ..hhhhhhhh..
 .hhhhhhhhhh.
-.kkhhhhhhkk.
-..kkkkkkkk..
-.kkkkkkkkkk.
-skkkkkkkkkks
-skkkkkkkkkks
-.kkkkkkkkkk.
-.skkkkkkkks.
+.aahhhhhhaa.
+..aaaaaaaa..
+.aaaaaaaaaa.
+saaaaaaaaaas
+saaaaaaaaaas
+.aaaaaaaaaa.
+.saaaaaaaas.
 .ssssssssss.
 .ssssssssss.
 .ssssssssss.
 ..ssssssss..
+....ssss....`;
+const deeFront = `
+............
+.aa......aa.
+aaaa.aa.aaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+.ahhhhhhhha.
+.ahhhhhhhha.
+.assssssssa.
+.ssssssssss.
+.sskksskkss.
+.sskksskkss.
+.ssssssssss.
+.sssssnssss.
+.sssmmmmsss.
+.ssssssssss.
+..ssssssss..
+....ssss....`;
+const deeSide = `
+............
+..aaaa......
+.aaaaaaaa...
+.aaaaaaaaaa.
+.aaaaaaaaaa.
+..ahhhhhhhh.
+..ahhhhhhhh.
+..aaassssss.
+..aaasssss..
+..assssese..
+..assssese..
+..ssssssssss
+..ssssssssss
+..ssssssmmm.
+..ssssssss..
+...ssssss...
+....ssss....`;
+const deeBack = `
+............
+.aa......aa.
+aaaa.aa.aaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+.ahhhhhhhha.
+.ahhhhhhhha.
+.aaaaaaaaaa.
+.aaaaaaaaaa.
+.aaaaaaaaaa.
+.aaaaaaaaaa.
+.saaaaaaaas.
+.ssaaaaaass.
+.ssssssssss.
+.ssssssssss.
+..ssssssss..
+....ssss....`;
+/** Three hairs, combed with purpose. */
+const crumbHead = `
+............
+............
+...ssssss...
+..ssssssss..
+.ssssssssss.
+hssssssssssh
+hshhsssshhsh
+hssshsshsssh
+hswesssswesh
+hswesssswesh
+.ssssnnssss.
+.sshhhhhhss.
+.shhhhhhhhs.
+.shhmmmmhhs.
+.ssssssssss.
+..ssssssss..
+...rrkkrr...`;
+const pellHead = `
+...hhhhhh...
+.hhhhhhhhhh.
+hhhhhhhhhhhh
+hhhhhhhhhhhh
+hhhhhhhhhhhh
+hhhsssssshhh
+hhsssssssshh
+.kkkkkkkkkk.
+.kkkksskkkk.
+.skkksskkks.
+.ssssssssss.
+.sssssnssss.
+..ssssssss..
+..sssmmsss..
+..ssssssss..
+...ssssss...
 ....ssss....`;
 const mummyHead = `
 ...hhhhhh...
@@ -123,130 +218,115 @@ const mummyHead = `
 .hhhhsssshh.
 .hhhhhhhhhh.
 .hsssshhhhh.
-.hhhkkkkhhh.
+.hhhmmmmhhh.
 .hhhhhhhsss.
 ..hhhhhhhh..
 ...hssshh...`;
+const mummySide = `
+...hhhhhh...
+..hhhhhhhh..
+.hhsssshhhh.
+.hhhhhhssss.
+.hssshhhhhh.
+.hhhhhhhhhh.
+.hhhhkkkkkk.
+.hsshkkkkek.
+.hhhhkkkkkk.
+.hhhssshhhhh
+.hssshhhhhhh
+.hhhhhhssss.
+.hhsssshhhh.
+.hhhhhhhmmm.
+..hhhhhssh..
+...hhhhhh...
+....ssss....`;
+const mummyBack = `
+...hhhhhh...
+..hhhhhhhh..
+.hhsssshhhh.
+.hhhhhhssss.
+.hssshhhhhh.
+.hhhhhhhhhh.
+.hsssshhhhh.
+.hhhhhhsssh.
+.hhhhhhhhhh.
+.hhhssshhhh.
+.hssshhhhhh.
+.hhhhhhssss.
+.hhsssshhhh.
+.hhhhhhhhhh.
+..hhhhhssh..
+...hhhhhh...
+....ssss....`;
 const clerkHead = `
 ............
 .....hh.....
 ...hhhhhh...
 ..hhhhhhhh..
 ..hhhhhhhh..
-..kkkkkkkk..
-.kksssssskk.
-.ksssssssss.
-.sskkssskks.
-.sssksssskss
-.ssssssssss.
-.sssssksssss
+..aaaaaaaa..
+.aassssssaa.
+.sskksskkss.
+.sswesswess.
+.sswesswess.
+.ssnnssnnss.
+.sssssnssss.
 ..ssssssss..
-..sskkkkss..
+..ssmmmmss..
 ..ssssssss..
 ...ssssss...
 ....ssss....`;
 
-const rows = (s: string) => s.trim().split('\n');
-const ink = (s: string, colors: Record<string, number>) => s.replace(/[a-z]/g, (c) => colors[c].toString(16));
+const PINK_SKIN: Materials = { s: [10, 28, 28] };
+const BLACK_HAIR: Materials = { a: [0, 27, 11] };
 
-/** Same head with the mouth open. */
-const talking = (head: string[]) => head.map((r, y) => {
-  if (y !== 12 && y !== 13 && y !== 14) return r;
-  const from = head[13].indexOf('k');
-  const to = head[13].lastIndexOf('k') + 1;
-  return y === 13 ? r : r.slice(0, from) + 'k'.repeat(to - from) + r.slice(to);
-});
-
-type Pose = 'stand' | 'stepA' | 'stepB';
-type View = 'front' | 'side' | 'back';
-
-/** Shirt (rows 17 to 34) and legs (35 to 51). S shirt, s skin, p pants, k shoes. */
-function body(view: View, pose: Pose): string[] {
-  const grid = Array.from({ length: 35 }, () => Array<string>(12).fill('.'));
-  const box = (x: number, y: number, w: number, h: number, c: string) => {
-    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) grid[j][i] = c;
-  };
-  if (view === 'side') {
-    box(3, 0, 6, 18, 'S');
-    const reach = pose === 'stepA' ? 2 : pose === 'stepB' ? -2 : 0;
-    box(5, 2, 2, 6, 'k');
-    box(5 + reach / 2, 6, 2, 7, 'k');
-    box(5 + reach, 13, 2, 3, 's');
-    if (pose === 'stand') {
-      box(4, 18, 4, 14, 'p');
-      box(4, 32, 6, 3, 'k');
-    } else {
-      box(4, 18, 4, 5, 'p');
-      for (let k = 0; k < 9; k++) {
-        box(3 - (k >> 2), 23 + k, 3, 1, 'p');
-        box(6 + (k >> 2), 23 + k, 3, 1, 'p');
-      }
-      box(pose === 'stepA' ? 1 : 0, pose === 'stepA' ? 31 : 30, 3, 3, 'k');
-      box(8, 32, 4, 3, 'k');
-    }
-  } else {
-    box(2, 0, 8, 18, 'S');
-    box(1, 1, 1, 12, 'S');
-    box(10, 1, 1, 12, 'S');
-    box(2, 5, 1, 10, 'k');
-    box(9, 5, 1, 10, 'k');
-    box(1, 13, 1, 3, 's');
-    box(10, 13, 1, 3, 's');
-    const left = pose === 'stepA' ? 3 : 0;
-    const right = pose === 'stepB' ? 3 : 0;
-    box(3, 18, 6, 4, 'p');
-    box(3, 22, 3, 10 - left, 'p');
-    box(7, 22, 2, 10 - right, 'p');
-    box(6, 22, 1, 10 - Math.max(left, right), 'k');
-    box(2, 32 - left, 4, 3, 'k');
-    box(7, 32 - right, 3, 3, 'k');
-  }
-  return grid.map((r) => r.join(''));
-}
-
-interface Look {
-  skin: number;
-  hair: number;
-  shirt: number;
-  pants: number;
-}
-
-function kid(front: string, side: string, back: string, look: Look): { S: FrameSet; N: FrameSet; E: FrameSet } {
-  const colors = { k: 0, s: look.skin, h: look.hair, S: look.shirt, p: look.pants };
-  const paint = (head: string[], view: View, pose: Pose): Image =>
-    [...head, ...body(view, pose).map((r) => r.replaceAll('S', 'q'))].map((r) => ink(r, { ...colors, q: look.shirt }));
-  const set = (head: string, view: View): FrameSet => ({
-    stand: paint(rows(head), view, 'stand'),
-    walk: [paint(rows(head), view, 'stepA'), paint(rows(head), view, 'stand'), paint(rows(head), view, 'stepB'), paint(rows(head), view, 'stand')],
-    talk: paint(view === 'back' ? rows(head) : talking(rows(head)), view, 'stand'),
-  });
-  return { S: set(front, 'front'), N: set(back, 'back'), E: set(side, 'side') };
-}
-
-export const roxy = kid(roxyFront, roxySide, roxyBack, { skin: 10, hair: 8, shirt: 4, pants: 14 });
-export const gus = kid(gusFront, gusSide, gusBack, { skin: 10, hair: 2, shirt: 7, pants: 5 });
-
-function wrapped(): string[] {
-  const legs = body('front', 'stand');
-  return legs.map((r, y) => [...r].map((c, x) => {
-    if (c === '.') return '.';
-    // A bandage has come loose on one side.
-    return (y * 3 + x) % 9 < 2 ? 's' : 'h';
-  }).join(''));
-}
-const loose = wrapped().map((r, y) => (y > 8 && y < 26 ? r.slice(0, 11) + (y % 3 ? 'h' : 's') : r));
-
-const mummyColors = { k: 0, s: 12, h: 15 };
-const mummyPicture = (head: string[]) => [...head, ...loose].map((r) => ink(r, mummyColors));
-export const mummy: { S: FrameSet } = {
-  S: { stand: mummyPicture(rows(mummyHead)), walk: [mummyPicture(rows(mummyHead))], talk: mummyPicture(talking(rows(mummyHead))) },
+/** The three this game was written for, before anybody else could turn up. They walk on the same legs as the cast. */
+const kid = (front: string, side: string, back: string, materials: Materials, skin: SkinTone, clothes: Pick<Outfit, 'inks' | 'gait'>) => {
+  const heads = { front: rows(front), side: rows(side), back: rows(back) };
+  return dress((view, open) => finish(open ? talking(heads[view]) : heads[view], materials), {
+    id: 'original', label: '', garment: '', ...clothes, cloth: (a) => (a.region === 'shoe' ? 'c' : a.region === 'leg' ? 'b' : 'a'),
+  }, skin);
 };
+export const roxy = kid(roxyFront, roxySide, roxyBack, { ...PINK_SKIN, h: [9, 8, 21], d: [9, 9, 9] }, 'pale',
+  { gait: 'strut', inks: { a: 'purple', b: 'lilac', c: 'black' } });
+export const gus = kid(gusFront, gusSide, gusBack, { ...PINK_SKIN, ...BLACK_HAIR, h: 2, c: [17, 19, 2] }, 'pale',
+  { gait: 'amble', inks: { a: 'yellow', b: 'green', c: 'black' } });
+export const dee = kid(deeFront, deeSide, deeBack, { ...BLACK_HAIR, s: [8, 20, 20], h: 2 }, 'brown',
+  { gait: 'hike', inks: { a: 'cyan', b: 'slate', c: 'black' } });
 
-/** The clerk only exists from the counter up. */
-const clerkPicture = (head: string[]) => [
-  ...head.map((r) => ink(r, { k: 0, s: 10, h: 1 })),
-  ...body('front', 'stand').slice(0, 18).map((r, y) => ink(r.replaceAll('S', y < 14 && y > 1 ? 'w' : 'c'), { k: 0, s: 1, w: 1, c: 3 })),
-];
-export const clerk: { S: FrameSet } = {
-  S: { stand: clerkPicture(rows(clerkHead)), walk: [clerkPicture(rows(clerkHead))], talk: clerkPicture(talking(rows(clerkHead))) },
-};
+/** Bandages: s is the shadow between them. */
+const wrapped = body().map((r, y) => [...r].map((c, x) => (c === '.' ? '.' : (y * 3 + x) % 9 < 2 ? 's' : 'h')).join(''));
+/** One has come loose on one side. */
+const loose = wrapped.map((r, y) => (y > 8 && y < 26 ? r.slice(0, 11) + (y % 3 ? 'h' : 's') : r));
+const GRIMY: Materials = { s: [12, 12, 12], h: [15, 15, 31] };
+const shambling = dress((view, open) => {
+  const head = rows(view === 'side' ? mummySide : view === 'back' ? mummyBack : mummyHead);
+  return finish(open ? talking(head) : head, GRIMY);
+}, {
+  id: 'bandages', label: '', garment: '', gait: 'shamble', inks: { a: 'gray' },
+  cloth: (a) => ((a.y * 3 + (a.x >> 1)) % 9 < 2 ? 'A' : 'a'),
+}, [15, 12]);
+const still = sitter(rows(mummyHead), loose, GRIMY);
+export const mummy = { ...shambling, S: { ...still.S, walk: shambling.S.walk } };
+/** Back in the film: neatly wound, and lit like a star. */
+export const filmMummy = sitter(rows(mummyHead), wrapped, { s: [12, 12, 12], h: [31, 1, 1] });
+
+/** Somebody who only exists from the counter up, or the car door, has fewer rows. */
+const front = (height: number, shirt: (y: number, c: string) => string = (_, c) => c) =>
+  body().slice(0, height).map((r, y) => [...r].map((c) => shirt(y, c)).join(''));
+/** An apron over a uniform. */
+export const clerk = sitter(rows(clerkHead), front(18, (y, c) => (c === 'S' && y > 1 && y < 14 ? 'w' : c)), { ...PINK_SKIN, ...BLACK_HAIR, h: 1, S: 3 });
+export const pell = sitter(rows(pellHead), front(6), { ...PINK_SKIN, h: [12, 15, 31], S: 4 });
+/** The manager gets legs, because he has to come and shout at people. */
+const crumbFrom = (height: number) => sitter(rows(crumbHead), front(height), { ...PINK_SKIN, h: [12, 15, 31], r: 32, S: [15, 31, 1], p: 6 });
+export const crumb = { seated: crumbFrom(18), full: crumbFrom(35) };
+
+/** All anybody has ever seen of the man in the stall. */
+const shoes = (tap: boolean) => finish(`
+...pppp.pppp
+...pppp.pppp
+...cccc.cccc
+...hhhh.hhhh
+${tap ? 'hhhhhhhhhhh.' : '.hhhhhh.hhhh'}
+${tap ? '............' : '.hhhhhh.hhhh'}`.trim().split('\n').map((r) => r.padStart(12, '.')), { p: 6, c: 15, h: 8 });
+export const stallShoes: { S: FrameSet } = { S: { stand: shoes(false), walk: [shoes(false)], talk: shoes(true) } };

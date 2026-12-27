@@ -2,6 +2,7 @@
  * 8x8 characters 32 to 126, one hex byte per row, leftmost pixel in the high bit.
  * From font8x8_basic by Daniel Hepper, based on IBM's VGA font. Public domain.
  * https://github.com/dhepper/font8x8
+ * Curly braces are redrawn as up and down arrows for the inventory.
  */
 const GLYPHS =
   '0000000000000000183c3c18180018006c6c0000000000006c6cfe6cfe6c6c00307cc0780cf83000' +
@@ -22,10 +23,13 @@ const GLYPHS =
   'e060666c786ce60070303030303078000000ccfefed6c6000000f8cccccccc00000078cccccc7800' +
   '0000dc66667c60f0000076cccc7c0c1e0000dc766660f00000007cc0780cf80010307c3030341800' +
   '0000cccccccc76000000cccccc7830000000c6d6fefe6c000000c66c386cc6000000cccccc7c0cf8' +
-  '0000fc983064fc001c3030e030301c001818180018181800e030301c3030e00076dc000000000000';
+  '0000fc983064fc00183c7eff181818001818180018181800181818ff7e3c180076dc000000000000';
 
 export const FONT_FIRST = 32;
 export const FONT_LAST = 126;
+
+export const ARROW_UP = '{';
+export const ARROW_DOWN = '}';
 
 /** True where the character has ink. */
 export function glyphPixel(code: number, x: number, y: number): boolean {

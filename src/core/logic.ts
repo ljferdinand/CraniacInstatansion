@@ -1,9 +1,11 @@
 /** Game rules without any timing or graphics. The player, the solver and the tests share this. */
-import type { Actor, Cond, Game, RoomObject, Rule, Step, Verb } from '../format/types.ts';
+import type { Actor, Clock, Cond, Doom, Game, RoomObject, Rule, Spot, Step, Verb } from '../format/types.ts';
+import { KID_SPREAD } from '../format/screen.ts';
 
 export interface State {
   ego: string;
-  kidRoom: Record<string, string>;
+  /** Where every kid is, and any other character a rule has moved. */
+  rooms: Record<string, string>;
   flags: Record<string, boolean>;
   objects: Record<string, number>;
   /** Who holds what, in the order things were picked up. */
@@ -12,6 +14,14 @@ export interface State {
   gone: string[];
   hidden: string[];
   ended: string | null;
+  /** Which of the game's endings that was, if it has names for them. */
+  ending: string | null;
+  /** Beats each clock has gone through. */
+  clocks: Record<string, number>;
+  /** The music has stopped for good. */
+  hush: boolean;
+  /** Verbs that are no longer on the screen. */
+  dropped: string[];
 }
 
 export interface Command {
@@ -64,17 +74,22 @@ function must<T>(value: T | undefined, kind: string, id: string): T {
 export function newState(ix: Index): State {
   const state: State = {
     ego: ix.game.start.kid,
-    kidRoom: {},
+    rooms: {},
     flags: {},
     objects: {},
     held: [],
     gone: [],
     hidden: [],
     ended: null,
+    ending: null,
+    clocks: {},
+    hush: false,
+    dropped: [],
   };
-  for (const k of ix.kids()) state.kidRoom[k.id] = k.at.room;
+  for (const k of ix.kids()) state.rooms[k.id] = k.at.room;
   for (const f of ix.game.flags) state.flags[f] = false;
   for (const o of ix.objects.values()) state.objects[o.id] = o.state ?? 0;
+  for (const c of ix.game.clocks ?? []) state.clocks[c.id] = 0;
   return state;
 }
 
@@ -83,25 +98,33 @@ export const inventory = (s: State, kid: string) => s.held.filter((h) => h.by ==
 
 export function actorRoom(ix: Index, s: State, id: string): string | null {
   if (s.hidden.includes(id)) return null;
-  return s.kidRoom[id] ?? ix.actor(id).at.room;
+  return s.rooms[id] ?? ix.actor(id).at.room;
 }
 
-/** Whether an object can be seen and clicked in its room. */
+/** Where a kid ends up on entering a room at a spot: each a little further in than the last. */
+export function arrival(ix: Index, kid: string, at: Spot): Spot {
+  const nth = ix.kids().findIndex((k) => k.id === kid);
+  return { ...at, x: at.x + nth * (at.face === 'W' ? -KID_SPREAD : KID_SPREAD) };
+}
+
+/** Whether an object is showing in its room. */
 export function inPlace(ix: Index, s: State, id: string): boolean {
   const o = ix.object(id);
   if (o.offstage || holder(s, id) || s.gone.includes(id)) return false;
   return !o.within || (s.objects[o.within.object] === o.within.state && inPlace(ix, s, o.within.object));
 }
 
-export function test(s: State, conds: Cond[] | undefined): boolean {
+export function test(ix: Index, s: State, conds: Cond[] | undefined): boolean {
   return (conds ?? []).every((c) => {
     if ('flag' in c) return s.flags[c.flag] === c.is;
     if ('state' in c) return s.objects[c.state] === c.is;
+    if ('kid' in c) return (s.ego === c.kid) === c.is;
+    if ('actor' in c) return (actorRoom(ix, s, c.actor) === c.in) === c.is;
     return (holder(s, c.has) === s.ego) === c.is;
   });
 }
 
-const matches = (ix: Index, pattern: string | undefined, id: string | undefined): boolean => {
+export const matches = (ix: Index, pattern: string | undefined, id: string | undefined): boolean => {
   if (pattern === undefined || id === undefined) return pattern === id;
   if (pattern === '*') return true;
   if (pattern.startsWith('#')) return ix.traits(id).includes(pattern.slice(1));
@@ -110,7 +133,7 @@ const matches = (ix: Index, pattern: string | undefined, id: string | undefined)
 
 export function findRule(ix: Index, s: State, cmd: Command): Rule | undefined {
   return ix.game.rules.find(
-    (r) => r.verb === cmd.verb && matches(ix, r.a, cmd.a) && matches(ix, r.b, cmd.b) && test(s, r.when),
+    (r) => r.verb === cmd.verb && matches(ix, r.a, cmd.a) && matches(ix, r.b, cmd.b) && test(ix, s, r.when),
   );
 }
 
@@ -131,18 +154,42 @@ export function applyStep(s: State, step: Step, cmd?: Command): void {
   } else if ('lose' in step) {
     s.held = s.held.filter((h) => h.object !== step.lose);
     s.gone.push(step.lose);
+    // It may never have been picked up, so take down its picture too.
+    s.objects[step.lose] = 0;
   } else if ('handOver' in step) {
-    const item = s.held.find((h) => h.object === cmd?.a);
-    if (item && cmd?.b) item.by = cmd.b;
-  } else if ('goto' in step) s.kidRoom[s.ego] = step.goto;
+    s.held = s.held.map((h) => (h.object === cmd?.a && cmd.b ? { ...h, by: cmd.b } : h));
+  } else if ('goto' in step) s.rooms[s.ego] = step.goto;
   else if ('hide' in step) s.hidden.push(step.hide);
-  else if ('end' in step) s.ended = step.end;
+  else if ('place' in step) {
+    s.rooms[step.place] = step.room;
+    s.hidden = s.hidden.filter((id) => id !== step.place);
+  }
+  else if ('end' in step) {
+    s.ended = step.end;
+    s.ending = step.as ?? null;
+  } else if ('hush' in step) s.hush = true;
+  else if ('drop' in step) s.dropped.push(step.drop);
 }
 
-export function runSteps(s: State, steps: Step[], cmd?: Command): void {
+/** Whether the game is over and the player won. */
+export const isWon = (ix: Index, s: State): boolean =>
+  !!s.ended && (ix.game.endings?.find((e) => e.id === s.ending)?.good ?? true);
+
+/** The choice that made this game impossible to win, if there was one. */
+export const doomOf = (ix: Index, s: State): Doom | undefined =>
+  s.ended ? undefined : ix.game.dooms?.find((d) => test(ix, s, d.when));
+
+/** Clocks that are running. */
+export const ticking = (ix: Index, s: State): Clock[] =>
+  s.ended ? [] : (ix.game.clocks ?? []).filter((c) => s.clocks[c.id] < c.beats.length && test(ix, s, c.when));
+
+/** Moves a clock on, and returns what happens. */
+export const beat = (s: State, c: Clock): Step[] => c.beats[s.clocks[c.id]++];
+
+export function runSteps(ix: Index, s: State, steps: Step[], cmd?: Command): void {
   for (const step of steps) {
     if (s.ended) return;
-    if ('if' in step) runSteps(s, test(s, step.if) ? step.then : (step.else ?? []), cmd);
+    if ('if' in step) runSteps(ix, s, test(ix, s, step.if) ? step.then : (step.else ?? []), cmd);
     else applyStep(s, step, cmd);
   }
 }

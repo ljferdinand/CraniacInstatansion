@@ -1,8 +1,8 @@
 import type { Image } from '../format/types.ts';
-import { PALETTE } from '../format/screen.ts';
+import { PALETTE, colorOf } from '../format/screen.ts';
 import { FONT_FIRST, FONT_LAST, glyphPixel } from '../format/font.ts';
 
-/** Where the 16 C64 colors sit in the exported 256-color palette. Color 0 stays free: costumes use it as see-through. */
+/** Where our colors sit in the exported 256-color palette. Color 0 stays free: costumes use it as see-through. */
 export const FIRST_COLOR = 16;
 
 /** A SCUMM palette. The built-in crosshair is drawn with colors 0 and 15. */
@@ -33,13 +33,12 @@ function bmp(w: number, h: number, pixel: (x: number, y: number) => number, pale
   return out;
 }
 
-const color = (img: Image) => (x: number, y: number) => {
-  const c = img[y][x >> 1];
-  return c === '.' ? 0 : FIRST_COLOR + parseInt(c, 16);
-};
-
-export const roomBmp = (img: Image) => bmp(img[0].length * 2, img.length, color(img), gamePalette(256));
-export const costumeBmp = (img: Image) => bmp(img[0].length * 2, img.length, color(img), gamePalette(32));
+export const roomBmp = (img: Image) =>
+  bmp(img[0].length, img.length, (x, y) => FIRST_COLOR + colorOf(img[y][x]), gamePalette(256));
+/** Costumes number their own few colors, from 1. `codes` lists which those are. */
+export const costumeBmp = (img: Image, codes: string[]) =>
+  bmp(img[0].length, img.length, (x, y) => codes.indexOf(img[y][x]) + 1,
+    [[0, 0, 0], ...Array.from({ length: 31 }, (_, i) => (codes[i] ? PALETTE[colorOf(codes[i])] : [0, 0, 0]))]);
 
 /**
  * The font as a SCUMM CHAR block. ScummC has a tool for this, but it trims blank columns off
