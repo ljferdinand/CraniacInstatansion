@@ -1,3 +1,4 @@
+import { type Cast, fill } from '../../cast/cast.ts';
 import type { Facing, Game, Image, Room, RoomObject, Spot } from '../../format/types.ts';
 import * as behind from './rooms/behind.ts';
 import * as booth from './rooms/booth.ts';
@@ -142,7 +143,8 @@ const rooms: Room[] = [
   { id: 'title', name: 'Title', image: title.image, walk: floor(320), objects: [] },
 ];
 
-export const drivein: Game = {
+/** The night before anybody is cast. Lines name the kids as `{roxy}`, and so on; `fill` in src/cast/cast.ts puts in who they are. */
+export const night: Game = {
   format: 1,
   id: 'drivein',
   title: 'Drive-In of the Damned',
@@ -197,3 +199,11 @@ export const drivein: Game = {
     ],
   },
 };
+
+/** The three kids it was first written for. A new game rolls a different three. */
+export const originals: Cast = {
+  roxy: { name: 'Roxy', costume: roxy, wearing: 'a purple jacket', garment: 'jacket', remark: 'The shades stay on. Do not ask.' },
+  gus: { name: 'Gus', costume: gus, wearing: 'a yellow shirt', garment: 'shirt', remark: 'I have never seen under the hat.' },
+  dee: { name: 'Dee', costume: dee, wearing: 'a blue sweatshirt', garment: 'sweatshirt', remark: 'The buns are structural.' },
+};
+export const drivein: Game = fill(night, originals);

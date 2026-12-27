@@ -78,7 +78,7 @@ test('speech is split into pages of two 40-column lines', () => {
 test('the validator only allows colors from the palette', () => {
   const broken = structuredClone(drivein);
   const row = broken.rooms[0].image[0];
-  broken.rooms[0].image[0] = `w${row.slice(1)}`;
+  broken.rooms[0].image[0] = `#${row.slice(1)}`;
   assert.notDeepEqual(validate(broken), []);
 });
 

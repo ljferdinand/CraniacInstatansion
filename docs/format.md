@@ -8,8 +8,8 @@ definition; this page explains the ideas. `npm run build:data` checks a game and
 The look is a C64 game as people remember it: chunky shapes and the C64's own colors, but with finer
 pixels, in-between shades, and more light and shadow than the machine could manage.
 
-Pictures are rows of text, one character per pixel: a color from `0` to `9` or `a` to `v`, or `.` for
-see-through in characters. `0` to `f` are the sixteen C64 colors. `g` to `v` are shades between them,
+Pictures are rows of text, one character per pixel: a color from `0` to `9` or `a` to `z`, or `.` for
+see-through in characters. `0` to `f` are the sixteen C64 colors. `g` to `z` are shades between them,
 such as night blue, brick and cream; `src/format/screen.ts` lists them all.
 
 - **Rooms** are 136 rows high and 320 to 1,280 pixels wide.
@@ -51,6 +51,26 @@ everybody or one per kid: `{ "roxy": "...", "gus": "...", "dee": "..." }`.
 character is in a room. Two steps make cutscenes: `cut` looks at another place, and `back` returns to
 the kid. `place` moves any character to any room. Only a character in the room on screen can speak;
 anyone else needs a `narrator` line, because ScummVM drops their color.
+
+## The cast
+
+Kids are cast separately from the story. A kid's id is a role: what they can do and how they talk, which
+puzzles depend on. A cast gives each role a name, a head, a haircut and an outfit, rolled from a five-letter
+seed. The same seed always gives the same cast, and two kids in one game never share a part.
+
+Until a game is cast, its lines can use these words, where `gus` is any kid's id:
+
+| Write | Get |
+| --- | --- |
+| `{gus}` | The name |
+| `{gus.wearing}` | "a bowling shirt" |
+| `{gus.garment}` | "bowling shirt", to fit "It would ruin my ..." |
+| `{gus.remark}` | What a friend says about the hair |
+
+Any name can land on any look, so lines shouldn't call a kid he or she.
+
+To add a part, add an entry to a list in `src/cast`. Parts paint with ink letters on a 24 by 52 sheet; `painter.ts`
+explains them. Adding a part changes which cast each old seed gives.
 
 ## What gets checked
 

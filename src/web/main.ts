@@ -1,9 +1,12 @@
+import { type Cast, fill, newSeed, readSeed, recast } from '../cast/cast.ts';
 import type { Game } from '../format/types.ts';
 import { PALETTE, SCREEN_H, SCREEN_W, TICKS_PER_FRAME } from '../format/screen.ts';
 import { type Save, World } from '../core/world.ts';
 import { render } from '../core/render.ts';
 
+/** The game with nobody cast yet, and the kids it was first written for. */
 declare const GAME: Game;
+declare const ORIGINALS: Cast;
 
 const canvas = document.querySelector('canvas')!;
 const context = canvas.getContext('2d')!;
@@ -16,20 +19,38 @@ const SAVE_KEY = `craniac:${GAME.id}`;
 const LOOKS = new Set(['image', 'images', 'costume']);
 /** Saves only fit a game with the same rules, things and people. */
 const EDITION = JSON.stringify(GAME, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
-/** Saves from before looks were left out, and the edition they fit. */
-const EARLIER: Record<number, number> = { 435661: 76150 };
+/** Older editions whose saves still fit. Those games had the original kids. */
+const EARLIER = [435661, 76150];
+/** Which cast is playing. Null is the original one. */
+let seed: string | null = null;
+/** A link can ask for a cast. It waits for "Start over" if there's a game to finish. */
+let wanted = readSeed(new URLSearchParams(location.search).get('cast'));
+
+function begin(next: string | null, save?: Save): World {
+  seed = next;
+  const game = seed ? recast(GAME, seed) : fill(GAME, ORIGINALS);
+  const who = game.actors.filter((a) => a.kid).map((a) => a.name);
+  document.querySelector('#cast')!.textContent = `Tonight: ${who.slice(0, -1).join(', ')} and ${who.at(-1)}.${seed ? ` Cast ${seed}.` : ''}`;
+  return new World(game, save);
+}
+/** A new game, with whoever was asked for or three kids nobody has seen together before. */
+function fresh(): World {
+  const next = wanted ?? newSeed();
+  wanted = null;
+  return begin(next);
+}
 function load(): World {
   try {
-    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null') as { edition: number; save: Save } | null;
-    if (saved && (EARLIER[saved.edition] ?? saved.edition) === EDITION) return new World(GAME, saved.save);
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null') as { edition: number; seed?: string | null; save: Save } | null;
+    if (saved && (saved.edition === EDITION || EARLIER.includes(saved.edition))) return begin(saved.seed ?? null, saved.save);
   } catch {
     // No storage, or nothing usable in it.
   }
-  return new World(GAME);
+  return fresh();
 }
 function store(save: Save | null): void {
   try {
-    if (save) localStorage.setItem(SAVE_KEY, JSON.stringify({ edition: EDITION, save }));
+    if (save) localStorage.setItem(SAVE_KEY, JSON.stringify({ edition: EDITION, seed, save }));
     else localStorage.removeItem(SAVE_KEY);
   } catch {
     // Playing on without saves is fine.
@@ -86,7 +107,7 @@ restart.addEventListener('blur', () => ask(false));
 restart.addEventListener('click', () => {
   if (!sure) return ask(true);
   store(null);
-  world = new World(GAME);
+  world = fresh();
   ask(false);
   restart.blur();
 });

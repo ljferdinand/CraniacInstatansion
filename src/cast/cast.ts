@@ -1,0 +1,146 @@
+/** Puts a kid together from a name, a head, a haircut and an outfit, and rolls a whole cast from a seed. */
+import type { Actor, FrameSet, Game, Image } from '../format/types.ts';
+import { step } from '../content/canvas.ts';
+import { colorCode } from '../format/screen.ts';
+import { COLORS, SHARED, SKIN, type ColorName } from './colors.ts';
+import { hair, type Hair } from './hair.ts';
+import { heads, paintHead, type Head } from './heads.ts';
+import { names } from './names.ts';
+import { outfits, paintOutfit, type Outfit } from './outfits.ts';
+import { CLEAR, Painter, type Pose, type View } from './painter.ts';
+
+/** Everything about a kid that can change between runs. What they can do and how they talk stays with the role. */
+export interface Member {
+  name: string;
+  costume: Actor['costume'];
+  /** "a bowling shirt" */
+  wearing: string;
+  /** "It would ruin my ___." */
+  garment: string;
+  /** What a friend says about their hair. */
+  remark: string;
+}
+/** Who plays each kid in a game, by the kid's id. */
+export type Cast = Record<string, Member>;
+
+export interface Parts {
+  name: string;
+  head: Head;
+  hair: Hair;
+  outfit: Outfit;
+}
+
+// ---- Drawing ----
+
+/** Ink to color, lit from the left like everybody else in the game: a bright left edge and a shaded right one. */
+function layer(rows: string[][], inks: Record<string, ColorName>, head: Head): string[][] {
+  return rows.map((row) => row.map((ink, x) => {
+    if (ink === CLEAR) return CLEAR;
+    const letter = ink.toLowerCase();
+    const [color, shadow] = letter === 's' ? SKIN[head.skin] : SHARED[letter] ?? COLORS[inks[letter]];
+    if (letter !== ink) return colorCode(shadow);
+    if (letter === 'k' || letter === 's') return colorCode(color);
+    const open = (at: number) => (row[at] ?? CLEAR) === CLEAR;
+    if (open(x + 1) || open(x + 2)) return colorCode(step(color, -1));
+    return colorCode(open(x - 1) ? step(color, 1) : color);
+  }));
+}
+
+/** One picture: hair that hangs behind, then the body, the head, and the rest of the hair. */
+export function draw({ head, hair: cut, outfit }: Omit<Parts, 'name'>, view: View, pose: Pose = 'stand', talking = false): Image {
+  const behind = new Painter();
+  if (view === 'front') cut.behind?.(behind);
+  const body = new Painter();
+  paintOutfit(body, outfit, view, pose);
+  const face = new Painter();
+  paintHead(face, head, view, talking);
+  const top = new Painter();
+  // Haircuts look at the face they sit on, to clear a parting or shade a shaved side.
+  face.rows.forEach((row, y) => row.forEach((ink, x) => top.dot(x, y, ink)));
+  cut.paint(top, view);
+  const layers = [layer(top.rows, cut.inks, head), layer(body.rows, outfit.inks, head), layer(behind.rows, cut.inks, head)];
+  return layers[0].map((row, y) => row.map((_, x) => layers.map((l) => l[y][x]).find((c) => c !== CLEAR) ?? CLEAR).join(''));
+}
+
+export function costume(parts: Omit<Parts, 'name'>): Actor['costume'] {
+  const set = (view: View): FrameSet => {
+    const stand = draw(parts, view);
+    return {
+      stand,
+      walk: [draw(parts, view, 'stepA'), stand, draw(parts, view, 'stepB'), stand],
+      talk: view === 'back' ? stand : draw(parts, view, 'stand', true),
+    };
+  };
+  return { S: set('front'), N: set('back'), E: set('side') };
+}
+
+export const member = (parts: Parts): Member => ({
+  name: parts.name, costume: costume(parts), wearing: parts.outfit.label, garment: parts.outfit.garment, remark: parts.hair.remark,
+});
+
+// ---- Rolling ----
+
+/** The same seed and purpose always give the same numbers from 0 up to 1. */
+function dice(seed: string, purpose: string): () => number {
+  let a = 2166136261;
+  for (const ch of `${purpose}/${seed}`) a = Math.imul(a ^ ch.charCodeAt(0), 16777619);
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function deal<T>(seed: string, purpose: string, from: readonly T[], count: number): T[] {
+  const roll = dice(seed, purpose);
+  const left = [...from];
+  return Array.from({ length: count }, () => left.splice(Math.floor(roll() * left.length), 1)[0]);
+}
+
+/** Different kids never share a name, head, haircut or outfit. Each kind has its own dice, so adding a hat doesn't change the names. */
+export function roll(seed: string, count: number): Parts[] {
+  const [n, h, c, o] = [deal(seed, 'name', names, count), deal(seed, 'head', heads, count), deal(seed, 'hair', hair, count), deal(seed, 'outfit', outfits, count)];
+  return n.map((name, i) => ({ name, head: h[i], hair: c[i], outfit: o[i] }));
+}
+
+/** No vowels, so a seed never spells anything. No 0 or 1 either: they look like letters. */
+const SEED_LETTERS = '23456789BCDFGHJKLMNPQRSTVWXZ';
+export const newSeed = (random: () => number = Math.random): string =>
+  Array.from({ length: 5 }, () => SEED_LETTERS[Math.floor(random() * SEED_LETTERS.length)]).join('');
+/** What somebody typed or pasted, tidied up, or null if it can't be a seed. */
+export function readSeed(text: string | null | undefined): string | null {
+  const seed = (text ?? '').trim().toUpperCase();
+  return seed.length === 5 && [...seed].every((c) => SEED_LETTERS.includes(c)) ? seed : null;
+}
+
+// ---- Into a game ----
+
+/**
+ * Give a game its cast. Lines can mention any kid: `{gus}` is the name, and `{gus.wearing}`, `{gus.garment}`
+ * and `{gus.remark}` are about the look.
+ */
+export function fill(game: Game, cast: Cast): Game {
+  const words = (text: string) => text.replace(/\{(\w+)(?:\.(\w+))?\}/g, (_, id: string, key = 'name') => {
+    const word = (cast[id] as unknown as Record<string, unknown> | undefined)?.[key];
+    if (typeof word !== 'string') throw new Error(`No ${key} for ${id} in "${text}"`);
+    return word;
+  });
+  const walk = (value: unknown): unknown =>
+    typeof value === 'string' ? words(value)
+      : Array.isArray(value) ? value.map(walk)
+        : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v)])) : value;
+  return {
+    ...game,
+    rules: walk(game.rules) as Game['rules'],
+    start: walk(game.start) as Game['start'],
+    actors: game.actors.map((a) => (cast[a.id] ? { ...a, name: cast[a.id].name, costume: cast[a.id].costume } : a)),
+  };
+}
+
+/** A game with a cast rolled from a seed. */
+export function recast(game: Game, seed: string): Game {
+  const kids = game.actors.filter((a) => a.kid);
+  const parts = roll(seed, kids.length);
+  return fill(game, Object.fromEntries(kids.map((k, i) => [k.id, member(parts[i])])));
+}

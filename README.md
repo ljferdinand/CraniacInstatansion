@@ -4,7 +4,8 @@ A point-and-click adventure in the style of the Commodore 64's Maniac Mansion. T
 game that builds a new, solvable story each time you play, in the browser or in ScummVM.
 
 So far there is one handmade night of **Drive-In of the Damned**: three kids, nine places and one
-unraveling mummy. The puzzles are the same every time for now.
+unraveling mummy. The puzzles are the same every time for now, but each new game casts
+three different kids from 16 heads, 16 haircuts, 16 outfits and 16 names.
 The browser player and the ScummVM export both read the same game file.
 
 ## Play it
@@ -34,6 +35,9 @@ npm run scummc        # once: fetches and builds the ScummC compiler into vendor
 npm run build:scumm   # writes build/scummvm
 ```
 
+The game exports with its original kids. To export the cast you played with, use the number shown under
+the game: `npm run build:data -- K7Q2M` first, then `npm run build:scumm`.
+
 In ScummVM, choose Add Game and pick `build/scummvm`. ScummVM lists it as "Day of the Tentacle",
 because it only recognizes version 6 games by filename. You can rename it there.
 
@@ -53,6 +57,7 @@ npm run compare   # same clicks in both players, comparing speech and every pixe
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
 | `src/content` | Drive-In of the Damned: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is where, `rules.ts` for the story and jokes |
+| `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `names.ts`, and `cast.ts`, which rolls and draws them |
 | `src/core` | Rules, solver, movement and drawing, with no browser code |
 | `src/web` | The browser page |
 | `src/scumm` | The ScummVM exporter |

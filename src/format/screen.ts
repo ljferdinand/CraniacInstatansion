@@ -23,7 +23,8 @@ export const INV_ARROW_X = 152;
 
 /**
  * The C64 as people remember it. The first 16 are the real thing, by VICE's "Pepto" measurements.
- * The second 16 sit between them: night blues, warm skin, deep wood. No C64 ever had those.
+ * The next 16 sit between them: night blues, warm skin, deep wood. No C64 ever had those.
+ * The last four are for the cast: a true red and its shadow, hair-dye pink, and tan.
  */
 export const PALETTE: [number, number, number][] = [
   [0x00, 0x00, 0x00], [0xff, 0xff, 0xff], [0x68, 0x37, 0x2b], [0x70, 0xa4, 0xb2],
@@ -34,9 +35,10 @@ export const PALETTE: [number, number, number][] = [
   [0x8e, 0x52, 0x3e], [0xd6, 0xa4, 0x4c], [0xf0, 0xe2, 0xaa], [0x22, 0x3a, 0x1e],
   [0x3e, 0x64, 0x32], [0x34, 0x58, 0x68], [0xa4, 0xd0, 0xd8], [0x22, 0x22, 0x28],
   [0xc8, 0x90, 0x78], [0x2c, 0x22, 0x12], [0x68, 0x54, 0x28], [0xce, 0xce, 0xd2],
+  [0xb0, 0x44, 0x3c], [0xc8, 0x70, 0x8c], [0xb2, 0x7c, 0x4c], [0x74, 0x2a, 0x2c],
 ];
 
-/** Pictures spell colors as one character each: 0 to 9, then a to v. */
+/** Pictures spell colors as one character each: 0 to 9, then a to z. */
 export const colorCode = (c: number): string => c.toString(PALETTE.length);
 export const colorOf = (code: string): number => parseInt(code, PALETTE.length);
 
