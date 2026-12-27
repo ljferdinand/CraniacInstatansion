@@ -44,7 +44,7 @@ export const GAITS = {
   march: { label: 'march', stride: 22, lift: 66, knee: 88, swing: 68, elbow: 0, pump: 0, lean: -1, sway: 0, wide: 6, out: 30 },
   swish: { label: 'swish', stride: 17, lift: 10, knee: 40, swing: 14, carry: 14, elbow: 16, pump: 12, sway: 2, wide: 40, out: 12 },
   amble: { label: 'amble', stride: 24, lift: 10, knee: 40, swing: 38, carry: -6, elbow: 14, pump: 30, lean: -2, sway: 2, wide: 14, out: 26, beats: 12 },
-  rattle: { label: 'rattle', stride: 30, lift: 36, knee: 80, swing: 46, carry: 28, elbow: 50, pump: 25, sway: 1, wide: 48, out: 28 },
+  rattle: { label: 'rattle', stride: 30, lift: 36, knee: 80, swing: 46, carry: 28, elbow: 50, pump: 25, sway: 1, wide: 40, out: 24 },
   lumber: { label: 'lumber', stride: 24, lift: 12, knee: 36, swing: 34, carry: 16, elbow: 14, pump: 6, lean: 4, sway: 2, wide: 32, out: 14, crouch: 14, beats: 12 },
   prowl: { label: 'prowl', stride: 32, lift: 18, knee: 50, swing: 18, carry: 34, elbow: 82, pump: 20, lean: 1, sway: 0, wide: 20, out: 18, crouch: 18 },
   waddle: { label: 'waddle', stride: 13, lift: 4, knee: 14, swing: 20, elbow: 10, pump: 0, sway: 2, wide: 44, out: 14 },

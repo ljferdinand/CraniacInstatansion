@@ -4,7 +4,7 @@
  */
 export const CAST_W = 24;
 /** Room on each side for elbows, knees and toes. Dots go from -MARGIN to CAST_W + MARGIN - 1. */
-export const MARGIN = 6;
+export const MARGIN = 8;
 export const CAST_H = 52;
 /** The body starts on this row; the head and most hair sit above it. */
 export const NECK = 17;

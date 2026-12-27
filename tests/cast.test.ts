@@ -61,7 +61,7 @@ test('every outfit walks its own way, inside its pictures and with a foot on the
         const where = `${outfit.id} ${side} ${i}`;
         assert.equal(img.length, 52, where);
         assert.match(img[51], /[^.]/, `${where} floats`);
-        assert.ok(img.every((row) => row.length < 36 || (row[0] === '.' && row[35] === '.')), `${where} touches the edge`);
+        assert.ok(img.every((row) => row.length === 24 || (row.at(0) === '.' && row.at(-1) === '.')), `${where} touches the edge`);
       });
     }
     return JSON.stringify(look.E!.walk);

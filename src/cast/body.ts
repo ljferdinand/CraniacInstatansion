@@ -191,9 +191,10 @@ function facing(p: Painter, o: Outfit, view: View, pose: Pose): void {
   // From the front the kid's near arm and leg, as seen in profile, are on the left of the sheet. From behind they're on the right.
   const order = view === 'back' ? [1, 0] : [0, 1];
 
+  const lift = legs.map((l) => Math.min(9, Math.round(l.rise * 0.9 + l.swing * 2)));
   order.forEach((i, right) => {
-    const { rise, swing } = legs[i];
-    const up = walking ? Math.min(9, Math.round(rise * 0.9 + swing * 2)) : 0;
+    // One foot is always down.
+    const up = lift[i] - Math.min(...lift);
     const from = HIP + sink;
     const rows = 32 - up - from;
     const [l, r] = right ? [12, 17] : [6, 11];
