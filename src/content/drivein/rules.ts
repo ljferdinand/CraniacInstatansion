@@ -10,7 +10,7 @@ const forEachKid = (steps: (k: Kid) => Step): Step[] => KIDS.map(steps);
 // ---- Mr. Crumb, who can be honked for ----
 
 const noLeaving: Rule[] = KIDS.map((k) => when([kid(k), flag(lectured(k))],
-  on('walk', '#lotExit', says('crumbOut', 'I am not finished! In 1974 a boy honked TWICE...'), ego('He could go all night. Somebody else will have to do it.'))));
+  on('walk', '#lotExit', says('crumbOut', "I'm not finished! Back in '74 a kid honked TWICE..."), ego('He could go all night. Somebody else will have to do it.'))));
 
 const honk: Step[] = [
   narrator('*HOOOOOOOONK*'),
@@ -22,7 +22,7 @@ const honk: Step[] = [
   { back: true },
   { place: 'crumbOut', room: 'lot', at: { x: 440, y: 112, face: 'S' } },
   ...forEachKid((k) => ({ if: [kid(k)], then: [{ set: lectured(k), to: true }] })),
-  says('crumbOut', 'YOU! Stand right there. We are going to discuss the SIGN.'),
+  says('crumbOut', "YOU! Don't move. You and I are gonna have a talk about the SIGN."),
   ego("He left the ticket booth empty. I'm stuck here, but my friends aren't.", "I'm stuck here. Somebody go look in that ticket booth!", "Worth it. Now, who's near the ticket booth?"),
 ];
 
@@ -31,13 +31,13 @@ const takeReel: Step[] = [
   { set: 'gotReel', to: true },
   ego('Reel three! The good one!', 'Got it. It smells like a museum.', 'Evidence, my foot. Got it.'),
   { cut: 'lot', x: 440 },
-  says('crumbOut', '...and THAT is why we have a sign. Run along.'),
+  says('crumbOut', "...and THAT'S why there's a sign. Now scram."),
   { hide: 'crumbOut' },
   ...forEachKid((k) => ({ set: lectured(k), to: false })),
   { state: 'ticketWindow', to: 0 },
   { place: 'crumb', room: 'gate', at: { x: 364, y: 74, face: 'S' } },
   { back: true },
-  says('crumb', 'Why are you standing at my window?'),
+  says('crumb', "What are you doing at my window?"),
   ego('Just admiring the counter.'),
 ];
 
@@ -45,7 +45,7 @@ const crumb: Rule[] = [
   ...noLeaving,
   ...['use', 'turnon'].flatMap((verb) => [
     when([flag('gotReel')], on(verb, 'horn', narrator('*honk*'), ego("He's not coming twice. We got what we needed."))),
-    when([at('crumbOut', 'lot')], on(verb, 'horn', says('crumbOut', 'I am RIGHT HERE!'))),
+    when([at('crumbOut', 'lot')], on(verb, 'horn', says('crumbOut', "I'm RIGHT HERE!"))),
     on(verb, 'horn', ...honk),
   ]),
   on('whatis', 'horn', ego('The horn. The sign at the gate says I must never.', 'A horn. Oh, I want to.', 'The horn. It works. Everything loud on this car works.')),
@@ -53,17 +53,17 @@ const crumb: Rule[] = [
   on('pickup', 'reel', ...takeReel),
   on('whatis', 'reel', ego('Reel three of "Curse of the Loose Thread."')),
   on('read', 'reel', ego('"REEL 3. THE TOMB. DO NOT RUN BACKWARD." Well, now I want to.', '"REEL 3. DO NOT RUN BACKWARD." Or what?', '"DO NOT RUN BACKWARD." So it CAN run backward.')),
-  on('whatis', 'crumb', ego('Mr. Crumb. He owns the place and hates everyone in it.', 'Mr. Crumb. He once charged me for looking at popcorn.', 'Mr. Crumb. Guards that booth like it has a crown in it.')),
-  on('heckle', 'crumb', ego('Your picture broke!', 'Your nachos are mostly air!', 'Your wiring is a crime!'), says('crumb', 'The picture is not broken. It is resting. NO REFUNDS.')),
-  pair('bribe', 'crumb', '*', says('crumb', 'I accept only money, and I do not give it back.')),
-  pair('give', '*', 'crumb', says('crumb', 'Is that a customer complaint? We do not take those.')),
+  on('whatis', 'crumb', ego('Mr. Crumb. He runs the place like a submarine.', 'Mr. Crumb. He once shushed me for chewing.', 'Mr. Crumb. Guards that booth like it has a crown in it.')),
+  on('heckle', 'crumb', ego('Your picture broke!', 'Your nachos are mostly air!', 'Your wiring is a crime!'), says('crumb', "It's not broken. It's an intermission. And NO REFUNDS.")),
+  pair('bribe', 'crumb', '*', says('crumb', "Nice try, pal. I had two older brothers.")),
+  pair('give', '*', 'crumb', says('crumb', "If that's a complaint, the box is out back. It's a trash can.")),
   on('whatis', 'crumbOut', ego("Mr. Crumb. He's warming up.")),
   on('heckle', 'crumbOut', ego('Is there going to be a test?'), says('crumbOut', 'There is NOW.')),
   on('whatis', 'ticketWindow', ego('The ticket window, and for once nobody in it.')),
   on('whatis', 'ticketBooth', ego('The ticket booth. Mr. Crumb keeps everything he confiscates in there.')),
   on('open', 'ticketBooth', ego('It locks from the inside. So does he.')),
   on('whatis', 'honkSign', ego('A sign. It has strong feelings.')),
-  on('read', 'honkSign', narrator('"NO HONKING! Honkers will be lectured IN PERSON. -W. Crumb, Mgr."'), ego('In person. So he would have to come out.', 'He leaves his booth for that?', 'In person, huh?')),
+  on('read', 'honkSign', narrator('"NO HORNS! Honkers will be lectured IN PERSON. -W. Crumb, Mgr."'), ego('In person. So he would have to come out.', 'He leaves his booth for that?', 'In person, huh?')),
   on('pickup', 'honkSign', ego("It's nailed down. He knew.")),
 ];
 
@@ -132,8 +132,8 @@ const doors: Rule[] = [
     { wait: 30 },
     { cut: 'gate', x: 360 },
     narrator('Meanwhile, at the front gate...'),
-    says('crumb', 'No, ma\'am. The picture is not BROKEN. It is RESTING.'),
-    says('crumb', "I have reel three right here behind me, where nobody can climb out of it."),
+    says('crumb', "No, ma'am, it's not BROKEN. It's an INTERMISSION."),
+    says('crumb', "Reel three's right here behind me, where nobody can climb out of it."),
     { back: true },
     ego("I can't explain it, but I suddenly want to see that ticket booth."))),
   on('walk', 'ladder', { goto: 'booth', at: { x: 72, y: 114, face: 'E' } }),
@@ -243,7 +243,7 @@ const feedClerk: Step[] = [
   says('clerk', 'Are those... dills?'),
   ego('They were in a hot car.', 'It hurts me to do this.', 'Since last summer, I think.'),
   { lose: 'pickles' },
-  says('clerk', 'That is how I like them.'),
+  says('clerk', "That's how I like them."),
   { wait: 60 },
   narrator('*crunch* *crunch* *glug*'),
   { take: 'jar' },
@@ -252,14 +252,14 @@ const feedClerk: Step[] = [
 
 const snackBar: Rule[] = [
   ...offer('pickles', 'clerk', ...feedClerk),
-  pair('give', 'jar', 'clerk', says('clerk', 'Do not show me that. It is a sad jar now.')),
-  pair('bribe', 'clerk', '*', says('clerk', 'I do not want that. I want pickles. I always want pickles.')),
-  pair('give', '*', 'clerk', says('clerk', 'Is it a pickle? Then no.')),
+  pair('give', 'jar', 'clerk', says('clerk', "Don't show me that. It's a sad jar now.")),
+  pair('bribe', 'clerk', '*', says('clerk', "No thanks. Unless it's a pickle. I'd do anything for a pickle.")),
+  pair('give', '*', 'clerk', says('clerk', "Is it a pickle? No? Then I'm good.")),
   on('whatis', 'clerk', ego('The snack clerk. Name tag says "ASK ME LATER."', "The snack clerk. They're out of pickles and it shows.", 'The snack clerk. Dead inside, but on time.')),
-  on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), says('clerk', 'No questions. No refunds. No pickles, either. Some night.')),
-  on('rewind', 'clerk', says('clerk', 'Please. Any earlier in this shift and I scream.')),
+  on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), says('clerk', "Sorry, I just work here. We're even out of pickles. Some night.")),
+  on('rewind', 'clerk', says('clerk', "Please don't. If this shift starts over, I'll scream.")),
   on('pickup', 'clerk', says('clerk', 'I get off at never.')),
-  when([flag('gotCup', false)], on('pickup', 'cups', { take: 'cup' }, { set: 'gotCup', to: true }, says('clerk', 'Cups are free. The ice is what broke us.'), ego('A paper cone. No ice, no syrup. Just potential.', 'An empty snow cone. This is a tragedy.', 'Light, stiff paper. Decent little cone.'))),
+  when([flag('gotCup', false)], on('pickup', 'cups', { take: 'cup' }, { set: 'gotCup', to: true }, says('clerk', "Cups are free. It's the ice that broke us."), ego('A paper cone. No ice, no syrup. Just potential.', 'An empty snow cone. This is a tragedy.', 'Light, stiff paper. Decent little cone.'))),
   on('pickup', 'cups', ego('One paper cone is plenty.')),
   on('whatis', 'cups', ego('Paper cones for snow cones. The machine died, the cups live on.')),
   on('turnon', 'cups', ego('The machine is dead. The cups are free, though.')),
@@ -269,7 +269,7 @@ const snackBar: Rule[] = [
   on('pickup', 'poster', ego("It's load-bearing.")),
   on('turnon', 'popcorn', ego("It's on. It has been on since Tuesday.")),
   on('turnoff', 'popcorn', says('clerk', 'Touch that and we both go up.')),
-  on('open', 'popcorn', says('clerk', 'Do not let them out.')),
+  on('open', 'popcorn', says('clerk', "Don't let them out.")),
   on('whatis', 'popcorn', ego('Popcorn. It moves when I look away.', 'Popcorn! ...It blinked at me.', 'That thermostat is a cry for help.')),
   when([state('cabinet', 0)], on('open', 'cabinet', { state: 'cabinet', to: 1 }, ego('Empty!'), says('clerk', 'Some kids used every last napkin on a mummy. Last night. Different mummy.'))),
   when([state('cabinet', 1)], on('close', 'cabinet', { state: 'cabinet', to: 0 })),

@@ -16,12 +16,12 @@ const buffer = new Uint8Array(SCREEN_W * SCREEN_H);
 
 /** The game saves itself after every move. Storage can be switched off, and then a reload starts over. */
 const SAVE_KEY = `craniac:${GAME.id}`;
-/** How things look and sound doesn't matter to a save. */
-const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice']);
+/** How things look and sound, and what people say, doesn't matter to a save. */
+const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line']);
 /** Saves only fit a game with the same rules, things and people. */
 const EDITION = JSON.stringify(GAME, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
-/** Older editions whose saves still fit. Those games had the original kids. */
-const EARLIER = [435661, 76150];
+/** Older editions whose saves still fit. The first two had the original kids. */
+const EARLIER = [435661, 76150, 76337];
 /** Which cast is playing. Null is the original one. */
 let seed: string | null = null;
 /** A link can ask for a cast. It waits for "Start over" if there's a game to finish. */
