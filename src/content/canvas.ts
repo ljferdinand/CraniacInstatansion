@@ -111,6 +111,11 @@ export class Canvas {
     return this;
   }
 
+  /** Overexpose: at 0 nothing changes, at 1 everything is one color, and in between it comes through dot by dot. */
+  bleach(amount: number, c = 1): this {
+    return this.each(0, 0, this.w, this.h, (was, i, j) => (BAYER[(j % 4) * 4 + (i % 4)] < amount ? c : amount > 0.3 ? step(was, 1) : was));
+  }
+
   /** Swap one color for whatever another picture has in the same place, starting at a row. */
   recolor(from: number, to: Canvas, y: number): this {
     return this.each(0, y, this.w, to.h, (c, i, j) => (c === from ? to.get(i, j - y) : c));

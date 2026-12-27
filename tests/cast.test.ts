@@ -9,7 +9,7 @@ import { outfits } from '../src/cast/outfits.ts';
 import { validate } from '../src/format/validate.ts';
 import { World } from '../src/core/world.ts';
 import { play, settle } from '../src/core/autoplay.ts';
-import { drivein, night, originals } from '../src/content/drivein/game.ts';
+import { drivein, night, originals } from '../src/content/drivein/night.ts';
 import { playthrough } from '../src/content/drivein/playthrough.ts';
 
 const seeds = Array.from({ length: 200 }, () => newSeed());

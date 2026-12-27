@@ -23,8 +23,9 @@ export function validate(game: Game): string[] {
 
   const tunes = new Set((game.tunes ?? []).map((t) => t.id));
 
-  const ids = [...tunes, ...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags];
-  const count = (game.tunes ?? []).length + game.verbs.length + game.actors.length + game.rooms.length + game.flags.length +
+  const later = [game.clocks, game.dooms, game.endings].flatMap((list) => (list ?? []).map((x) => x.id));
+  const ids = [...tunes, ...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags, ...later];
+  const count = (game.tunes ?? []).length + game.verbs.length + game.actors.length + game.rooms.length + game.flags.length + later.length +
     game.rooms.reduce((n, r) => n + r.objects.length, 0);
   if (new Set(ids).size !== count) err('Every id must be unique');
   for (const id of ids) if (!/^[a-z][a-zA-Z0-9]*$/.test(id)) err(`Bad id "${id}": use letters and digits`);
@@ -128,7 +129,11 @@ export function validate(game: Game): string[] {
       else if ('take' in s && !objects.get(s.take)?.traits.includes('item')) err(`${where}: ${s.take} isn't an item`);
       else if ('lose' in s && !objects.has(s.lose)) err(`${where}: unknown object ${s.lose}`);
       else if ('goto' in s && !(rooms.has(s.goto) && kids.every((k) => inside(rooms.get(s.goto)!, arrival(ix, k.id, s.at))))) err(`${where}: bad destination ${s.goto}`);
-      else if (('walk' in s && !actors.has(s.walk) && s.walk !== 'ego') || ('hide' in s && !actors.has(s.hide))) err(`${where}: unknown character`);
+      else if ('drop' in s && !verbs.has(s.drop)) err(`${where}: unknown verb ${s.drop}`);
+      else if ('end' in s) {
+        text(where, s.end);
+        if (s.as && !game.endings?.some((e) => e.id === s.as)) err(`${where}: unknown ending ${s.as}`);
+      } else if (('walk' in s && !actors.has(s.walk) && s.walk !== 'ego') || ('hide' in s && !actors.has(s.hide))) err(`${where}: unknown character`);
       else if ('place' in s) {
         const room = rooms.get(s.room);
         if (!actors.has(s.place) || !room) err(`${where}: can't place ${s.place} in ${s.room}`);
@@ -152,6 +157,21 @@ export function validate(game: Game): string[] {
     steps(where, r.do);
   }
   steps('start', game.start.do);
+  for (const c of game.clocks ?? []) {
+    conds(c.id, c.when);
+    for (const b of c.beats) steps(c.id, b);
+  }
+  const wants = (id: string, sign?: { verb: string; a: string }) => {
+    if (sign && !(verbs.has(sign.verb) && (actors.has(sign.a) || objects.has(sign.a)))) err(`${id}: its warning can't be found`);
+  };
+  for (const d of game.dooms ?? []) {
+    conds(d.id, d.when);
+    wants(d.id, d.sign);
+  }
+  for (const e of game.endings ?? []) {
+    text(e.id, e.name);
+    wants(e.id, e.sign);
+  }
   return errors;
 }
 

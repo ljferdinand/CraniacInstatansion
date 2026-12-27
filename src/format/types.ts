@@ -156,7 +156,12 @@ export type Step =
   | { back: true }
   | { wait: number }
   | { if: Cond[]; then: Step[]; else?: Step[] }
-  | { end: string };
+  /** The game is over. `as` names one of the game's endings; without it, the player won. */
+  | { end: string; as?: string }
+  /** Stop the music for good. */
+  | { hush: true }
+  /** Take a verb off the screen for good. */
+  | { drop: string };
 
 /** The first rule that matches a command runs. "#trait" matches by trait, "*" matches anything. */
 export interface Rule {
@@ -165,6 +170,32 @@ export interface Rule {
   b?: string;
   when?: Cond[];
   do: Step[];
+}
+
+/** A way for the story to finish. */
+export interface Ending {
+  id: string;
+  name: string;
+  good: boolean;
+  /** Where the player can find out beforehand that this is a bad idea. */
+  sign?: { verb: string; a: string };
+}
+
+/** A choice that leaves the game impossible to win, and how to tell it was made. */
+export interface Doom {
+  id: string;
+  when: Cond[];
+  sign?: { verb: string; a: string };
+}
+
+/**
+ * Something that moves on by itself. After each of the player's commands, if `when` was true both before and after it, the
+ * next beat runs. A clock that stops and starts again carries on where it was.
+ */
+export interface Clock {
+  id: string;
+  when: Cond[];
+  beats: Step[][];
 }
 
 export interface Game {
@@ -179,5 +210,8 @@ export interface Game {
   tunes?: Tune[];
   /** The tune for the ending. */
   finale?: string;
+  endings?: Ending[];
+  dooms?: Doom[];
+  clocks?: Clock[];
   start: { kid: string; do: Step[] };
 }

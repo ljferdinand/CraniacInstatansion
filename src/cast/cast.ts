@@ -110,7 +110,7 @@ export const member = (parts: Parts): Member => ({
 // ---- Rolling ----
 
 /** The same seed and purpose always give the same numbers from 0 up to 1. */
-function dice(seed: string, purpose: string): () => number {
+export function dice(seed: string, purpose: string): () => number {
   let a = 2166136261;
   for (const ch of `${purpose}/${seed}`) a = Math.imul(a ^ ch.charCodeAt(0), 16777619);
   return () => {

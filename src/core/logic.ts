@@ -1,5 +1,5 @@
 /** Game rules without any timing or graphics. The player, the solver and the tests share this. */
-import type { Actor, Cond, Game, RoomObject, Rule, Spot, Step, Verb } from '../format/types.ts';
+import type { Actor, Clock, Cond, Doom, Game, RoomObject, Rule, Spot, Step, Verb } from '../format/types.ts';
 import { KID_SPREAD } from '../format/screen.ts';
 
 export interface State {
@@ -14,6 +14,14 @@ export interface State {
   gone: string[];
   hidden: string[];
   ended: string | null;
+  /** Which of the game's endings that was, if it has names for them. */
+  ending: string | null;
+  /** Beats each clock has gone through. */
+  clocks: Record<string, number>;
+  /** The music has stopped for good. */
+  hush: boolean;
+  /** Verbs that are no longer on the screen. */
+  dropped: string[];
 }
 
 export interface Command {
@@ -73,10 +81,15 @@ export function newState(ix: Index): State {
     gone: [],
     hidden: [],
     ended: null,
+    ending: null,
+    clocks: {},
+    hush: false,
+    dropped: [],
   };
   for (const k of ix.kids()) state.rooms[k.id] = k.at.room;
   for (const f of ix.game.flags) state.flags[f] = false;
   for (const o of ix.objects.values()) state.objects[o.id] = o.state ?? 0;
+  for (const c of ix.game.clocks ?? []) state.clocks[c.id] = 0;
   return state;
 }
 
@@ -141,17 +154,37 @@ export function applyStep(s: State, step: Step, cmd?: Command): void {
   } else if ('lose' in step) {
     s.held = s.held.filter((h) => h.object !== step.lose);
     s.gone.push(step.lose);
+    // It may never have been picked up, so take down its picture too.
+    s.objects[step.lose] = 0;
   } else if ('handOver' in step) {
-    const item = s.held.find((h) => h.object === cmd?.a);
-    if (item && cmd?.b) item.by = cmd.b;
+    s.held = s.held.map((h) => (h.object === cmd?.a && cmd.b ? { ...h, by: cmd.b } : h));
   } else if ('goto' in step) s.rooms[s.ego] = step.goto;
   else if ('hide' in step) s.hidden.push(step.hide);
   else if ('place' in step) {
     s.rooms[step.place] = step.room;
     s.hidden = s.hidden.filter((id) => id !== step.place);
   }
-  else if ('end' in step) s.ended = step.end;
+  else if ('end' in step) {
+    s.ended = step.end;
+    s.ending = step.as ?? null;
+  } else if ('hush' in step) s.hush = true;
+  else if ('drop' in step) s.dropped.push(step.drop);
 }
+
+/** Whether the game is over and the player won. */
+export const isWon = (ix: Index, s: State): boolean =>
+  !!s.ended && (ix.game.endings?.find((e) => e.id === s.ending)?.good ?? true);
+
+/** The choice that made this game impossible to win, if there was one. */
+export const doomOf = (ix: Index, s: State): Doom | undefined =>
+  s.ended ? undefined : ix.game.dooms?.find((d) => test(ix, s, d.when));
+
+/** Clocks that are running. */
+export const ticking = (ix: Index, s: State): Clock[] =>
+  s.ended ? [] : (ix.game.clocks ?? []).filter((c) => s.clocks[c.id] < c.beats.length && test(ix, s, c.when));
+
+/** Moves a clock on, and returns what happens. */
+export const beat = (s: State, c: Clock): Step[] => c.beats[s.clocks[c.id]++];
 
 export function runSteps(ix: Index, s: State, steps: Step[], cmd?: Command): void {
   for (const step of steps) {

@@ -42,4 +42,6 @@ cabinetOpen.rect(4, 0, 24, 64, BLACK).ramp(5, 2, 22, 60, [BLACK, INK]).rect(0, 4
 cabinetOpen.rect(5, 22, 22, 2, LIGHT).rect(5, 44, 22, 2, LIGHT).rect(12, 36, 7, 8, BROWN).rect(14, 38, 3, 4, BLACK);
 
 export const image = snack.toImage();
+/** For drawing something else on it. */
+export const canvases = { cabinetOpen };
 export const parts = { cabinetOpen: cabinetOpen.toImage() };

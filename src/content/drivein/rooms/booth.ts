@@ -43,4 +43,6 @@ const beam = room.cut(128, 48, 8, 16);
 for (let x = 1; x < 8; x++) beam.rect(x, 7 - (x >> 1), 1, 3 + x, YELLOW).rect(x, 8, 1, 2, WHITE);
 
 export const image = room.toImage();
+/** For drawing something else on it. */
+export const canvases = { room };
 export const parts = { lamp: lamp.toImage(), reelOn: reelOn.toImage(), beam: beam.toImage() };
