@@ -113,7 +113,7 @@ const mummyGoesHome: Step[] = [
   { hide: 'mummy' },
   { state: 'screen', to: 2 },
   { wait: 60 },
-  says('filmMummy', "Ah. Home. ...I'm still not lying down. Not until I get my money back."),
+  narrator('"Ah. Home. ...But I am NOT lying down until I get my money back!"'),
 ];
 
 const doors: Rule[] = [

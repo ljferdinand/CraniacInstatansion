@@ -40,7 +40,8 @@ everybody or one per kid: `{ "roxy": "...", "gus": "...", "dee": "..." }`.
 
 `when` can ask about a flag, an object's state, what the kid carries, which kid it is, or whether a
 character is in a room. Two steps make cutscenes: `cut` looks at another place, and `back` returns to
-the kid. `place` moves any character to any room.
+the kid. `place` moves any character to any room. Only a character in the room on screen can speak;
+anyone else needs a `narrator` line, because ScummVM drops their color.
 
 ## What gets checked
 
