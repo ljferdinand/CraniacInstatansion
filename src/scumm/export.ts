@@ -168,7 +168,14 @@ ${facts.flatMap((x, n) => guarded([...(x.in === 'here' ? [`over_${x.id} == 0`] :
 ${notice}
 ${talks.map(talkScript).join('\n')}` : '';
 
+  const canLose = game.losses?.length ? kids : [];
+  const lostBit = (kid: string) => `lost_${kid}`;
+  /** Steps about a lost kid don't happen. */
   const step = (s: Step): string[] => {
+    const who = 'say' in s ? s.say : 'talk' in s ? s.who : 'walk' in s ? s.walk : 'face' in s ? s.face : 'hide' in s ? s.hide : 'place' in s ? s.place : null;
+    return who !== null && canLose.includes(who) ? guarded([`${lostBit(who)} == 0`], plainStep(s)) : plainStep(s);
+  };
+  const plainStep = (s: Step): string[] => {
     if ('say' in s) return speech(s.say, s.line);
     if ('talk' in s) {
       // Only a rule about a character has anybody to call `it`.
@@ -219,7 +226,9 @@ ${talks.map(talkScript).join('\n')}` : '';
     if ('cut' in s) return [`startRoom(${r(s.cut)});`, `setCameraAt(${s.x});`, 'breakScript();'];
     if ('back' in s) return ['cameraFollowActor(VAR_EGO);', 'breakScript();'];
     if ('wait' in s) return [`delay(${s.wait});`];
-    if ('hush' in s) return ['hushed = 1;'];
+    if ('hush' in s) return ['hushed = 1;', 'forced = 0;'];
+    if ('tune' in s) return [`forced = ${s.tune === null ? 0 : `t_${s.tune}_0`};`];
+    if ('lost' in s) return ['loseKid();', 'while(isScriptRunning(loseKid)) breakScript();'];
     if ('drop' in s) return [`setCurrentVerb(${v(s.drop)});`, 'setVerbOff();', 'redrawVerb();'];
     if ('end' in s) return [`ended = ${endings.find((e) => e.id === s.as)?.good ?? true ? 1 : 2};`, 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
     const n = depth++;
@@ -250,6 +259,30 @@ ${talks.map(talkScript).join('\n')}` : '';
     about = undefined;
     return code;
   };
+  /** Makes the next kid the one being played, passing over any who are lost. */
+  const passTurn = ['switch(VAR_EGO) {', ...kids.flatMap((k, i) => {
+    const others = [...kids.slice(i + 1), ...kids.slice(0, i)];
+    // The last test that holds decides, so the nearest kid goes last.
+    return [`case ${thing(k)}:`, ...(canLose.length
+      ? others.toReversed().flatMap((o) => guarded([`${lostBit(o)} == 0`], [`VAR_EGO = ${thing(o)};`]))
+      : others.slice(0, 1).map((o) => `VAR_EGO = ${thing(o)};`)).map((l) => `    ${l}`), '    break;'];
+  }), '}'];
+  const loseKid = `    // The kid being played is gone, and the next one has whatever they carried.
+    script loseKid() {
+        int gone;
+
+        gone = VAR_EGO;
+${passTurn.map((l) => `        ${l}`).join('\n')}
+${canLose.flatMap((k) => guarded([`gone == ${thing(k)}`], [`${lostBit(k)} = 1;`])).map((l) => `        ${l}`).join('\n')}
+${[...ix.objects.values()].filter((o) => o.traits.includes('item')).map((o) => `        if(getObjectOwner(${thing(o.id)}) == gone) setObjectOwner(${thing(o.id)}, VAR_EGO);`).join('\n')}
+        putActorAt(gone, 0, 0, 0);
+        setObjectClass(VAR_EGO, [ 0x80 + ClassUntouchable ]);
+        invTop = 0;
+        cameraFollowActor(VAR_EGO);
+        showInventory(0);
+        breakScript();
+    }
+`;
   const active = game.verbs.filter((x) => x.id !== 'newkid');
 
   // ---- Rooms ----
@@ -318,8 +351,9 @@ ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, 
             switch(VAR_ROOM) {
 ${game.rooms.filter((x) => x.tune).map((x) => `            case ${r(x.id)}:\n                tune = t_${x.tune}_0;\n                break;`).join('\n')}
             }
-${game.finale ? `            if(ended == 1) tune = t_${game.finale}_0;\n` : ''}            if(hushed) tune = 0;
-            if(tune != playing) {
+            if(hushed) tune = 0;
+            if(forced) tune = forced;
+${game.finale ? `            if(ended == 1) tune = t_${game.finale}_0;\n` : ''}            if(tune != playing) {
                 if(playing) {
                     stopSound(playing);
                     stopSound(playing + 1);
@@ -404,7 +438,8 @@ ${game.actors.map((a) => `actor a_${a.id};`).join('\n')}
 
 ${game.flags.map((x) => `bit ${f(x)};`).join('\n')}
 bit locked, wantsSecond, hushed, doomed;
-int ended;
+int ended, forced;
+${canLose.map((k) => `bit ${lostBit(k)};`).join('\n')}
 ${clocks.map((c) => `int clock_${c.id};\nbit was_${c.id}, is_${c.id};`).join('\n')}
 ${pieces.map((_, i) => `bit said_${i};`).join('\n')}
 ${facts.filter((x) => x.in === 'here').map((x) => `bit over_${x.id};`).join('\n')}
@@ -465,6 +500,7 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(V
         userPutOn();
     }
 
+${canLose.length ? loseKid : ''}
 ${active.map((x) => script(`${rules(x.id)}(int a, int b)`, () => game.rules.filter((y) => y.verb === x.id).flatMap(rule))).join('\n')}
 ${clocks.length ? script('checkClocks()', () => clocks.flatMap((c) =>
     [`is_${c.id} = 0;`, ...guarded([`clock_${c.id} < ${c.beats.length}`, ...c.when.map(cond)], [`is_${c.id} = 1;`])])) : ''}
@@ -548,9 +584,7 @@ ${Array.from({ length: INV_SLOTS }, (_, i) => `            case slot${i}:\n     
 
     script nextKid() {
         setObjectClass(VAR_EGO, [ ClassUntouchable ]);
-        switch(VAR_EGO) {
-${kids.map((k, i) => `        case ${thing(k)}:\n            VAR_EGO = ${thing(kids[(i + 1) % kids.length])};\n            break;`).join('\n')}
-        }
+${passTurn.map((l) => `        ${l}`).join('\n')}
         setObjectClass(VAR_EGO, [ 0x80 + ClassUntouchable ]);
         invTop = 0;
         cameraFollowActor(VAR_EGO);

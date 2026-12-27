@@ -292,8 +292,9 @@ const group = (label: string, options: [string, string][]) => {
 };
 const listed = (kind: Demo['kind']) => demos.filter((d) => d.kind === kind).map((d): [string, string] => [d.id, demoName(d.id)]);
 pick.append(
-  group('A full win', [...listed('win').map(([id]): [string, string] => [id, 'To the good ending']), [FRESH, 'A brand new night, to the good ending']]),
+  group('A full win', [...listed('win').map(([id]): [string, string] => [id, 'To the good ending']), ...listed('without'), [FRESH, 'A brand new night, to the good ending']]),
   group('Only talk', listed('talk')),
+  group('Ways to lose a kid', listed('loss')),
   group('Ways to ruin a night', listed('ruin')),
   group('Bad endings', listed('ending')),
 );
@@ -301,6 +302,7 @@ pick.append(
 function* perform({ kind, moves }: Demo): Generator<void> {
   while (!world.idle) yield;
   for (const move of moves) yield* playing(world, move, true);
+  if (kind === 'loss') caption(`The other two play on. The night can still be won.`);
   if (kind === 'ruin') caption('This night can no longer be won.');
   for (let i = 0; i < HOLD; i++) yield;
 }
@@ -327,7 +329,7 @@ function showDemo(id: string): void {
 function caption(line: string): void {
   const { id, kind } = demo!.shot;
   const at = demos.indexOf(demo!.shot);
-  const what = { win: 'A full win', talk: `Only talk: ${demoName(id)}`, ruin: `Ruined: ${demoName(id)}`, ending: `Bad ending: ${demoName(id)}` }[kind];
+  const what = { win: 'A full win', without: 'A full win, one kid short', loss: `Lost: ${demoName(id)}`, talk: `Only talk: ${demoName(id)}`, ruin: `Ruined: ${demoName(id)}`, ending: `Bad ending: ${demoName(id)}` }[kind];
   $('#reel').textContent = `${at < 0 ? '' : `${at + 1} of ${demos.length}. `}${what}\n${line}`;
 }
 function roll(shot: Demo, uncast: Game): void {

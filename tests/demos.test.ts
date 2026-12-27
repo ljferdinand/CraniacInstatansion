@@ -12,7 +12,7 @@ import { act } from './night.ts';
 const stale = 'The catalog has changed: npm run build:demos';
 
 test('there is a demo of everything that can go wrong, and of winning', () => {
-  const wanted = ['theEnd', 'smallTalk', ...scenario.ruins.map((r) => `${r.id}Doom`), ...scenario.endings.flatMap((e) => [e.id, ...(e.dooms ?? []).map((d) => d.id)])];
+  const wanted = ['theEnd', 'without', 'smallTalk', ...scenario.losses.map((l) => l.id), ...new Set(scenario.losses.flatMap((l) => l.dooms.map((d) => d.id))), ...scenario.ruins.map((r) => `${r.id}Doom`), ...scenario.endings.flatMap((e) => [e.id, ...(e.dooms ?? []).map((d) => d.id)])];
   assert.deepEqual(demos.map((d) => d.id).sort(), wanted.sort(), stale);
   for (const { id } of demos) assert.notEqual(demoName(id), id);
 });
@@ -30,7 +30,13 @@ test('every demo gets to where it says, with the pointer gliding', () => {
       assert.equal(doomOf(world.ix, world.state)?.id, id, stale);
       assert.equal(world.transcript.at(-1)?.text, DOOMED);
     } else if (kind === 'talk') assert.equal(world.state.ended, null);
-    else assert.equal(world.state.ending, id, stale);
+    else if (kind === 'loss') {
+      assert.deepEqual(Object.values(world.state.lost), [id], stale);
+      assert.equal(doomOf(world.ix, world.state), undefined);
+    } else if (kind === 'without') {
+      assert.equal(world.state.ending, 'theEnd', stale);
+      assert.equal(Object.keys(world.state.lost).length, 1);
+    } else assert.equal(world.state.ending, id, stale);
   }
 });
 

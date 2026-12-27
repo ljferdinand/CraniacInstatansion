@@ -24,7 +24,7 @@ export function validate(game: Game): string[] {
 
   const tunes = new Set((game.tunes ?? []).map((t) => t.id));
 
-  const later = [game.clocks, game.dooms, game.endings].flatMap((list) => (list ?? []).map((x) => x.id));
+  const later = [game.clocks, game.dooms, game.endings, game.losses].flatMap((list) => (list ?? []).map((x) => x.id));
   const ids = [...tunes, ...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags, ...later];
   const count = (game.tunes ?? []).length + game.verbs.length + game.actors.length + game.rooms.length + game.flags.length + later.length +
     game.rooms.reduce((n, r) => n + r.objects.length, 0);
@@ -148,6 +148,10 @@ export function validate(game: Game): string[] {
       else if ('end' in s) {
         text(where, s.end);
         if (s.as && !game.endings?.some((e) => e.id === s.as)) err(`${where}: unknown ending ${s.as}`);
+      } else if ('tune' in s) {
+        if (s.tune !== null && !tunes.has(s.tune)) err(`${where}: unknown tune ${s.tune}`);
+      } else if ('lost' in s) {
+        if (!game.losses?.some((l) => l.id === s.as)) err(`${where}: unknown loss ${s.as}`);
       } else if (('walk' in s && !actors.has(s.walk) && s.walk !== 'ego') || ('hide' in s && !actors.has(s.hide))) err(`${where}: unknown character`);
       else if ('place' in s) {
         const room = rooms.get(s.room);
@@ -208,6 +212,7 @@ export function validate(game: Game): string[] {
     conds(d.id, d.when);
     wants(d.id, d.sign);
   }
+  for (const l of game.losses ?? []) wants(l.id, l.sign);
   for (const e of game.endings ?? []) {
     text(e.id, e.name);
     wants(e.id, e.sign);

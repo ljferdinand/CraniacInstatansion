@@ -11,7 +11,7 @@ import {
 import { paginate } from '../format/text.ts';
 import { SYLLABLE_FRAMES, babble } from './synth.ts';
 import {
-  type Command, type State, Index, actorRoom, applyStep, arrival, beat, doomOf, findRule, isWon, inPlace, inventory, needsSecond, newState, nextKid, test, ticking,
+  type Command, type State, Index, actorRoom, applyStep, arrival, beat, doomOf, findRule, isWon, inPlace, inventory, isMoot, needsSecond, newState, nextKid, test, ticking,
 } from './logic.ts';
 import { type Mind, addBond, choose, friendOf, newMind, notice } from './talk.ts';
 
@@ -129,8 +129,8 @@ export class World {
 
   /** The tune that should be playing. */
   get tune(): string | undefined {
-    if (this.state.hush) return undefined;
-    return isWon(this.ix, this.state) && this.ix.game.finale ? this.ix.game.finale : this.room.tune;
+    if (isWon(this.ix, this.state) && this.ix.game.finale) return this.ix.game.finale;
+    return this.state.tune ?? (this.state.hush ? undefined : this.room.tune);
   }
 
   /** Nothing is happening and the player can act. */
@@ -351,7 +351,8 @@ export class World {
         yield* this.run(test(this.ix, this.state, step.if) ? step.then : (step.else ?? []), cmd);
         continue;
       }
-      applyStep(this.state, step, cmd);
+      if (isMoot(this.state, step)) continue;
+      applyStep(this.ix, this.state, step, cmd);
       if ('take' in step) this.invTop = this.invMax;
       this.invTop = Math.min(this.invTop, this.invMax);
       if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line);
@@ -372,6 +373,11 @@ export class World {
       } else if ('face' in step) this.bodies.get(step.face === 'ego' ? this.state.ego : step.face)!.face = step.to;
       else if ('goto' in step) {
         Object.assign(this.ego, { room: step.goto, ...arrival(this.ix, this.state.ego, step.at), leg: null });
+        this.lookAtEgo();
+        yield;
+      } else if ('lost' in step) {
+        this.cutaway = false;
+        this.invTop = 0;
         this.lookAtEgo();
         yield;
       } else if ('place' in step) {

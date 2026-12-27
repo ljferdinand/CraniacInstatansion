@@ -95,7 +95,18 @@ A `clock` runs while its conditions hold. After each command the player gives, i
 { "id": "lights", "when": [{ "flag": "lateNow", "is": true }], "beats": [[], [{ "say": "narrator", "line": "..." }], [{ "end": "...", "as": "dark" }]] }
 ```
 
-Two steps are for dread: `{ "hush": true }` stops the music for good, and `{ "drop": "open" }` takes a verb off the screen.
+Some steps are for dread: `{ "hush": true }` stops the music for good, and `{ "drop": "open" }` takes a verb off the screen.
+`{ "tune": "dread" }` plays a tune wherever the kids are, even after a `hush`, until `{ "tune": null }` or the next `hush`. A win always gets the `finale`.
+
+### Losing a kid
+
+`losses` lists the ways a kid can be taken out of the game. The step `{ "lost": "ego", "as": "longSlide" }` does it to the kid being played.
+Whatever they carried goes to the next kid, who is played from there on, and "New kid" passes over them. Steps that would move or voice a lost kid
+are skipped, so a scene written for three still runs with two, but narration that mentions them has to check. Rules can't ask who is lost, so set a flag
+along with the step.
+
+A loss mustn't ruin a game by itself. If a puzzle takes one particular kid, it needs another way through once that kid is gone, and the solver
+rejects the game if there isn't one.
 
 ## The catalog
 
@@ -108,6 +119,7 @@ definition, and `src/content/drivein/catalog` is the Drive-In's. A catalog is da
 | Item | Something to carry, the needs it serves, and words about it |
 | Giver | Somebody or something that hands over one item, and what they want first |
 | Ruin | A way to waste an item, with its doom and its sign |
+| Loss | A way to lose a kid, with its sign, its rules, and the doom for losing too many |
 | Ending | A bad ending, with the rooms, rules and clock it brings along |
 | Dialog | The talks, facts and pieces above. Givers can bring their own. Pieces about things that aren't in a run are left out |
 
@@ -171,7 +183,7 @@ Lines get one syllable for every three letters, and a breath at punctuation.
 The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, a blank was never filled in, a talk
 could leave somebody with nothing to say, or text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
-or if a ruined game doesn't reach a bad ending. In the browser, a night gets a quicker proof as it is dealt: everything but the endings.
+if a ruined game doesn't reach a bad ending, or if it can't be won once a kid is lost. In the browser, a night gets a quicker proof as it is dealt: everything but the bad endings and lost kids.
 `npm run build:data -- K7Q2M` does the full one.
 
 The solver treats situations as the same when kids could simply walk, trade items or shut a door to get
@@ -182,6 +194,5 @@ carries or on something kids can open and close, and any kid must be able to giv
 
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
 - Two or more kids work, but "New kid" steps through them in order.
-- Nothing takes a kid out of the game yet, short of an ending.
-- All good endings share the `finale`, and bad ones are silent.
+- All good endings share the `finale`. Bad ones bring their own music with `tune`, and tunes always loop.
 - Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game, and a new version of a game starts over.

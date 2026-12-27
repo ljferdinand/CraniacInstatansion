@@ -6,6 +6,7 @@ export const COLORS = {
   black: [27, 11],
   ink: [27, 0],
   white: [1, 31],
+  chalk: [31, 15],
   gray: [15, 12],
   slate: [12, 11],
   bone: [22, 21],

@@ -1,8 +1,9 @@
 /** Everybody and everything that has something a kid needs, and what it takes to get it. Lines are in the order roxy, gus, dee. */
 import type { Giver } from '../../../generator/catalog.ts';
 import type { Rule, Step } from '../../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, has, kid, narrator, offer, on, pair, says, state, talk, when } from '../script.ts';
-import { news } from './dialog.ts';
+import { KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, offer, on, pair, says, state, talk, when } from '../script.ts';
+import { news, recalling } from './dialog.ts';
+import { resume, storms } from '../rules.ts';
 import * as pictures from './pictures.ts';
 
 const once = (verb: string, ...steps: Step[]): Rule => when([flag('sawBooth', false)], on(verb, 'ladder',
@@ -52,6 +53,9 @@ const taken = (from: string, x: number, farewell: string): Rule => on('pickup', 
   ego('{gift.line}'),
   { cut: from, x },
   says('crumbOut', farewell),
+  { tune: 'storming' },
+  { walk: 'crumbOut', to: { x: x - 224, y: 112 } },
+  ...resume,
   ...backInBooth,
   ...eachKid((k) => ({ set: lectured(k), to: false })),
   { back: true },
@@ -74,7 +78,8 @@ const byHorn: Giver = {
         { state: 'ticketWindow', to: 1 },
         { wait: 60 },
         { back: true },
-        { place: 'crumbOut', room: 'lot', at: { x: 440, y: 112, face: 'S' } },
+        ...storms('lot', 240, 440, 'WHO! HONKED! THAT! HORN!', ego("Oh no. He's coming over here. He's coming over here FAST.", "He's coming! Act natural! What's natural?", "Here he comes. He walks like he's late for his own parade."),
+          { face: 'ego', to: 'W' }),
         ...eachKid((k) => ({ if: [kid(k)], then: [{ set: lectured(k), to: true }] })),
         says('crumbOut', "YOU! Don't move. You and I are gonna have a talk about the SIGN."),
         ego("He left the ticket booth empty. I'm stuck here, but my friends aren't.", "I'm stuck here. Somebody go look in that ticket booth!", "Worth it. Now, who's near the ticket booth?")),
@@ -97,8 +102,10 @@ const byDark: Giver = {
       { hide: 'crumb' },
       { state: 'ticketWindow', to: 1 },
       { wait: 60 },
+      { cut: 'playground', x: 320 },
+      ...storms('playground', 136, 400, 'WHO! TOUCHED! MY LIGHT!'),
+      says('crumbOut', "Come on, you. Shine. SHINE! That's an ORDER!"),
       { back: true },
-      { place: 'crumbOut', room: 'playground', at: { x: 400, y: 112, face: 'S' } },
       ego("He's off to look at a light bulb. Who is looking at the ticket booth?", 'He runs pretty well for a man made of coupons. So, that ticket booth...', "He'll be a while. He doesn't know about this switch. The booth is empty.")))),
     ...['use', 'turnon'].map((verb) => when([state('playSwitch', 1), at('crumbOut', 'playground')], on(verb, 'playSwitch',
       { state: 'playSwitch', to: 0 },
@@ -235,6 +242,13 @@ const pell: Giver = {
 
 // ---- The man in the stall wants to know how it ends. Only the film buff has stayed awake for it. ----
 
+const spoiler: Step[] = [
+  ego('Hey! It was the UNCLE! The mummy is his own UNCLE!'),
+  says('stallMan', '...His UNCLE. Eleven tickets, and I never made it to the end.'),
+  { take: '$gift' },
+  { set: 'gotRoll', to: true },
+  says('stallMan', '{gift.line}'),
+];
 const stallMan: Giver = {
   id: 'stallMan', needs: ['restroom'],
   holds: {
@@ -252,17 +266,13 @@ const stallMan: Giver = {
       ego("I can't explain it, but I suddenly want to see that restroom."))],
   },
   facts: [{ id: 'stallWants', when: [flag('gotRoll', false)], in: 'restroom' }],
-  pieces: news('stallWants', [flag('gotRoll', false)], 'A man in the restroom never saw the ending. I have so much to tell him.', "There's a guy in the stall with {gift.a}. He won't come out until he knows how the movie ends.", 'Man in the stall, sitting on {gift.a}. He wants the ending. That is one for {roxy}.'),
+  pieces: news('stallWants', [flag('gotRoll', false)], 'A man in the restroom never saw the ending. I have so much to tell him.', "There's a guy in the stall with {gift.a}. He won't come out until he knows how the movie ends.", 'Man in the stall, sitting on {gift.a}. He wants the ending. That is one for {roxy}.').concat(
+    recalling('roxy', 'stallWants', [flag('gotRoll', false)], "The man in the stall wants the ending. We've heard {roxy} tell it eleven times. We can do it.")),
   rules: [
     ...['stall', 'stallMan'].flatMap((id) => [
       when([flag('gotRoll')], on('heckle', id, ego('You okay in there?'), talk('small', 'stallMan'))),
-      when([kid('roxy')], on('heckle', id,
-        ego('Hey! It was the UNCLE! The mummy is his own UNCLE!'),
-        says('stallMan', '...His UNCLE. Eleven tickets, and I never made it to the end.'),
-        { take: '$gift' },
-        { set: 'gotRoll', to: true },
-        says('stallMan', '{gift.line}'),
-        ego('A spoiler fixed something. That has to be a first.'))),
+      when([kid('roxy')], on('heckle', id, ...spoiler, ego('A spoiler fixed something. That has to be a first.'))),
+      when([flag(lost('roxy'))], on('heckle', id, ego('{roxy} would know this. {roxy} told us so many times... Wait. I DO know this.'), ...spoiler, ego('Thanks, {roxy}. Wherever you are.'))),
       on('heckle', id, ego('Hey! You done in there?'), says('stallMan', 'Not until I know how the movie ends. I have {gift.a}, and I can WAIT.'),
         ego('I could just tell him.', 'I always fall asleep. {roxy} has seen it eleven times, though.', 'I walked out. {roxy} is the one who knows the ending.')),
       when([flag('gotRoll')], on('whatis', id, ego("He's at peace now. I hope."))),
@@ -279,7 +289,8 @@ const coinReturn: Giver = {
   id: 'coinReturn', needs: [],
   holds: { quarter: 'One quarter. The phone and I are even.', token: 'One restroom token. Somebody tried to call the restroom.' },
   facts: [{ id: 'coinStuck', when: [flag('gotQuarter', false)], in: 'gate' }],
-  pieces: news('coinStuck', [flag('gotQuarter', false)], "There's {gift.a} stuck in the pay phone. {gus} knows a trick. I'd rather not know how.", "There's {gift.a} jammed in the pay phone. I know EXACTLY where to hit it.", "The pay phone's got {gift.a} stuck in it. {gus} has a way with those."),
+  pieces: news('coinStuck', [flag('gotQuarter', false)], "There's {gift.a} stuck in the pay phone. {gus} knows a trick. I'd rather not know how.", "There's {gift.a} jammed in the pay phone. I know EXACTLY where to hit it.", "The pay phone's got {gift.a} stuck in it. {gus} has a way with those.").concat(
+    recalling('gus', 'coinStuck', [flag('gotQuarter', false)], "There's {gift.a} stuck in the pay phone. We've all seen {gus} do it. How hard can it be?")),
   rules: [
     ...['open', 'pickup', 'use'].flatMap((verb) => [
       when([flag('gotQuarter')], on(verb, 'coinReturn', ego('Empty. It had {gift.a} in it, and one dream.'))),
@@ -289,6 +300,13 @@ const coinReturn: Giver = {
         { take: '$gift' },
         { set: 'gotQuarter', to: true },
         ego('{gift.line}'))),
+      when([flag(lost('gus'))], on(verb, 'coinReturn',
+        ego('{gus} always hit them right HERE. With the hip. Like this.'),
+        narrator('*wham* ...*WHAM* ...clink.'),
+        { take: '$gift' },
+        { set: 'gotQuarter', to: true },
+        ego('{gift.line}'),
+        ego('That was for {gus}.'))),
       on(verb, 'coinReturn', ego("There's {gift.a} stuck in there. This is a job for {gus}.", 'I know this trick.', 'Jammed, with {gift.a} in it. {gus} has a way with vending machines.')),
     ]),
     when([flag('gotQuarter')], on('whatis', 'coinReturn', ego('An empty coin return.'))),
@@ -304,6 +322,7 @@ const hood: Giver = {
   rules: [
     gotIt,
     when([kid('dee')], on('pickup', '$gift', { take: '$gift' }, ego('{gift.line}'))),
+    when([flag(lost('dee'))], on('pickup', '$gift', ego('What would {dee} do? Lefty loosey. Righty... no. Lefty.'), { take: '$gift' }, narrator('*pop*'), ego("{dee} made that look easier. {dee} made everything look easier."))),
     on('pickup', '$gift', ego("I'd only pull out something important. {dee} does engines.", "It all looks like car to me. {dee}'s the one who knows engines.", 'Give me a second with it.')),
     when([state('hood', 0)], on('open', 'hood', { state: 'hood', to: 1 }, ego('Engine! I assume.', 'Nothing in here is food.', 'Hello, beautiful. Straight six, and {gift.a} that nobody is using.'))),
   ],

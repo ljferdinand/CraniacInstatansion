@@ -4,11 +4,12 @@ import { night } from '../game.ts';
 import { dialog } from './dialog.ts';
 import { givers } from './givers.ts';
 import { items } from './items.ts';
+import { losses } from './losses.ts';
 import { needs } from './needs.ts';
 import { endings, ruins } from './trouble.ts';
 
 export const scenario: Scenario = {
-  base: night, needs, items, givers, ruins, endings, dialog,
+  base: night, needs, items, givers, ruins, losses, endings, dialog,
   goals: ['reel', 'light', 'power', 'wrap', 'pay'],
-  size: { givers: [6, 9], ruins: [2, 3], dealt: 2 },
+  size: { givers: [6, 9], ruins: [2, 3], losses: 1, dealt: 2 },
 };

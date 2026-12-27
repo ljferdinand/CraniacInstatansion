@@ -1,9 +1,23 @@
 /** What can happen at the Drive-In on any night, when nothing in catalog/ has a better idea. The first rule that fits wins, so exceptions come first. */
 import type { Rule, Step } from '../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, narrator, on, pair, says, state, talk, when } from './script.ts';
+import { KIDS, type Kid, at, ego, flag, lost, narrator, on, pair, says, state, talk, when } from './script.ts';
 
 /** In front of the screen, where everything comes to a head. */
 export const SCREEN_X = 752;
+
+/** Back to the music there was before a scene brought its own: the room's, or the hum of reel seven. */
+export const resume: Step[] = [{ if: [flag('sevenHum')], then: [{ tune: 'hum' }], else: [{ tune: null }] }];
+
+/** Mr. Crumb on his way to have a word with somebody. He's heard before he's seen, and doesn't slow down. Look at the place he's going first. */
+export const storms = (room: string, from: number, to: number, shout: string, ...reaction: Step[]): Step[] => [
+  { place: 'crumbOut', room, at: { x: from, y: 112, face: from < to ? 'E' : 'W' } },
+  { tune: 'storming' },
+  says('crumbOut', shout),
+  ...reaction,
+  { walk: 'crumbOut', to: { x: to, y: 112 } },
+  { face: 'crumbOut', to: 'S' },
+  ...resume,
+];
 
 // ---- Mr. Crumb and his booth ----
 
@@ -250,8 +264,14 @@ const inTomb = (settled: boolean) => (k: Kid): Rule => {
       { state: 'screen', to: 3 },
       { wait: 60 },
       talk('lookBack', others[1]),
-      { place: 'crumbOut', room: 'lot', at: { x: SCREEN_X + 88, y: 112, face: 'S' } },
+      ...storms('lot', SCREEN_X + 184, SCREEN_X + 88, 'WHAT is going on over here?'),
       says('crumbOut', '{pay.crumb}'),
+      ...KIDS.map((gone): Step => ({ if: [flag(lost(gone))], then: [
+        { wait: 60 },
+        narrator('The car has three seats taken on the way here, and two on the way home.'),
+        narrator(`Nobody sits where {${gone}} sat.`),
+        { end: `THE END. {pay.end} {${gone}} is still out there.`, as: 'theEnd' },
+      ] })),
       { end: 'THE END. {pay.end}', as: 'theEnd' },
     ] as Step[] : [
       says(k, { roxy: "I'm out! He's still sulking. He wants {pay.thing}.", gus: "I'm out! He still wants {pay.thing}.", dee: 'Out. He is not budging without {pay.thing}.' }[k]),

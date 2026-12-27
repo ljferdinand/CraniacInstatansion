@@ -5,7 +5,7 @@ game that builds a new, solvable story each time you play, in the browser or in 
 
 So far there is one scenario, **Drive-In of the Damned**: three kids, nine places and one unraveling
 mummy. Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
-can ruin the night, and which bad endings are waiting. It also casts three different kids from 16 heads, 5 skin
+can ruin the night, where a kid could be lost, and which bad endings are waiting. It also casts three different kids from 16 heads, 5 skin
 colors, 16 haircuts, 16 outfits and 16 names. A solver proves each night can be won before it starts, and
 that only the planted choices can ruin it. The game can tell you when you've ruined a night, and let you take it back.
 The browser player and the ScummVM export both read the same game file.
@@ -32,7 +32,7 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 
 Look at another kid (What is) to hear what they've seen, and heckle one to find out how they take it. Friends remember.
 
-**Watch a demo** makes the game play itself, at double speed: a full win, then every way to ruin a night, then every
+**Watch a demo** makes the game play itself, at double speed: a full win, a win with a kid missing, then every way to lose a kid, every way to ruin a night, and every
 bad ending. Pick any of them from the list. Your own game waits, and nothing in a demo is saved or counts. After changing the
 catalog, run `npm run build:demos` to work the demos out again. Demos are for the browser only.
 
