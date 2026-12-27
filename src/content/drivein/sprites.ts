@@ -1,5 +1,8 @@
 import type { FrameSet } from '../../format/types.ts';
-import { body, finish, rows, sitter, walker, type Materials } from '../figure.ts';
+import { dress } from '../../cast/cast.ts';
+import type { SkinTone } from '../../cast/colors.ts';
+import type { Outfit } from '../../cast/outfits.ts';
+import { body, finish, rows, sitter, talking, type Materials } from '../figure.ts';
 
 /** Heads, in the letters `finish` understands. Also: h hair or hat, a black hair, c cap brim, d loose strands. */
 const roxyFront = `
@@ -219,6 +222,42 @@ const mummyHead = `
 .hhhhhhhsss.
 ..hhhhhhhh..
 ...hssshh...`;
+const mummySide = `
+...hhhhhh...
+..hhhhhhhh..
+.hhsssshhhh.
+.hhhhhhssss.
+.hssshhhhhh.
+.hhhhhhhhhh.
+.hhhhkkkkkk.
+.hsshkkkkek.
+.hhhhkkkkkk.
+.hhhssshhhhh
+.hssshhhhhhh
+.hhhhhhssss.
+.hhsssshhhh.
+.hhhhhhhmmm.
+..hhhhhssh..
+...hhhhhh...
+....ssss....`;
+const mummyBack = `
+...hhhhhh...
+..hhhhhhhh..
+.hhsssshhhh.
+.hhhhhhssss.
+.hssshhhhhh.
+.hhhhhhhhhh.
+.hsssshhhhh.
+.hhhhhhsssh.
+.hhhhhhhhhh.
+.hhhssshhhh.
+.hssshhhhhh.
+.hhhhhhssss.
+.hhsssshhhh.
+.hhhhhhhhhh.
+..hhhhhssh..
+...hhhhhh...
+....ssss....`;
 const clerkHead = `
 ............
 .....hh.....
@@ -241,22 +280,40 @@ const clerkHead = `
 const PINK_SKIN: Materials = { s: [10, 28, 28] };
 const BLACK_HAIR: Materials = { a: [0, 27, 11] };
 
-const three = (front: string, side: string, back: string) => ({ front: rows(front), side: rows(side), back: rows(back) });
-export const roxy = walker(three(roxyFront, roxySide, roxyBack), { ...PINK_SKIN, h: [9, 8, 21], d: [9, 9, 9], S: 4, p: [6, 14, 26] });
-export const gus = walker(three(gusFront, gusSide, gusBack), { ...PINK_SKIN, ...BLACK_HAIR, h: 2, c: [17, 19, 2], S: [21, 7, 22], p: 5 });
-export const dee = walker(three(deeFront, deeSide, deeBack), { ...BLACK_HAIR, s: [8, 20, 20], h: 2, S: 3, p: [11, 12, 15] });
+/** The three this game was written for, before anybody else could turn up. They walk on the same legs as the cast. */
+const kid = (front: string, side: string, back: string, materials: Materials, skin: SkinTone, clothes: Pick<Outfit, 'inks' | 'gait'>) => {
+  const heads = { front: rows(front), side: rows(side), back: rows(back) };
+  return dress((view, open) => finish(open ? talking(heads[view]) : heads[view], materials), {
+    id: 'original', label: '', garment: '', ...clothes, cloth: (a) => (a.region === 'shoe' ? 'c' : a.region === 'leg' ? 'b' : 'a'),
+  }, skin);
+};
+export const roxy = kid(roxyFront, roxySide, roxyBack, { ...PINK_SKIN, h: [9, 8, 21], d: [9, 9, 9] }, 'pale',
+  { gait: 'strut', inks: { a: 'purple', b: 'lilac', c: 'black' } });
+export const gus = kid(gusFront, gusSide, gusBack, { ...PINK_SKIN, ...BLACK_HAIR, h: 2, c: [17, 19, 2] }, 'pale',
+  { gait: 'amble', inks: { a: 'yellow', b: 'green', c: 'black' } });
+export const dee = kid(deeFront, deeSide, deeBack, { ...BLACK_HAIR, s: [8, 20, 20], h: 2 }, 'brown',
+  { gait: 'hike', inks: { a: 'cyan', b: 'slate', c: 'black' } });
 
 /** Bandages: s is the shadow between them. */
-const wrapped = body('front', 'stand').map((r, y) => [...r].map((c, x) => (c === '.' ? '.' : (y * 3 + x) % 9 < 2 ? 's' : 'h')).join(''));
+const wrapped = body().map((r, y) => [...r].map((c, x) => (c === '.' ? '.' : (y * 3 + x) % 9 < 2 ? 's' : 'h')).join(''));
 /** One has come loose on one side. */
 const loose = wrapped.map((r, y) => (y > 8 && y < 26 ? r.slice(0, 11) + (y % 3 ? 'h' : 's') : r));
-export const mummy = sitter(rows(mummyHead), loose, { s: [12, 12, 12], h: [15, 15, 31] });
+const GRIMY: Materials = { s: [12, 12, 12], h: [15, 15, 31] };
+const shambling = dress((view, open) => {
+  const head = rows(view === 'side' ? mummySide : view === 'back' ? mummyBack : mummyHead);
+  return finish(open ? talking(head) : head, GRIMY);
+}, {
+  id: 'bandages', label: '', garment: '', gait: 'shamble', inks: { a: 'gray' },
+  cloth: (a) => ((a.y * 3 + (a.x >> 1)) % 9 < 2 ? 'A' : 'a'),
+}, [15, 12]);
+const still = sitter(rows(mummyHead), loose, GRIMY);
+export const mummy = { ...shambling, S: { ...still.S, walk: shambling.S.walk } };
 /** Back in the film: neatly wound, and lit like a star. */
 export const filmMummy = sitter(rows(mummyHead), wrapped, { s: [12, 12, 12], h: [31, 1, 1] });
 
 /** Somebody who only exists from the counter up, or the car door, has fewer rows. */
 const front = (height: number, shirt: (y: number, c: string) => string = (_, c) => c) =>
-  body('front', 'stand').slice(0, height).map((r, y) => [...r].map((c) => shirt(y, c)).join(''));
+  body().slice(0, height).map((r, y) => [...r].map((c) => shirt(y, c)).join(''));
 /** An apron over a uniform. */
 export const clerk = sitter(rows(clerkHead), front(18, (y, c) => (c === 'S' && y > 1 && y < 14 ? 'w' : c)), { ...PINK_SKIN, ...BLACK_HAIR, h: 1, S: 3 });
 export const pell = sitter(rows(pellHead), front(6), { ...PINK_SKIN, h: [12, 15, 31], S: 4 });

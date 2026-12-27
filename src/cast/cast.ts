@@ -3,7 +3,7 @@ import type { Actor, FrameSet, Game, Image } from '../format/types.ts';
 import { step } from '../content/canvas.ts';
 import { colorCode } from '../format/screen.ts';
 import { type Pose, headShift, paintBody } from './body.ts';
-import { COLORS, SHARED, LIPS, SKIN, skins, type ColorName, type SkinTone } from './colors.ts';
+import { COLORS, SHARED, LIPS, SKIN, skins, type ColorName, type Pair, type SkinTone } from './colors.ts';
 import { GAITS, type Gait } from './gaits.ts';
 import { hair, type Hair } from './hair.ts';
 import { heads, paintHead, type Head } from './heads.ts';
@@ -36,11 +36,11 @@ export interface Parts {
 // ---- Drawing ----
 
 /** Ink to color, lit from the left like everybody else in the game: a bright left edge and a shaded right one. */
-function layer(rows: string[][], inks: Record<string, ColorName>, skin: SkinTone): string[][] {
+function layer(rows: string[][], inks: Record<string, ColorName>, skin: SkinTone | Pair): string[][] {
   return rows.map((row) => row.map((ink, x) => {
     if (ink === CLEAR) return CLEAR;
     const letter = ink.toLowerCase();
-    const [color, shadow] = letter === 's' ? SKIN[skin] : letter === 'l' ? [LIPS[skin], LIPS[skin]] : SHARED[letter] ?? COLORS[inks[letter]];
+    const [color, shadow] = letter === 's' ? (typeof skin === 'string' ? SKIN[skin] : skin) : letter === 'l' && typeof skin === 'string' ? [LIPS[skin], LIPS[skin]] : SHARED[letter] ?? COLORS[inks[letter]];
     if (letter !== ink) return colorCode(shadow);
     if (letter === 'k' || letter === 's' || letter === 'l') return colorCode(color);
     const open = (at: number) => (row[at] ?? CLEAR) === CLEAR;
@@ -63,23 +63,44 @@ export function draw({ head, skin, hair: cut, outfit }: Omit<Parts, 'name'>, vie
   const top = new Painter().stamp(face, () => shift);
   const behind = new Painter().stamp(loose, () => shift);
   const layers = [layer(top.rows, cut.inks, skin), layer(body.rows, outfit.inks, skin), layer(behind.rows, cut.inks, skin)];
+  return flatten(layers);
+}
+
+/** Layers from front to back, as one picture. */
+function flatten(layers: string[][][]): Image {
   const img = layers[0].map((row, y) => row.map((_, x) => layers.map((l) => l[y][x]).find((c) => c !== CLEAR) ?? CLEAR).join(''));
   // Only a picture that needs the margins keeps them, so standing kids are no wider to click on.
   const margin = CLEAR.repeat(MARGIN);
   return img.every((row) => row.startsWith(margin) && row.endsWith(margin)) ? img.map((row) => row.slice(MARGIN, -MARGIN)) : img;
 }
 
-export function costume(parts: Omit<Parts, 'name'>): Actor['costume'] {
+type Drawn = (view: View, pose?: Pose, talking?: boolean) => Image;
+/** Every picture of somebody walking around in an outfit. */
+function frames(outfit: Outfit, picture: Drawn) {
   const set = (view: View): FrameSet => {
-    const stand = draw(parts, view);
-    const beats = (GAITS[parts.outfit.gait] as Gait).beats ?? 8;
+    const stand = picture(view);
+    const beats = (GAITS[outfit.gait] as Gait).beats ?? 8;
     return {
       stand,
-      walk: Array.from({ length: beats }, (_, i) => draw(parts, view, i / beats)),
-      talk: view === 'back' ? stand : draw(parts, view, 'stand', true),
+      walk: Array.from({ length: beats }, (_, i) => picture(view, i / beats)),
+      talk: view === 'back' ? stand : picture(view, 'stand', true),
     };
   };
   return { S: set('front'), N: set('back'), E: set('side') };
+}
+
+export const costume = (parts: Omit<Parts, 'name'>) => frames(parts.outfit, (...how) => draw(parts, ...how));
+
+/** The shared body and its walk, under a head somebody drew by hand: a finished picture for each view, 24 across. */
+export function dress(head: (view: View, talking: boolean) => Image, outfit: Outfit, skin: SkinTone | Pair) {
+  return frames(outfit, (view, pose = 'stand', talking = false) => {
+    const body = new Painter();
+    paintBody(body, outfit, view, pose);
+    const face = new Painter();
+    head(view, talking).forEach((r, y) => [...r].forEach((code, x) => face.dot(x, y, code)));
+    const shift = headShift(outfit, view, pose);
+    return flatten([new Painter().stamp(face, () => shift).rows, layer(body.rows, outfit.inks, skin)]);
+  });
 }
 
 export const member = (parts: Parts): Member => ({

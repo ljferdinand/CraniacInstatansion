@@ -1,5 +1,5 @@
 /** What the cast's color names mean: [color, shadow], as numbers in the game's palette. */
-type Pair = readonly [number, number];
+export type Pair = readonly [number, number];
 
 export const COLORS = {
   // Black can't get darker, so its "shadow" is a shine instead.
@@ -7,6 +7,7 @@ export const COLORS = {
   ink: [27, 0],
   white: [1, 31],
   gray: [15, 12],
+  slate: [12, 11],
   bone: [22, 21],
   red: [32, 35],
   pink: [33, 32],
