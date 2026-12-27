@@ -83,7 +83,7 @@ export function exportScumm(game: Game, tell = true): Export {
     if ('set' in s) return [`${f(s.set)} = ${s.to ? 1 : 0};`];
     if ('state' in s) return [`setObjectState(${thing(s.state)}, ${s.to});`];
     if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(1);'];
-    if ('lose' in s) return [`setObjectOwner(${thing(s.lose)}, 0);`, 'showInventory(0);'];
+    if ('lose' in s) return [`setObjectOwner(${thing(s.lose)}, 0);`, `setObjectState(${thing(s.lose)}, 0);`, 'showInventory(0);'];
     if ('handOver' in s) return ['setObjectOwner(a, b);', 'showInventory(0);'];
     if ('goto' in s) {
       return [

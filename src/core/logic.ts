@@ -154,6 +154,8 @@ export function applyStep(s: State, step: Step, cmd?: Command): void {
   } else if ('lose' in step) {
     s.held = s.held.filter((h) => h.object !== step.lose);
     s.gone.push(step.lose);
+    // It may never have been picked up, so take down its picture too.
+    s.objects[step.lose] = 0;
   } else if ('handOver' in step) {
     s.held = s.held.map((h) => (h.object === cmd?.a && cmd.b ? { ...h, by: cmd.b } : h));
   } else if ('goto' in step) s.rooms[s.ego] = step.goto;
