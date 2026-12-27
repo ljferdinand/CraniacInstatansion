@@ -57,8 +57,13 @@ export interface Need {
   spare?: { chance: number; setup: Setup; words: Words };
 }
 
+/** The name is for lists of what can go wrong. It isn't part of the game that gets built. */
+export interface NamedDoom extends Doom {
+  name: string;
+}
+
 /** A way to make a run impossible by wasting something it needs. */
-export interface Ruin extends Doom {
+export interface Ruin extends NamedDoom {
   /** Items this can waste. `$item` in the rules. */
   items: string[];
   /** Only for the item that this giver wants. */
@@ -79,7 +84,7 @@ export interface BadEnding extends Ending {
   rooms?: Room[];
   objects?: { room: string; object: RoomObject }[];
   clock?: Clock;
-  dooms?: Doom[];
+  dooms?: NamedDoom[];
 }
 
 export interface Scenario {

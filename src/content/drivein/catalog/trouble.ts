@@ -11,57 +11,57 @@ import { canvases as booth } from '../rooms/booth.ts';
 
 /** Loses the item for good. Once `ruined` is set, the clock of tonight's drifting ending starts. */
 const waste = (id: string): Step[] => [{ lose: '$item' }, { set: id, to: true }, { set: 'ruined', to: true }];
-const ruin = (id: string, sign: Ruin['sign'], items: string[], rules: Rule[], extra: Partial<Ruin> = {}): Ruin =>
-  ({ id, sign, items, rules, when: [flag(id)], ...extra });
+const ruin = (id: string, name: string, sign: Ruin['sign'], items: string[], rules: Rule[], extra: Partial<Ruin> = {}): Ruin =>
+  ({ id, name, sign, items, rules, when: [flag(id)], ...extra });
 
 const foods = ['pickles', 'sardines', 'marshmallows', 'licorice'];
 
 export const ruins: Ruin[] = [
-  ruin('ateIt', { verb: 'whatis', a: '$item' }, [...foods, 'popcornBox'], [
+  ruin('ateIt', 'Eating it', { verb: 'whatis', a: '$item' }, [...foods, 'popcornBox'], [
     when([kid('gus'), has('$item')], on('open', '$item', ego('Just one. To test it.'), { wait: 60 }, ...waste('ateIt'), ego('...That was all of them. I tested all of them.'))),
     on('whatis', '$item', ego("{item.Name}. Keep {gus} away from it. I've seen that look.", "{item.Name}. If I open this, I'll not be able to stop. Somebody take it from me.", '{item.Name}. If {gus} opens it, we can kiss it goodbye.')),
   ]),
-  ruin('raccoonAteIt', { verb: 'read', a: 'crate' }, foods, [
+  ruin('raccoonAteIt', 'Feeding the raccoon', { verb: 'read', a: 'crate' }, foods, [
     ...['give', 'use'].map((verb) => pair(verb, '$item', 'crate', narrator('*sniff* *sniff*'), narrator('{item.sound}'), ...waste('raccoonAteIt'), ego("He kept it. He didn't even say thank you."))),
     on('read', 'crate', narrator('"DO NOT FEED. HE EATS IT AND YOU GET NOTHING."'), ego('Fair warning.')),
   ], { wantedBy: 'clerk', withoutGiver: 'raccoon' }),
-  ruin('wrongMouth', { verb: 'read', a: 'crate' }, foods, [
+  ruin('wrongMouth', 'Feeding the usher the wrong snack', { verb: 'read', a: 'crate' }, foods, [
     ...['give', 'use'].map((verb) => pair(verb, '$item', 'crate', narrator('*sniff* *sniff*'), narrator('{item.sound}'), ...waste('wrongMouth'), ego("He ate it, and he's still waiting for the right one."))),
     on('read', 'crate', narrator('"USHER. TRADES FOR ONE SNACK ONLY. ANY OTHER SNACK, HE JUST EATS."'), ego('So bring him the right one. He keeps sniffing. That must be a hint.')),
   ], { wantedBy: 'clerk', withGiver: 'raccoon' }),
-  ruin('letThemGo', { verb: 'whatis', a: 'glowJar' }, ['glowJar'], [
+  ruin('letThemGo', 'Letting the fireflies out', { verb: 'whatis', a: 'glowJar' }, ['glowJar'], [
     on('open', 'glowJar', narrator('*pop*'), ego('Just a little air for the...'), ...waste('letThemGo'), { wait: 60 }, ego("Oh. There they go. All of them. They're not coming back for a sequel.")),
   ]),
-  ruin('deadBatteries', { verb: 'read', a: 'flashlight' }, ['flashlight'], [
+  ruin('deadBatteries', 'Using up the flashlight', { verb: 'read', a: 'flashlight' }, ['flashlight'], [
     on('turnon', 'flashlight', narrator('*click*'), ego("Wow. That's bright. That's really..."), narrator('*fzzzt*'), ...waste('deadBatteries'), ego('One last use, it said. That was it.')),
   ]),
-  ruin('brokeLamp', { verb: 'read', a: 'headlight' }, ['headlight'], [
+  ruin('brokeLamp', 'Breaking the headlight', { verb: 'read', a: 'headlight' }, ['headlight'], [
     on('open', 'headlight', narrator('*crack* *tinkle*'), ...waste('brokeLamp'), ego("Now it's just glass. It did say.")),
   ]),
-  ruin('soaked', { verb: 'read', a: 'sink' }, ['paper'], [
+  ruin('soaked', 'Wetting the toilet paper', { verb: 'read', a: 'sink' }, ['paper'], [
     pair('use', 'paper', 'sink', narrator('*glorp*'), ...waste('soaked'), ego("It's not paper anymore. It's a noise.")),
     on('read', 'sink', narrator('"TWO-PLY MELTS IN HERE. ASK ME HOW I KNOW."')),
   ]),
-  ruin('confiscated', { verb: 'read', a: 'tickets' }, ['tickets'], [
+  ruin('confiscated', 'Handing the tickets to the manager', { verb: 'read', a: 'tickets' }, ['tickets'], [
     ...[pair('give', 'tickets', 'crumb'), pair('use', 'tickets', 'crumb'), pair('bribe', 'crumb', 'tickets')].map((r) => ({
       ...r, do: [says('crumb', 'MY TICKETS! All four hundred!'), ...waste('confiscated'), says('crumb', "I'm gonna count 'em. Then I'm gonna sleep on 'em.")],
     })),
   ]),
-  ruin('unknit', { verb: 'whatis', a: 'scarf' }, ['scarf'], [
+  ruin('unknit', 'Pulling the thread on the scarf', { verb: 'whatis', a: 'scarf' }, ['scarf'], [
     on('rewind', 'scarf', ego('What does this little thread do?'), narrator('*zzzzzzzzzzzzzip*'), ...waste('unknit'), ego("It was all one thread. Now it's only a thread.")),
   ]),
-  ruin('blewFuse', { verb: 'read', a: 'popcorn' }, ['fuse'], [
+  ruin('blewFuse', 'Blowing the fuse', { verb: 'read', a: 'popcorn' }, ['fuse'], [
     pair('use', 'fuse', 'popcorn', narrator('*POP*'), ...waste('blewFuse'), says('clerk', "Yeah. It says so right on the machine.")),
     on('read', 'popcorn', narrator('"BLOWS EVERY FUSE YOU PUT IN IT. EVERY ONE."'), ego('Then it can go without.')),
   ]),
-  ruin('swallowed', { verb: 'read', a: 'phone' }, ['quarter', 'token'], [
+  ruin('swallowed', 'Feeding the pay phone', { verb: 'read', a: 'phone' }, ['quarter', 'token'], [
     pair('use', '$item', 'phone', narrator('*clink* ...*gulp*'), ...waste('swallowed'), narrator('"The number you have dialed is still at the movies."'), ego('It kept it. It said it would.')),
     on('read', 'phone', narrator('"OUT OF ORDER. EATS COINS. EATS TOKENS. DOES NOT GIVE THEM BACK."')),
   ]),
-  ruin('feathers', { verb: 'read', a: 'pillow' }, ['pillow'], [
+  ruin('feathers', 'Opening the pillow', { verb: 'read', a: 'pillow' }, ['pillow'], [
     on('open', 'pillow', narrator('*FWUMP*'), ...waste('feathers'), ego('It was all feathers, and it was all at once.')),
   ]),
-  ruin('exposed', { verb: 'whatis', a: 'reel' }, ['reel'], [
+  ruin('exposed', 'Opening the film reel', { verb: 'whatis', a: 'reel' }, ['reel'], [
     on('open', 'reel', ego("Let me just check that it's the right one."), ...waste('exposed'), { wait: 60 }, ego("It was. Now it's forty minutes of nothing. Film really does hate light.")),
   ]),
 ];
@@ -352,7 +352,7 @@ const running = flag('sevenRunning');
 const reelSeven: BadEnding = {
   id: 'reelSeven', name: 'Reel Seven', good: false, kind: 'always',
   sign: { verb: 'read', a: 'sevenCan' },
-  dooms: [{ id: 'sevenDoom', when: [flag('leverBroke')], sign: { verb: 'read', a: 'sevenCan' } }],
+  dooms: [{ id: 'sevenDoom', name: 'Letting Reel Seven run', when: [flag('leverBroke')], sign: { verb: 'read', a: 'sevenCan' } }],
   rooms: [
     ...art.glare.map((image, i) => stage(`glare${i + 1}`, 'The lot', image)),
     stage('kitchen', 'Two towns over', art.kitchen, [prop('kitchenLight', [0, 0, 320, 136], art.kitchenLit)]),

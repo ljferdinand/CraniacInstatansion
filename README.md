@@ -30,6 +30,10 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | Turn music or voices off | The buttons under the game (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
+**Watch a demo** makes the game play itself, at double speed: a full win, then every way to ruin a night, then every
+bad ending. Pick any of them from the list. Your own game waits, and nothing in a demo is saved or counts. After changing the
+catalog, run `npm run build:demos` to work the demos out again. Demos are for the browser only.
+
 ## Export it to ScummVM
 
 This needs git, gcc, make, bison and xsltproc.

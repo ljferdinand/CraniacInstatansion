@@ -185,7 +185,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
     ...r, objects: [...(extra.get(r.id) ?? []), ...r.objects].map((o) => (states[o.id] === undefined ? o : { ...o, state: states[o.id] })),
   }));
   const start = fillIn({ ...base.start, do: [...flags.map((f): Step => ({ set: f, to: true })), ...base.start.do] }, shared);
-  const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: `${ruin.id}Doom`, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? [])];
+  const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: `${ruin.id}Doom`, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? []).map(({ id, when, sign }) => ({ id, when, ...(sign ? { sign } : {}) }))];
   const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
   const known = new Set([...base.actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
   const live = tidy(rules, known, { start, clocks });
@@ -222,6 +222,8 @@ function tidy(rules: Rule[], known: Set<string>, rest: unknown): Rule[] {
 
 export interface Run {
   seed: string;
+  /** Which deal of this seed held up. With it, `assemble(scenario, plan(scenario, seed, attempt))` gives the same game without proving it again. */
+  attempt: number;
   plan: Plan;
   /** Not cast yet. */
   game: Game;
@@ -260,7 +262,7 @@ export function generate(scenario: Scenario, seed: string): Run {
   for (let attempt = 0; attempt < 20; attempt++) {
     const p = plan(scenario, seed, attempt);
     const solution = solve(assemble(scenario, { ...p, endings: [] }));
-    if (!flaw({ ...scenario.base, dooms: [], endings: [] }, solution)) return { seed, plan: p, game: assemble(scenario, p), solution };
+    if (!flaw({ ...scenario.base, dooms: [], endings: [] }, solution)) return { seed, attempt, plan: p, game: assemble(scenario, p), solution };
   }
   throw new Error(`No good run for ${seed}`);
 }

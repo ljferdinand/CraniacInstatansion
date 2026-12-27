@@ -1,10 +1,12 @@
 import { fill, newSeed, readSeed, recast } from '../cast/cast.ts';
 import { scenario } from '../content/drivein/catalog/index.ts';
+import { type Demo, demoName, demos, freshDemo } from '../content/drivein/demos.ts';
 import { night as handmade, originals } from '../content/drivein/night.ts';
 import type { Game } from '../format/types.ts';
 import { PALETTE, SCREEN_H, SCREEN_W, TICKS_PER_FRAME } from '../format/screen.ts';
 import { type Save, type Warn, World } from '../core/world.ts';
 import { assemble, generate, plan } from '../generator/generate.ts';
+import { playing } from '../core/autoplay.ts';
 import { render } from '../core/render.ts';
 import { Sound } from './sound.ts';
 
@@ -70,14 +72,17 @@ let started = false;
 let busy = true;
 const sound = new Sound(scenario.base);
 
+const castOf = (game: Game): string => {
+  const who = game.actors.filter((a) => a.kid).map((a) => a.name);
+  return `${who.slice(0, -1).join(', ')} and ${who.at(-1)}`;
+};
 function begin(next: Night, uncast: Game, save?: Save, before?: Save | null): void {
   night = next;
   const game = next.seed ? recast(uncast, next.seed) : fill(uncast, originals);
   edition = editionOf(uncast);
   world = new World(game, save, warn ?? 'tell');
   world.before = before ?? null;
-  const who = game.actors.filter((a) => a.kid).map((a) => a.name);
-  $('#cast').textContent = `Tonight: ${who.slice(0, -1).join(', ')} and ${who.at(-1)}.${next.seed ? ` Night ${next.seed}${next.handmade ? ', handmade' : ''}.` : ''}`;
+  $('#cast').textContent = `Tonight: ${castOf(game)}.${next.seed ? ` Night ${next.seed}${next.handmade ? ', handmade' : ''}.` : ''}`;
   saved = true;
   refresh();
 }
@@ -146,12 +151,13 @@ const place = (e: PointerEvent) => {
 };
 
 canvas.addEventListener('pointermove', (e) => {
-  if (busy) return;
+  if (busy || demo) return;
   const { x, y } = place(e);
   world.moveMouse(x, y);
 });
 canvas.addEventListener('pointerdown', (e) => {
   e.preventDefault();
+  if (demo) return world.skip();
   if (!started || busy) return;
   const { x, y } = place(e);
   // While somebody is talking a click hurries them along.
@@ -162,7 +168,7 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !started || busy) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || !started || busy || demo) return;
   if (e.key === '.') return world.skip();
   const verb = scenario.base.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
@@ -177,7 +183,7 @@ function curtain(label: string | null): void {
   startButton.textContent = label;
   startButton.disabled = busy;
   // Asked once, before the first night. After that it's under the game.
-  $('#ask').hidden = warn !== null || busy;
+  $('#ask').hidden = warn !== null || busy || !!demo;
 }
 startButton.addEventListener('click', () => {
   if (warn === null) setWarn('tell');
@@ -265,6 +271,113 @@ restart.addEventListener('click', () => {
   restart.blur();
 });
 
+// ---- The demo: the game plays itself, while the player's own game waits ----
+
+/** What's being shown, or null while somebody is playing. */
+let demo: { shot: Demo; script: Generator<void> } | null = null;
+/** The player's own game, to come back to. */
+let mine: World | null = null;
+let paused = false;
+const FRESH = 'fresh';
+/** Frames to leave the outcome on screen: four seconds at double speed. */
+const HOLD = 120;
+
+const pick = $<HTMLSelectElement>('#pick');
+const speed = $<HTMLSelectElement>('#speed');
+const group = (label: string, options: [string, string][]) => {
+  const g = document.createElement('optgroup');
+  g.label = label;
+  g.append(...options.map(([value, text]) => new Option(text, value)));
+  return g;
+};
+const listed = (kind: Demo['kind']) => demos.filter((d) => d.kind === kind).map((d): [string, string] => [d.id, demoName(d.id)]);
+pick.append(
+  group('A full win', [...listed('win').map(([id]): [string, string] => [id, 'To the good ending']), [FRESH, 'A brand new night, to the good ending']]),
+  group('Ways to ruin a night', listed('ruin')),
+  group('Bad endings', listed('ending')),
+);
+
+function* perform({ kind, moves }: Demo): Generator<void> {
+  while (!world.idle) yield;
+  for (const move of moves) yield* playing(world, move, true);
+  if (kind === 'ruin') caption('This night can no longer be won.');
+  for (let i = 0; i < HOLD; i++) yield;
+}
+function showDemo(id: string): void {
+  pick.value = id;
+  pause(false);
+  if (id !== FRESH) {
+    const shot = demos.find((d) => d.id === id)!;
+    return roll(shot, assemble(scenario, plan(scenario, shot.seed, shot.attempt)));
+  }
+  busy = true;
+  demo = null;
+  $('#reel').textContent = 'Dealing a new night...';
+  curtain('Threading the film...');
+  requestAnimationFrame(() => setTimeout(() => {
+    const { seed, attempt, solution, game } = freshDemo();
+    busy = false;
+    curtain(null);
+    // Unless it was called off in the meantime.
+    if (mine) roll({ id: 'theEnd', kind: 'win', seed, attempt, moves: solution.moves! }, game);
+  }));
+}
+/** What's showing, and a line about it. */
+function caption(line: string): void {
+  const { id, kind } = demo!.shot;
+  const at = demos.indexOf(demo!.shot);
+  const what = { win: 'A full win', ruin: `Ruined: ${demoName(id)}`, ending: `Bad ending: ${demoName(id)}` }[kind];
+  $('#reel').textContent = `${at < 0 ? '' : `${at + 1} of ${demos.length}. `}${what}\n${line}`;
+}
+function roll(shot: Demo, uncast: Game): void {
+  const game = recast(uncast, shot.seed);
+  world = new World(game, undefined, 'tell');
+  demo = { shot, script: perform(shot) };
+  caption(`${castOf(game)}, night ${shot.seed}.`);
+  curtain(null);
+}
+/** After the last one it starts over with the first. */
+function nextDemo(): void {
+  const at = demo ? demos.indexOf(demo.shot) : -1;
+  showDemo(demos[(at + 1) % demos.length].id);
+}
+function pause(now: boolean): void {
+  paused = now;
+  $('#pause').textContent = paused ? 'Carry on' : 'Pause';
+}
+/** Keeps a phone's screen on while there's nothing to tap. */
+let awake: Promise<WakeLockSentinel | null> | null = null;
+function watching(on: boolean): void {
+  if (on) awake = navigator.wakeLock?.request('screen').catch(() => null) ?? null;
+  else void awake?.then((lock) => lock?.release());
+  document.body.classList.toggle('watching', on);
+  $('#projector').hidden = !on;
+}
+$('#demo').addEventListener('click', () => {
+  if (busy || demo) return;
+  mine = world;
+  sound.unlock();
+  watching(true);
+  showDemo(demos[0].id);
+});
+pick.addEventListener('change', () => {
+  if (!busy) showDemo(pick.value);
+});
+$('#pause').addEventListener('click', () => pause(!paused));
+$('#next').addEventListener('click', () => {
+  if (!busy) nextDemo();
+});
+$('#stop').addEventListener('click', () => {
+  if (busy || !mine) return;
+  world = mine;
+  mine = null;
+  demo = null;
+  watching(false);
+  if (!started) curtain(read<Saved>(SAVE_KEY) ? 'Click to carry on' : 'Click to start');
+  refresh();
+  draw();
+});
+
 const frameTime = (1000 / 60) * TICKS_PER_FRAME;
 // Lets a test reach into the game.
 Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; } } });
@@ -275,13 +388,21 @@ let owed = 0;
 let shown = '';
 function loop(now: number): void {
   // After a hidden tab comes back, carry on from where it was instead of racing to catch up.
-  owed += started && !busy ? Math.min(now - last, 250) : 0;
+  const running = !busy && (demo ? !paused : started);
+  owed += running ? Math.min(now - last, 250) * (demo ? Number(speed.value) : 1) : 0;
   last = now;
   let moved = false;
   for (; owed >= frameTime; owed -= frameTime) {
+    if (demo?.script.next().done) {
+      nextDemo();
+      owed = 0;
+      break;
+    }
     world.tick();
     if (world.syllable) sound.say(world.syllable.who, world.syllable.which);
     moved = true;
+    // Nothing in a demo counts: it isn't saved, and the album is for endings somebody got to.
+    if (demo) continue;
     if (world.state.ended) {
       if (!shown.startsWith('over')) remember(world.state.ending);
       store(null);
@@ -292,7 +413,10 @@ function loop(now: number): void {
       saved = true;
     }
   }
-  if (moved) {
+  if (moved && demo) {
+    sound.play(world.tune);
+    draw();
+  } else if (moved) {
     const now = `${world.state.ended ? 'over' : 'on'} ${!!world.before}`;
     if (now !== shown) {
       shown = now;
