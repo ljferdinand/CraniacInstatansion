@@ -1,9 +1,10 @@
 /** Finds mistakes in a game before either player sees it. Returns readable messages. */
 import type { Cond, FrameSet, Game, Image, Line, Point, Room, Step } from './types.ts';
-import { ACTOR_W, ACTOR_W_MAX, INV_NAME_MAX, PALETTE, ROOM_H, colorOf, VERB_COLS, VERB_ROWS } from './screen.ts';
+import { ACTOR_W, ACTOR_W_MAX, INV_NAME_MAX, PALETTE, ROOM_H, TICKS_PER_FRAME, colorOf, VERB_COLS, VERB_ROWS } from './screen.ts';
 import { FONT_FIRST, FONT_LAST } from './font.ts';
 import { paginate } from './text.ts';
 import { Index, arrival } from '../core/logic.ts';
+import { readNotes } from '../core/synth.ts';
 
 /** ScummVM characters have room for this many colors, not counting see-through. */
 const ACTOR_COLORS = 31;
@@ -20,8 +21,10 @@ export function validate(game: Game): string[] {
   const ix = new Index(game);
   const kids = game.actors.filter((a) => a.kid);
 
-  const ids = [...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags];
-  const count = game.verbs.length + game.actors.length + game.rooms.length + game.flags.length +
+  const tunes = new Set((game.tunes ?? []).map((t) => t.id));
+
+  const ids = [...tunes, ...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags];
+  const count = (game.tunes ?? []).length + game.verbs.length + game.actors.length + game.rooms.length + game.flags.length +
     game.rooms.reduce((n, r) => n + r.objects.length, 0);
   if (new Set(ids).size !== count) err('Every id must be unique');
   for (const id of ids) if (!/^[a-z][a-zA-Z0-9]*$/.test(id)) err(`Bad id "${id}": use letters and digits`);
@@ -31,6 +34,23 @@ export function validate(game: Game): string[] {
   for (const id of ['walk', 'newkid']) if (!verbs.has(id)) err(`Missing the built-in verb "${id}"`);
   if (!kids.some((k) => k.id === game.start.kid)) err('start.kid must be a kid');
   if (game.actors.length > 12) err('At most 12 characters');
+
+  for (const t of game.tunes ?? []) {
+    if (!t.parts.length || t.parts.length > 4) err(`${t.id}: a tune has one to four parts`);
+    const lengths = new Set<number>();
+    for (const [i, p] of t.parts.entries()) {
+      try {
+        lengths.add(readNotes(p.notes).steps);
+      } catch (e) {
+        err(`${t.id}, part ${i + 1}: ${(e as Error).message}`);
+      }
+    }
+    if (lengths.size > 1) err(`${t.id}: its parts are ${[...lengths].join(', ')} steps long, and should match`);
+    if ([...lengths].some((n) => !n || (n * t.step) % (TICKS_PER_FRAME * 2) || n % 2)) err(`${t.id}: each half must last a whole number of game frames`);
+  }
+  for (const [where, id] of [['finale', game.finale], ...game.rooms.map((r) => [r.id, r.tune])]) {
+    if (id !== undefined && !tunes.has(id)) err(`${where}: unknown tune ${id}`);
+  }
 
   const inside = (r: Room, p: Point) =>
     p.x >= r.walk.x1 && p.x <= r.walk.x2 && p.y >= r.walk.y1 && p.y <= r.walk.y2;

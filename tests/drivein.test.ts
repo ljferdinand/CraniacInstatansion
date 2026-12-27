@@ -5,6 +5,7 @@ import { paginate } from '../src/format/text.ts';
 import { validate } from '../src/format/validate.ts';
 import { solve } from '../src/core/solver.ts';
 import { World } from '../src/core/world.ts';
+import { RATE, babble, renderTune, tuneFrames } from '../src/core/synth.ts';
 import { play, settle } from '../src/core/autoplay.ts';
 import { exportScumm } from '../src/scumm/export.ts';
 import { drivein } from '../src/content/drivein/game.ts';
@@ -115,4 +116,34 @@ test('a kid caught honking is free again once a friend takes the reel', () => {
   play(world, null);
   play(world, { verb: 'walk', a: 'gateRoad' });
   assert.equal(world.ego.room, 'gate');
+});
+
+test('every tune loops cleanly and never clips', () => {
+  for (const tune of drivein.tunes!) {
+    const { samples: [whole], length } = renderTune(tune);
+    assert.ok(Math.abs(length / RATE - tuneFrames(tune) / 15) < 0.001, tune.id);
+    assert.ok(whole.length >= length && whole.length < length * 2, tune.id);
+    assert.ok(whole.every((s) => s > 0 && s < 255), tune.id);
+    assert.ok(whole.some((s) => s > 150), `${tune.id} is silent`);
+  }
+});
+
+test('characters babble while they talk, and stop when skipped', () => {
+  const world = new World(drivein);
+  while (world.speech?.who !== 'mummy') world.tick();
+  assert.deepEqual(world.syllable, { who: 'mummy', which: babble(world.speech.text)[0] });
+  world.skip();
+  world.tick();
+  assert.equal(world.syllable?.who ?? null, world.speech ? 'gus' : null);
+});
+
+test('the music follows the room on screen', () => {
+  const world = new World(drivein);
+  assert.equal(world.tune, 'night');
+  world.tick();
+  assert.equal(world.tune, 'curse');
+  settle(world);
+  assert.equal(world.tune, 'night');
+  for (const move of playthrough) play(world, move);
+  assert.equal(world.tune, 'happyEnd');
 });
