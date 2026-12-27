@@ -1,0 +1,438 @@
+/** Turns a game into ScummC source files. ScummC then compiles those into a game ScummVM can run. */
+import type { Actor, Cond, Facing, FrameSet, Game, Image, Line, Rule, Step } from '../format/types.ts';
+import {
+  ACTOR_COLS, COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
+  VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
+} from '../format/screen.ts';
+import { paginate } from '../format/text.ts';
+import { Index } from '../core/logic.ts';
+import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
+
+const DIR: Record<Facing, string> = { N: 'NORTH', E: 'EAST', S: 'SOUTH', W: 'WEST' };
+const ANGLE: Record<Facing, number> = { N: 0, E: 90, S: 180, W: 270 };
+/** ScummC identifiers: a prefix per kind keeps game ids clear of its keywords. */
+const v = (id: string) => `v_${id}`;
+const f = (id: string) => `f_${id}`;
+const r = (id: string) => `r_${id}`;
+const rules = (id: string) => `rules_${id}`;
+
+export interface Export {
+  files: Map<string, string | Buffer>;
+  /** Costume scripts to compile, without extension. */
+  costumes: string[];
+}
+
+export function exportScumm(game: Game): Export {
+  const ix = new Index(game);
+  const files = new Map<string, string | Buffer>();
+  const all = [...ix.actors.keys(), ...ix.objects.keys()];
+  const kids = ix.kids().map((k) => k.id);
+
+  /** An actor or object as code sees it anywhere outside its own room. */
+  const thing = (id: string) => (ix.actors.has(id) ? `a_${id}` : `${r(ix.object(id).room)}::o_${id}`);
+  const str = (s: string) => `"${s.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('%', '%%').replaceAll('\n', '\\n')}"`;
+
+  // ---- Rules become if-chains, first match wins, one script per verb ----
+
+  const matches = (arg: string, pattern: string | undefined): string[] => {
+    if (pattern === undefined) return [`${arg} == 0`];
+    if (pattern === '*') return [`${arg} != 0`];
+    const ids = pattern.startsWith('#') ? all.filter((id) => ix.traits(id).includes(pattern.slice(1))) : [pattern];
+    return [`(${ids.map((id) => `${arg} == ${thing(id)}`).join(' || ')})`];
+  };
+  const cond = (c: Cond): string => {
+    if ('flag' in c) return `${f(c.flag)} == ${c.is ? 1 : 0}`;
+    if ('state' in c) return `getObjectState(${thing(c.state)}) == ${c.is}`;
+    return `getObjectOwner(${thing(c.has)}) ${c.is ? '==' : '!='} VAR_EGO`;
+  };
+  /** ScummC's && works on whole expressions, so chain conditions as nested ifs. */
+  const guarded = (tests: string[], body: string[]): string[] =>
+    tests.reduceRight<string[]>((inner, t) => [`if(${t}) {`, ...inner.map((l) => `    ${l}`), '}'], body);
+
+  const say = (who: string, line: string): string[] => {
+    const speaker = who === 'ego' ? 'VAR_EGO' : who === 'narrator' ? '255' : thing(who);
+    return paginate(line).flatMap((page) => [`actorSay(${speaker}, ${str(page)});`, 'waitForMessage();']);
+  };
+  const speech = (who: string, line: Line): string[] =>
+    typeof line === 'string' ? say(who, line) : kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line[k])));
+
+  const step = (s: Step): string[] => {
+    if ('say' in s) return speech(s.say, s.line);
+    if ('set' in s) return [`${f(s.set)} = ${s.to ? 1 : 0};`];
+    if ('state' in s) return [`setObjectState(${thing(s.state)}, ${s.to});`];
+    if ('take' in s) return [`pickupObject(${thing(s.take)}, ${r(ix.object(s.take).room)});`, `setObjectState(${thing(s.take)}, 0);`, 'showInventory(0);'];
+    if ('lose' in s) return [`setObjectOwner(${thing(s.lose)}, 0);`, 'showInventory(0);'];
+    if ('handOver' in s) return ['setObjectOwner(a, b);', 'showInventory(0);'];
+    if ('goto' in s) {
+      return [
+        `putActorAt(VAR_EGO, ${s.at.x}, ${s.at.y}, ${r(s.goto)});`, 'cameraFollowActor(VAR_EGO);',
+        'setCurrentActor(VAR_EGO);', `setActorDirection(${ANGLE[s.at.face]});`, 'breakScript();',
+      ];
+    }
+    if ('walk' in s) {
+      const who = s.walk === 'ego' ? 'VAR_EGO' : thing(s.walk);
+      return [`walkActorTo(${who}, ${s.to.x}, ${s.to.y});`, `waitForActor(${who});`];
+    }
+    if ('face' in s) return [`setCurrentActor(${s.face === 'ego' ? 'VAR_EGO' : thing(s.face)});`, `setActorDirection(${ANGLE[s.to]});`];
+    if ('hide' in s) return [`putActorAt(${thing(s.hide)}, 0, 0, 0);`];
+    if ('wait' in s) return [`delay(${s.wait});`];
+    if ('end' in s) return ['ended = 1;', 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
+    const n = branches++;
+    return [
+      `taken${n} = 0;`,
+      ...guarded(s.if.map(cond), [`taken${n} = 1;`]),
+      `if(taken${n}) {`, ...s.then.flatMap(step).map((l) => `    ${l}`), '}',
+      ...(s.else ? [`unless(taken${n}) {`, ...s.else.flatMap(step).map((l) => `    ${l}`), '}'] : []),
+    ];
+  };
+  let branches = 0;
+  const script = (head: string, body: () => string[]): string => {
+    branches = 0;
+    const lines = body();
+    const locals = Array.from({ length: branches }, (_, i) => `int taken${i};`);
+    return `    script ${head} {\n${[...locals, ...lines].map((l) => `        ${l}`).join('\n')}\n    }\n`;
+  };
+  const rule = (x: Rule): string[] => guarded([...matches('a', x.a), ...matches('b', x.b), ...(x.when ?? []).map(cond)], [...x.do.flatMap(step), 'return;']);
+  const active = game.verbs.filter((x) => x.id !== 'newkid');
+
+  // ---- Rooms ----
+
+  const rooms = game.rooms.map((room) => {
+    files.set(`${room.id}.bmp`, roomBmp(room.image));
+    files.set(`${room.id}.box`, boxFile(room.walk));
+    const objects = room.objects.map((o) => {
+      const states = (o.images ?? []).map((img, i) => {
+        files.set(`${o.id}_${i + 1}.bmp`, roomBmp(img));
+        return `            { ${o.stand.x - o.x}, ${o.stand.y - o.y}, "${o.id}_${i + 1}.bmp" }`;
+      });
+      return `    object o_${o.id} {
+        name = ${str(o.name)};
+        x = ${o.x};
+        y = ${o.y};
+        w = ${o.w};
+        h = ${o.h};
+        dir = ${DIR[o.stand.face]};
+${o.offstage ? '        class = { ClassUntouchable };\n' : ''}${states.length ? `        states = {\n${states.join(',\n')}\n        };\n        state = ${o.state ?? 0};\n` : ''}${
+  o.within ? `        parent = o_${o.within.object};\n        parent_state = ${o.within.state};\n` : ''}    }`;
+    });
+    return `room ${r(room.id)} {
+    image = "${room.id}.bmp";
+    boxd = "${room.id}.box";
+    trans = 0;
+
+${room.objects.map((o) => `    object o_${o.id};`).join('\n')}
+
+${objects.join('\n\n')}
+}`;
+  });
+
+  // ---- Characters ----
+
+  const costumes = game.actors.map((a) => {
+    files.set(`${a.id}.scost`, costume(a, files));
+    return a.id;
+  });
+  const setupActor = (a: Actor) => `        setCurrentActor(a_${a.id});
+        initActor();
+        setActorCostume(c_${a.id});
+        setActorName(${str(a.name)});
+        setActorWalkSpeed(${WALK_SPEED.x}, ${WALK_SPEED.y});
+        setActorTalkColor(${FIRST_COLOR + a.color});
+        setActorWidth(${ACTOR_COLS * 2});
+        setActorAnimSpeed(1);
+${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, ${a.at.x}, ${a.at.y}, ${r(a.at.room)});
+        setActorDirection(${ANGLE[a.at.face]});`;
+
+  // ---- Where to stand for each thing ----
+
+  const spots = all.flatMap((id) => {
+    const t = ix.thing(id);
+    if ('kid' in t && t.kid) {
+      return [
+        `case ${thing(id)}:`, `    y = getObjectY(${thing(id)});`,
+        `    if(getObjectX(VAR_EGO) <= getObjectX(${thing(id)})) {`, `        x = getObjectX(${thing(id)}) - ${KID_GAP};`, '        face = 90;', '    }',
+        '    else {', `        x = getObjectX(${thing(id)}) + ${KID_GAP};`, '        face = 270;', '    }', '    break;',
+      ];
+    }
+    const at = t.stand!;
+    return [`case ${thing(id)}:`, `    x = ${at.x};`, `    y = ${at.y};`, `    face = ${ANGLE[at.face]};`, '    break;'];
+  });
+
+  const prompts = active.filter((x) => x.prep).flatMap((x) => {
+    const ids = all.filter((id) => ix.traits(id).some((t) => x.promptOn?.includes(t)));
+    return ids.length ? guarded([`vrb == ${v(x.id)}`, `(${ids.map((id) => `obj == ${thing(id)}`).join(' || ')})`], [`prepo[0] = ${str(x.prep!)};`, 'wantsSecond = 1;']) : [];
+  });
+  const lines = (list: string[], depth: number) => list.map((l) => ' '.repeat(depth * 4) + l).join('\n');
+
+  files.set('font.char', fontFile());
+  files.set('game.scc', `// ${game.title}. Generated by Craniac Instansion; edit the game, not this file.
+#include <scummVars6.s>
+
+${game.verbs.map((x) => `verb ${v(x.id)};`).join('\n')}
+verb SentenceLine;
+${Array.from({ length: INV_SLOTS }, (_, i) => `verb slot${i} @ ${100 + i};`).join('\n')}
+
+${game.actors.map((a) => `actor a_${a.id};`).join('\n')}
+
+${game.flags.map((x) => `bit ${f(x)};`).join('\n')}
+bit locked, wantsSecond, ended;
+int verbNow, firstThing, secondThing;
+${Array.from({ length: INV_SLOTS }, (_, i) => `int inv${i};`).join('\n')}
+char *prepo;
+
+${game.rooms.map((room) => `room ${r(room.id)} {\n${room.objects.map((o) => `    object o_${o.id};`).join('\n')}\n}`).join('\n')}
+
+${rooms.join('\n\n')}
+
+room Main {
+    chset letters @ 1 = "font.char";
+${game.actors.map((a) => `    cost c_${a.id} = "${a.id}.cost";`).join('\n')}
+
+    script showInventory(int obj) {
+${Array.from({ length: INV_SLOTS }, (_, i) => `        inv${i} = findInventory(VAR_EGO, ${i + 1});\n        setCurrentVerb(slot${i});\n        redrawVerb();`).join('\n')}
+    }
+
+    script selectVerb(int vrb) {
+        verbNow = vrb;
+        firstThing = 0;
+        secondThing = 0;
+        wantsSecond = 0;
+        prepo = 0;
+        setCurrentVerb(SentenceLine);
+        redrawVerb();
+    }
+
+    script lock() {
+        locked = 1;
+        cursorOff();
+        userPutOff();
+    }
+
+    script unlock() {
+        locked = 0;
+        selectVerb(${v('walk')});
+        cursorOn();
+        userPutOn();
+    }
+
+${active.map((x) => script(`${rules(x.id)}(int a, int b)`, () => game.rules.filter((y) => y.verb === x.id).flatMap(rule))).join('\n')}
+    // Walk over, then do what the rules say.
+    script perform(int vrb, int a, int b) {
+        int target, x, y, face;
+
+        target = 0;
+        if(a <= 0xF || getObjectOwner(a) == 0xF) target = a;
+        if(b) if(b <= 0xF || getObjectOwner(b) == 0xF) target = b;
+${game.verbs.filter((x) => x.far).map((x) => `        if(vrb == ${v(x.id)}) target = 0;`).join('\n')}
+        if(target) {
+            switch(target) {
+${lines(spots, 3)}
+            }
+            walkActorTo(VAR_EGO, x, y);
+            waitForActor(VAR_EGO);
+            setCurrentActor(VAR_EGO);
+            setActorDirection(face);
+        }
+        lock();
+        switch(vrb) {
+${active.map((x) => `        case ${v(x.id)}:\n            ${rules(x.id)}(a, b);\n            while(isScriptRunning(${rules(x.id)})) breakScript();\n            break;`).join('\n')}
+        }
+        unlock();
+    }
+
+    script thingUnderMouse() {
+        int obj;
+
+        if(VAR_MOUSE_Y >= ${INV_Y}) {
+            obj = getVerbAt(VAR_MOUSE_X, VAR_MOUSE_Y);
+            switch(obj) {
+${Array.from({ length: INV_SLOTS }, (_, i) => `            case slot${i}:\n                return inv${i};`).join('\n')}
+            }
+            return 0;
+        }
+        if(VAR_MOUSE_Y < ${ROOM_TOP} || VAR_MOUSE_Y >= ${ROOM_TOP + ROOM_H}) return 0;
+        obj = getActorAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+        unless(obj) obj = getObjectAt(VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+        return obj;
+    }
+
+    // Keep the sentence line in step with the pointer.
+    script hover() {
+        int obj;
+
+        if(locked || isScriptRunning(perform)) return;
+        thingUnderMouse();
+        obj = VAR_RETURN;
+        if(wantsSecond) {
+            if(obj == firstThing) obj = 0;
+            if(obj == secondThing) return;
+            secondThing = obj;
+        }
+        else {
+            if(obj == firstThing) return;
+            firstThing = obj;
+        }
+        setCurrentVerb(SentenceLine);
+        redrawVerb();
+    }
+
+    script watchMouse() {
+        while(1) {
+            hover();
+            breakScript();
+        }
+    }
+
+    script nextKid() {
+        setObjectClass(VAR_EGO, [ ClassUntouchable ]);
+        switch(VAR_EGO) {
+${kids.map((k, i) => `        case ${thing(k)}:\n            VAR_EGO = ${thing(kids[(i + 1) % kids.length])};\n            break;`).join('\n')}
+        }
+        setObjectClass(VAR_EGO, [ 0x80 + ClassUntouchable ]);
+        cameraFollowActor(VAR_EGO);
+        showInventory(0);
+        selectVerb(${v('walk')});
+    }
+
+    script pick(int vrb, int obj) {
+        if(wantsSecond) {
+            if(obj == firstThing) return;
+            secondThing = obj;
+        }
+        else {
+            firstThing = obj;
+${lines(prompts, 3)}
+        }
+        setCurrentVerb(SentenceLine);
+        redrawVerb();
+        if(wantsSecond) unless(secondThing) return;
+        doSentence(vrb, firstThing, 0, secondThing);
+    }
+
+    script input(int area, int cmd, int button) {
+        int obj;
+
+        if(locked || area == 4) return;
+        if(area == 1 && cmd < slot0) {
+            if(cmd == ${v('newkid')}) {
+                stopSentence();
+                nextKid();
+            }
+            else if(cmd != SentenceLine) selectVerb(cmd);
+            return;
+        }
+        if(button == 2) selectVerb(${v('whatis')});
+        stopSentence();
+        hover();
+        thingUnderMouse();
+        obj = VAR_RETURN;
+        if(obj) {
+            pick(verbNow, obj);
+            return;
+        }
+        if(area != 2) return;
+        selectVerb(${v('walk')});
+        walkActorTo(VAR_EGO, VAR_VIRT_MOUSE_X, VAR_VIRT_MOUSE_Y);
+    }
+
+    script setupVerbs() {
+        setCurrentVerb(SentenceLine);
+        initVerb();
+        setVerbName("%v{verbNow} %n{firstThing} %s{prepo} %n{secondThing}");
+        setVerbXY(0, ${SENTENCE_Y});
+        setVerbColor(${FIRST_COLOR + COLOR.sentence});
+        setVerbOn();
+${game.verbs.map((x, i) => `        setCurrentVerb(${v(x.id)});
+        initVerb();
+        setVerbName(${str(x.name)});
+        setVerbXY(${(i % VERB_COLS) * VERB_COL_W}, ${VERB_Y + Math.floor(i / VERB_COLS) * 8});
+        setVerbColor(${FIRST_COLOR + COLOR.verb});
+        setVerbHiColor(${FIRST_COLOR + COLOR.hot});
+        setVerbKey('${x.key}');
+        setVerbOn();
+        redrawVerb();`).join('\n')}
+${Array.from({ length: INV_SLOTS }, (_, i) => `        setCurrentVerb(slot${i});
+        initVerb();
+        setVerbName("%n{inv${i}}");
+        setVerbXY(${(i % INV_COLS) * INV_COL_W}, ${INV_Y + Math.floor(i / INV_COLS) * 8});
+        setVerbColor(${FIRST_COLOR + COLOR.inventory});
+        setVerbOn();`).join('\n')}
+    }
+
+    script setupActors() {
+${game.actors.map(setupActor).join('\n')}
+    }
+
+${script('opening()', () => game.start.do.flatMap(step))}
+    script main(int bootParam) {
+        VAR_TIMER_NEXT = ${TICKS_PER_FRAME};
+        VAR_TALKSTOP_KEY = '.';
+        VAR_VERB_SCRIPT = input;
+        VAR_SENTENCE_SCRIPT = perform;
+        VAR_INVENTORY_SCRIPT = showInventory;
+
+        loadRoom(Main);
+        lockRoom(Main);
+        setScreen(${ROOM_TOP}, ${ROOM_TOP + ROOM_H});
+        initCharset(letters);
+        printBegin();
+        printAt(0, 0);
+        printLeft();
+        printClipped(330);
+        printColor(${FIRST_COLOR + COLOR.narrator});
+        printEnd();
+        VAR_CHARINC = ${TALK_PER_CHAR};
+
+        lock();
+        verbNow = ${v('walk')};
+        setupActors();
+        VAR_EGO = ${thing(game.start.kid)};
+        setObjectClass(VAR_EGO, [ 0x80 + ClassUntouchable ]);
+        cameraFollowActor(VAR_EGO);
+        setupVerbs();
+        watchMouse();
+        selectVerb(${v('walk')});
+        opening();
+        while(isScriptRunning(opening)) breakScript();
+        unlock();
+    }
+}
+`);
+  return { files, costumes };
+}
+
+/** A costume script: one body limb, plus a talking limb laid over it. */
+function costume(a: Actor, files: Map<string, string | Buffer>): string {
+  const height = a.costume.S.stand.length;
+  const pictures: string[] = [];
+  const add = (name: string, img: Image) => {
+    files.set(`${a.id}_${name}.bmp`, costumeBmp(img));
+    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-ACTOR_COLS}, ${-height} } };`);
+  };
+  const frames = (dir: string, set: FrameSet) => {
+    add(`stand${dir}`, set.stand);
+    add(`talk${dir}`, set.talk);
+    set.walk.forEach((img, i) => add(`walk${dir}${i}`, img));
+  };
+  const views: [string, string][] = [['S', 'S'], ['N', a.costume.N ? 'N' : 'S'], ['E', a.costume.E ? 'E' : 'S'], ['W', a.costume.E ? 'E' : 'S']];
+  frames('S', a.costume.S);
+  if (a.costume.N) frames('N', a.costume.N);
+  if (a.costume.E) frames('E', a.costume.E);
+  const count = (dir: string) => a.costume[dir as 'S' | 'N' | 'E']!.walk.length;
+  const anim = (name: string, limbs: (from: string) => string) =>
+    `anim ${name} = {\n${views.map(([to, from]) => `    ${to} = { ${limbs(from)} };`).join('\n')}\n};`;
+  return `palette([0-31]);
+flags = FLIP;
+
+${pictures.join('\n')}
+
+limb talking;
+limb body;
+
+${anim('walk', (d) => `body(${Array.from({ length: count(d) }, (_, i) => `walk${d}${i}, walk${d}${i}`).join(', ')}), talking(HIDE)`)}
+${anim('stand', (d) => `body(stand${d}), talking(SHOW)`)}
+${anim('init', (d) => `body(stand${d})`)}
+${anim('talkStart', (d) => `talking(stand${d}, stand${d}, talk${d}, talk${d})`)}
+${anim('talkStop', () => 'talking()')}
+`;
+}

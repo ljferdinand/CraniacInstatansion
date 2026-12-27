@@ -1,0 +1,62 @@
+# Craniac Instansion
+
+A point-and-click adventure in the style of the Commodore 64's Maniac Mansion. The goal is a
+game that builds a new, solvable story each time you play, in the browser or in ScummVM.
+
+This is the first milestone: two rooms of **Drive-In of the Damned**. The puzzles are fixed for now.
+The browser player and the ScummVM export both read the same game file.
+
+## Play it
+
+You need Node 22.18 or newer.
+
+```sh
+npm install
+npm run build
+```
+
+Then open `build/web/index.html` in a browser. It is one file and needs no server.
+
+| Do this | With |
+| --- | --- |
+| Pick a verb, then a thing | Left click or tap, or the keys `QWERT` / `ASDFG` / `ZXCVB`, laid out like the verbs |
+| What is (look) | Right click |
+| Skip speech | Click (browser only) or `.` |
+
+## Export it to ScummVM
+
+This needs git, gcc, make, bison and xsltproc.
+
+```sh
+npm run scummc        # once: fetches and builds the ScummC compiler into vendor/
+npm run build:scumm   # writes build/scummvm
+```
+
+In ScummVM, choose Add Game and pick `build/scummvm`. ScummVM lists it as "Day of the Tentacle",
+because it only recognizes version 6 games by filename. You can rename it there.
+
+## Check it
+
+```sh
+npm run check     # types
+npm test          # rules, solver, and full playthroughs by mouse
+npm run compare   # same clicks in both players, comparing speech and every pixel
+```
+
+`compare` needs `scummvm`, `Xvfb`, `xdotool` and ImageMagick, and leaves its screenshots in `build/compare`.
+
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
+| `src/content` | Drive-In of the Damned: art, characters, story |
+| `src/core` | Rules, solver, movement and drawing, with no browser code |
+| `src/web` | The browser page |
+| `src/scumm` | The ScummVM exporter |
+
+## Credits
+
+- Font: [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper, public domain.
+- ScummVM games are compiled with [ScummC](https://github.com/AlbanBedel/scummc) by Alban Bedel (GPL). It is
+  downloaded as a separate tool and is not part of this repository.

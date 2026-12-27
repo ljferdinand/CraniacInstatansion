@@ -1,0 +1,119 @@
+/**
+ * The game format. A game is plain JSON: the browser player and the ScummVM
+ * exporter both read it, and neither knows anything about a particular game.
+ */
+
+/** Rows of double-wide pixels. Each character is a C64 color in hex, or "." for transparent. */
+export type Image = string[];
+
+export type Facing = 'N' | 'E' | 'S' | 'W';
+export type Point = { x: number; y: number };
+export type Spot = Point & { face: Facing };
+
+export interface Verb {
+  id: string;
+  name: string;
+  /** Word between the two objects, e.g. "with". Verbs without one never take a second object. */
+  prep?: string;
+  /** Ask for a second object when the first has one of these traits. */
+  promptOn?: string[];
+  /** The kid does this from where they stand instead of walking over. */
+  far?: boolean;
+  /** Keyboard shortcut. */
+  key: string;
+}
+
+export interface FrameSet {
+  stand: Image;
+  walk: Image[];
+  talk: Image;
+}
+
+export interface Actor {
+  id: string;
+  name: string;
+  /** Text color when speaking. */
+  color: number;
+  traits: string[];
+  kid?: boolean;
+  at: Spot & { room: string };
+  /** Where a kid stands to deal with this character. Kids don't need one. */
+  stand?: Spot;
+  /** West is the mirror image of east. Characters that never turn only need S. */
+  costume: { S: FrameSet; N?: FrameSet; E?: FrameSet };
+}
+
+export interface RoomObject {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  traits: string[];
+  stand: Spot;
+  /** Picture for state 1, 2, ... State 0 shows the room behind it. */
+  images?: Image[];
+  state?: number;
+  /** Only present while another object is in the given state, e.g. inside an open trunk. */
+  within?: { object: string; state: number };
+  /** Never clickable in the room. It can still be handed to a kid by a rule. */
+  offstage?: boolean;
+}
+
+export interface Room {
+  id: string;
+  name: string;
+  /** Three C64 colors every tile may use. Each tile gets one more, from colors 0 to 7. */
+  shared: [number, number, number];
+  image: Image;
+  /** The floor. Kids can stand anywhere inside it. */
+  walk: { x1: number; y1: number; x2: number; y2: number };
+  objects: RoomObject[];
+}
+
+/** One line for everybody, or a line per kid. */
+export type Line = string | Record<string, string>;
+
+export type Cond =
+  | { flag: string; is: boolean }
+  | { state: string; is: number }
+  | { has: string; is: boolean };
+
+export type Step =
+  /** `ego` is whichever kid the player is controlling; `narrator` has no body. */
+  | { say: string; line: Line }
+  | { set: string; to: boolean }
+  | { state: string; to: number }
+  | { take: string }
+  | { lose: string }
+  /** Hand the first object of the command to the second. */
+  | { handOver: true }
+  | { goto: string; at: Spot }
+  | { walk: string; to: Point }
+  | { face: string; to: Facing }
+  | { hide: string }
+  | { wait: number }
+  | { if: Cond[]; then: Step[]; else?: Step[] }
+  | { end: string };
+
+/** The first rule that matches a command runs. "#trait" matches by trait, "*" matches anything. */
+export interface Rule {
+  verb: string;
+  a: string;
+  b?: string;
+  when?: Cond[];
+  do: Step[];
+}
+
+export interface Game {
+  format: 1;
+  id: string;
+  title: string;
+  flags: string[];
+  verbs: Verb[];
+  actors: Actor[];
+  rooms: Room[];
+  rules: Rule[];
+  start: { kid: string; do: Step[] };
+}

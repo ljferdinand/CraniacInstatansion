@@ -1,0 +1,145 @@
+/** Finds mistakes in a game before either player sees it. Returns readable messages. */
+import type { Cond, FrameSet, Game, Image, Line, Point, Room, Step } from './types.ts';
+import { ACTOR_COLS, INV_NAME_MAX, INV_SLOTS, ROOM_H, VERB_COLS, VERB_ROWS } from './screen.ts';
+import { FONT_FIRST, FONT_LAST } from './font.ts';
+import { paginate } from './text.ts';
+
+/** Actor pictures are drawn in three parts, like stacked C64 sprites, with three colors each. */
+export const SPRITE_PARTS = [17, 35, Infinity];
+
+export function validate(game: Game): string[] {
+  const errors: string[] = [];
+  const err = (msg: string) => void errors.push(msg);
+
+  const verbs = new Set(game.verbs.map((v) => v.id));
+  const actors = new Map(game.actors.map((a) => [a.id, a]));
+  const rooms = new Map(game.rooms.map((r) => [r.id, r]));
+  const objects = new Map(game.rooms.flatMap((r) => r.objects.map((o) => [o.id, o] as const)));
+  const flags = new Set(game.flags);
+  const kids = game.actors.filter((a) => a.kid);
+
+  const ids = [...verbs, ...actors.keys(), ...rooms.keys(), ...objects.keys(), ...flags];
+  const count = game.verbs.length + game.actors.length + game.rooms.length + game.flags.length +
+    game.rooms.reduce((n, r) => n + r.objects.length, 0);
+  if (new Set(ids).size !== count) err('Every id must be unique');
+  for (const id of ids) if (!/^[a-z][a-zA-Z0-9]*$/.test(id)) err(`Bad id "${id}": use letters and digits`);
+
+  if (game.verbs.length > VERB_COLS * VERB_ROWS) err('Too many verbs for the screen');
+  for (const v of game.verbs) if (v.name.length > 8) err(`Verb name "${v.name}" is longer than 8 letters`);
+  for (const id of ['walk', 'newkid']) if (!verbs.has(id)) err(`Missing the built-in verb "${id}"`);
+  if (!kids.some((k) => k.id === game.start.kid)) err('start.kid must be a kid');
+  if (game.actors.length > 12) err('At most 12 characters');
+
+  const inside = (r: Room, p: Point) =>
+    p.x >= r.walk.x1 && p.x <= r.walk.x2 && p.y >= r.walk.y1 && p.y <= r.walk.y2;
+  const text = (where: string, s: string) => {
+    if ([...s].some((c) => c.charCodeAt(0) < FONT_FIRST || c.charCodeAt(0) > FONT_LAST)) err(`${where}: "${s}" has a character the font lacks`);
+    try {
+      paginate(s);
+    } catch (e) {
+      err(`${where}: ${(e as Error).message}`);
+    }
+  };
+
+  for (const r of game.rooms) {
+    const cols = r.image[0]?.length ?? 0;
+    if (r.image.length !== ROOM_H) err(`${r.id}: rooms are ${ROOM_H} pixels high`);
+    if (cols < 160 || cols > 640 || cols % 4) err(`${r.id}: rooms are 320 to 1280 pixels wide, in whole tiles`);
+    if (r.walk.x1 < 0 || r.walk.x2 >= cols * 2 || r.walk.y1 < 0 || r.walk.y2 >= ROOM_H) err(`${r.id}: the floor leaves the room`);
+    checkTiles(r.id, r.image, r.shared, err);
+    for (const o of r.objects) {
+      if ([o.x, o.y, o.w, o.h].some((n) => n % 8)) err(`${o.id}: position and size must be multiples of 8`);
+      if (o.x < 0 || o.y < 0 || o.x + o.w > cols * 2 || o.y + o.h > ROOM_H) err(`${o.id}: outside its room`);
+      if (!inside(r, o.stand)) err(`${o.id}: kids can't reach where they should stand`);
+      if (o.traits.includes('item') && o.name.length > INV_NAME_MAX) err(`${o.id}: name is too long for the inventory`);
+      if ((o.state ?? 0) > (o.images?.length ?? 0)) err(`${o.id}: no picture for its first state`);
+      if (o.within && !r.objects.some((p) => p.id === o.within!.object)) err(`${o.id}: must be within an object in the same room`);
+      for (const img of o.images ?? []) {
+        if (img.length !== o.h || img[0].length !== o.w / 2) err(`${o.id}: picture must be exactly ${o.w} by ${o.h}`);
+        checkTiles(o.id, img, r.shared, err);
+      }
+    }
+  }
+  if ([...objects.values()].filter((o) => o.traits.includes('item')).length > INV_SLOTS) err(`At most ${INV_SLOTS} items fit the inventory`);
+
+  for (const a of game.actors) {
+    const room = rooms.get(a.at.room);
+    if (!room) err(`${a.id}: unknown room ${a.at.room}`);
+    else {
+      if (a.kid && !inside(room, a.at)) err(`${a.id}: starts off the floor`);
+      if (!a.kid && !a.stand) err(`${a.id}: needs a place for kids to stand`);
+      if (a.stand && !inside(room, a.stand)) err(`${a.id}: kids can't reach where they should stand`);
+    }
+    const sets = Object.values(a.costume) as FrameSet[];
+    const height = a.costume.S.stand.length;
+    for (const img of sets.flatMap((f) => [f.stand, f.talk, ...f.walk])) {
+      if (img.length !== height || img.some((row) => row.length !== ACTOR_COLS)) err(`${a.id}: pictures must all be ${ACTOR_COLS} by ${height}`);
+      let top = 0;
+      for (const end of SPRITE_PARTS) {
+        const used = new Set(img.slice(top, end).join('').replaceAll('.', ''));
+        if (used.size > 3) err(`${a.id}: more than 3 colors in one part of a picture`);
+        top = end;
+      }
+    }
+  }
+
+  const conds = (where: string, list: Cond[] = []) => {
+    for (const c of list) {
+      if ('flag' in c ? !flags.has(c.flag) : !objects.has('state' in c ? c.state : c.has)) err(`${where}: condition on something unknown`);
+    }
+  };
+  const line = (where: string, l: Line) => {
+    if (typeof l === 'string') return text(where, l);
+    for (const k of kids) {
+      if (l[k.id] === undefined) err(`${where}: no line for ${k.id}`);
+      else text(where, l[k.id]);
+    }
+  };
+  const steps = (where: string, list: Step[]) => {
+    for (const s of list) {
+      if ('say' in s) {
+        if (!['ego', 'narrator'].includes(s.say) && !actors.has(s.say)) err(`${where}: unknown speaker ${s.say}`);
+        line(where, s.line);
+      } else if ('set' in s && !flags.has(s.set)) err(`${where}: unknown flag ${s.set}`);
+      else if ('state' in s && (!objects.has(s.state) || s.to > (objects.get(s.state)!.images?.length ?? 0))) err(`${where}: bad state for ${s.state}`);
+      else if ('take' in s && !objects.get(s.take)?.traits.includes('item')) err(`${where}: ${s.take} isn't an item`);
+      else if ('lose' in s && !objects.has(s.lose)) err(`${where}: unknown object ${s.lose}`);
+      else if ('goto' in s && !(rooms.has(s.goto) && inside(rooms.get(s.goto)!, s.at))) err(`${where}: bad destination ${s.goto}`);
+      else if (('walk' in s && !actors.has(s.walk) && s.walk !== 'ego') || ('hide' in s && !actors.has(s.hide))) err(`${where}: unknown character`);
+      else if ('if' in s) {
+        conds(where, s.if);
+        steps(where, s.then);
+        steps(where, s.else ?? []);
+      }
+    }
+  };
+  const traits = new Set([...actors.values(), ...objects.values()].flatMap((t) => t.traits));
+  for (const r of game.rules) {
+    const where = `${r.verb} ${r.a}${r.b ? ` + ${r.b}` : ''}`;
+    if (!verbs.has(r.verb)) err(`${where}: unknown verb`);
+    for (const p of [r.a, r.b ?? '*']) {
+      if (p !== '*' && !(p.startsWith('#') ? traits.has(p.slice(1)) : actors.has(p) || objects.has(p))) err(`${where}: nothing matches ${p}`);
+    }
+    conds(where, r.when);
+    steps(where, r.do);
+  }
+  steps('start', game.start.do);
+  return errors;
+}
+
+/** C64 multicolor rule: per 8x8 tile, three room-wide colors plus one of the first eight. */
+function checkTiles(id: string, img: Image, shared: number[], err: (m: string) => void): void {
+  for (let ty = 0; ty < img.length; ty += 8) {
+    for (let tx = 0; tx < img[0].length; tx += 4) {
+      const extra = new Set<number>();
+      for (const row of img.slice(ty, ty + 8)) {
+        for (const c of row.slice(tx, tx + 4)) {
+          const n = parseInt(c, 16);
+          if (Number.isNaN(n)) return err(`${id}: room pictures can't have transparent pixels`);
+          if (!shared.includes(n)) extra.add(n);
+        }
+      }
+      if (extra.size > 1 || [...extra].some((n) => n > 7)) err(`${id}: too many colors in the tile at ${tx * 2},${ty}`);
+    }
+  }
+}
