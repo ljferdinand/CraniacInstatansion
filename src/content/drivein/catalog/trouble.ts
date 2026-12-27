@@ -359,7 +359,7 @@ const reelSeven: BadEnding = {
     stage('white', 'Everywhere', art.white),
   ],
   objects: [
-    { room: 'booth', object: prop('gauge', [208, 56, 16, 16], [0, 1, 2, 3].map((n) => art.gauge(booth.room, n).toImage()), { state: 1, scenery: false, stand: { x: 216, y: 110, face: 'N' } }) },
+    { room: 'booth', object: prop('gauge', [208, 56, 16, 16], [0, 1, 2, 3].map((n) => art.gauge(booth.room, n).toImage()), { state: 1, scenery: false, stand: { x: 240, y: 110, face: 'N' } }) },
     { room: 'booth', object: prop('sevenOn', [168, 8, 32, 40], [art.sevenOn(booth.room).toImage()]) },
     { room: 'booth', object: prop('sevenCan', [0, 0, 8, 8], [], { name: 'unmarked reel', traits: ['item'], offstage: true, scenery: false, stand: { x: 32, y: 110, face: 'N' } }) },
   ],

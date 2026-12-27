@@ -69,7 +69,8 @@ export const needs: Need[] = [
     id: 'power',
     spare: { chance: 0.4, setup: { states: { fuseSocket: 1 } }, words: {} },
     rules: [
-      when([state('breakers', 0), noFuse], on('open', 'breakers', { state: 'breakers', to: 1 }, ego('P for playground, B for booth. The booth is missing a fuse.'))),
+      when([state('breakers', 0)], on('open', 'breakers', { state: 'breakers', to: 1 },
+        { if: [noFuse], then: [ego('P for playground, B for booth. The booth is missing a fuse.')], else: [ego('P for playground, B for booth. Both humming.')] })),
       pair('use', '$power', 'fuseSocket', ...plugFuse),
       pair('give', '$power', 'fuseSocket', ...plugFuse),
       when([noFuse], on('whatis', 'fuseSocket', ego('An empty socket marked B, for booth. A fuse goes there.', 'An empty hole marked B. It wants a doodad.', 'No fuse for the booth. A big car fuse would fit.'))),

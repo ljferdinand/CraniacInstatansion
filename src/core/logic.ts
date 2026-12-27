@@ -155,8 +155,7 @@ export function applyStep(s: State, step: Step, cmd?: Command): void {
     s.held = s.held.filter((h) => h.object !== step.lose);
     s.gone.push(step.lose);
   } else if ('handOver' in step) {
-    const item = s.held.find((h) => h.object === cmd?.a);
-    if (item && cmd?.b) item.by = cmd.b;
+    s.held = s.held.map((h) => (h.object === cmd?.a && cmd.b ? { ...h, by: cmd.b } : h));
   } else if ('goto' in step) s.rooms[s.ego] = step.goto;
   else if ('hide' in step) s.hidden.push(step.hide);
   else if ('place' in step) {

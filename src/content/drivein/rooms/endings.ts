@@ -1,7 +1,7 @@
 /** Places that only exist once a night has gone wrong. Each is 320 by 136. */
 import { Canvas } from '../../canvas.ts';
 import {
-  AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, CYAN, DARK, DUSK, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, ORANGE, PALE, PINE, RED, SILVER, TAN, TEAL,
+  AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, CYAN, DARK, DUSK, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PINE, RED, SILVER, TAN, TEAL,
   UMBER, WHITE, WOOD, YELLOW, sky,
 } from './palette.ts';
 import { canvases } from './lot.ts';
@@ -41,10 +41,12 @@ car.rect(0, 0, 160, 8, BLACK).rect(0, 0, 6, 90, BLACK).rect(154, 0, 6, 90, BLACK
 // The mirror, and who is in it.
 car.rect(79, 6, 2, 10, BLACK).rect(32, 14, 96, 38, BLACK).frame(33, 15, 94, 36, LIGHT).ramp(34, 16, 92, 34, [NAVY, DUSK, MAROON, MAROON]);
 const mirror = car.cut(32, 8, 96, 48);
-const head = (c: Canvas, x: number, hair: number) => c.rect(x - 6, 30, 13, 13, BLACK).oval(x, 25, 5, 9, BLACK).oval(x, 25, 4, 8, TAN).rect(x - 4, 16, 9, 5, hair).rect(x - 2, 24, 1, 2, BLACK).rect(x + 2, 24, 1, 2, BLACK).rect(x - 1, 29, 3, 1, BRICK);
-head(mirror, 18, BLACK);
-head(mirror, 39, BROWN);
-head(mirror, 60, ORANGE);
+/** Only shapes: any three kids could be sitting there. */
+const head = (c: Canvas, x: number, tilt: number) =>
+  c.rect(x - 7, 30, 15, 13, BLACK).rect(x - 7, 30, 15, 0.5, DUSK).oval(x + tilt, 23, 5, 10, DUSK).oval(x + tilt + 0.5, 24, 5, 10, BLACK).rect(x + tilt - 2, 23, 1.5, 2, PALE).rect(x + tilt + 2, 23, 1.5, 2, PALE);
+head(mirror, 18, 1);
+head(mirror, 39, 0);
+head(mirror, 60, -1);
 /** And then again. */
 const fourth = mirror.cut(0, 0, 96, 48);
 fourth.rect(72, 28, 16, 15, BLACK).oval(80, 22, 5, 11, LIGHT).oval(80, 22, 4, 10, SILVER);

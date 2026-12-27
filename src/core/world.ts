@@ -96,7 +96,9 @@ export class World {
     }
     if (save) {
       // A save may be older than some of what a state holds now.
-      this.state = { ...this.state, ...structuredClone(save.state) };
+      const { flags, objects, clocks } = this.state;
+      const kept = structuredClone(save.state);
+      this.state = { ...this.state, ...kept, flags: { ...flags, ...kept.flags }, objects: { ...objects, ...kept.objects }, clocks: { ...clocks, ...kept.clocks } };
       for (const b of save.bodies) Object.assign(this.bodies.get(b.id)!, b);
     }
     this.doomed = !!doomOf(this.ix, this.state);
@@ -298,8 +300,9 @@ export class World {
       this.ego.face = spot.face;
     }
     this.locked = true;
-    if (!this.doomed) this.last = this.save();
     const running = ticking(this.ix, this.state);
+    // Once a clock is ticking, the choice to go back to is the one that started it.
+    if (!this.doomed && !(running.length && this.last)) this.last = this.save();
     const rule = findRule(this.ix, this.state, cmd);
     if (rule) yield* this.run(rule.do, cmd);
     for (const c of ticking(this.ix, this.state)) if (running.includes(c)) yield* this.run(beat(this.state, c));

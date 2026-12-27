@@ -93,7 +93,7 @@ const rooms: Room[] = [
       thing('shelf', 'shelf of reels', [64, 16, 96, 40]),
       thing('note', 'note', [72, 56, 32, 24]),
       thing('boothWindow', 'window', [264, 24, 48, 40]),
-      thing('projector', 'projector', [168, 8, 96, 96]),
+      thing('projector', 'projector', [168, 8, 96, 96], { stand: spot(240, 110, 'N') }),
     ],
   },
   {

@@ -185,7 +185,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
     ...r, objects: [...(extra.get(r.id) ?? []), ...r.objects].map((o) => (states[o.id] === undefined ? o : { ...o, state: states[o.id] })),
   }));
   const start = fillIn({ ...base.start, do: [...flags.map((f): Step => ({ set: f, to: true })), ...base.start.do] }, shared);
-  const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: ruin.id, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? [])];
+  const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: `${ruin.id}Doom`, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? [])];
   const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
   const known = new Set([...base.actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
   const live = tidy(rules, known, { start, clocks });
@@ -251,15 +251,22 @@ export function plan(scenario: Scenario, seed: string, attempt = 0): Plan {
   throw new Error('This catalog never makes a run of the right size');
 }
 
-/** Deals runs until one can be proven. The same seed always gives the same one. */
-export function generate(scenario: Scenario, seed: string, onFlaw: (flaw: string, plan: Plan) => void = () => {}): Run {
+/**
+ * Deals runs until one can be proven winnable, with no dead ends but the planted ones. The same seed always gives the same run.
+ *
+ * To be quick enough to do while somebody waits, the proof leaves out the bad endings. `prove` checks those too.
+ */
+export function generate(scenario: Scenario, seed: string): Run {
   for (let attempt = 0; attempt < 20; attempt++) {
     const p = plan(scenario, seed, attempt);
-    const game = assemble(scenario, p);
-    const solution = solve(game);
-    const wrong = flaw(game, solution);
-    if (!wrong) return { seed, plan: p, game, solution };
-    onFlaw(wrong, p);
+    const solution = solve(assemble(scenario, { ...p, endings: [] }));
+    if (!flaw({ ...scenario.base, dooms: [], endings: [] }, solution)) return { seed, plan: p, game: assemble(scenario, p), solution };
   }
   throw new Error(`No good run for ${seed}`);
+}
+
+/** Tries everything a player could do in a run, bad endings included. Takes a while. */
+export function prove(game: Game): { flaw: string | null; solution: Solution } {
+  const solution = solve(game);
+  return { flaw: flaw(game, solution), solution };
 }

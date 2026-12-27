@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drive-In of the Damned</title>
-<meta name="claude:search" content="A playable retro point-and-click adventure in the style of 1980s Commodore 64 games like Maniac Mansion. Three kids, dressed and named differently each game, get an unraveling movie mummy back into his film by combining verbs, objects and jokes across nine pixel-art places. The game saves itself in the browser.">
+<meta name="claude:search" content="A playable retro point-and-click adventure in the style of 1980s Commodore 64 games like Maniac Mansion. Every night deals new puzzles, new ways to ruin everything and a new cast of three kids, who have to get an unraveling movie mummy back into his film. Several bad endings, one good one. The game saves itself in the browser.">
 <style>
   :root { color-scheme: dark; }
   body {
@@ -17,7 +17,17 @@
     image-rendering: pixelated; background: #000; cursor: none; touch-action: none; user-select: none;
   }
   #stage { position: relative; width: min(100%, calc((100vh - 110px) * 1.6)); max-width: 1280px; }
-  #start { position: absolute; inset: 0; width: 100%; border: 0; background: #000; color: #fff; font-size: 20px; }
+  #cover { position: absolute; inset: 0; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5%; padding: 4%; box-sizing: border-box; overflow: auto; }
+  #cover[hidden], [hidden] { display: none; }
+  #start { font-size: 20px; padding: 8px 20px; }
+  #start:disabled { border-color: transparent; background: none; color: #cfc9ee; cursor: default; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 34em; }
+  legend { padding: 0 0 8px; }
+  label { cursor: pointer; }
+  input { accent-color: #6c5eb5; }
+  select { font: inherit; color: inherit; background: #352879; border: 1px solid #6c5eb5; }
+  summary { cursor: pointer; }
+  #album ol { margin: 4px 0 0; }
   footer { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center; align-items: center; }
   button { font: inherit; color: inherit; background: none; border: 1px solid #6c5eb5; padding: 2px 10px; cursor: pointer; }
   button:hover, button:focus-visible { background: #6c5eb5; color: #fff; }
@@ -26,7 +36,15 @@
 <body>
 <div id="stage">
 <canvas width="320" height="200" aria-label="Drive-In of the Damned, a point-and-click adventure"></canvas>
-<button type="button" id="start">Click to start</button>
+<div id="cover">
+  <fieldset id="ask" hidden>
+    <legend>Some choices can make a night impossible to win. If you make one, should the game tell you?</legend>
+    <label><input type="radio" name="warn" value="quiet"> Don't tell me</label>
+    <label><input type="radio" name="warn" value="tell" checked> Tell me</label>
+    <label><input type="radio" name="warn" value="undo"> Tell me, and let me take it back</label>
+  </fieldset>
+  <button type="button" id="start" disabled>Threading the film...</button>
+</div>
 </div>
 <footer>
   <span>Pick a verb, then a thing.</span>
@@ -37,7 +55,11 @@
   <span id="cast"></span>
   <button type="button" id="music">Music: on</button>
   <button type="button" id="voices">Voices: on</button>
-  <button type="button" id="restart" title="A new game gets a new cast">Start over</button>
+  <label>If I ruin it: <select id="warn"><option value="quiet">don't tell me</option><option value="tell" selected>tell me</option><option value="undo">let me take it back</option></select></label>
+  <button type="button" id="undo" hidden>Take it back</button>
+  <button type="button" id="again" hidden>Same night again</button>
+  <button type="button" id="restart" title="New puzzles, new trouble and a new cast">New night</button>
+  <details id="album"><summary id="found">Endings found</summary><ol></ol></details>
 </footer>
 <script>/*SCRIPT*/</script>
 </body>

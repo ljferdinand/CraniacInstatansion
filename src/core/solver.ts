@@ -33,7 +33,7 @@ export interface Solution {
 /** Much faster than structuredClone, and a state is never deeper than this. */
 const copy = (s: State): State => ({
   ...s, rooms: { ...s.rooms }, flags: { ...s.flags }, objects: { ...s.objects }, clocks: { ...s.clocks },
-  held: s.held.map((h) => ({ ...h })), gone: [...s.gone], hidden: [...s.hidden], dropped: [...s.dropped],
+  held: [...s.held], gone: [...s.gone], hidden: [...s.hidden], dropped: [...s.dropped],
 });
 
 /** A command with every rule that could answer it, in order. */
@@ -141,11 +141,30 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     const seen = [...surroundings(o.cmd.a), ...surroundings(o.cmd.b), ...o.rules.flatMap(allConditions).flatMap((c) => ('state' in c ? [c.state] : []))];
     o.switches = switches.filter((w) => w.flips[0].sets.some((s) => seen.includes(s.state)));
   }
-  /** Flags that only ever matter to themselves, like a radio being on. */
   const watchedFlags = [...(game.dooms ?? []), ...(game.clocks ?? [])].flatMap((x) => x.when).flatMap((c) => ('flag' in c ? [c.flag] : []));
-  const idle = game.flags.filter((f) => !watchedFlags.includes(f) && options.every((o) =>
-    !o.rules.flatMap(allConditions).some((c) => 'flag' in c && c.flag === f) ||
-    o.rules.every((r) => r.do.every((s) => !lasting([s]) || ('set' in s && s.set === f)))));
+  /** What a rule changes for good, apart from one flag. */
+  const effects = (r: Rule, but: string) => JSON.stringify(r.do.filter((s) => lasting([s]) && !('set' in s && s.set === but)));
+  const about = (r: Rule, f: string) => allConditions(r).some((c) => 'flag' in c && c.flag === f);
+  /** Flags that only change what's said, like a radio being on: wherever a rule asks about one, the rule that answers otherwise does the same. */
+  const idle = game.flags.filter((f) => !watchedFlags.includes(f) && options.every(({ rules }) => rules.every((r, i) => {
+    if (!about(r, f)) return true;
+    const rest = (r.when ?? []).filter((c) => !('flag' in c && c.flag === f));
+    if (conditions(r.do).some((c) => 'flag' in c && c.flag === f)) return !lasting(r.do) || r.do.every((s) => !lasting([s]) || ('set' in s && s.set === f));
+    // The next rule that is sure to fit whenever this one would, but for the flag.
+    const other = rules.slice(i + 1).find((x) => (x.when ?? []).every((c) => JSON.stringify(rest).includes(JSON.stringify(c)) || ('flag' in c && c.flag === f)));
+    return !!other && effects(other, f) === effects(r, f) && rules.slice(i + 1, rules.indexOf(other)).every((x) => effects(x, f) === effects(r, f));
+  })));
+  /** Flags that make a kid think twice: the first try only sets it. Trying twice counts as one step. */
+  const second = new Map<Option, string>();
+  for (const f of game.flags) {
+    if (idle.includes(f) || watchedFlags.includes(f)) continue;
+    const asking = options.filter((o) => o.rules.some((r) => about(r, f)));
+    if (asking.length !== 1) continue;
+    const [first] = asking[0].rules;
+    const steps = first.do.filter((s) => lasting([s]));
+    if (first.when?.length === 1 && about(first, f) && steps.length === 1 && 'set' in steps[0] && steps[0].set === f) second.set(asking[0], f);
+  }
+  const forgotten = [...idle, ...second.values()];
 
   const present = (s: State, id: string): boolean => {
     if (ix.actors.has(id)) return id !== s.ego && actorRoom(ix, s, id) === s.rooms[s.ego];
@@ -168,7 +187,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   const doorObjects = new Set(doors.map((o) => o.cmd.a).filter((id) => ix.objects.has(id)));
   for (const id of doorObjects) if (ix.object(id).within) doorObjects.add(ix.object(id).within!.object);
   const elsewhere = (s: State, kid: string) => JSON.stringify([
-    s.flags, s.objects, s.held.map((h) => h.object + h.by).sort(), s.gone.toSorted(), s.hidden.toSorted(), s.ended, { ...s.rooms, [kid]: '' },
+    { ...s.flags, ...Object.fromEntries(idle.map((f) => [f, false])) }, s.objects, s.held.map((h) => h.object + h.by).sort(), s.gone.toSorted(), s.hidden.toSorted(), s.ended, { ...s.rooms, [kid]: '' },
   ]);
   /** Rooms one stroll away, with the command that gets there. */
   const strolls = (s: State, kid: string, room: string): { room: string; cmd: Command }[] => {
@@ -207,10 +226,24 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     return found;
   };
 
+  const groupCache = new Map<string, Group[]>();
+  const circleCache = new WeakMap<Group[], Map<string, string[]>>();
+  const doorFlags = doorConds.flatMap((c) => ('flag' in c ? [c.flag] : []));
+  const doorStates = [...doorObjects, ...doorConds.flatMap((c) => ('state' in c ? [c.state] : []))];
+  const doorActors = doorConds.flatMap((c) => ('actor' in c ? [c.actor] : []));
   const watched = game.rules.flatMap(allConditions).flatMap((c) => ('actor' in c && kids.includes(c.actor) ? [c] : []));
   /** Kids who can go to all the same places. */
   const groups = (s: State): Group[] => {
+    // Whatever decides who can stroll where. Few of these ever change, so most answers are already known.
+    let key = '';
+    for (const k of kids) key += `${s.rooms[k]},`;
+    for (const f of doorFlags) key += s.flags[f] ? 1 : 0;
+    for (const o of doorStates) key += `,${s.objects[o]}${s.gone.includes(o) ? 'x' : ''}`;
+    for (const a of doorActors) key += `,${actorRoom(ix, s, a)}`;
+    const known = groupCache.get(key);
+    if (known) return known;
     const out: Group[] = [];
+    groupCache.set(key, out);
     for (const k of kids) {
       const rooms = area(s, k);
       if (watched.some((c) => c.actor === k && rooms.length > 1 && rooms.includes(c.in))) {
@@ -224,7 +257,10 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   };
   /** For each kid, everybody they can meet, and so share things with. */
   const circles = (s: State, all = groups(s)): Map<string, string[]> => {
+    const known = circleCache.get(all);
+    if (known) return known;
     const out = new Map<string, string[]>();
+    circleCache.set(all, out);
     const roams = new Map(all.flatMap((g) => g.kids.map((k) => [k, g.rooms] as const)));
     for (const g of all) {
       const met = [...new Set(out.values())].filter((c) => c.some((k) => roams.get(k)!.some((r) => g.rooms.includes(r))));
@@ -242,15 +278,15 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   const set = (s: State, w: Switch, to: number) => {
     if (s.objects[w.object] !== to) for (const x of w.flips[1 - to].sets) s.objects[x.state] = x.to;
   };
-  /** The same situation with everybody back in the first room they can reach, one kid holding the bags, and everything shut. */
+  /** Turns a situation into the same one with everybody back in the first room they can reach, one kid holding the bags, and everything shut. */
   const settle = (s: State): State => {
-    const out = copy(s);
+    const out = s;
     const all = groups(s);
     const friends = circles(s, all);
     for (const g of all) for (const k of g.kids) out.rooms[k] = g.rooms[0];
-    for (const h of out.held) h.by = friends.get(h.by)![0];
+    out.held = s.held.map((h) => ({ object: h.object, by: friends.get(h.by)![0] }));
     for (const w of switches) if (inReach(all, w)) set(out, w, 0);
-    for (const f of idle) out.flags[f] = false;
+    for (const f of forgotten) out.flags[f] = false;
     out.held.sort((a, b) => (a.object < b.object ? -1 : 1));
     out.gone.sort();
     out.hidden.sort();
@@ -264,14 +300,28 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   const nearby = new Map(game.rooms.map((r) => [r.id, deeds.filter((o) =>
     [o.cmd.a, o.cmd.b].every((id) => !id || !ix.objects.has(id) || isItem(id) || ix.object(id).room === r.id))]));
 
+  /** What each deed involves, and could depend on somebody carrying. */
+  const asks = new Map(deeds.map((o) => [o, new Set([o.cmd.a, o.cmd.b, ...o.rules.flatMap(allConditions).map((c) => ('has' in c ? c.has : undefined))])]));
+  const picky = new Set(deeds.filter((o) => o.rules.some((r) => allConditions(r).some((c) => 'has' in c))));
   const personal = new Set(deeds.filter((o) => doors.includes(o) || kids.includes(o.cmd.a) || kids.includes(o.cmd.b ?? '') ||
     o.rules.flatMap(allConditions).some((c) => 'kid' in c)));
 
+  /** A situation as a short text. Everything is listed in the same order every time. */
+  const name = (s: State): string => {
+    let out = `${s.ending ?? s.ended ?? ''};`;
+    for (const f in s.flags) out += s.flags[f] ? 1 : 0;
+    for (const o in s.objects) out += s.objects[o];
+    for (const a of game.actors) out += `,${s.rooms[a.id] ?? ''}`;
+    for (const c in s.clocks) out += `,${s.clocks[c]}`;
+    for (const h of s.held) out += `;${h.object},${h.by}`;
+    return `${out};${s.gone.join()};${s.hidden.join()};${s.hush};${s.dropped.join()}`;
+  };
+
   const start = newState(ix);
   runSteps(ix, start, game.start.do);
-  const first = settle(start);
+  const first = settle(copy(start));
   const states: State[] = [first];
-  const seen = new Map([[JSON.stringify(first), 0]]);
+  const seen = new Map([[name(first), 0]]);
   const from: ({ at: number; deed: Deed } | null)[] = [null];
   const parents: number[][] = [[]];
   let won = -1;
@@ -281,7 +331,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
 
   const record = (i: number, reached: State, deed: Deed) => {
     const next = settle(reached);
-    const key = JSON.stringify(next);
+    const key = name(next);
     let at = seen.get(key);
     if (at === undefined) {
       at = states.length;
@@ -330,23 +380,23 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
             // Friends who roam the same rooms share everything, so if it doesn't matter who does it, one of them will do.
             if (kid !== g.kids[0] && !personal.has(o)) continue;
             if (![o.cmd.a, o.cmd.b].every((id) => !id || (ix.actors.has(id) ? id !== kid && actorRoom(ix, base, id) === room : !isItem(id) || bag.includes(id) || !s.held.some((h) => h.object === id)))) continue;
-            const asked = [o.cmd.a, o.cmd.b, ...o.rules.flatMap(allConditions).map((c) => ('has' in c ? c.has : undefined))];
-            const items = bag.filter((id) => asked.includes(id));
+            const items = bag.filter((id) => asks.get(o)!.has(id));
             const loose = o.switches.filter((w) => free.includes(w));
             for (let bits = 0; bits < 1 << loose.length; bits++) {
               const settings = loose.map((w, n): [Switch, number] => [w, (bits >> n) & 1]);
               const here = bits ? { ...base, objects: { ...base.objects } } : base;
               if (bits) for (const [w, to] of settings) set(here, w, to);
               const attempt = (from: State): State | undefined => {
-                const rule = answer(from, o);
-                return rule && lasting(rule.do) ? after(from, o.cmd, rule) : undefined;
+                const now = second.has(o) ? { ...from, flags: { ...from.flags, [second.get(o)!]: true } } : from;
+                const rule = answer(now, o);
+                return rule && lasting(rule.do) ? after(now, o.cmd, rule) : undefined;
               };
               const note = (next: State | undefined, carry: string[], leave: string[]) =>
                 next && record(i, next, { kid, room, cmd: o.cmd, carry, leave, settings });
               const next = attempt(here);
               const parting = friend && next && !next.ended && doors.includes(o) && !circles(next).get(kid)!.includes(friend);
               if (!parting) note(next, items, []);
-              if (friend && o.rules.some((r) => allConditions(r).some((c) => 'has' in c))) note(attempt({ ...here, held: nothing }), [], bag);
+              if (friend && picky.has(o)) note(attempt({ ...here, held: nothing }), [], bag);
               // Going where friends can't follow: what's in this kid's pockets now matters, so try every way to pack.
               if (parting) {
                 for (let some = 0; some < 1 << bag.length; some++) {
@@ -363,6 +413,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
 
   // ---- Turning a story back into commands a player can give ----
 
+  const twice = new Map([...second].map(([o, f]) => [JSON.stringify(o.cmd), f]));
   const path = (at: number): Move[] => {
     const deedsDone: Deed[] = [];
     for (let step = from[at]; step; step = from[step.at]) deedsDone.unshift(step.deed);
@@ -416,6 +467,7 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
         act(give(item, to)!);
       }
       go(d.kid, d.room);
+      if (twice.has(JSON.stringify(d.cmd)) && !s.flags[twice.get(JSON.stringify(d.cmd))!]) act(d.cmd);
       act(d.cmd);
     }
     return out;

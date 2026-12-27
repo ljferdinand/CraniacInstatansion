@@ -1,34 +1,42 @@
 /**
- * Checks a game and writes it as JSON, twice: `drivein.night.json` has no cast yet, so the browser can roll one,
- * and `drivein.game.json` is one finished game, for ScummVM. Add a cast number (npm run build:data -- K7Q2M) to pick who is in it.
+ * Writes one finished night as build/drivein.game.json, for ScummVM, after proving it.
+ * Also writes the moves that win, ruin and end it, for tools/compare-scummvm.ts.
+ *
+ *   npm run build:data                       the handmade night, with its original kids
+ *   npm run build:data -- K7Q2M              night K7Q2M, exactly as the browser deals it
+ *   npm run build:data -- K7Q2M handmade     the handmade night, with the cast of night K7Q2M
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { validate } from '../src/format/validate.ts';
-import { solve } from '../src/core/solver.ts';
-import { drivein as original, night, originals } from '../src/content/drivein/night.ts';
+import { scenario } from '../src/content/drivein/catalog/index.ts';
+import { drivein as original, night } from '../src/content/drivein/night.ts';
+import { playthrough } from '../src/content/drivein/playthrough.ts';
+import { generate, prove } from '../src/generator/generate.ts';
 import { readSeed, recast } from '../src/cast/cast.ts';
 
-const asked = process.argv[2];
+const [asked, handmade] = process.argv.slice(2);
 const seed = readSeed(asked);
 if (asked && !seed) {
-  console.error(`"${asked}" is not a cast number. They look like K7Q2M.`);
+  console.error(`"${asked}" is not a night's number. They look like K7Q2M.`);
   process.exit(1);
 }
-const drivein = seed ? recast(night, seed) : original;
+const game = !seed ? original : recast(handmade ? night : generate(scenario, seed).game, seed);
 
-const errors = validate(drivein);
+const errors = validate(game);
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-const { moves, deadEnd, situations } = solve(drivein);
-if (!moves || deadEnd) {
-  console.error(moves ? `The player can get stuck: ${JSON.stringify(deadEnd)}` : 'This game cannot be won.');
+const { flaw, solution } = prove(game);
+if (flaw) {
+  console.error(flaw);
   process.exit(1);
 }
 mkdirSync('build', { recursive: true });
-writeFileSync(`build/${drivein.id}.night.json`, JSON.stringify({ game: night, originals }));
-writeFileSync(`build/${drivein.id}.game.json`, JSON.stringify(drivein));
-console.log(`Cast: ${drivein.actors.filter((a) => a.kid).map((a) => a.name).join(', ')}`);
-console.log(`${drivein.title}: solvable in ${moves.length} commands, no dead ends in ${situations} situations.`);
-for (const m of moves) console.log(`  ${m ? [m.verb, m.a, m.b].filter(Boolean).join(' ') : 'switch kid'}`);
+writeFileSync(`build/${game.id}.game.json`, JSON.stringify(game));
+const routes = { ...Object.fromEntries([...solution.dooms, ...solution.endings]), theEnd: !seed || handmade ? playthrough : solution.moves };
+writeFileSync(`build/${game.id}.moves.json`, JSON.stringify(routes));
+const list = (moves: typeof solution.moves) => moves!.map((m) => (m ? [m.verb, m.a, m.b].filter(Boolean).join(' ') : 'switch kid')).join('\n    ');
+console.log(`Cast: ${game.actors.filter((a) => a.kid).map((a) => a.name).join(', ')}`);
+console.log(`${game.title}: solvable in ${solution.moves!.length} commands, no unplanned dead ends in ${solution.situations} situations.\n    ${list(solution.moves)}`);
+for (const [id, moves] of [...solution.dooms, ...solution.endings]) if (id !== 'theEnd') console.log(`${id}, ending with: ${list(moves.slice(-3))}`);

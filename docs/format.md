@@ -53,6 +53,41 @@ character is in a room. Two steps make cutscenes: `cut` looks at another place, 
 the kid. `place` moves any character to any room. Only a character in the room on screen can speak;
 anyone else needs a `narrator` line, because ScummVM drops their color.
 
+## Endings, ruined games and clocks
+
+`endings` lists how a game can end, good and bad. The step `{ "end": "THE END.", "as": "theEnd" }` reaches one.
+
+`dooms` lists the situations a game can't be won from, each as a condition the player can check while playing, such as
+"the food is gone". The player can be told, or offered a way back. An ending or a doom can have a `sign`: the thing
+to read or look at that warns about it. A ruined game has to drift to a bad ending, which is what clocks are for.
+
+A `clock` runs while its conditions hold. After each command the player gives, its next beat runs.
+
+```json
+{ "id": "lights", "when": [{ "flag": "lateNow", "is": true }], "beats": [[], [{ "say": "narrator", "line": "..." }], [{ "end": "...", "as": "dark" }]] }
+```
+
+Two steps are for dread: `{ "hush": true }` stops the music for good, and `{ "drop": "open" }` takes a verb off the screen.
+
+## The catalog
+
+A scenario can be one handmade game, or a catalog that nights are dealt from. `src/generator/catalog.ts` is the full
+definition, and `src/content/drivein/catalog` is the Drive-In's. A catalog is data too, so that people can add to it one day.
+
+| Piece | What it is |
+| --- | --- |
+| Need | Something the night takes, such as light, and how things that meet it are used. `goals` are the needs of every night |
+| Item | Something to carry, the needs it serves, and words about it |
+| Giver | Somebody or something that hands over one item, and what they want first |
+| Ruin | A way to waste an item, with its doom and its sign |
+| Ending | A bad ending, with the rooms, rules and clock it brings along |
+
+The generator deals backward from the goals: pick an item for each need, a giver for each item, then an item for whatever
+that giver wants. Rules leave blanks for what was dealt: `$gift` is the id of the thing a giver has, and `{gift.a}` is a word about it, such as "a jar of
+fireflies". Any giver's lines have to make sense with everything it can hold.
+
+A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
+
 ## The cast
 
 Kids are cast separately from the story. A kid's id is a role: what they can do and how they talk, which
@@ -103,7 +138,9 @@ Lines get one syllable for every three letters, and a breath at punctuation.
 
 The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, or
 text won't fit. A solver then tries every command from every situation. The build also stops if the
-game can't be won, or if the player could ever get stuck.
+game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
+or if a ruined game doesn't reach a bad ending. In the browser, a night gets a quicker proof as it is dealt: everything but the endings.
+`npm run build:data -- K7Q2M` does the full one.
 
 The solver treats situations as the same when kids could simply walk, trade items or shut a door to get
 from one to the other. For that to be true, a rule for walking between rooms can't depend on what a kid
@@ -113,4 +150,6 @@ carries or on something kids can open and close, and any kid must be able to giv
 
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
 - Two or more kids work, but "New kid" steps through them in order.
+- Nothing takes a kid out of the game yet, short of an ending.
+- All good endings share the `finale`, and bad ones are silent.
 - Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game, and a new version of a game starts over.

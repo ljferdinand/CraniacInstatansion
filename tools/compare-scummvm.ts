@@ -1,6 +1,11 @@
 /**
  * Plays the same clicks in our player and in ScummVM. Checks every page of speech, and
  * compares every pixel of the screen once things settle after each click. Needs scummvm, Xvfb, xdotool and ImageMagick's import, plus a finished build.
+ *
+ *   npm run compare                 wins the night
+ *   npm run compare -- reelSeven    plays one of its other endings, or one way to ruin it
+ *
+ * Several can run at once, each with a COMPARE_DISPLAY of its own.
  */
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,9 +17,12 @@ import { PALETTE, ROOM_TOP, SCREEN_H, SCREEN_W } from '../src/format/screen.ts';
 import { World } from '../src/core/world.ts';
 import { drawText, render } from '../src/core/render.ts';
 import { play, settle } from '../src/core/autoplay.ts';
-import { playthrough } from '../src/content/drivein/playthrough.ts';
+import type { Move } from '../src/core/solver.ts';
 
 const game = JSON.parse(readFileSync('build/drivein.game.json', 'utf8')) as Game;
+const routes = JSON.parse(readFileSync('build/drivein.moves.json', 'utf8')) as Record<string, Move[]>;
+const route = process.argv[2] ?? 'theEnd';
+if (!routes[route]) throw new Error(`This night has: ${Object.keys(routes).join(', ')}`);
 const world = new World(game);
 settle(world);
 const start = { x: 160, y: 100 };
@@ -26,8 +34,9 @@ const speech = () => world.transcript.splice(0).map(({ text, color }) => {
   return { text, area };
 });
 const shots = [{ click: start, what: 'opening', frame: render(world), pages: speech() }];
-for (const move of playthrough) play(world, move, (click, what) => shots.push({ click, what, frame: render(world), pages: speech() }));
+for (const move of routes[route]) play(world, move, (click, what) => shots.push({ click, what, frame: render(world), pages: speech() }));
 
+const out = `build/compare/${route}`;
 const scale = 2;
 const display = process.env.COMPARE_DISPLAY ?? ':47';
 const home = mkdtempSync(join(tmpdir(), 'compare-'));
@@ -74,12 +83,12 @@ async function findWindow(): Promise<{ x: number; y: number }> {
 }
 const ppm = (rgb: Buffer, w: number, h: number) => Buffer.concat([Buffer.from(`P6 ${w} ${h} 255\n`), rgb]);
 
-/** Milliseconds to wait for a click to play out. */
-const PATIENCE = 20_000;
+/** Milliseconds to wait for a click to play out. The longest ending takes half of it. */
+const PATIENCE = 60_000;
 
 let failures = 0;
-rmSync('build/compare', { recursive: true, force: true });
-mkdirSync('build/compare', { recursive: true });
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
 try {
   const at = await findWindow();
   const grab = () => run('import', '-window', 'root', '-crop', `${screen}+${at.x}+${at.y}`, '-depth', '8', 'rgb:-');
@@ -99,17 +108,17 @@ try {
       rgb = grab();
       if (pages.length && !difference(pages[0].area, rgb)) {
         pages.shift();
-        // Move on to the next page, except for the last line of the game, which stays up.
-        if (pages.length || i < shots.length - 1) run('xdotool', 'key', 'period');
+        // Move on to the next page, except for the last line of an ending, which stays up.
+        if (pages.length || i < shots.length - 1 || !world.state.ended) run('xdotool', 'key', 'period');
       }
       if (!pages.length) best = Math.min(best, difference(frame, rgb));
     }
     if (pages.length) console.log(`Never saw: ${pages[0].text}`);
     const name = `${String(i).padStart(2, '0')}-${what.replaceAll(' ', '-')}`;
-    writeFileSync(`build/compare/${name}-scummvm.ppm`, ppm(rgb, SCREEN_W * scale, SCREEN_H * scale));
+    writeFileSync(`${out}/${name}-scummvm.ppm`, ppm(rgb, SCREEN_W * scale, SCREEN_H * scale));
     const ours = Buffer.alloc(frame.length * 3);
     frame.forEach((c, j) => ours.set(PALETTE[c], j * 3));
-    writeFileSync(`build/compare/${name}-browser.ppm`, ppm(ours, SCREEN_W, SCREEN_H));
+    writeFileSync(`${out}/${name}-browser.ppm`, ppm(ours, SCREEN_W, SCREEN_H));
     console.log(`${best ? 'DIFFERENT' : 'same     '} ${name}${best && best < Infinity ? ` (${best} pixels)` : ''}`);
     if (best && ++failures >= Number(process.env.COMPARE_STOP ?? 3)) break;
   }
@@ -118,5 +127,5 @@ try {
   xvfb.kill();
   rmSync(home, { recursive: true, force: true });
 }
-console.log(failures ? `${failures} screens differ. See build/compare.` : `All ${shots.length} screens are identical.`);
+console.log(failures ? `${failures} screens differ. See ${out}.` : `All ${shots.length} screens are identical.`);
 process.exit(failures ? 1 : 0);
