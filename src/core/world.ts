@@ -6,7 +6,7 @@
 import type { Facing, Game, Line, Point, Room, Step } from '../format/types.ts';
 import {
   COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
-  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_COLS,
+  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_W,
 } from '../format/screen.ts';
 import { paginate } from '../format/text.ts';
 import {
@@ -32,7 +32,7 @@ export interface Save {
 }
 
 /** Left edge of an actor's picture. SCUMM's mirrored pictures land one pixel further right. */
-export const actorLeft = (b: Body): number => b.x - ACTOR_COLS + (b.face === 'W' ? 1 : 0);
+export const actorLeft = (b: Body): number => b.x - ACTOR_W / 2 + (b.face === 'W' ? 1 : 0);
 
 export class World {
   readonly ix: Index;
@@ -223,7 +223,7 @@ export class World {
       if (a.id === this.state.ego || actorRoom(this.ix, this.state, a.id) !== this.room.id) continue;
       const left = actorLeft(b);
       const height = a.costume.S.stand.length;
-      if (strip >= left >> 3 && strip <= (left + ACTOR_COLS * 2 - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
+      if (strip >= left >> 3 && strip <= (left + ACTOR_W - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
     }
     const rx = x + this.scroll;
     const hit = this.room.objects.find(
@@ -363,7 +363,7 @@ export class World {
   // ---- Camera: ScummEngine::setCameraFollows and ScummEngine::moveCamera ----
 
   private clampCamera(x: number): number {
-    return Math.min(this.room.image[0].length * 2 - 160, Math.max(160, x));
+    return Math.min(this.room.image[0].length - 160, Math.max(160, x));
   }
 
   private lookAtEgo(): void {

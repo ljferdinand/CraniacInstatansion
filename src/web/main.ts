@@ -12,12 +12,16 @@ const buffer = new Uint8Array(SCREEN_W * SCREEN_H);
 
 /** The game saves itself after every move. Storage can be switched off, and then a reload starts over. */
 const SAVE_KEY = `craniac:${GAME.id}`;
-/** Saves only fit the exact game they came from. */
-const EDITION = JSON.stringify(GAME).length;
+/** How things look doesn't matter to a save. */
+const LOOKS = new Set(['image', 'images', 'costume']);
+/** Saves only fit a game with the same rules, things and people. */
+const EDITION = JSON.stringify(GAME, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
+/** Saves from before looks were left out, and the edition they fit. */
+const EARLIER: Record<number, number> = { 435661: 76150 };
 function load(): World {
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? 'null') as { edition: number; save: Save } | null;
-    if (saved?.edition === EDITION) return new World(GAME, saved.save);
+    if (saved && (EARLIER[saved.edition] ?? saved.edition) === EDITION) return new World(GAME, saved.save);
   } catch {
     // No storage, or nothing usable in it.
   }

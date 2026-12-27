@@ -1,8 +1,8 @@
 /** Turns a game into ScummC source files. ScummC then compiles those into a game ScummVM can run. */
 import type { Actor, Cond, Facing, FrameSet, Game, Image, Line, Rule, Step } from '../format/types.ts';
 import {
-  ACTOR_COLS, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
-  VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
+  ACTOR_W, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, SENTENCE_Y, TALK_PER_CHAR, TICKS_PER_FRAME,
+  VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, colorOf,
 } from '../format/screen.ts';
 import { ARROW_DOWN, ARROW_UP } from '../format/font.ts';
 import { paginate } from '../format/text.ts';
@@ -155,7 +155,7 @@ ${objects.join('\n\n') || '    // ScummC has no word for a room with nothing in 
         setActorName(${str(a.name)});
         setActorWalkSpeed(${WALK_SPEED.x}, ${WALK_SPEED.y});
         setActorTalkColor(${FIRST_COLOR + a.color});
-        setActorWidth(${ACTOR_COLS * 2});
+        setActorWidth(${ACTOR_W});
         setActorAnimSpeed(1);
 ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, ${a.at.x}, ${a.at.y}, ${r(a.at.room)});
         setActorDirection(${ANGLE[a.at.face]});`;
@@ -449,9 +449,10 @@ ${script('opening()', () => game.start.do.flatMap(step))}
 function costume(a: Actor, files: Map<string, string | Buffer>): string {
   const height = a.costume.S.stand.length;
   const pictures: string[] = [];
+  const codes = [...new Set(Object.values(a.costume).flatMap((set) => [set.stand, set.talk, ...set.walk]).flat().join('').replaceAll('.', ''))];
   const add = (name: string, img: Image) => {
-    files.set(`${a.id}_${name}.bmp`, costumeBmp(img));
-    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-ACTOR_COLS}, ${-height} } };`);
+    files.set(`${a.id}_${name}.bmp`, costumeBmp(img, codes));
+    pictures.push(`picture ${name} = { path = "${a.id}_${name}.bmp", position = { ${-ACTOR_W / 2}, ${-height} } };`);
   };
   const frames = (dir: string, set: FrameSet) => {
     add(`stand${dir}`, set.stand);
@@ -465,7 +466,7 @@ function costume(a: Actor, files: Map<string, string | Buffer>): string {
   const count = (dir: string) => a.costume[dir as 'S' | 'N' | 'E']!.walk.length;
   const anim = (name: string, limbs: (from: string) => string) =>
     `anim ${name} = {\n${views.map(([to, from]) => `    ${to} = { ${limbs(from)} };`).join('\n')}\n};`;
-  return `palette([0-31]);
+  return `palette([${Array.from({ length: 32 }, (_, i) => (i && codes[i - 1] ? FIRST_COLOR + colorOf(codes[i - 1]) : 0)).join(',')}]);
 flags = FLIP;
 
 ${pictures.join('\n')}

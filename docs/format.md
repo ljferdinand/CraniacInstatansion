@@ -5,13 +5,22 @@ definition; this page explains the ideas. `npm run build:data` checks a game and
 
 ## Pictures
 
-Pictures are rows of text. Each character is one double-wide pixel: a C64 color from `0` to `f`,
-or `.` for see-through in characters.
+The look is a C64 game as people remember it: chunky shapes and the C64's own colors, but with finer
+pixels, in-between shades, and more light and shadow than the machine could manage.
 
-- **Rooms** are 136 rows high and 160 to 640 characters wide (320 to 1,280 pixels).
-- **Room colors:** a room names three colors any 8 by 8 tile may use. Each tile can add one more, from colors 0 to 7.
-- **Characters** are 12 wide, drawn facing front, back and right. Left is a mirror image. The head,
-  body and legs may each use three colors.
+Pictures are rows of text, one character per pixel: a color from `0` to `9` or `a` to `v`, or `.` for
+see-through in characters. `0` to `f` are the sixteen C64 colors. `g` to `v` are shades between them,
+such as night blue, brick and cream; `src/format/screen.ts` lists them all.
+
+- **Rooms** are 136 rows high and 320 to 1,280 pixels wide.
+- **Characters** are 24 wide, drawn facing front, back and right. Left is a mirror image. Walking and
+  standing figures are 52 high: 17 rows of head and 35 of body. A picture is centered on where the
+  character stands, and its bottom row is on the ground. One character may use 31 colors.
+
+Nobody types those by hand. Rooms are drawn with `src/content/canvas.ts`, which works in the C64's
+double-wide pixels and shades in real ones. Characters start as heads 12 letters wide, where a letter
+is a material such as skin or hair; `src/content/figure.ts` adds a body, rounds the corners and lights
+them from the left.
 
 ## Objects
 
@@ -45,7 +54,7 @@ anyone else needs a `narrator` line, because ScummVM drops their color.
 
 ## What gets checked
 
-The build stops if a picture breaks the color rules, a rule names something that doesn't exist, or
+The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, or
 text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, or if the player could ever get stuck.
 

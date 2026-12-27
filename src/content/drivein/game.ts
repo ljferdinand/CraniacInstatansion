@@ -3,7 +3,6 @@ import * as behind from './rooms/behind.ts';
 import * as booth from './rooms/booth.ts';
 import * as gate from './rooms/gate.ts';
 import * as lot from './rooms/lot.ts';
-import { NIGHT } from './rooms/palette.ts';
 import * as playground from './rooms/playground.ts';
 import * as restroom from './rooms/restroom.ts';
 import * as snackbar from './rooms/snackbar.ts';
@@ -28,7 +27,7 @@ const floor = (width: number) => ({ x1: 24, y1: 108, x2: width - 24, y2: 130 });
 
 const rooms: Room[] = [
   {
-    id: 'lot', name: 'The lot', shared: NIGHT, image: lot.image, walk: floor(960),
+    id: 'lot', name: 'The lot', image: lot.image, walk: floor(960),
     objects: [
       loose('pickles', 'jar of pickles', [568, 64, 16, 24], lot.parts.pickles, 'trunk'),
       loose('fuse', 'glass fuse', [456, 72, 16, 16], lot.parts.fuse, 'hood'),
@@ -54,7 +53,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'gate', name: 'The front gate', shared: NIGHT, image: gate.image, walk: floor(480),
+    id: 'gate', name: 'The front gate', image: gate.image, walk: floor(480),
     objects: [
       thing('coinReturn', 'coin return', [96, 72, 16, 8]),
       thing('phone', 'pay phone', [80, 40, 48, 64]),
@@ -69,7 +68,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'snackBar', name: 'The snack bar', shared: snackbar.shared, image: snackbar.image, walk: floor(320),
+    id: 'snackBar', name: 'The snack bar', image: snackbar.image, walk: floor(320),
     objects: [
       thing('cups', 'paper cones', [120, 40, 24, 32]),
       thing('cabinet', 'supply cabinet', [248, 40, 64, 64], { images: [snackbar.parts.cabinetOpen] }),
@@ -82,7 +81,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'restroom', name: 'The restroom', shared: restroom.shared, image: restroom.image, walk: floor(320),
+    id: 'restroom', name: 'The restroom', image: restroom.image, walk: floor(320),
     objects: [
       thing('restroomOut', 'way out', [8, 32, 40, 72], { traits: ['way'], stand: spot(32, 110, 'W') }),
       thing('mirror', 'mirror', [64, 16, 40, 40]),
@@ -95,7 +94,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'booth', name: 'The projection booth', shared: booth.shared, image: booth.image, walk: floor(320),
+    id: 'booth', name: 'The projection booth', image: booth.image, walk: floor(320),
     objects: [
       thing('lamp', 'lamp', [176, 48, 32, 16], { scenery: true, images: [booth.parts.lamp] }),
       thing('reelOn', 'film', [168, 8, 32, 40], { scenery: true, images: [booth.parts.reelOn] }),
@@ -108,7 +107,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'playground', name: 'The playground', shared: NIGHT, image: playground.image, walk: floor(480),
+    id: 'playground', name: 'The playground', image: playground.image, walk: floor(480),
     objects: [
       thing('fireflies', 'fireflies', [240, 40, 56, 40], { images: [playground.parts.fireflies], state: 1, within: { object: 'darkness', state: 1 } }),
       thing('floodlight', 'floodlight', [248, 8, 32, 16]),
@@ -121,7 +120,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'behind', name: 'Behind the screen', shared: behind.shared, image: behind.image, walk: floor(320),
+    id: 'behind', name: 'Behind the screen', image: behind.image, walk: floor(320),
     objects: [
       thing('playSwitch', 'switch', [72, 48, 24, 24], { images: [behind.parts.switchOff], within: { object: 'breakers', state: 1 } }),
       thing('fuseSocket', 'fuse socket', [96, 48, 24, 24], { images: [behind.parts.fuseIn], within: { object: 'breakers', state: 1 } }),
@@ -132,7 +131,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'tomb', name: 'Reel three', shared: tomb.shared, image: tomb.image, walk: floor(320),
+    id: 'tomb', name: 'Reel three', image: tomb.image, walk: floor(320),
     objects: [
       thing('hieroglyphs', 'hieroglyphs', [88, 8, 152, 40]),
       thing('torch', 'torch', [32, 24, 16, 40]),
@@ -140,7 +139,7 @@ const rooms: Room[] = [
       thing('audience', 'audience', [280, 24, 40, 80], { stand: spot(288, 114, 'E') }),
     ],
   },
-  { id: 'title', name: 'Title', shared: NIGHT, image: title.image, walk: floor(320), objects: [] },
+  { id: 'title', name: 'Title', image: title.image, walk: floor(320), objects: [] },
 ];
 
 export const drivein: Game = {

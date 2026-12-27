@@ -3,7 +3,7 @@
  * exporter both read it, and neither knows anything about a particular game.
  */
 
-/** Rows of double-wide pixels. Each character is a C64 color in hex, or "." for transparent. */
+/** Rows of pixels. Each character is a color code from the palette, or "." for transparent. */
 export type Image = string[];
 
 export type Facing = 'N' | 'E' | 'S' | 'W';
@@ -66,8 +66,6 @@ export interface RoomObject {
 export interface Room {
   id: string;
   name: string;
-  /** Three C64 colors every tile may use. Each tile gets one more, from colors 0 to 7. */
-  shared: [number, number, number];
   image: Image;
   /** The floor. Kids can stand anywhere inside it. */
   walk: { x1: number; y1: number; x2: number; y2: number };

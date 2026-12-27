@@ -1,7 +1,7 @@
 /** Draws a world into a 320 by 200 buffer of C64 color numbers. */
 import type { Image } from '../format/types.ts';
 import {
-  ACTOR_COLS, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y,
+  ACTOR_W, COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, ROOM_H, ROOM_TOP, SCREEN_H, SCREEN_W, SENTENCE_Y, VERB_COLS, VERB_COL_W, VERB_Y, colorOf,
 } from '../format/screen.ts';
 import { ARROW_DOWN, ARROW_UP, glyphPixel } from '../format/font.ts';
 import { actorRoom, inPlace, inventory } from './logic.ts';
@@ -35,9 +35,10 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
   const picture = (img: Image, x: number, y: number, mirror = false) => {
     img.forEach((row, j) => {
       if (y + j < 0 || y + j >= ROOM_H) return;
-      for (let i = 0; i < row.length * 2; i++) {
-        const c = row[(mirror ? row.length * 2 - 1 - i : i) >> 1];
-        if (c !== '.') put(x + i, ROOM_TOP + y + j, parseInt(c, 16));
+      // Skip what's off screen: rooms can be three screens wide.
+      for (let i = Math.max(0, -x); i < Math.min(row.length, SCREEN_W - x); i++) {
+        const c = row[mirror ? row.length - 1 - i : i];
+        if (c !== '.') put(x + i, ROOM_TOP + y + j, colorOf(c));
       }
     });
   };
@@ -58,7 +59,7 @@ export function render(world: World, out = new Uint8Array(SCREEN_W * SCREEN_H)):
     const img = pose(world, b);
     let left = actorLeft(b) - scroll;
     // SCUMM loses that extra pixel again when a mirrored picture runs off the right of the screen.
-    if (b.face === 'W' && left + ACTOR_COLS * 2 - 1 > SCREEN_W) left--;
+    if (b.face === 'W' && left + ACTOR_W - 1 > SCREEN_W) left--;
     picture(img, left, b.y - img.length, b.face === 'W');
   }
 

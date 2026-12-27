@@ -75,11 +75,11 @@ test('speech is split into pages of two 40-column lines', () => {
   assert.ok(pages.every((p) => p.split('\n').length <= 2));
 });
 
-test('the validator enforces the C64 color rule', () => {
+test('the validator only allows colors from the palette', () => {
   const broken = structuredClone(drivein);
   const row = broken.rooms[0].image[0];
-  broken.rooms[0].image[0] = `45${row.slice(2)}`;
-  assert.match(validate(broken).join(), /too many colors in the tile at 0,0/);
+  broken.rooms[0].image[0] = `w${row.slice(1)}`;
+  assert.notDeepEqual(validate(broken), []);
 });
 
 test('the export has a script for every rule and a picture for every state', () => {
