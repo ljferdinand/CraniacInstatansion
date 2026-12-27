@@ -14,8 +14,6 @@ import { step } from './canvas.ts';
  */
 export const HEAD_ROWS = 17;
 export const BODY_ROWS = 35;
-export type View = 'front' | 'side' | 'back';
-export type Pose = 'stand' | 'stepA' | 'stepB';
 
 /** A color, or its [shadow, middle, light]. From a single color the other two are looked up. */
 export type Material = number | [number, number, number];
@@ -64,62 +62,26 @@ export function talking(head: string[]): string[] {
     : from >= 0 && y === 13 ? r.slice(0, from) + 'k'.repeat(to - from) + r.slice(to) : r));
 }
 
-/** Shirt (18 rows) and legs (17), to go under a head. Side views face east. */
-export function body(view: View, pose: Pose): string[] {
+/** Shirt (18 rows) and legs (17), standing and seen from the front, to go under a head. */
+export function body(): string[] {
   const grid = Array.from({ length: BODY_ROWS }, () => Array<string>(12).fill('.'));
   const box = (x: number, y: number, w: number, h: number, c: string) => {
     for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) grid[j][i] = c;
   };
-  if (view === 'side') {
-    box(3, 0, 6, 18, 'S');
-    const reach = pose === 'stepA' ? 2 : pose === 'stepB' ? -2 : 0;
-    box(5, 2, 2, 6, 'D');
-    box(5 + reach / 2, 6, 2, 7, 'D');
-    box(5 + reach, 13, 2, 3, 's');
-    if (pose === 'stand') {
-      box(4, 18, 4, 14, 'p');
-      box(4, 32, 6, 3, 'b');
-    } else {
-      box(4, 18, 4, 5, 'p');
-      for (let k = 0; k < 9; k++) {
-        box(3 - (k >> 2), 23 + k, 3, 1, 'p');
-        box(6 + (k >> 2), 23 + k, 3, 1, 'p');
-      }
-      box(pose === 'stepA' ? 1 : 0, pose === 'stepA' ? 31 : 30, 3, 3, 'b');
-      box(8, 32, 4, 3, 'b');
-    }
-  } else {
-    box(2, 0, 8, 18, 'S');
-    box(1, 1, 1, 12, 'S');
-    box(10, 1, 1, 12, 'S');
-    box(2, 5, 1, 10, 'D');
-    box(9, 5, 1, 10, 'D');
-    box(1, 13, 1, 3, 's');
-    box(10, 13, 1, 3, 's');
-    const left = pose === 'stepA' ? 3 : 0;
-    const right = pose === 'stepB' ? 3 : 0;
-    box(3, 18, 6, 4, 'p');
-    box(3, 22, 3, 10 - left, 'p');
-    box(7, 22, 2, 10 - right, 'p');
-    box(6, 22, 1, 10 - Math.max(left, right), 'P');
-    box(2, 32 - left, 4, 3, 'b');
-    box(7, 32 - right, 3, 3, 'b');
-  }
+  box(2, 0, 8, 18, 'S');
+  box(1, 1, 1, 12, 'S');
+  box(10, 1, 1, 12, 'S');
+  box(2, 5, 1, 10, 'D');
+  box(9, 5, 1, 10, 'D');
+  box(1, 13, 1, 3, 's');
+  box(10, 13, 1, 3, 's');
+  box(3, 18, 6, 4, 'p');
+  box(3, 22, 3, 10, 'p');
+  box(7, 22, 2, 10, 'p');
+  box(6, 22, 1, 10, 'P');
+  box(2, 32, 4, 3, 'b');
+  box(7, 32, 3, 3, 'b');
   return grid.map((r) => r.join(''));
-}
-
-/** Everything a character who walks around needs, from three 12 by 17 heads. */
-export function walker(heads: Record<View, string[]>, materials: Materials): { S: FrameSet; N: FrameSet; E: FrameSet } {
-  const set = (view: View): FrameSet => {
-    const paint = (head: string[], pose: Pose) => finish([...head, ...body(view, pose)], materials);
-    const stand = paint(heads[view], 'stand');
-    return {
-      stand,
-      walk: [paint(heads[view], 'stepA'), stand, paint(heads[view], 'stepB'), stand],
-      talk: view === 'back' ? stand : paint(talking(heads[view]), 'stand'),
-    };
-  };
-  return { S: set('front'), N: set('back'), E: set('side') };
 }
 
 /** Somebody who never turns or walks. */

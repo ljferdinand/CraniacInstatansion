@@ -21,7 +21,8 @@ such as night blue, brick and cream; `src/format/screen.ts` lists them all.
 Nobody types those by hand. Rooms are drawn with `src/content/canvas.ts`, which works in the C64's
 double-wide pixels and shades in real ones. Characters start as heads 12 letters wide, where a letter
 is a material such as skin or hair; `src/content/figure.ts` adds a body, rounds the corners and lights
-them from the left.
+them from the left. Anybody who walks gets the cast's jointed body and one of its walks through `dress` in
+`src/cast/cast.ts`.
 
 ## Objects
 

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { costume, fill, member, newSeed, readSeed, recast, roll } from '../src/cast/cast.ts';
 import { skins } from '../src/cast/colors.ts';
-import { GAITS } from '../src/cast/gaits.ts';
 import { hair } from '../src/cast/hair.ts';
 import { heads } from '../src/cast/heads.ts';
 import { names } from '../src/cast/names.ts';
@@ -55,7 +54,7 @@ test('haircuts leave the eyes and mouth showing from the front', () => {
 });
 
 test('every outfit walks its own way, inside its pictures and with a foot on the ground', () => {
-  assert.equal(new Set(outfits.map((o) => o.gait)).size, Object.keys(GAITS).length);
+  assert.equal(new Set(outfits.map((o) => o.gait)).size, outfits.length);
   const cycles = outfits.map((outfit) => {
     const look = costume({ head: heads[0], skin: 'tan', hair: hair[0], outfit });
     for (const [side, set] of Object.entries(look)) {
@@ -70,6 +69,16 @@ test('every outfit walks its own way, inside its pictures and with a foot on the
     return JSON.stringify(look.E!.walk);
   });
   assert.equal(new Set(cycles).size, outfits.length);
+});
+
+test('the characters who were here first walk like everybody else', () => {
+  for (const id of ['roxy', 'gus', 'dee', 'mummy']) {
+    const look = drivein.actors.find((a) => a.id === id)!.costume;
+    for (const set of [look.S, look.N!, look.E!]) {
+      assert.ok(new Set(set.walk.map((w) => w.join())).size >= 7, id);
+      for (const img of set.walk) assert.match(img[51], /[^.]/, `${id} floats`);
+    }
+  }
 });
 
 test('any cast makes a valid game that plays through to the end', () => {
