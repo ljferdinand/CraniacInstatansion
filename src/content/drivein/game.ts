@@ -9,7 +9,7 @@ import * as snackbar from './rooms/snackbar.ts';
 import * as title from './rooms/title.ts';
 import * as tomb from './rooms/tomb.ts';
 import { rules } from './rules.ts';
-import { KIDS, narrator, says } from './script.ts';
+import { KIDS, narrator, says, talk } from './script.ts';
 import { clerk, crumb, dee, filmMummy, gus, mummy, pell, roxy, stallShoes } from './sprites.ts';
 import { tunes } from './tunes.ts';
 import { verbs } from './verbs.ts';
@@ -168,9 +168,9 @@ export const night: Game = {
       narrator('Tonight only: "CURSE OF THE LOOSE THREAD"'),
       { back: true },
       says('mummy', '{pay.opening}'),
-      says('gus', 'Is he with the snack bar?'),
-      says('roxy', 'He climbed out of reel three! And the whole movie went dark!'),
-      says('dee', 'Then we fix the movie, fix the mummy and put him back.'),
+      talk('firstLook', 'gus'),
+      talk('whereFrom', 'roxy'),
+      talk('thePlan', 'dee'),
     ],
   },
 };

@@ -1,7 +1,8 @@
 /** Everybody and everything that has something a kid needs, and what it takes to get it. Lines are in the order roxy, gus, dee. */
 import type { Giver } from '../../../generator/catalog.ts';
 import type { Rule, Step } from '../../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, has, kid, narrator, offer, on, pair, says, state, when } from '../script.ts';
+import { KIDS, type Kid, at, ego, flag, has, kid, narrator, offer, on, pair, says, state, talk, when } from '../script.ts';
+import { news } from './dialog.ts';
 import * as pictures from './pictures.ts';
 
 const once = (verb: string, ...steps: Step[]): Rule => when([flag('sawBooth', false)], on(verb, 'ladder',
@@ -46,6 +47,8 @@ const gotIt = when([has('$gift')], on('pickup', '$gift', ego('I already have it.
 const taken = (from: string, x: number, farewell: string): Rule => on('pickup', '$gift',
   { take: '$gift' },
   { set: 'gotReel', to: true },
+  // Whoever was stuck with him won't forget who got them out.
+  ...eachKid((k) => ({ if: [flag(lectured(k))], then: [{ bond: 2, to: k }] })),
   ego('{gift.line}'),
   { cut: from, x },
   says('crumbOut', farewell),
@@ -131,6 +134,8 @@ const clerk: Giver = {
     fuse: "Here. This fell out of the popcorn machine. It runs better without it, and I'm scared.",
   },
   only: { jar: { need: 'food', item: 'pickles' } },
+  facts: [{ id: 'clerkWants', when: [flag('clerkFed', false)], in: 'snackBar' }],
+  pieces: news('clerkWants', [flag('clerkFed', false)], 'The snack clerk would trade {gift.a} for {food.kind}. It is a tragic scene in there.', "The snack bar's out of {food.kind}. I'm not okay. The clerk will swap {gift.a} for some.", 'The snack clerk has {gift.a}, and wants {food.kind} for it.'),
   rules: [
     ...offer('$food', 'clerk',
       says('clerk', '{food.cry}'),
@@ -143,11 +148,11 @@ const clerk: Giver = {
       { set: 'clerkFed', to: true },
       says('clerk', '{gift.line}')),
     when([flag('clerkFed')], on('whatis', 'clerk', ego('The snack clerk. That might be a smile. It might be gas.'))),
-    when([flag('clerkFed')], on('heckle', 'clerk', ego('Feeling better?'), says('clerk', "I felt something. I'm gonna need a minute."))),
+    when([flag('clerkFed')], on('heckle', 'clerk', ego('Feeling better?'), talk('notice', 'clerk'), talk('small', 'clerk'))),
     when([flag('clerkFed', false)], pair('bribe', 'clerk', '*', says('clerk', "No thanks. Unless it's {food.kind}. I'd trade anything for {food.kind}."))),
     when([flag('clerkFed', false)], pair('give', '*', 'clerk', says('clerk', "Is it {food.kind}? No? Then I'm good."))),
     on('whatis', 'clerk', ego('The snack clerk. Name tag says "ASK ME ABOUT {food.shout}."', "The snack clerk. They're out of {food.kind} and it shows.", 'The snack clerk. Dead inside, but on time.')),
-    on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), says('clerk', "Sorry, I just work here. We're even out of {food.kind}. I'd trade {gift.a} for some {food.kind}.")),
+    on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), talk('notice', 'clerk'), says('clerk', "Sorry, I just work here. We're even out of {food.kind}. I'd trade {gift.a} for some {food.kind}.")),
   ],
 };
 
@@ -180,6 +185,8 @@ const raccoon: Giver = {
       { back: true },
       ego("I can't explain it, but I suddenly want to look in a crate."))],
   },
+  facts: [{ id: 'usherWants', when: [flag('raccoonFed', false)], in: 'behind' }],
+  pieces: news('usherWants', [flag('raccoonFed', false)], 'There is a raccoon behind the screen, guarding {gift.a}. He has range.', "There's a raccoon behind the screen with {gift.a}. I think he wants {food.kind}. I would.", 'A raccoon has {gift.a}, in a crate behind the screen. It smells like {food.smell} in there.'),
   rules: [
     pair('use', '$food', 'crate', ...raccoonFeast),
     pair('give', '$food', 'crate', ...raccoonFeast),
@@ -222,7 +229,7 @@ const pell: Giver = {
     when([torn], on('pickup', 'deadSpeaker', says('pell', 'Put that back, dear. It is broken enough.'))),
     pair('give', '$cone', 'pell', says('pell', 'Not for me, dear. It is my speaker that needs one.')),
     when([torn], on('whatis', 'pell', ego("Mrs. Pell. She comes for the sound. Tonight there isn't any.", 'Mrs. Pell. She gives out raisins at Halloween.', 'Mrs. Pell. Nice car. Dead speaker.'))),
-    when([torn], on('heckle', 'pell', ego('How are you doing, Mrs. Pell?'), says('pell', "I can't hear my program, dear. The little cone in my speaker is torn. I would give {gift.a} to hear it again."))),
+    when([torn], on('heckle', 'pell', ego('How are you doing, Mrs. Pell?'), talk('notice', 'pell'), says('pell', "I can't hear my program, dear. The little cone in my speaker is torn. I would give {gift.a} to hear it again."))),
   ],
 };
 
@@ -244,9 +251,11 @@ const stallMan: Giver = {
       { back: true },
       ego("I can't explain it, but I suddenly want to see that restroom."))],
   },
+  facts: [{ id: 'stallWants', when: [flag('gotRoll', false)], in: 'restroom' }],
+  pieces: news('stallWants', [flag('gotRoll', false)], 'A man in the restroom never saw the ending. I have so much to tell him.', "There's a guy in the stall with {gift.a}. He won't come out until he knows how the movie ends.", 'Man in the stall, sitting on {gift.a}. He wants the ending. That is one for {roxy}.'),
   rules: [
     ...['stall', 'stallMan'].flatMap((id) => [
-      when([flag('gotRoll')], on('heckle', id, ego('You okay in there?'), says('stallMan', 'His own UNCLE. I just need a minute.'))),
+      when([flag('gotRoll')], on('heckle', id, ego('You okay in there?'), talk('small', 'stallMan'))),
       when([kid('roxy')], on('heckle', id,
         ego('Hey! It was the UNCLE! The mummy is his own UNCLE!'),
         says('stallMan', '...His UNCLE. Eleven tickets, and I never made it to the end.'),
@@ -269,6 +278,8 @@ const stallMan: Giver = {
 const coinReturn: Giver = {
   id: 'coinReturn', needs: [],
   holds: { quarter: 'One quarter. The phone and I are even.', token: 'One restroom token. Somebody tried to call the restroom.' },
+  facts: [{ id: 'coinStuck', when: [flag('gotQuarter', false)], in: 'gate' }],
+  pieces: news('coinStuck', [flag('gotQuarter', false)], "There's {gift.a} stuck in the pay phone. {gus} knows a trick. I'd rather not know how.", "There's {gift.a} jammed in the pay phone. I know EXACTLY where to hit it.", "The pay phone's got {gift.a} stuck in it. {gus} has a way with those."),
   rules: [
     ...['open', 'pickup', 'use'].flatMap((verb) => [
       when([flag('gotQuarter')], on(verb, 'coinReturn', ego('Empty. It had {gift.a} in it, and one dream.'))),
@@ -308,6 +319,8 @@ const slide: Giver = {
     licorice: 'A licorice rope. Six feet of it. It just kept coming.',
     marshmallows: 'A bag of marshmallows. It cushioned the fall.',
   },
+  facts: [{ id: 'clownFull', when: [flag('clownSpat', false)], in: 'playground' }],
+  pieces: news('clownFull', [flag('clownSpat', false)], 'The clown slide has something behind its teeth. I bet it cannot take a joke.', "That clown slide's got its mouth full. I've never been so jealous, or so scared.", "Something's stuck in that clown slide. Its sign says it can take a joke. I have doubts."),
   rules: [
     when([flag('clownSpat')], on('heckle', 'slide', ego("That's all it had."))),
     on('heckle', 'slide',

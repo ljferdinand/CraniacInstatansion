@@ -7,7 +7,7 @@
  *   `{gift.a}`         a word about it, from the item's `words`
  * `$gift` is what a giver hands over. Any other slot is named after a need, such as `light` or `food`.
  */
-import type { Clock, Doom, Ending, Game, Image, Room, RoomObject, Rule } from '../format/types.ts';
+import type { Clock, Doom, Ending, Fact, Game, Talk, Piece, Image, Room, RoomObject, Rule } from '../format/types.ts';
 
 type Words = Record<string, string>;
 
@@ -45,6 +45,9 @@ export interface Giver {
   rules: Rule[];
   /** Extra rules for when it holds a certain item. */
   holding?: Record<string, Rule[]>;
+  /** What there is to know about it, and what people say about that. */
+  facts?: Fact[];
+  pieces?: Piece[];
 }
 
 /** Something a run can need. */
@@ -87,6 +90,15 @@ export interface BadEnding extends Ending {
   dooms?: NamedDoom[];
 }
 
+/** Dialog for any night. Givers can add to it. Pieces about things that aren't in a run are left out of it. */
+export interface Dialog {
+  talks: Talk[];
+  facts: Fact[];
+  pieces: Piece[];
+  /** Said by a friend who has just seen something happen. */
+  aside: string;
+}
+
 export interface Scenario {
   /** Everything that is there every time, with rules for when nothing special applies. */
   base: Game;
@@ -97,6 +109,7 @@ export interface Scenario {
   givers: Giver[];
   ruins: Ruin[];
   endings: BadEnding[];
+  dialog: Dialog;
   /** How much there is in a run. */
   size: { givers: [least: number, most: number]; ruins: [least: number, most: number]; dealt: number };
 }
@@ -112,4 +125,6 @@ export interface Plan {
   /** Ruins, with the item each one wastes. */
   ruins: { id: string; item: string }[];
   endings: string[];
+  /** Decides which of the lines that fit equally well come up first. */
+  voice: string;
 }

@@ -4,6 +4,7 @@ import { ACTOR_W, ACTOR_W_MAX, INV_NAME_MAX, PALETTE, ROOM_H, TICKS_PER_FRAME, c
 import { FONT_FIRST, FONT_LAST } from './font.ts';
 import { paginate } from './text.ts';
 import { Index, arrival } from '../core/logic.ts';
+import { factIn, isPlain } from '../core/talk.ts';
 import { readNotes } from '../core/synth.ts';
 
 /** ScummVM characters have room for this many colors, not counting see-through. */
@@ -56,6 +57,8 @@ export function validate(game: Game): string[] {
   const inside = (r: Room, p: Point) =>
     p.x >= r.walk.x1 && p.x <= r.walk.x2 && p.y >= r.walk.y1 && p.y <= r.walk.y2;
   const text = (where: string, s: string) => {
+    const blank = /\{[\w.]+\}|\$\w+/.exec(s);
+    if (blank) err(`${where}: ${blank[0]} was never filled in`);
     if ([...s].some((c) => c.charCodeAt(0) < FONT_FIRST || c.charCodeAt(0) > FONT_LAST)) err(`${where}: "${s}" has a character the font lacks`);
     try {
       paginate(s);
@@ -119,12 +122,24 @@ export function validate(game: Game): string[] {
       else text(where, l[k.id]);
     }
   };
+  /** Somebody has to have a line left whatever happens, in every part that never runs out. */
+  const speaker = (where: string, { talk, who }: { talk: string; who: string }) => {
+    const found = game.talks?.find((t) => t.id === talk);
+    if (!found) return err(`${where}: unknown talk ${talk}`);
+    if (!['ego', 'friend', 'it'].includes(who) && !actors.has(who)) return err(`${where}: unknown speaker ${who}`);
+    for (const part of found.parts) {
+      for (const by of !part.again ? [] : actors.has(who) ? [who] : kids.map((k) => k.id)) {
+        if (!game.pieces?.some((p) => p.talk === talk && p.part === part.id && !p.when?.length && (p.by ?? by) === by)) err(`${where}: ${by} could run out of things to say for ${talk}, ${part.id}`);
+      }
+    }
+  };
   const steps = (where: string, list: Step[]) => {
     for (const s of list) {
       if ('say' in s) {
         if (!['ego', 'narrator'].includes(s.say) && !actors.has(s.say)) err(`${where}: unknown speaker ${s.say}`);
         line(where, s.line);
-      } else if ('set' in s && !flags.has(s.set)) err(`${where}: unknown flag ${s.set}`);
+      } else if ('talk' in s) speaker(where, s);
+      else if ('set' in s && !flags.has(s.set)) err(`${where}: unknown flag ${s.set}`);
       else if ('state' in s && (!objects.has(s.state) || s.to > (objects.get(s.state)!.images?.length ?? 0))) err(`${where}: bad state for ${s.state}`);
       else if ('take' in s && !objects.get(s.take)?.traits.includes('item')) err(`${where}: ${s.take} isn't an item`);
       else if ('lose' in s && !objects.has(s.lose)) err(`${where}: unknown object ${s.lose}`);
@@ -156,6 +171,31 @@ export function validate(game: Game): string[] {
     conds(where, r.when);
     steps(where, r.do);
   }
+  const facts = new Set((game.facts ?? []).map((x) => x.id));
+  for (const x of game.facts ?? []) {
+    conds(x.id, x.when);
+    if (x.when.some((c) => 'has' in c || 'kid' in c)) err(`${x.id}: a fact can't depend on who is being played`);
+    if (x.in && x.in !== 'here' && !rooms.has(x.in)) err(`${x.id}: unknown room ${x.in}`);
+  }
+  for (const p of game.pieces ?? []) {
+    const where = `${p.talk}, ${p.part}: "${p.line}"`;
+    text(where, p.line);
+    if (!game.talks?.some((t) => t.id === p.talk && t.parts.some((x) => x.id === p.part))) err(`${where}: no such part`);
+    if (p.by && !actors.has(p.by)) err(`${where}: unknown speaker ${p.by}`);
+    if (p.tells && !facts.has(p.tells)) err(`${where}: unknown fact ${p.tells}`);
+    if (p.wearing) err(`${where}: the game hasn't been cast`);
+    for (const c of p.when ?? []) {
+      const fact = factIn(c);
+      if (fact !== null) {
+        if (!facts.has(fact)) err(`${where}: unknown fact ${fact}`);
+      } else if ('you' in c || 'with' in c) {
+        if (!kids.some((k) => k.id === ('you' in c ? c.you : c.with))) err(`${where}: condition on something unknown`);
+      } else if ('here' in c) {
+        if (!rooms.has(c.here)) err(`${where}: unknown room ${c.here}`);
+      } else if (isPlain(c)) conds(where, [c]);
+    }
+  }
+  if (game.aside && !game.talks?.some((t) => t.id === game.aside)) err(`Unknown talk ${game.aside}`);
   steps('start', game.start.do);
   for (const c of game.clocks ?? []) {
     conds(c.id, c.when);

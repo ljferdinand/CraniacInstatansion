@@ -136,9 +136,71 @@ export type Cond =
   /** Whether a character is in a room. */
   | { actor: string; in: string; is: boolean };
 
+/** What a piece of dialog can ask on top of that. Only talk may depend on these, so nothing anybody says can change whether a game can be won. */
+export type TalkCond =
+  | Cond
+  /** Whether the kid talking, or the one being talked to, knows a fact. */
+  | { knows: string; is: boolean }
+  | { youKnow: string; is: boolean }
+  /** The fact somebody just witnessed, for an `aside`. */
+  | { news: string }
+  /** Who is being talked to. */
+  | { you: string; is: boolean }
+  /** Whether the kid being played is in a room. */
+  | { here: string; is: boolean }
+  /** Whether a kid is in the same room as the one being played. */
+  | { with: string; is: boolean }
+  /** How the two kids talking are getting along. */
+  | { bond: 'warm' | 'cool'; is: boolean };
+
+/**
+ * A block of dialog: one of the lines that could fill one part of a talk. Pieces are listed best first. The first that fits and
+ * hasn't been said is used.
+ */
+export interface Piece {
+  talk: string;
+  part: string;
+  /** Who can say it. Without one, anybody can. */
+  by?: string;
+  when?: TalkCond[];
+  /** An outfit the listener has to be in. Only until the game is cast, as are `{you}`, `{you.wearing}` and `{you.garment}` in the line. */
+  wearing?: string;
+  line: string;
+  /** Passes a fact on to whoever is listening. */
+  tells?: string;
+  /** Nothing follows: the talk's later parts are skipped. */
+  last?: boolean;
+}
+
+/** Something said in up to a few blocks, picked as it's said. */
+export interface Talk {
+  id: string;
+  /** In order. Used pieces rest for good, unless a part starts `again` once it has run out. A part with nothing to say is skipped. */
+  parts: { id: string; again?: boolean }[];
+}
+
+/** Something that can happen, and that kids know about once they've seen it or been told. */
+export interface Fact {
+  id: string;
+  /** Can't ask about the kid being played. */
+  when: Cond[];
+  /**
+   * Where it can be seen, for as long as it's true. `here` is only seen at the moment it happens, by whoever is in the room with the
+   * kid being played. Without this, everybody finds out at once.
+   */
+  in?: string;
+}
+
 export type Step =
   /** `ego` is whichever kid the player is controlling; `narrator` has no body. */
   | { say: string; line: Line }
+  /**
+   * Says something put together from pieces. `who` can also be `friend`, whichever other kid is in the room, if there is one, or `it`, the first
+   * thing of the command.
+   */
+  | { talk: string; who: string }
+  /** How the kid being played gets along with another: up or down. `it` and `other` are the first and second thing of the command. */
+  | { bond: number; to: string }
   | { set: string; to: boolean }
   | { state: string; to: number }
   | { take: string }
@@ -213,5 +275,10 @@ export interface Game {
   endings?: Ending[];
   dooms?: Doom[];
   clocks?: Clock[];
+  talks?: Talk[];
+  pieces?: Piece[];
+  facts?: Fact[];
+  /** The talk for a friend who has just seen something happen. */
+  aside?: string;
   start: { kid: string; do: Step[] };
 }

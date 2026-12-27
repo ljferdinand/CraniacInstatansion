@@ -1,6 +1,6 @@
 /** What can happen at the Drive-In on any night, when nothing in catalog/ has a better idea. The first rule that fits wins, so exceptions come first. */
 import type { Rule, Step } from '../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, narrator, on, pair, says, state, when } from './script.ts';
+import { KIDS, type Kid, at, ego, flag, narrator, on, pair, says, state, talk, when } from './script.ts';
 
 /** In front of the screen, where everything comes to a head. */
 export const SCREEN_X = 752;
@@ -13,7 +13,7 @@ const crumb: Rule[] = [
   on('whatis', 'horn', ego('The horn. The sign at the gate says I must never.', 'A horn. Oh, I want to.', 'The horn. It works. Everything loud on this car works.')),
   on('turnoff', 'horn', ego("It's off. Peaceful, isn't it?")),
   on('whatis', 'crumb', ego('Mr. Crumb. He runs the place like a submarine.', 'Mr. Crumb. He once shushed me for chewing.', 'Mr. Crumb. Guards that booth like it has a crown in it.')),
-  on('heckle', 'crumb', ego('Your picture broke!', 'Your nachos are mostly air!', 'Your wiring is a crime!'), says('crumb', "It's not broken. It's an intermission. And NO REFUNDS.")),
+  on('heckle', 'crumb', ego('Your picture broke!', 'Your nachos are mostly air!', 'Your wiring is a crime!'), talk('notice', 'crumb'), talk('small', 'crumb')),
   pair('bribe', 'crumb', '*', says('crumb', "Nice try, pal. I had two older brothers.")),
   pair('give', '*', 'crumb', says('crumb', "If that's a complaint, the box is out back. It's a trash can.")),
   on('whatis', 'crumbOut', ego("Mr. Crumb. He's warming up.")),
@@ -67,20 +67,23 @@ export const mummyGoesHome: Step[] = [
   narrator('"Ah. Home. ...But I am NOT lying down until {pay.until}!"'),
 ];
 
+/** The kid takes a look around, and whoever is there says hello. */
+export const comeIn: Step[] = [talk('arrive'), talk('greet', 'friend')];
+
 const doors: Rule[] = [
-  on('walk', 'gateRoad', { goto: 'gate', at: { x: 440, y: 114, face: 'W' } }),
-  on('walk', 'lotRoad', { goto: 'lot', at: { x: 48, y: 114, face: 'E' } }),
-  on('walk', 'snackDoor', { goto: 'snackBar', at: { x: 56, y: 114, face: 'E' } }),
-  on('walk', 'lotDoor', { goto: 'lot', at: { x: 120, y: 110, face: 'S' } }),
-  on('walk', 'swingsPath', { goto: 'playground', at: { x: 40, y: 114, face: 'E' } }),
-  on('walk', 'lotPath', { goto: 'lot', at: { x: 904, y: 114, face: 'W' } }),
-  on('walk', 'backPath', { goto: 'behind', at: { x: 48, y: 114, face: 'E' } }),
-  on('walk', 'playPath', { goto: 'playground', at: { x: 432, y: 114, face: 'W' } }),
-  on('walk', 'ladder', { goto: 'booth', at: { x: 72, y: 114, face: 'E' } }),
-  on('walk', 'hatch', { goto: 'lot', at: { x: 56, y: 110, face: 'S' } }),
-  when([flag('restroomOpen')], on('walk', 'restroomDoor', { goto: 'restroom', at: { x: 56, y: 114, face: 'E' } })),
+  on('walk', 'gateRoad', { goto: 'gate', at: { x: 440, y: 114, face: 'W' } }, ...comeIn),
+  on('walk', 'lotRoad', { goto: 'lot', at: { x: 48, y: 114, face: 'E' } }, ...comeIn),
+  on('walk', 'snackDoor', { goto: 'snackBar', at: { x: 56, y: 114, face: 'E' } }, ...comeIn),
+  on('walk', 'lotDoor', { goto: 'lot', at: { x: 120, y: 110, face: 'S' } }, ...comeIn),
+  on('walk', 'swingsPath', { goto: 'playground', at: { x: 40, y: 114, face: 'E' } }, ...comeIn),
+  on('walk', 'lotPath', { goto: 'lot', at: { x: 904, y: 114, face: 'W' } }, ...comeIn),
+  on('walk', 'backPath', { goto: 'behind', at: { x: 48, y: 114, face: 'E' } }, ...comeIn),
+  on('walk', 'playPath', { goto: 'playground', at: { x: 432, y: 114, face: 'W' } }, ...comeIn),
+  on('walk', 'ladder', { goto: 'booth', at: { x: 72, y: 114, face: 'E' } }, ...comeIn),
+  on('walk', 'hatch', { goto: 'lot', at: { x: 56, y: 110, face: 'S' } }, ...comeIn),
+  when([flag('restroomOpen')], on('walk', 'restroomDoor', { goto: 'restroom', at: { x: 56, y: 114, face: 'E' } }, ...comeIn)),
   on('walk', 'restroomDoor', ego('Locked. It takes a token. What a world.', "Locked! Who locks a restroom? We're all in this together!", "Locked. There's a slot for a token.")),
-  on('walk', 'restroomOut', { goto: 'lot', at: { x: 188, y: 110, face: 'S' } }),
+  on('walk', 'restroomOut', { goto: 'lot', at: { x: 188, y: 110, face: 'S' } }, ...comeIn),
   on('walk', 'road', ego("I'm not leaving before the ending.", "I still have popcorn money.", 'And walk home? Along the highway? With a mummy loose?')),
 
   on('open', 'snackDoor', ego("It's open. The hinges gave up in '79.")),
@@ -100,7 +103,7 @@ const pell: Rule[] = [
   when([state('deadSpeaker', 1)], on('turnon', 'deadSpeaker', ego("It's on. Uncle Lou has a LOT of mattresses."))),
   on('pickup', 'deadSpeaker', says('pell', 'Put that back, dear.')),
   when([state('deadSpeaker', 1)], on('whatis', 'pell', ego("Mrs. Pell. She's having the best night of anyone here."))),
-  when([state('deadSpeaker', 1)], on('heckle', 'pell', ego('Enjoying the show?'), says('pell', 'What show? I am listening to the ads.'))),
+  when([state('deadSpeaker', 1)], on('heckle', 'pell', ego('Enjoying the show?'), talk('notice', 'pell'), talk('small', 'pell'))),
   pair('give', '*', 'pell', says('pell', 'How thoughtful. No.')),
   pair('bribe', 'pell', '*', says('pell', 'I was a judge for thirty years, dear. Try that again.')),
   on('whatis', 'convertible', ego('A convertible, waxed by someone with time.')),
@@ -114,7 +117,7 @@ const pell: Rule[] = [
   on('whatis', 'restroomDoor', ego('The restroom. Somebody propped it open.')),
 
   ...['stall', 'stallMan'].flatMap((id) => [
-    on('heckle', id, ego('Hey! You done in there?'), says('stallMan', 'I missed the ending. Again. I am sitting with it.')),
+    on('heckle', id, ego('Hey! You done in there?'), talk('small', 'stallMan')),
     on('whatis', id, ego("Somebody's shoes, with somebody in them.")),
     on('open', id, says('stallMan', 'OCCUPIED! I missed the ending AGAIN, and I am NOT coming out!')),
     pair('give', '*', id, says('stallMan', 'Not now. I am grieving a plot.')),
@@ -140,7 +143,7 @@ const snackBar: Rule[] = [
   pair('bribe', 'clerk', '*', says('clerk', "I can't be bought. I can barely be scheduled.")),
   pair('give', '*', 'clerk', says('clerk', 'I just got this counter clean.')),
   on('whatis', 'clerk', ego('The snack clerk. Name tag says "ASK ME LATER."', "The snack clerk. We have an understanding. It's about nachos.", 'The snack clerk. Dead inside, but on time.')),
-  on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), says('clerk', "Sorry, I just work here.")),
+  on('heckle', 'clerk', ego('Is there any service here?', 'Hey! My nachos had a hair in them!', 'Does anything in here work?'), talk('notice', 'clerk'), talk('small', 'clerk')),
   on('rewind', 'clerk', says('clerk', "Please don't. If this shift starts over, I'll scream.")),
   on('pickup', 'clerk', says('clerk', 'I get off at never.')),
   on('pickup', 'cups', ego('No ice, no syrup. No point.')),
@@ -246,7 +249,7 @@ const inTomb = (settled: boolean) => (k: Kid): Rule => {
       { wait: 30 },
       { state: 'screen', to: 3 },
       { wait: 60 },
-      says(others[1], { roxy: 'Twelve times now. Best ending yet.', gus: "I'm going to need another hot dog.", dee: '{light.thanks}' }[others[1]]),
+      talk('lookBack', others[1]),
       { place: 'crumbOut', room: 'lot', at: { x: SCREEN_X + 88, y: 112, face: 'S' } },
       says('crumbOut', '{pay.crumb}'),
       { end: 'THE END. {pay.end}', as: 'theEnd' },
@@ -295,11 +298,9 @@ const mummy: Rule[] = [
   pair('bribe', 'mummy', '*', says('mummy', 'I was buried with better.')),
   pair('give', '*', 'mummy', says('mummy', 'Will that hold me together? No? Then no.')),
   when([flag('wrapped')], on('whatis', 'mummy', ego("Fully wrapped, and he knows it. He's waiting for the movie to start."))),
-  on('whatis', 'mummy',
-    ego('Okay. That mummy keeps tucking itself in.', "He's leaving bits of himself everywhere.", "That's a man in need of a roll of something."),
-    ego("He's coming undone, and he knows it.", 'Dibs on not cleaning that up.', 'And his movie is off. No wonder he looks lost.')),
+  on('whatis', 'mummy', talk('seeMummy')),
   when([flag('wrapped')], on('heckle', 'mummy', ego('Looking sharp!'), says('mummy', 'I KNOW. Now get my picture back on.'))),
-  on('heckle', 'mummy', ego('Down in front!', 'Hey! You make a better door than a window!', 'Your seams are showing!'), says('mummy', 'I am AWARE that I am unraveling, thank you. And {pay.want}.')),
+  on('heckle', 'mummy', ego('Down in front!', 'Hey! You make a better door than a window!', 'Your seams are showing!'), talk('notice', 'mummy'), says('mummy', 'I am AWARE that I am unraveling, thank you. And {pay.want}.')),
   on('open', 'mummy', says('mummy', 'Excuse me!')),
   on('pickup', 'mummy', ego('He comes away in my hand. A little.'), says('mummy', 'Put that BACK.')),
   on('read', 'mummy', ego('It says "Dry clean only."')),
@@ -347,12 +348,10 @@ const speaker: Rule[] = [
 ];
 
 const kids: Rule[] = [
-  pair('give', '#item', '#kid', { handOver: true }, ego('Here. Hold this.', "Hold this. Don't eat it.", "Hold this. Don't drop it.")),
-  pair('use', '#item', '#kid', { handOver: true }, ego('Here. You use it.')),
-  on('whatis', 'roxy', ego('{roxy}, in {roxy.wearing}. Has seen this movie eleven times, and will tell you.'), ego('{roxy.remark}')),
-  on('whatis', 'gus', ego('{gus}, in {gus.wearing}. Came for the food. Vending machines know that face.'), ego('{gus.remark}')),
-  on('whatis', 'dee', ego('{dee}, in {dee.wearing}. Fixes cars. Fixed ours, and it was running.'), ego('{dee.remark}')),
-  on('heckle', '#kid', ego('Try to keep up!', "I'm not sharing!", "Don't touch anything!")),
+  pair('give', '#item', '#kid', { handOver: true }, { bond: 1, to: 'other' }, ego('Here. Hold this.', "Hold this. Don't eat it.", "Hold this. Don't drop it.")),
+  pair('use', '#item', '#kid', { handOver: true }, { bond: 1, to: 'other' }, ego('Here. You use it.')),
+  on('whatis', '#kid', talk('sizeUp'), talk('chat', 'it')),
+  on('heckle', '#kid', talk('jab'), { bond: -1, to: 'it' }, talk('comeback', 'it')),
   pair('bribe', '#kid', '*', ego("We're all on the same side. Give it to them instead.")),
   on('rewind', '#kid', ego('We have all said things tonight.')),
 ];
@@ -362,22 +361,22 @@ const otherwise: Rule[] = [
   on('whatis', '*', ego('Exactly what it looks like.')),
   on('pickup', '#person', ego("We're not on those terms.")),
   on('pickup', '#item', ego('I already have it.')),
-  on('pickup', '*', ego('It would ruin my {roxy.garment}.', "I'm saving my arms for snacks.", 'Not without a truck.')),
-  on('open', '*', ego("That doesn't open. Not twice, anyway.")),
+  on('pickup', '*', talk('noPickup')),
+  on('open', '*', talk('noOpen')),
   on('close', '*', ego("It's as closed as it gets.")),
   on('read', '*', ego("I'll wait for the movie.", 'No menu on it. Not interested.', 'Nothing to read. No manual, either.')),
   on('unlock', '*', ego('No keyhole. I looked.')),
   on('turnon', '#person', ego("This isn't that kind of movie.")),
   on('turnon', '*', ego('No switch.')),
   on('turnoff', '*', ego("It's as off as it's going to be.")),
-  on('heckle', '*', ego('Boo! ...It takes it well.')),
+  on('heckle', '*', talk('boo')),
   on('rewind', '*', ego("I can't take that back.")),
   on('bribe', '*', ego('It has principles.')),
   pair('bribe', '*', '*', ego('No deal.')),
   on('give', '*', ego("That isn't mine to give.")),
-  pair('give', '*', '*', ego("It doesn't want that. Nobody does.")),
+  pair('give', '*', '*', talk('noGive')),
   on('use', '*', ego('Use it how?')),
-  pair('use', '*', '*', ego('In the sequel, maybe.', 'I tried that once. Never again.', 'Wrong tool, wrong job.')),
+  pair('use', '*', '*', talk('noUse')),
 ];
 
 export const rules: Rule[] = [

@@ -7,6 +7,7 @@
 import { writeFileSync } from 'node:fs';
 import { scenario } from '../src/content/drivein/catalog/index.ts';
 import { dice, newSeed, recast } from '../src/cast/cast.ts';
+import { smallTalk } from '../src/content/drivein/playthrough.ts';
 import type { Demo } from '../src/content/drivein/demos.ts';
 import { flaw, generate, plan, prove } from '../src/generator/generate.ts';
 
@@ -34,12 +35,12 @@ while (missing.size) {
   const { solution } = prove(game);
   // The quick look above may have been at a deal that didn't hold up, in which case this night isn't the one it seemed.
   if (flaw(game, solution)) continue;
-  if (!demos.length) demos.push({ id: 'theEnd', kind: 'win', seed: best.seed, attempt: run.attempt, moves: solution.moves! });
+  if (!demos.length) demos.push({ id: 'theEnd', kind: 'win', seed: best.seed, attempt: run.attempt, moves: solution.moves! }, { id: 'smallTalk', kind: 'talk', seed: best.seed, attempt: run.attempt, moves: smallTalk });
   for (const [kind, found] of [['ruin', solution.dooms], ['ending', solution.endings]] as const) {
     for (const [id, moves] of found) if (missing.delete(id)) demos.push({ id, kind, seed: best.seed, attempt: run.attempt, moves });
   }
 }
-const order = ['theEnd', ...names.keys(), ...scenario.endings.map((e) => e.id)];
+const order = ['theEnd', 'smallTalk', ...names.keys(), ...scenario.endings.map((e) => e.id)];
 demos.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 writeFileSync('src/content/drivein/demos.json', `[\n${demos.map((d) => `  ${JSON.stringify(d)}`).join(',\n')}\n]\n`);
 console.log(`${demos.length} demos from nights ${[...new Set(demos.map((d) => d.seed))].join(', ')}`);

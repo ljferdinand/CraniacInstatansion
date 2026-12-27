@@ -14,7 +14,7 @@ test('the same seed always gives the same night', () => {
 });
 
 test('nights differ in more than their cast', () => {
-  const plans = Array.from({ length: 300 }, (_, i) => JSON.stringify(plan(scenario, `S${i}`)));
+  const plans = Array.from({ length: 300 }, (_, i) => JSON.stringify({ ...plan(scenario, `S${i}`), voice: '' }));
   assert.equal(new Set(plans).size, plans.length);
 });
 

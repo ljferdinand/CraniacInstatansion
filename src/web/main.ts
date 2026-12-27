@@ -51,7 +51,7 @@ const write = (key: string, value: unknown): void => {
 };
 
 /** How things look and sound, and what people say, doesn't matter to a save. */
-const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line']);
+const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line', 'talks', 'pieces', 'facts']);
 /** Saves only fit a night with the same rules, things and people. */
 const editionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
 /** Saves from before nights were dealt. They belong to the handmade night, and the first two had the original kids. */
@@ -293,6 +293,7 @@ const group = (label: string, options: [string, string][]) => {
 const listed = (kind: Demo['kind']) => demos.filter((d) => d.kind === kind).map((d): [string, string] => [d.id, demoName(d.id)]);
 pick.append(
   group('A full win', [...listed('win').map(([id]): [string, string] => [id, 'To the good ending']), [FRESH, 'A brand new night, to the good ending']]),
+  group('Only talk', listed('talk')),
   group('Ways to ruin a night', listed('ruin')),
   group('Bad endings', listed('ending')),
 );
@@ -326,7 +327,7 @@ function showDemo(id: string): void {
 function caption(line: string): void {
   const { id, kind } = demo!.shot;
   const at = demos.indexOf(demo!.shot);
-  const what = { win: 'A full win', ruin: `Ruined: ${demoName(id)}`, ending: `Bad ending: ${demoName(id)}` }[kind];
+  const what = { win: 'A full win', talk: `Only talk: ${demoName(id)}`, ruin: `Ruined: ${demoName(id)}`, ending: `Bad ending: ${demoName(id)}` }[kind];
   $('#reel').textContent = `${at < 0 ? '' : `${at + 1} of ${demos.length}. `}${what}\n${line}`;
 }
 function roll(shot: Demo, uncast: Game): void {

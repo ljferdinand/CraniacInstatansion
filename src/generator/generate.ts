@@ -1,8 +1,9 @@
 /** Deals a new run from a scenario's catalog, and proves it before anybody plays it. */
 import { dice } from '../cast/cast.ts';
-import type { Cond, Game, Rule, RoomObject, Step } from '../format/types.ts';
+import type { Cond, Fact, Game, Piece, Rule, RoomObject, Step, TalkCond } from '../format/types.ts';
 import { type Solution, solve } from '../core/solver.ts';
-import type { Giver, Item, Plan, Scenario, Setup } from './catalog.ts';
+import { factIn, isPlain } from '../core/talk.ts';
+import type { Dialog, Giver, Item, Plan, Scenario, Setup } from './catalog.ts';
 
 const find = <T extends { id: string }>(list: T[], id: string, kind: string): T => {
   const found = list.find((x) => x.id === id);
@@ -18,7 +19,7 @@ class Misdeal extends Error {}
 /** One try at a plan, working backward from what the ending needs. */
 function deal(scenario: Scenario, roll: () => number): Plan {
   const { items, givers, needs, size } = scenario;
-  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], endings: [] };
+  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], endings: [], voice: '' };
   const pick = <T>(from: T[]): T => {
     if (!from.length) throw new Misdeal();
     return from[Math.floor(roll() * from.length)];
@@ -136,6 +137,9 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   const own = (id: string): Slots =>
     Object.fromEntries(Object.entries(plan.meets).flatMap(([key, i]) => (key.startsWith(`${id}.`) ? [[key.slice(id.length + 1), slot(i)]] : [])));
 
+  const slotsOf = (giver: Giver, gift: string): Slots =>
+    ({ ...shared, ...own(giver.id), gift: { id: gift, words: { ...wordsOf(item(gift)), line: giver.holds[gift] } } });
+
   const givers = Object.entries(plan.has).map(([gift, id]) => ({ giver: find(scenario.givers, id, 'giver'), gift }));
   const endings = plan.endings.map((id) => find(scenario.endings, id, 'ending'));
   const ruins = plan.ruins.map((r) => ({ ruin: find(scenario.ruins, r.id, 'ruin'), item: r.item }));
@@ -147,11 +151,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
     ...endings.flatMap((e) => fillIn(e.rules, shared)),
     ...ruins.flatMap(({ ruin, item: id }) => fillIn(ruin.rules, { ...shared, item: slot(id) })),
     ...met.flatMap(({ key, need }) => fillIn(need.rules ?? [], { ...shared, [need.id]: slot(plan.meets[key]) })),
-    ...givers.flatMap(({ giver, gift }) => {
-      const it = item(gift);
-      const slots = { ...shared, ...own(giver.id), gift: { id: gift, words: { ...wordsOf(it), line: giver.holds[gift] } } };
-      return fillIn([...(giver.holding?.[gift] ?? []), ...giver.rules], slots);
-    }),
+    ...givers.flatMap(({ giver, gift }) => fillIn([...(giver.holding?.[gift] ?? []), ...giver.rules], slotsOf(giver, gift))),
     ...dealt.flatMap((i) => fillIn(i.rules, { ...shared, ...own(i.id) })),
     ...fillIn(base.rules, shared),
   ];
@@ -189,12 +189,32 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
   const known = new Set([...base.actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
   const live = tidy(rules, known, { start, clocks });
+  const dialog: Dialog = {
+    ...scenario.dialog,
+    facts: [...scenario.dialog.facts, ...givers.flatMap(({ giver }) => giver.facts ?? [])],
+    pieces: [...fillIn(scenario.dialog.pieces, shared), ...givers.flatMap(({ giver, gift }) => fillIn(giver.pieces ?? [], slotsOf(giver, gift)))],
+  };
+  const talk = converse(dialog, plan.voice, known, { live, start, clocks });
   return {
-    ...base, rooms, start, clocks, dooms,
+    ...base, ...talk, rooms, start, clocks, dooms,
     rules: live,
     flags: [...flagsIn({ live, start, clocks, dooms })],
     endings: [...(base.endings ?? []), ...endings.map(({ id, name, good, sign }) => ({ id, name, good, ...(sign ? { sign } : {}) }))],
   };
+}
+
+/** Flags that something could turn on. */
+function flagsSet(value: unknown): Set<string> {
+  const out = new Set<string>();
+  const look = (v: unknown): void => {
+    if (Array.isArray(v)) v.forEach(look);
+    else if (v && typeof v === 'object') {
+      if ('set' in v && 'to' in v && v.to) out.add(v.set as string);
+      Object.values(v).forEach(look);
+    }
+  };
+  look(value);
+  return out;
 }
 
 /** Leaves out rules about things that aren't in this run, and rules waiting for something that never happens. */
@@ -202,20 +222,40 @@ function tidy(rules: Rule[], known: Set<string>, rest: unknown): Rule[] {
   const mentions = (p: string | undefined) => !p || p === '*' || p.startsWith('#') || known.has(p);
   let live = rules.filter((r) => mentions(r.a) && mentions(r.b));
   for (;;) {
-    const happens = new Set<string>();
-    const look = (v: unknown): void => {
-      if (Array.isArray(v)) v.forEach(look);
-      else if (v && typeof v === 'object') {
-        if ('set' in v && 'to' in v && v.to) happens.add(v.set as string);
-        Object.values(v).forEach(look);
-      }
-    };
-    look([live.map((r) => r.do), rest]);
+    const happens = flagsSet([live.map((r) => r.do), rest]);
     const never = (c: Cond) => ('flag' in c && c.is && !happens.has(c.flag)) || ('has' in c && !known.has(c.has) && c.is) || ('state' in c && !known.has(c.state));
     const left = live.filter((r) => !r.when?.some(never));
     if (left.length === live.length) return live;
     live = left;
   }
+}
+
+/** The night's dialog: every piece that could come up, the most particular first. */
+function converse(dialog: Dialog, voice: string, known: Set<string>, rest: unknown): Pick<Game, 'talks' | 'facts' | 'pieces' | 'aside'> {
+  const happens = flagsSet(rest);
+  const never = (c: Cond) => ('flag' in c && c.is && !happens.has(c.flag)) || ('state' in c && !known.has(c.state)) || ('has' in c && !known.has(c.has)) || ('actor' in c && !known.has(c.actor));
+  const facts: Fact[] = dialog.facts.filter((f) => !f.when.some(never));
+  const heard = new Set(facts.map((f) => f.id));
+  const kept = dialog.pieces.flatMap((p): Piece[] => {
+    if (p.tells && !heard.has(p.tells)) return [];
+    const when: TalkCond[] = [];
+    for (const c of p.when ?? []) {
+      const fact = factIn(c);
+      if (fact !== null) {
+        if (heard.has(fact)) when.push(c);
+        else if (!('is' in c) || c.is) return [];
+      } else if (!isPlain(c)) when.push(c);
+      else if (never(c)) return [];
+      // Something that never happens doesn't need asking about.
+      else if (!('flag' in c) || happens.has(c.flag)) when.push(c);
+    }
+    const { when: _, ...piece } = p;
+    return [when.length ? { ...piece, when } : piece];
+  });
+  const roll = dice(voice, 'talk');
+  const particular = (p: Piece) => (p.when?.length ?? 0) + (p.wearing ? 0.5 : 0);
+  const pieces = kept.map((p) => ({ p, rank: particular(p) + roll() * 0.49 })).sort((a, b) => b.rank - a.rank).map(({ p }) => p);
+  return { talks: dialog.talks, facts, pieces, aside: dialog.aside };
 }
 
 // ---- A whole run ----
@@ -245,7 +285,7 @@ export function plan(scenario: Scenario, seed: string, attempt = 0): Plan {
   const roll = dice(seed, attempt ? `night ${attempt}` : 'night');
   for (let hands = 0; hands < 5000; hands++) {
     try {
-      return deal(scenario, roll);
+      return { ...deal(scenario, roll), voice: seed };
     } catch (e) {
       if (!(e instanceof Misdeal)) throw e;
     }

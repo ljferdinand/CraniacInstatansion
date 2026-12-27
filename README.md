@@ -30,6 +30,8 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | Turn music or voices off | The buttons under the game (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
+Look at another kid (What is) to hear what they've seen, and heckle one to find out how they take it. Friends remember.
+
 **Watch a demo** makes the game play itself, at double speed: a full win, then every way to ruin a night, then every
 bad ending. Pick any of them from the list. Your own game waits, and nothing in a demo is saved or counts. After changing the
 catalog, run `npm run build:demos` to work the demos out again. Demos are for the browser only.
@@ -56,6 +58,7 @@ because it only recognizes version 6 games by filename. You can rename it there.
 npm run check     # types
 npm test          # rules, solver, and full playthroughs by mouse
 npm run compare   # same clicks in both players, comparing speech and every pixel, to the good ending
+npm run compare -- smallTalk   # the same for a stroll that only talks to people
 npm run compare -- reelSeven   # the same for a bad ending, or a way to ruin the night
 ```
 
@@ -66,7 +69,7 @@ npm run compare -- reelSeven   # the same for a bad ending, or a way to ruin the
 | Folder | What it holds |
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
-| `src/content` | Drive-In of the Damned: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for the story and jokes that are in every night, `catalog/` for the pieces nights are dealt from, `night.ts` for the first handmade night, `tunes.ts` and `voices.ts` for sound |
+| `src/content` | Drive-In of the Damned: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for the story and jokes that are in every night, `catalog/` for the pieces nights are dealt from, `night.ts` for the first handmade night, `tunes.ts` and `voices.ts` for sound. What people say that depends on the night is in `catalog/dialog.ts` |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `names.ts`, and `cast.ts`, which rolls and draws them |
 | `src/core` | Rules, solver, movement, drawing and the synthesizer, with no browser code |

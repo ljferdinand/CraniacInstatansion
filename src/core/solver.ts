@@ -73,7 +73,7 @@ interface Group {
 /** Whether steps change the situation, rather than only talk about it. */
 const lasting = (steps: Step[]): boolean =>
   steps.some((s) => ('if' in s ? lasting(s.then) || lasting(s.else ?? [])
-    : !['say', 'wait', 'walk', 'face', 'cut', 'back'].some((k) => k in s)));
+    : !['say', 'talk', 'bond', 'wait', 'walk', 'face', 'cut', 'back'].some((k) => k in s)));
 const moves = (steps: Step[]): boolean => steps.some((s) => 'goto' in s || ('if' in s && (moves(s.then) || moves(s.else ?? []))));
 const handsOver = (steps: Step[]): boolean => steps.some((s) => 'handOver' in s);
 const conditions = (steps: Step[]): Cond[] =>
