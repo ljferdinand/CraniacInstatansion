@@ -1,0 +1,335 @@
+/**
+ * Runs a game one frame at a time: walking, talking, the camera and the mouse.
+ * Movement and camera follow ScummVM's SCUMM v6 engine step for step, so a run ends up
+ * looking the same in both players. No browser APIs here; tests run it directly.
+ */
+import type { Facing, Game, Line, Point, Room, Step } from '../format/types.ts';
+import {
+  COLOR, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
+  TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_COLS,
+} from '../format/screen.ts';
+import { paginate } from '../format/text.ts';
+import {
+  type Command, type State, Index, actorRoom, applyStep, findRule, inPlace, inventory, needsSecond, newState, nextKid, test,
+} from './logic.ts';
+
+type Script = Generator<void, void, void>;
+
+export interface Body {
+  id: string;
+  room: string;
+  x: number;
+  y: number;
+  face: Facing;
+  /** Frames spent on the current walk, for the walking pictures. */
+  steps: number;
+  leg: { from: Point; to: Point; dx: number; dy: number; fx: number; fy: number } | null;
+}
+
+/** Left edge of an actor's picture. SCUMM's mirrored pictures land one pixel further right. */
+export const actorLeft = (b: Body): number => b.x - ACTOR_COLS + (b.face === 'W' ? 1 : 0);
+
+export class World {
+  readonly ix: Index;
+  state: State;
+  readonly bodies = new Map<string, Body>();
+  room: Room;
+  cameraX = 160;
+  mouse = { x: 160, y: 100 };
+  /** Speech on screen, or null. */
+  speech: { who: string; text: string; color: number; ticks: number } | null = null;
+  /** Every page of speech so far. */
+  readonly transcript: { text: string; color: number }[] = [];
+  verb = 'walk';
+  first: string | null = null;
+  second: string | null = null;
+  /** The player is waiting for a second object. */
+  wantsSecond = false;
+  /** A cutscene or an action is running and the mouse is off. */
+  locked = true;
+  frame = 0;
+
+  private script: Script | null;
+  private cameraDest = 160;
+  private cameraChasing = false;
+
+  constructor(game: Game) {
+    this.ix = new Index(game);
+    this.state = newState(this.ix);
+    for (const a of game.actors) {
+      this.bodies.set(a.id, { id: a.id, room: a.at.room, x: a.at.x, y: a.at.y, face: a.at.face, steps: 0, leg: null });
+    }
+    this.room = this.ix.room(this.ego.room);
+    this.lookAtEgo();
+    this.script = this.opening();
+  }
+
+  get ego(): Body {
+    return this.bodies.get(this.state.ego)!;
+  }
+
+  /** Nothing is happening and the player can act. */
+  get idle(): boolean {
+    return !this.script && !this.speech && [...this.bodies.values()].every((b) => !b.leg) && !this.cameraMoving;
+  }
+
+  private get cameraMoving(): boolean {
+    return this.cameraChasing || Math.abs(this.cameraDest - this.cameraX) >= 8;
+  }
+
+  /** Left edge of the visible part of the room. */
+  get scroll(): number {
+    return ((this.cameraX >> 3) - 20) * 8;
+  }
+
+  tick(): void {
+    this.frame++;
+    if (this.speech && (this.speech.ticks -= TICKS_PER_FRAME) <= 0) this.speech = null;
+    if (this.script?.next().done) this.script = null;
+    for (const b of this.bodies.values()) if (b.leg) this.stepWalk(b);
+    this.moveCamera();
+    this.hover();
+  }
+
+  // ---- Input ----
+
+  moveMouse(x: number, y: number): void {
+    this.mouse = { x, y };
+    this.hover();
+  }
+
+  click(x: number, y: number, right = false): void {
+    this.moveMouse(x, y);
+    if (this.locked) return;
+    const verb = this.verbAt(x, y);
+    if (verb) return this.chooseVerb(verb);
+    if (right) this.selectVerb('whatis');
+    // Interrupt whatever walk the last command started.
+    this.script = null;
+    this.hover();
+    const target = this.thingAt(x, y);
+    if (target) return this.pick(target);
+    if (y < ROOM_TOP || y >= ROOM_TOP + ROOM_H) return;
+    this.selectVerb('walk');
+    this.walkTo(this.ego, { x: x + this.scroll, y: y - ROOM_TOP });
+  }
+
+  chooseVerb(verb: string): void {
+    if (this.locked) return;
+    this.selectVerb(verb);
+    if (verb === 'newkid') {
+      this.script = null;
+      this.state.ego = nextKid(this.ix, this.state);
+      this.lookAtEgo();
+      this.selectVerb('walk');
+    }
+  }
+
+  /** Skip the line being spoken. */
+  skip(): void {
+    this.speech = null;
+  }
+
+  private selectVerb(verb: string): void {
+    this.verb = verb;
+    this.first = this.second = null;
+    this.wantsSecond = false;
+  }
+
+  private pick(target: string): void {
+    if (this.wantsSecond) {
+      if (target === this.first) return;
+      this.second = target;
+    } else {
+      this.first = target;
+      if (needsSecond(this.ix, this.verb, target)) {
+        this.wantsSecond = true;
+        return;
+      }
+    }
+    this.script = this.perform({ verb: this.verb, a: this.first!, ...(this.second ? { b: this.second } : {}) });
+  }
+
+  private hover(): void {
+    if (this.script || this.locked) return;
+    const target = this.thingAt(this.mouse.x, this.mouse.y);
+    if (this.wantsSecond) this.second = target === this.first ? null : target;
+    else this.first = target;
+  }
+
+  verbAt(x: number, y: number): string | null {
+    const row = Math.floor((y - VERB_Y) / 8);
+    const col = Math.floor(x / VERB_COL_W);
+    const v = row >= 0 ? this.ix.game.verbs[row * VERB_COLS + col] : undefined;
+    return v && y < INV_Y && x - col * VERB_COL_W < v.name.length * 8 ? v.id : null;
+  }
+
+  thingAt(x: number, y: number): string | null {
+    if (y >= INV_Y) {
+      const slot = Math.floor((y - INV_Y) / 8) * INV_COLS + Math.floor(x / INV_COL_W);
+      const item = slot < INV_SLOTS ? inventory(this.state, this.state.ego)[slot] : undefined;
+      return item && x % INV_COL_W < this.ix.object(item).name.length * 8 ? item : null;
+    }
+    const ry = y - ROOM_TOP;
+    if (ry < 0 || ry >= ROOM_H) return null;
+    const strip = (x + this.scroll) >> 3;
+    for (const a of this.ix.game.actors) {
+      const b = this.bodies.get(a.id)!;
+      if (a.id === this.state.ego || actorRoom(this.ix, this.state, a.id) !== this.room.id) continue;
+      const left = actorLeft(b);
+      const height = a.costume.S.stand.length;
+      if (strip >= left >> 3 && strip <= (left + ACTOR_COLS * 2 - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
+    }
+    const rx = x + this.scroll;
+    const hit = this.room.objects.find(
+      (o) => inPlace(this.ix, this.state, o.id) && rx >= o.x && rx < o.x + o.w && ry >= o.y && ry < o.y + o.h);
+    return hit?.id ?? null;
+  }
+
+  /** The line above the verbs, e.g. "Give jar of pickles to snack clerk". */
+  sentence(): string {
+    const name = (id: string | null) => (id ? this.ix.thing(id).name : '');
+    const v = this.ix.verb(this.verb);
+    return `${v.name} ${name(this.first)} ${this.wantsSecond ? v.prep : ''} ${name(this.second)}`;
+  }
+
+  // ---- Commands ----
+
+  private *opening(): Script {
+    yield* this.run(this.ix.game.start.do);
+    this.unlock();
+  }
+
+  private *perform(cmd: Command): Script {
+    const spot = this.approach(cmd);
+    if (spot) {
+      this.walkTo(this.ego, spot);
+      while (this.ego.leg) yield;
+      this.ego.face = spot.face;
+    }
+    this.locked = true;
+    const rule = findRule(this.ix, this.state, cmd);
+    if (rule) yield* this.run(rule.do, cmd);
+    this.unlock();
+  }
+
+  private unlock(): void {
+    if (this.state.ended) return;
+    this.locked = false;
+    this.selectVerb('walk');
+  }
+
+  /** Where to stand for a command: by the second thing if it's in the room, else by the first. */
+  private approach(cmd: Command): (Point & { face: Facing }) | null {
+    if (this.ix.verb(cmd.verb).far) return null;
+    const mine = inventory(this.state, this.state.ego);
+    const target = [cmd.b, cmd.a].find((id) => id && !mine.includes(id));
+    if (!target) return null;
+    const actor = this.ix.actors.get(target);
+    if (!actor?.kid) return (actor ?? this.ix.object(target)).stand!;
+    const other = this.bodies.get(target)!;
+    const left = this.ego.x <= other.x;
+    return { x: other.x + (left ? -KID_GAP : KID_GAP), y: other.y, face: left ? 'E' : 'W' };
+  }
+
+  private *run(steps: Step[], cmd?: Command): Script {
+    for (const step of steps) {
+      if (this.state.ended) return;
+      if ('if' in step) {
+        yield* this.run(test(this.state, step.if) ? step.then : (step.else ?? []), cmd);
+        continue;
+      }
+      applyStep(this.state, step, cmd);
+      if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line);
+      else if ('wait' in step) for (let t = 0; t < step.wait; t += TICKS_PER_FRAME) yield;
+      else if ('walk' in step) {
+        const b = this.bodies.get(step.walk === 'ego' ? this.state.ego : step.walk)!;
+        this.walkTo(b, step.to, !this.ix.actor(b.id).kid);
+        while (b.leg) yield;
+      } else if ('face' in step) this.bodies.get(step.face === 'ego' ? this.state.ego : step.face)!.face = step.to;
+      else if ('goto' in step) {
+        Object.assign(this.ego, { room: step.goto, x: step.at.x, y: step.at.y, face: step.at.face, leg: null });
+        this.lookAtEgo();
+        yield;
+      } else if ('end' in step) for (;;) yield* this.say('narrator', step.end);
+    }
+  }
+
+  private *say(who: string, line: Line): Script {
+    const color = who === 'narrator' ? COLOR.narrator : this.ix.actor(who).color;
+    for (const text of paginate(typeof line === 'string' ? line : line[this.state.ego])) {
+      this.speech = { who, text, color, ticks: TALK_BASE + TALK_PER_CHAR * text.length };
+      this.transcript.push({ text, color });
+      while (this.speech) yield;
+    }
+  }
+
+  // ---- Movement: Actor::calcMovementFactor and Actor::actorWalkStep ----
+
+  private walkTo(b: Body, to: Point, anywhere = false): void {
+    const { x1, y1, x2, y2 } = this.room.walk;
+    const dest = anywhere ? to : { x: Math.min(x2, Math.max(x1, to.x)), y: Math.min(y2, Math.max(y1, to.y)) };
+    const diffX = dest.x - b.x;
+    const diffY = dest.y - b.y;
+    if (!diffX && !diffY) {
+      b.leg = null;
+      return;
+    }
+    let dy = diffY ? Math.sign(diffY) * WALK_SPEED.y * 65536 : 0;
+    let dx = diffY ? Math.trunc((dy * diffX) / diffY) : WALK_SPEED.y * 65536 * diffX;
+    if (Math.abs(Math.trunc(dx / 65536)) > WALK_SPEED.x) {
+      dx = Math.sign(diffX) * WALK_SPEED.x * 65536;
+      dy = Math.trunc((dx * diffY) / diffX);
+    }
+    b.leg = { from: { x: b.x, y: b.y }, to: dest, dx, dy, fx: 0, fy: 0 };
+    b.face = Math.abs(diffY) * 3 > Math.abs(diffX) ? (diffY > 0 ? 'S' : 'N') : diffX > 0 ? 'E' : 'W';
+  }
+
+  private stepWalk(b: Body): void {
+    const leg = b.leg!;
+    b.steps++;
+    const advance = (pos: number, frac: number, delta: number, from: number, to: number): [number, number] => {
+      const sum = pos * 65536 + frac + (delta >> 8) * 255;
+      const next = Math.floor(sum / 65536);
+      return [Math.abs(next - from) > Math.abs(to - from) ? to : next, sum - next * 65536];
+    };
+    [b.x, leg.fx] = advance(b.x, leg.fx, leg.dx, leg.from.x, leg.to.x);
+    [b.y, leg.fy] = advance(b.y, leg.fy, leg.dy, leg.from.y, leg.to.y);
+    if (b.x === leg.to.x && b.y === leg.to.y) {
+      b.leg = null;
+      b.steps = 0;
+    }
+  }
+
+  // ---- Camera: ScummEngine::setCameraFollows and ScummEngine::moveCamera ----
+
+  private clampCamera(x: number): number {
+    return Math.min(this.room.image[0].length * 2 - 160, Math.max(160, x));
+  }
+
+  private lookAtEgo(): void {
+    if (this.room.id !== this.ego.room) this.room = this.ix.room(this.ego.room);
+    else {
+      const strip = (this.ego.x >> 3) - (this.scroll >> 3);
+      if (this.frame && strip >= 10 && strip <= 30) return;
+      if (this.frame && Math.abs(this.ego.x - this.cameraX) <= 160) {
+        this.cameraDest = this.clampCamera(this.ego.x);
+        return;
+      }
+    }
+    this.cameraX = this.cameraDest = this.clampCamera(this.ego.x);
+    this.cameraChasing = false;
+  }
+
+  private moveCamera(): void {
+    this.cameraX &= ~7;
+    const strip = (this.ego.x >> 3) - (this.scroll >> 3);
+    if (strip < 10 || strip > 30) this.cameraChasing = true;
+    if (this.cameraChasing) this.cameraDest = this.ego.x;
+    this.cameraDest = this.clampCamera(this.cameraDest);
+    const before = this.cameraX;
+    if (this.cameraX < this.cameraDest) this.cameraX += 8;
+    if (this.cameraX > this.cameraDest) this.cameraX -= 8;
+    if (this.cameraX >> 3 === this.ego.x >> 3 || this.cameraX === before) this.cameraChasing = false;
+  }
+}
