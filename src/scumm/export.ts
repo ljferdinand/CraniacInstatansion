@@ -466,7 +466,7 @@ function costume(a: Actor, files: Map<string, string | Buffer>): string {
   const count = (dir: string) => a.costume[dir as 'S' | 'N' | 'E']!.walk.length;
   const anim = (name: string, limbs: (from: string) => string) =>
     `anim ${name} = {\n${views.map(([to, from]) => `    ${to} = { ${limbs(from)} };`).join('\n')}\n};`;
-  return `palette([${Array.from({ length: 32 }, (_, i) => (i && codes[i - 1] ? FIRST_COLOR + colorOf(codes[i - 1]) : 0)).join(',')}]);
+  return `palette(${Array.from({ length: 32 }, (_, i) => (i && codes[i - 1] ? FIRST_COLOR + colorOf(codes[i - 1]) : 0)).join(',')});
 flags = FLIP;
 
 ${pictures.join('\n')}
