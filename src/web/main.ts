@@ -3,6 +3,7 @@ import type { Game } from '../format/types.ts';
 import { PALETTE, SCREEN_H, SCREEN_W, TICKS_PER_FRAME } from '../format/screen.ts';
 import { type Save, World } from '../core/world.ts';
 import { render } from '../core/render.ts';
+import { Sound } from './sound.ts';
 
 /** The game with nobody cast yet, and the kids it was first written for. */
 declare const GAME: Game;
@@ -15,8 +16,8 @@ const buffer = new Uint8Array(SCREEN_W * SCREEN_H);
 
 /** The game saves itself after every move. Storage can be switched off, and then a reload starts over. */
 const SAVE_KEY = `craniac:${GAME.id}`;
-/** How things look doesn't matter to a save. */
-const LOOKS = new Set(['image', 'images', 'costume']);
+/** How things look and sound doesn't matter to a save. */
+const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice']);
 /** Saves only fit a game with the same rules, things and people. */
 const EDITION = JSON.stringify(GAME, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
 /** Older editions whose saves still fit. Those games had the original kids. */
@@ -59,6 +60,9 @@ function store(save: Save | null): void {
 
 let world = load();
 let saved = true;
+/** Browsers keep a page silent until it's clicked, so the game waits for that before it starts. */
+let started = false;
+const sound = new Sound(GAME);
 
 function draw(): void {
   render(world, buffer);
@@ -83,6 +87,7 @@ canvas.addEventListener('pointermove', (e) => {
 });
 canvas.addEventListener('pointerdown', (e) => {
   e.preventDefault();
+  if (!started) return start();
   const { x, y } = place(e);
   // While somebody is talking a click hurries them along.
   if (world.locked) world.skip();
@@ -92,12 +97,35 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || !started) return;
   if (e.key === '.') return world.skip();
   const verb = GAME.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
 });
-const restart = document.querySelector('button')!;
+
+const cover = document.querySelector<HTMLButtonElement>('#start')!;
+cover.textContent = world.locked ? 'Click to start' : 'Click to carry on';
+function start(): void {
+  started = true;
+  cover.remove();
+  sound.unlock();
+}
+cover.addEventListener('click', start);
+
+for (const kind of ['music', 'voices'] as const) {
+  const button = document.querySelector<HTMLButtonElement>(`#${kind}`)!;
+  const label = () => {
+    button.textContent = `${kind === 'music' ? 'Music' : 'Voices'}: ${sound.on[kind] ? 'on' : 'off'}`;
+  };
+  button.addEventListener('click', () => {
+    sound.toggle(kind);
+    label();
+    button.blur();
+  });
+  label();
+}
+
+const restart = document.querySelector<HTMLButtonElement>('#restart')!;
 let sure = false;
 const ask = (now: boolean) => {
   sure = now;
@@ -117,11 +145,12 @@ let last = performance.now();
 let owed = 0;
 function loop(now: number): void {
   // After a hidden tab comes back, carry on from where it was instead of racing to catch up.
-  owed += Math.min(now - last, 250);
+  owed += started ? Math.min(now - last, 250) : 0;
   last = now;
   let moved = false;
   for (; owed >= frameTime; owed -= frameTime) {
     world.tick();
+    if (world.syllable) sound.say(world.syllable.who, world.syllable.which);
     moved = true;
     if (world.state.ended) store(null);
     else if (!world.idle) saved = false;
@@ -130,7 +159,10 @@ function loop(now: number): void {
       saved = true;
     }
   }
-  if (moved) draw();
+  if (moved) {
+    sound.play(world.tune);
+    draw();
+  }
   requestAnimationFrame(loop);
 }
 draw();

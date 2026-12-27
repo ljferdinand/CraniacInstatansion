@@ -72,6 +72,29 @@ Any name can land on any look, so lines shouldn't call a kid he or she.
 To add a part, add an entry to a list in `src/cast`. Parts paint with ink letters on a 24 by 52 sheet; `painter.ts`
 explains them. Adding a part changes which cast each old seed gives.
 
+## Sound
+
+A tune is a few lines of notes, written as text, that a small built-in synthesizer plays in a loop. A room
+names its `tune`, and the game's `finale` plays over the ending. Rooms that share a tune don't restart it.
+
+```json
+{
+  "id": "sneak", "step": 8,
+  "parts": [
+    { "wave": "pulse", "volume": 0.5, "notes": "A3 . C4 - | D#4 . D4 ." },
+    { "wave": "noise", "volume": 0.3, "notes": "hat . kick . | snare . hat hat" }
+  ]
+}
+```
+
+Each word is one step, and `step` is how long that lasts in sixtieths of a second. `C4` or `F#3` plays a note,
+`-` holds it and `.` is silence. `A3m` is a chord: `M` major, `m` minor, `7` seventh, `d` diminished. The drums are `kick`,
+`snare`, `hat`, `dum` and `tek`. A tune has one to four parts, all the same length.
+
+A character's `voice` is the babble they make while talking: a kind of wave, a middle `pitch` (60 is middle C), how
+far it strays (`spread`) and how hoarse it is (`rasp`). Characters without one, and the narrator, are silent.
+Lines get one syllable for every three letters, and a breath at punctuation.
+
 ## What gets checked
 
 The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, or
@@ -86,4 +109,4 @@ carries or on something kids can open and close, and any kid must be able to giv
 
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
 - Two or more kids work, but "New kid" steps through them in order.
-- No sound. The browser player keeps one saved game, and a new version of a game starts over.
+- Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game, and a new version of a game starts over.

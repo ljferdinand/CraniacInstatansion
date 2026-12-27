@@ -7,6 +7,8 @@ import {
 import { ARROW_DOWN, ARROW_UP } from '../format/font.ts';
 import { paginate } from '../format/text.ts';
 import { Index, arrival } from '../core/logic.ts';
+import { SYLLABLES, SYLLABLE_FRAMES, babble, renderSyllable, renderTune, tuneFrames } from '../core/synth.ts';
+import { SCUMMVM_FRAME, soundFile } from './sound.ts';
 import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
 
 const DIR: Record<Facing, string> = { N: 'NORTH', E: 'EAST', S: 'SOUTH', W: 'WEST' };
@@ -52,9 +54,23 @@ export function exportScumm(game: Game): Export {
   const guarded = (tests: string[], body: string[]): string[] =>
     tests.reduceRight<string[]>((inner, t) => [`if(${t}) {`, ...inner.map((l) => `    ${l}`), '}'], body);
 
+  const talkers = game.actors.filter((a) => a.voice);
+  /**
+   * Starts a page's syllables. ScummC numbers have 16 bits, so breaths go in as two sets of 14 flags: a page
+   * of speech is at most 80 letters, or 27 syllables.
+   */
+  const chatter = (who: string, page: string): string[] => {
+    if (who === 'narrator' || (who !== 'ego' && !ix.actor(who).voice)) return [];
+    const sounds = babble(page);
+    const flags = (from: number) => sounds.slice(from, from + 14).reduce<number>((all, x, i) => all + (x === null ? 2 ** i : 0), 0);
+    return [`babble(${who === 'ego' ? 'VAR_EGO' : thing(who)}, ${sounds.length}, ${page.length}, ${flags(0)}, ${flags(14)});`];
+  };
   const say = (who: string, line: string): string[] => {
     const speaker = who === 'ego' ? 'VAR_EGO' : who === 'narrator' ? '255' : thing(who);
-    return paginate(line).flatMap((page) => [`actorSay(${speaker}, ${str(page)});`, 'waitForMessage();']);
+    return paginate(line).flatMap((page) => {
+      const sounds = chatter(who, page);
+      return [...sounds, `actorSay(${speaker}, ${str(page)});`, 'waitForMessage();', ...(sounds.length ? ['stopScript(babble);'] : [])];
+    });
   };
   const speech = (who: string, line: Line): string[] =>
     typeof line === 'string' ? say(who, line) : kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line[k])));
@@ -160,6 +176,74 @@ ${objects.join('\n\n') || '    // ScummC has no word for a room with nothing in 
 ${a.kid ? '' : '        setActorIgnoreBoxes();\n'}        putActorAt(a_${a.id}, ${a.at.x}, ${a.at.y}, ${r(a.at.room)});
         setActorDirection(${ANGLE[a.at.face]});`;
 
+  // ---- Sound ----
+
+  const tunes = game.tunes ?? [];
+  // ScummVM won't start a sound that is still playing, so a tune is two halves that take turns.
+  for (const t of tunes) renderTune(t, 2, SCUMMVM_FRAME).samples.forEach((half, i) => files.set(`${t.id}_${i}.soun`, soundFile(half)));
+  for (const a of talkers) {
+    for (let i = 0; i < SYLLABLES; i++) files.set(`${a.id}_${i}.soun`, soundFile(renderSyllable(a.voice!, i)));
+  }
+  const jukebox = tunes.length ? `
+    // Plays the tune of the room on screen. Each half starts while the last notes of the one before ring on.
+    script jukebox() {
+        int tune, playing, half, left, length;
+
+        while(1) {
+            tune = 0;
+            switch(VAR_ROOM) {
+${game.rooms.filter((x) => x.tune).map((x) => `            case ${r(x.id)}:\n                tune = t_${x.tune}_0;\n                break;`).join('\n')}
+            }
+${game.finale ? `            if(ended) tune = t_${game.finale}_0;\n` : ''}            if(tune != playing) {
+                if(playing) {
+                    stopSound(playing);
+                    stopSound(playing + 1);
+                }
+                playing = tune;
+                half = 1;
+                left = 0;
+                switch(tune) {
+${tunes.map((t) => `                case t_${t.id}_0:\n                    length = ${tuneFrames(t) / 2};\n                    break;`).join('\n')}
+                }
+            }
+            if(playing) {
+                // A loaded game comes back silent, so start again.
+                unless(isSoundRunning(playing + half)) left = 0;
+                if(left <= 0) {
+                    half = 1 - half;
+                    startSound(playing + half);
+                    left = length;
+                }
+                left--;
+            }
+            breakScript();
+        }
+    }
+` : '';
+  const chatterbox = talkers.length ? `
+    // The sound of somebody talking. Each bit of the two rests is a breath.
+    script babble(int who, int count, int seed, int rests, int moreRests) {
+        int k, which, wait;
+
+        while(k < count) {
+            if(k == 14) rests = moreRests;
+            unless(rests & 1) {
+                which = (seed + (k * (k + 1)) / 2) & ${SYLLABLES - 1};
+                switch(who) {
+${talkers.map((a) => `                case ${thing(a.id)}:\n                    startSound(s_${a.id}_0 + which);\n                    break;`).join('\n')}
+                }
+            }
+            rests = rests / 2;
+            k++;
+            wait = ${SYLLABLE_FRAMES};
+            while(wait) {
+                breakScript();
+                wait--;
+            }
+        }
+    }
+` : '';
+
   // ---- Where to stand for each thing ----
 
   const spots = all.flatMap((id) => {
@@ -206,7 +290,9 @@ ${rooms.join('\n\n')}
 room Main {
     chset letters @ 1 = "font.char";
 ${game.actors.map((a) => `    cost c_${a.id} = "${a.id}.cost";`).join('\n')}
-
+${tunes.flatMap((t) => [0, 1].map((i) => `    sound t_${t.id}_${i} = "${t.id}_${i}.soun";`)).join('\n')}
+${talkers.flatMap((a) => Array.from({ length: SYLLABLES }, (_, i) => `    sound s_${a.id}_${i} = "${a.id}_${i}.soun";`)).join('\n')}
+${chatterbox}${jukebox}
     script showInventory(int obj) {
         invMax = ((getInventoryCount(VAR_EGO) + ${INV_COLS - 1}) / ${INV_COLS}) * ${INV_COLS} - ${INV_SLOTS};
         if(invMax < 0) invMax = 0;
@@ -427,7 +513,7 @@ ${script('opening()', () => game.start.do.flatMap(step))}
         printEnd();
         VAR_CHARINC = ${TALK_PER_CHAR};
 
-        lock();
+${tunes.length ? '        jukebox();\n' : ''}        lock();
         verbNow = ${v('walk')};
         setupActors();
         VAR_EGO = ${thing(game.start.kid)};

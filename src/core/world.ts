@@ -9,6 +9,7 @@ import {
   TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, ACTOR_W,
 } from '../format/screen.ts';
 import { paginate } from '../format/text.ts';
+import { SYLLABLE_FRAMES, babble } from './synth.ts';
 import {
   type Command, type State, Index, actorRoom, applyStep, arrival, findRule, inPlace, inventory, needsSecond, newState, nextKid, test,
 } from './logic.ts';
@@ -43,6 +44,10 @@ export class World {
   mouse = { x: 160, y: 100 };
   /** Speech on screen, or null. */
   speech: { who: string; text: string; color: number; ticks: number } | null = null;
+  /** The syllable somebody starts on this frame, for the sound of talking. */
+  syllable: { who: string; which: number } | null = null;
+  /** What's left of the page being spoken. */
+  private babble: { who: string; frame: number; sounds: (number | null)[] } | null = null;
   /** Every page of speech so far. */
   readonly transcript: { text: string; color: number }[] = [];
   verb = 'walk';
@@ -90,6 +95,11 @@ export class World {
     return this.bodies.get(this.state.ego)!;
   }
 
+  /** The tune that should be playing. */
+  get tune(): string | undefined {
+    return this.state.ended && this.ix.game.finale ? this.ix.game.finale : this.room.tune;
+  }
+
   /** Nothing is happening and the player can act. */
   get idle(): boolean {
     return !this.script && !this.speech && [...this.bodies.values()].every((b) => !b.leg) && !this.cameraMoving;
@@ -108,9 +118,19 @@ export class World {
     this.frame++;
     if (this.speech && (this.speech.ticks -= TICKS_PER_FRAME) <= 0) this.speech = null;
     if (this.script?.next().done) this.script = null;
+    this.talk();
     for (const b of this.bodies.values()) if (b.leg) this.stepWalk(b);
     this.moveCamera();
     this.hover();
+  }
+
+  private talk(): void {
+    this.syllable = null;
+    if (!this.speech || !this.babble) return;
+    const { who, sounds, frame } = this.babble;
+    const which = frame % SYLLABLE_FRAMES ? null : sounds[frame / SYLLABLE_FRAMES];
+    this.babble.frame++;
+    if (which != null) this.syllable = { who, which };
   }
 
   // ---- Input ----
@@ -318,6 +338,7 @@ export class World {
     const color = who === 'narrator' ? COLOR.narrator : this.ix.actor(who).color;
     for (const text of paginate(typeof line === 'string' ? line : line[this.state.ego])) {
       this.speech = { who, text, color, ticks: TALK_BASE + TALK_PER_CHAR * text.length };
+      this.babble = who !== 'narrator' && this.ix.actor(who).voice ? { who, frame: 0, sounds: babble(text) } : null;
       this.transcript.push({ text, color });
       while (this.speech) yield;
     }
