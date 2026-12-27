@@ -11,6 +11,8 @@ import * as tomb from './rooms/tomb.ts';
 import { rules } from './rules.ts';
 import { KIDS, narrator, says } from './script.ts';
 import { clerk, crumb, dee, filmMummy, gus, mummy, pell, roxy, stallShoes } from './sprites.ts';
+import { tunes } from './tunes.ts';
+import { voices } from './voices.ts';
 
 type Extra = Partial<Pick<RoomObject, 'traits' | 'images' | 'state' | 'within' | 'offstage' | 'scenery'>> & { stand?: Spot };
 
@@ -27,7 +29,7 @@ const floor = (width: number) => ({ x1: 24, y1: 108, x2: width - 24, y2: 130 });
 
 const rooms: Room[] = [
   {
-    id: 'lot', name: 'The lot', image: lot.image, walk: floor(960),
+    id: 'lot', name: 'The lot', tune: 'night', image: lot.image, walk: floor(960),
     objects: [
       loose('pickles', 'jar of pickles', [568, 64, 16, 24], lot.parts.pickles, 'trunk'),
       loose('fuse', 'glass fuse', [456, 72, 16, 16], lot.parts.fuse, 'hood'),
@@ -53,7 +55,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'gate', name: 'The front gate', image: gate.image, walk: floor(480),
+    id: 'gate', name: 'The front gate', tune: 'night', image: gate.image, walk: floor(480),
     objects: [
       thing('coinReturn', 'coin return', [96, 72, 16, 8]),
       thing('phone', 'pay phone', [80, 40, 48, 64]),
@@ -68,7 +70,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'snackBar', name: 'The snack bar', image: snackbar.image, walk: floor(320),
+    id: 'snackBar', name: 'The snack bar', tune: 'muzak', image: snackbar.image, walk: floor(320),
     objects: [
       thing('cups', 'paper cones', [120, 40, 24, 32]),
       thing('cabinet', 'supply cabinet', [248, 40, 64, 64], { images: [snackbar.parts.cabinetOpen] }),
@@ -81,7 +83,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'restroom', name: 'The restroom', image: restroom.image, walk: floor(320),
+    id: 'restroom', name: 'The restroom', tune: 'throughWall', image: restroom.image, walk: floor(320),
     objects: [
       thing('restroomOut', 'way out', [8, 32, 40, 72], { traits: ['way'], stand: spot(32, 110, 'W') }),
       thing('mirror', 'mirror', [64, 16, 40, 40]),
@@ -94,7 +96,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'booth', name: 'The projection booth', image: booth.image, walk: floor(320),
+    id: 'booth', name: 'The projection booth', tune: 'sneak', image: booth.image, walk: floor(320),
     objects: [
       thing('lamp', 'lamp', [176, 48, 32, 16], { scenery: true, images: [booth.parts.lamp] }),
       thing('reelOn', 'film', [168, 8, 32, 40], { scenery: true, images: [booth.parts.reelOn] }),
@@ -107,7 +109,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'playground', name: 'The playground', image: playground.image, walk: floor(480),
+    id: 'playground', name: 'The playground', tune: 'night', image: playground.image, walk: floor(480),
     objects: [
       thing('fireflies', 'fireflies', [240, 40, 56, 40], { images: [playground.parts.fireflies], state: 1, within: { object: 'darkness', state: 1 } }),
       thing('floodlight', 'floodlight', [248, 8, 32, 16]),
@@ -120,7 +122,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'behind', name: 'Behind the screen', image: behind.image, walk: floor(320),
+    id: 'behind', name: 'Behind the screen', tune: 'sneak', image: behind.image, walk: floor(320),
     objects: [
       thing('playSwitch', 'switch', [72, 48, 24, 24], { images: [behind.parts.switchOff], within: { object: 'breakers', state: 1 } }),
       thing('fuseSocket', 'fuse socket', [96, 48, 24, 24], { images: [behind.parts.fuseIn], within: { object: 'breakers', state: 1 } }),
@@ -131,7 +133,7 @@ const rooms: Room[] = [
     ],
   },
   {
-    id: 'tomb', name: 'Reel three', image: tomb.image, walk: floor(320),
+    id: 'tomb', name: 'Reel three', tune: 'crypt', image: tomb.image, walk: floor(320),
     objects: [
       thing('hieroglyphs', 'hieroglyphs', [88, 8, 152, 40]),
       thing('torch', 'torch', [32, 24, 16, 40]),
@@ -139,7 +141,7 @@ const rooms: Room[] = [
       thing('audience', 'audience', [280, 24, 40, 80], { stand: spot(288, 114, 'E') }),
     ],
   },
-  { id: 'title', name: 'Title', image: title.image, walk: floor(320), objects: [] },
+  { id: 'title', name: 'Title', tune: 'curse', image: title.image, walk: floor(320), objects: [] },
 ];
 
 export const drivein: Game = {
@@ -169,19 +171,21 @@ export const drivein: Game = {
     { id: 'bribe', name: 'Bribe', key: 'b', prep: 'with', promptOn: ['person'] },
   ],
   actors: [
-    { id: 'roxy', name: 'Roxy', color: 14, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(612, 118, 'E') }, costume: roxy },
-    { id: 'gus', name: 'Gus', color: 7, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(700, 116, 'W') }, costume: gus },
-    { id: 'dee', name: 'Dee', color: 3, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(736, 122, 'W') }, costume: dee },
-    { id: 'mummy', name: 'mummy', color: 15, traits: ['person', 'unwound'], at: { room: 'lot', ...spot(656, 112, 'S') }, stand: spot(624, 114, 'E'), costume: mummy },
-    { id: 'pell', name: 'Mrs. Pell', color: 4, traits: ['person'], at: { room: 'lot', ...spot(320, 82, 'S') }, stand: spot(320, 112, 'N'), costume: pell },
-    { id: 'crumbOut', name: 'Mr. Crumb', color: 10, traits: ['person'], at: { room: 'lot', ...spot(440, 112, 'S') }, stand: spot(408, 114, 'E'), costume: crumb.full },
-    { id: 'crumb', name: 'Mr. Crumb', color: 10, traits: ['person'], at: { room: 'gate', ...spot(364, 74, 'S') }, stand: spot(364, 110, 'N'), costume: crumb.seated },
-    { id: 'clerk', name: 'snack clerk', color: 13, traits: ['person'], at: { room: 'snackBar', ...spot(168, 73, 'S') }, stand: spot(168, 110, 'N'), costume: clerk },
-    { id: 'stallMan', name: 'shoes', color: 5, traits: ['person'], at: { room: 'restroom', ...spot(208, 101, 'S') }, stand: spot(208, 112, 'N'), costume: stallShoes },
-    { id: 'filmMummy', name: 'mummy', color: 15, traits: ['person', 'unwound'], at: { room: 'tomb', ...spot(72, 114, 'S') }, stand: spot(108, 116, 'W'), costume: filmMummy },
+    { id: 'roxy', name: 'Roxy', color: 14, voice: voices.roxy, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(612, 118, 'E') }, costume: roxy },
+    { id: 'gus', name: 'Gus', color: 7, voice: voices.gus, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(700, 116, 'W') }, costume: gus },
+    { id: 'dee', name: 'Dee', color: 3, voice: voices.dee, traits: ['person', 'kid'], kid: true, at: { room: 'lot', ...spot(736, 122, 'W') }, costume: dee },
+    { id: 'mummy', name: 'mummy', color: 15, voice: voices.mummy, traits: ['person', 'unwound'], at: { room: 'lot', ...spot(656, 112, 'S') }, stand: spot(624, 114, 'E'), costume: mummy },
+    { id: 'pell', name: 'Mrs. Pell', color: 4, voice: voices.pell, traits: ['person'], at: { room: 'lot', ...spot(320, 82, 'S') }, stand: spot(320, 112, 'N'), costume: pell },
+    { id: 'crumbOut', name: 'Mr. Crumb', color: 10, voice: voices.crumb, traits: ['person'], at: { room: 'lot', ...spot(440, 112, 'S') }, stand: spot(408, 114, 'E'), costume: crumb.full },
+    { id: 'crumb', name: 'Mr. Crumb', color: 10, voice: voices.crumb, traits: ['person'], at: { room: 'gate', ...spot(364, 74, 'S') }, stand: spot(364, 110, 'N'), costume: crumb.seated },
+    { id: 'clerk', name: 'snack clerk', color: 13, voice: voices.clerk, traits: ['person'], at: { room: 'snackBar', ...spot(168, 73, 'S') }, stand: spot(168, 110, 'N'), costume: clerk },
+    { id: 'stallMan', name: 'shoes', color: 5, voice: voices.stallMan, traits: ['person'], at: { room: 'restroom', ...spot(208, 101, 'S') }, stand: spot(208, 112, 'N'), costume: stallShoes },
+    { id: 'filmMummy', name: 'mummy', color: 15, voice: voices.mummy, traits: ['person', 'unwound'], at: { room: 'tomb', ...spot(72, 114, 'S') }, stand: spot(108, 116, 'W'), costume: filmMummy },
   ],
   rooms,
   rules,
+  tunes,
+  finale: 'happyEnd',
   start: {
     kid: KIDS[0],
     do: [

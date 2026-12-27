@@ -29,11 +29,61 @@ export interface FrameSet {
   talk: Image;
 }
 
+/** How a tune's part or a character's voice makes its sound. */
+export type Wave = 'pulse' | 'saw' | 'triangle' | 'noise';
+
+export interface Instrument {
+  wave: Wave;
+  /** Loudness next to the tune's other parts. */
+  volume: number;
+  /** How lopsided a pulse wave is, 0.5 being square, and how far it drifts from that. */
+  width?: number;
+  sweep?: number;
+  /** Seconds to reach full loudness, to fall to the held level, and to fade once let go. */
+  attack?: number;
+  decay?: number;
+  release?: number;
+  /** Held level, from 0 to 1. */
+  sustain?: number;
+  /** Semitones of wobble. */
+  vibrato?: number;
+  /** Muffle everything above this many hertz. */
+  cutoff?: number;
+}
+
+/**
+ * Notes are words, one per step: "C4", "F#3" or "Bb2" plays, "-" holds, "." is silence. A letter after the
+ * octave makes a chord: M major, m minor, 7 seventh, d diminished. Drums are kick, snare, hat, dum and tek.
+ * Bars ("|") are only for reading.
+ */
+export interface Tune {
+  id: string;
+  /** Sixtieths of a second per step. */
+  step: number;
+  /** Loudness next to other tunes, 1 being normal. */
+  volume?: number;
+  parts: (Instrument & { notes: string })[];
+}
+
+/** The noise a character makes while talking. */
+export interface Voice {
+  wave: Wave;
+  /** Middle pitch, where 60 is middle C, and how many semitones it strays. */
+  pitch: number;
+  spread: number;
+  /** How hoarse, from 0. */
+  rasp?: number;
+  cutoff?: number;
+  volume?: number;
+}
+
 export interface Actor {
   id: string;
   name: string;
   /** Text color when speaking. */
   color: number;
+  /** Without one, this character talks in silence. */
+  voice?: Voice;
   traits: string[];
   kid?: boolean;
   at: Spot & { room: string };
@@ -70,6 +120,8 @@ export interface Room {
   /** The floor. Kids can stand anywhere inside it. */
   walk: { x1: number; y1: number; x2: number; y2: number };
   objects: RoomObject[];
+  /** Plays while this room is on screen. Rooms that share a tune don't restart it. */
+  tune?: string;
 }
 
 /** One line for everybody, or a line per kid. */
@@ -124,5 +176,8 @@ export interface Game {
   actors: Actor[];
   rooms: Room[];
   rules: Rule[];
+  tunes?: Tune[];
+  /** The tune for the ending. */
+  finale?: string;
   start: { kid: string; do: Step[] };
 }

@@ -23,6 +23,7 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | Pick a verb, then a thing | Left click or tap, or the keys `QWERT` / `ASDFG` / `ZXCVB`, laid out like the verbs |
 | What is (look) | Right click |
 | Switch kids | The verb New kid |
+| Turn music or voices off | The buttons under the game (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
 ## Export it to ScummVM
@@ -52,8 +53,8 @@ npm run compare   # same clicks in both players, comparing speech and every pixe
 | Folder | What it holds |
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
-| `src/content` | Drive-In of the Damned: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is where, `rules.ts` for the story and jokes |
-| `src/core` | Rules, solver, movement and drawing, with no browser code |
+| `src/content` | Drive-In of the Damned: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is where, `rules.ts` for the story and jokes, `tunes.ts` and `voices.ts` for sound |
+| `src/core` | Rules, solver, movement, drawing and the synthesizer, with no browser code |
 | `src/web` | The browser page |
 | `src/scumm` | The ScummVM exporter |
 

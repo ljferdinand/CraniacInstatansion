@@ -13,23 +13,30 @@
     background: #352879; color: #cfc9ee; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace;
   }
   canvas {
-    display: block; width: min(100%, calc((100vh - 110px) * 1.6)); max-width: 1280px; aspect-ratio: 320 / 200;
+    display: block; width: 100%; aspect-ratio: 320 / 200;
     image-rendering: pixelated; background: #000; cursor: none; touch-action: none; user-select: none;
   }
+  #stage { position: relative; width: min(100%, calc((100vh - 110px) * 1.6)); max-width: 1280px; }
+  #start { position: absolute; inset: 0; width: 100%; border: 0; background: #000; color: #fff; font-size: 20px; }
   footer { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center; align-items: center; }
   button { font: inherit; color: inherit; background: none; border: 1px solid #6c5eb5; padding: 2px 10px; cursor: pointer; }
   button:hover, button:focus-visible { background: #6c5eb5; color: #fff; }
 </style>
 </head>
 <body>
+<div id="stage">
 <canvas width="320" height="200" aria-label="Drive-In of the Damned, a point-and-click adventure"></canvas>
+<button type="button" id="start">Click to start</button>
+</div>
 <footer>
   <span>Pick a verb, then a thing.</span>
   <span>New kid: switch between the three.</span>
   <span>Right click: What is.</span>
   <span>Click or press . to skip speech.</span>
   <span>It saves as you go.</span>
-  <button type="button">Start over</button>
+  <button type="button" id="music">Music: on</button>
+  <button type="button" id="voices">Voices: on</button>
+  <button type="button" id="restart">Start over</button>
 </footer>
 <script>/*SCRIPT*/</script>
 </body>
