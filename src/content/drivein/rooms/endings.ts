@@ -3,7 +3,7 @@ import { Canvas } from '../../canvas.ts';
 import {
   AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, CYAN, DARK, DUSK, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PINE, RED, SILVER, TAN, TEAL,
   UMBER, WHITE, WOOD, YELLOW, sky,
-} from './palette.ts';
+} from '../../palette.ts';
 import { canvases } from './lot.ts';
 
 /** Nothing at all. */

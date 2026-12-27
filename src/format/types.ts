@@ -91,6 +91,11 @@ export interface Actor {
   stand?: Spot;
   /** West is the mirror image of east. Characters that never turn only need S. */
   costume: { S: FrameSet; N?: FrameSet; E?: FrameSet };
+  /**
+   * Somebody other than a kid who is cast like one. Characters with the same role are the same person, and lines can mention them by it.
+   * With `rows`, only that much of them shows, from the top down, for somebody behind a counter. Only matters until the game is cast.
+   */
+  castAs?: { role: string; rows?: number };
 }
 
 export interface RoomObject {

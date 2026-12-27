@@ -5,46 +5,11 @@
  * Every one is somewhere a kid goes on purpose, after thinking twice, with a warning to read beforehand. The worst of it is out of sight.
  */
 import type { KidLoss } from '../../../generator/catalog.ts';
-import type { Rule, Step } from '../../../format/types.ts';
-import { KIDS, type Kid, ego, flag, kid, lost, narrator, on, says, when } from '../script.ts';
+import { taking } from '../../trouble.ts';
+import { KIDS, ego, narrator, on, says } from '../script.ts';
 import { resume } from '../rules.ts';
 
-/** How it goes for one kid: what's seen before they're gone, and what the others would have heard after. */
-interface Scene {
-  before: Step[];
-  after: Step[];
-}
-
-function loss(
-  about: Pick<KidLoss, 'id' | 'name' | 'withoutGiver'>, [verb, thing]: [string, string], sign: Rule, [room, x]: [string, number], thinksTwice: Step[], scene: (k: Kid) => Scene,
-): KidLoss {
-  const warned = `${about.id}Warned`;
-  const warning = { verb: sign.verb, a: sign.a };
-  return {
-    ...about, sign: warning,
-    rules: [
-      sign,
-      when([flag(warned, false)], on(verb, thing, { set: warned, to: true }, ...thinksTwice)),
-      when([flag('alone')], on(verb, thing, ego("No. There's nobody left to come looking for me."))),
-      ...KIDS.map((k) => when([kid(k)], on(verb, thing,
-        ...scene(k).before,
-        // The camera stays on the spot, and there's nobody in it.
-        { cut: room, x },
-        { hide: k },
-        { tune: 'dread' },
-        { wait: 60 },
-        ...scene(k).after,
-        { wait: 60 },
-        { set: lost(k), to: true },
-        { if: [flag('lostOne')], then: [{ set: 'alone', to: true }, { set: 'ruined', to: true }], else: [{ set: 'lostOne', to: true }] },
-        { lost: 'ego', as: about.id },
-        ...resume,
-        narrator(`Whatever {${k}} was carrying is in your pockets now. Nobody handed it to you.`),
-        { if: [flag('alone')], then: [ego("...Hello? Anybody? It's just me, isn't it.")], else: [ego(`...{${k}}? {${k}}! That isn't funny!`)] }))),
-    ],
-    dooms: [{ id: 'aloneDoom', name: 'Losing two kids', when: [flag('alone')], sign: warning }],
-  };
-}
+const loss = taking(KIDS, resume);
 
 export const losses: KidLoss[] = [
   loss({ id: 'longSlide', name: 'Down the slide', withoutGiver: 'slide' }, ['use', 'slide'],

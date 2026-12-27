@@ -2,7 +2,7 @@
 import { Canvas } from '../../canvas.ts';
 import {
   BLACK, BLUE, BROWN, CREAM, CYAN, DARK, GREEN, LIGHT, MID, MIDNIGHT, NAVY, ORANGE, PALE, PINK, RED, SILVER, UMBER, WHITE, WOOD, YELLOW,
-} from './palette.ts';
+} from '../../palette.ts';
 
 const room = new Canvas(160, 136, BLACK);
 room.ramp(0, 6, 160, 84, [UMBER, BROWN, WOOD, BROWN]).grain(0, 6, 160, 84, 7).grain(0, 6, 160, 84, 13, 1);

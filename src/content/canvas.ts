@@ -92,6 +92,14 @@ export class Canvas {
     });
   }
 
+  /** The dark closing in around an ellipse of light, until there's only black. */
+  vignette(cx: number, cy: number, rx: number, ry: number): this {
+    return this.each(0, 0, this.w, this.h, (c, i, j) => {
+      const d = Math.hypot((i / 2 - cx) / rx, (j - cy) / ry);
+      return d * 1.6 - 0.6 > BAYER[(j % 4) * 4 + (i % 4)] ? 0 : step(c, -1);
+    });
+  }
+
   /** Scattered pixels a shade darker, for dirt and wear. One in every `gap` or so. */
   grain(x: number, y: number, w: number, h: number, gap: number, by = -1): this {
     return this.each(x, y, w, h, (c, i, j) => (((i * 7919) ^ (j * 104729) ^ ((i * j) << 3)) % gap === 0 ? step(c, by) : c));

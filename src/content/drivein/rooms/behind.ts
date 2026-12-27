@@ -3,7 +3,7 @@ import { Canvas } from '../../canvas.ts';
 import {
   BLACK, BLUE, BROWN, CREAM, CYAN, DARK, DUSK, INK, MID, MIDNIGHT, MOSS, NAVY, ORANGE, PALE, PINK, RED, SILVER, UMBER, WHITE, WOOD, YELLOW,
   gravel, shadow,
-} from './palette.ts';
+} from '../../palette.ts';
 
 const back = new Canvas(160, 136, BLACK);
 // The back of the screen, held up by hope.

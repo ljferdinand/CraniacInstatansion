@@ -55,7 +55,10 @@ function deal(scenario: Scenario, roll: () => number): Plan {
     const only = giver.only?.[item.id];
     if (only && plan.meets[`${giver.id}.${only.need}`] !== only.item) throw new Misdeal();
   };
-  for (const goal of shuffled(scenario.goals)) meet(goal, goal);
+  const kinds = [...new Set((scenario.twists ?? []).map((t) => t.kind))];
+  const twists = kinds.map((kind) => pick(scenario.twists!.filter((t) => t.kind === kind)));
+  if (twists.length) plan.twists = twists.map((t) => t.id);
+  for (const goal of shuffled([...scenario.goals, ...twists.flatMap((t) => t.goals)])) meet(goal, goal);
 
   const present = new Set(Object.values(plan.has));
   if (present.size < size.givers[0] || present.size > size.givers[1]) throw new Misdeal();
@@ -75,7 +78,7 @@ function deal(scenario: Scenario, roll: () => number): Plan {
 
   plan.losses = shuffled(scenario.losses.filter((l) => !l.withoutGiver || !present.has(l.withoutGiver))).slice(0, size.losses).map((l) => l.id);
 
-  const fits = shuffled(scenario.endings.filter((e) => !e.withGiver || present.has(e.withGiver)));
+  const fits = shuffled(scenario.endings.filter((e) => (!e.withGiver || present.has(e.withGiver)) && (!e.withTwist || plan.twists?.includes(e.withTwist))));
   plan.endings = [
     ...fits.filter((e) => e.kind === 'always'),
     ...fits.filter((e) => e.kind === 'drift').slice(0, 1),
@@ -134,7 +137,9 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   /** Needs that are no trouble tonight, or that nothing in this run has. */
   const quiet = scenario.needs.filter((n) => n.spare && !Object.keys(plan.meets).some((key) => key.split('.').at(-1) === n.id));
   for (const n of quiet) shared[n.id] = { words: n.spare!.words };
-  for (const goal of scenario.goals) if (plan.meets[goal]) shared[goal] = slot(plan.meets[goal]);
+  const twists = (plan.twists ?? []).map((id) => find(scenario.twists ?? [], id, 'twist'));
+  for (const goal of [...scenario.goals, ...twists.flatMap((t) => t.goals)]) if (plan.meets[goal]) shared[goal] = slot(plan.meets[goal]);
+  for (const t of twists) shared[t.kind] = { id: t.id, words: t.words };
   /** Slots that belong to one giver or one item that is made. */
   const own = (id: string): Slots =>
     Object.fromEntries(Object.entries(plan.meets).flatMap(([key, i]) => (key.startsWith(`${id}.`) ? [[key.slice(id.length + 1), slot(i)]] : [])));
@@ -157,6 +162,7 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
     ...met.flatMap(({ key, need }) => fillIn(need.rules ?? [], { ...shared, [need.id]: slot(plan.meets[key]) })),
     ...givers.flatMap(({ giver, gift }) => fillIn([...(giver.holding?.[gift] ?? []), ...giver.rules], slotsOf(giver, gift))),
     ...dealt.flatMap((i) => fillIn(i.rules, { ...shared, ...own(i.id) })),
+    ...twists.flatMap((t) => fillIn(t.rules, shared)),
     ...fillIn(base.rules, shared),
   ];
 
@@ -193,16 +199,17 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   const alone = new Map(losses.flatMap((l) => l.dooms).map((d) => [d.id, d]));
   for (const { id, when, sign } of alone.values()) dooms.push({ id, when, ...(sign ? { sign } : {}) });
   const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
-  const known = new Set([...base.actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
+  const actors = [...base.actors, ...twists.flatMap((t) => (t.actor ? [t.actor] : []))];
+  const known = new Set([...actors.map((a) => a.id), ...rooms.flatMap((r) => r.objects.map((o) => o.id))]);
   const live = tidy(rules, known, { start, clocks });
   const dialog: Dialog = {
     ...scenario.dialog,
-    facts: [...scenario.dialog.facts, ...givers.flatMap(({ giver }) => giver.facts ?? [])],
-    pieces: [...fillIn(scenario.dialog.pieces, shared), ...givers.flatMap(({ giver, gift }) => fillIn(giver.pieces ?? [], slotsOf(giver, gift)))],
+    facts: [...scenario.dialog.facts, ...twists.flatMap((t) => t.facts ?? []), ...givers.flatMap(({ giver }) => giver.facts ?? [])],
+    pieces: [...fillIn(scenario.dialog.pieces, shared), ...twists.flatMap((t) => fillIn(t.pieces ?? [], shared)), ...givers.flatMap(({ giver, gift }) => fillIn(giver.pieces ?? [], slotsOf(giver, gift)))],
   };
   const talk = converse(dialog, plan.voice, known, { live, start, clocks });
   return {
-    ...base, ...talk, rooms, start, clocks, dooms,
+    ...base, ...talk, actors, rooms, start, clocks, dooms,
     rules: live,
     flags: [...flagsIn({ live, start, clocks, dooms })],
     ...(losses.length ? { losses: losses.map(({ id, sign }) => ({ id, ...(sign ? { sign } : {}) })) } : {}),

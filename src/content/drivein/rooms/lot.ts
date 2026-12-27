@@ -3,7 +3,7 @@ import { Canvas } from '../../canvas.ts';
 import {
   AMBER, BLACK, BLUE, BRICK, CREAM, CYAN, DARK, DUSK, GREEN, INK, LIGHT, MAROON, MID, MIDNIGHT, MOSS, NAVY, ORANGE, PALE, PINE, PINK, RED,
   SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW, fence, gravel, shadow, signpost, sky,
-} from './palette.ts';
+} from '../../palette.ts';
 
 const wheel = (c: Canvas, x: number, y: number) => {
   c.oval(x, y, 5, 9, BLACK).oval(x, y, 4, 7, INK).oval(x, y, 2, 4, MID).oval(x - 0.5, y - 1, 1.5, 3, SILVER).oval(x, y, 0, 1, DARK);

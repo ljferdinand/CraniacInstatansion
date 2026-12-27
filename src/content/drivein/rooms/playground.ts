@@ -3,7 +3,7 @@ import { Canvas } from '../../canvas.ts';
 import {
   AMBER, BLACK, CREAM, CYAN, DARK, GREEN, INK, LIGHT, MAROON, MID, MIDNIGHT, MOSS, BLUE, NAVY, PALE, PINE, PINK, RED, SILVER, TEAL, WHITE,
   YELLOW, fence, shadow, signpost, sky,
-} from './palette.ts';
+} from '../../palette.ts';
 
 const park = sky(new Canvas(240, 136, BLACK), 92);
 fence(park, 0, 240, 92);

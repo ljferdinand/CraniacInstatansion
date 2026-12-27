@@ -162,9 +162,10 @@ export function fill(game: Game, cast: Cast): Game {
     typeof value === 'string' ? words(value)
       : Array.isArray(value) ? value.map(walk)
         : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, walk(v)])) : value;
+  const kids = new Set(game.actors.filter((a) => a.kid).map((a) => a.id));
   // Remarks about whoever is listening become one for each kid they fit.
   const pieces = game.pieces?.flatMap(({ wearing, ...p }) => (!wearing && !p.line.includes('{you') ? [p]
-    : Object.keys(cast).filter((k) => k !== p.by && (!wearing || cast[k].outfit === wearing))
+    : Object.keys(cast).filter((k) => kids.has(k) && k !== p.by && (!wearing || cast[k].outfit === wearing))
       .map((k) => ({ ...p, when: [...(p.when ?? []), { you: k, is: true }], line: p.line.replaceAll('{you', `{${k}`) }))));
   return {
     ...game,
@@ -172,13 +173,22 @@ export function fill(game: Game, cast: Cast): Game {
     ...(pieces ? { pieces: walk(pieces) as Game['pieces'] } : {}),
     ...(game.clocks ? { clocks: walk(game.clocks) as Game['clocks'] } : {}),
     start: walk(game.start) as Game['start'],
-    actors: game.actors.map((a) => (cast[a.id] ? { ...a, name: cast[a.id].name, costume: cast[a.id].costume } : a)),
+    actors: game.actors.map(({ castAs, ...a }) => {
+      const part = cast[castAs?.role ?? a.id];
+      return part ? { ...a, name: part.name, costume: castAs?.rows ? cropped(part.costume, castAs.rows) : part.costume } : a;
+    }),
   };
 }
 
-/** A game with a cast rolled from a seed. */
+/** Only the top of somebody, facing front. */
+function cropped({ S }: Actor['costume'], rows: number): Actor['costume'] {
+  const top = (img: Image) => img.slice(0, rows);
+  return { S: { stand: top(S.stand), walk: [top(S.stand)], talk: top(S.talk) } };
+}
+
+/** A game with a cast rolled from a seed: the kids first, then anybody else who is cast. */
 export function recast(game: Game, seed: string): Game {
-  const kids = game.actors.filter((a) => a.kid);
-  const parts = roll(seed, kids.length);
-  return fill(game, Object.fromEntries(kids.map((k, i) => [k.id, member(parts[i])])));
+  const roles = [...new Set([...game.actors.filter((a) => a.kid).map((a) => a.id), ...game.actors.flatMap((a) => (a.castAs ? [a.castAs.role] : []))])];
+  const parts = roll(seed, roles.length);
+  return fill(game, Object.fromEntries(roles.map((id, i) => [id, member(parts[i])])));
 }

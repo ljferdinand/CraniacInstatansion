@@ -1,6 +1,6 @@
 /** The title card. */
 import { Canvas } from '../../canvas.ts';
-import { AMBER, BLACK, BRICK, CREAM, CYAN, DARK, INK, MAROON, MID, PALE, PINK, RED, WHITE, YELLOW, sky } from './palette.ts';
+import { AMBER, BLACK, BRICK, CREAM, CYAN, DARK, INK, MAROON, MID, PALE, PINK, RED, WHITE, YELLOW, sky } from '../../palette.ts';
 
 const title = sky(new Canvas(160, 136, BLACK), 116);
 title.ramp(0, 112, 160, 24, [BLACK, INK, DARK]);
