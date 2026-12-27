@@ -155,15 +155,21 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view !== 'side') p.both(8, row + 15, 11, row + 16, 'b').both(9, row + 17, 10, row + 17, 'b'); },
   },
   {
-    id: 'mascot', label: 'a gorilla suit, no head', garment: 'fur', inks: { a: 'brown', b: 'bone', c: 'black' }, gait: 'lumber',
+    id: 'mascot', label: 'a dinosaur suit, no head', garment: 'tail', inks: { a: 'green', b: 'yellow', c: 'brown' }, gait: 'lumber',
     cloth: (a) => a.region === 'shoe' ? 'c' : a.region === 'torso' && a.view === 'front' && a.x > 7 && a.x < 16 && a.v > 1 && a.v < 15 && !((a.v < 3 || a.v > 13) && (a.x < 9 || a.x > 14)) ? 'b' : (a.x * 3 + a.y * 5) % 7 === 0 ? 'A' : 'a',
     trim: (p, view) => {
       if (view === 'front') p.box(8, row + 7, 10, row + 7, 'B').box(13, row + 7, 15, row + 7, 'B').box(11, row + 6, 12, row + 6, 'B').box(11, row + 11, 12, row + 11, 'B');
-      if (view === 'back') for (let y = 1; y < 18; y++) p.dot(11 + (y % 2), row + y, y < 4 ? 'c' : 'w');
+      if (view === 'back') p.box(10, row + 14, 13, row + 19, 'A').box(11, row + 20, 12, row + 22, 'A');
+      if (view === 'side') p.box(4, row + 14, 6, row + 17, 'a').box(2, row + 16, 4, row + 18, 'A');
+      // A ridge of felt spikes down the back.
+      for (let y = 1; y < 14; y += 3) {
+        if (view === 'back') p.box(11, row + y, 12, row + y + 1, 'b');
+        if (view === 'side') p.box(6, row + y, 6, row + y + 1, 'b').dot(5, row + y + 1, 'b');
+      }
     },
   },
   {
-    id: 'karate', label: 'a karate suit', garment: 'dojo\'s good name', inks: { a: 'white', b: 'black' }, gait: 'prowl', hem: 21,
+    id: 'karate', label: 'a karate suit', garment: 'dojo\'s good name', inks: { a: 'white', b: 'black' }, gait: 'bounce', hem: 21,
     cloth: (a) => a.region === 'shoe' || (a.region === 'leg' && a.v > 11) ? 's' : a.region === 'sleeve' && a.v > 10 ? 's' : 'a',
     trim: (p, view) => {
       p.box(view === 'side' ? 7 : 5, row + 13, view === 'side' ? 16 : 18, row + 14, 'b');

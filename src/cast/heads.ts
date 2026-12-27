@@ -1,42 +1,43 @@
-/** Sixteen faces. Hair is separate, so every head has to look finished bald. */
-import type { SkinTone } from './colors.ts';
+/**
+ * Sixteen faces. Hair is separate, so every head has to look finished bald. Skin is separate too, so no face or
+ * expression belongs to a color, and every face has to look like a person in all of them.
+ */
 import type { Painter, View } from './painter.ts';
 
 type Shape = 'round' | 'square' | 'long' | 'heart' | 'pear';
-type Eyes = 'dots' | 'wide' | 'sleepy' | 'round glasses' | 'square glasses' | 'shades' | 'lashes' | 'squint' | 'patch';
-type Nose = 'button' | 'long' | 'wide' | 'hook';
-type Mouth = 'smile' | 'flat' | 'smirk' | 'teeth' | 'braces' | 'frown' | 'gap' | 'lips';
+type Eyes = 'dots' | 'sleepy' | 'round glasses' | 'square glasses' | 'shades' | 'lashes' | 'patch';
+type Nose = 'button' | 'long' | 'wide';
+type Mouth = 'smile' | 'flat' | 'smirk' | 'grin' | 'wobble' | 'braces' | 'frown' | 'gap' | 'lips';
 
 export interface Head {
   id: string;
   /** For the cast sheet, and for anyone describing this kid. */
   label: string;
-  skin: SkinTone;
   shape: Shape;
   eyes: Eyes;
   brows?: 'thin' | 'thick' | 'one' | 'worried';
   nose: Nose;
   mouth: Mouth;
-  extra?: 'freckles' | 'stubble' | 'mustache' | 'blush' | 'bandage' | 'mole' | 'big ears' | 'earrings' | 'chin';
+  extra?: 'freckles' | 'mustache' | 'blush' | 'bandage' | 'mole' | 'big ears' | 'earrings' | 'chin';
 }
 
 export const heads: Head[] = [
-  { id: 'cateye', label: 'Big glasses', skin: 'pale', shape: 'heart', eyes: 'square glasses', nose: 'button', mouth: 'lips' },
-  { id: 'snacker', label: 'Round and hopeful', skin: 'peach', shape: 'pear', eyes: 'dots', brows: 'thin', nose: 'button', mouth: 'smile', extra: 'blush' },
-  { id: 'fixer', label: 'Steady gaze', skin: 'brown', shape: 'round', eyes: 'lashes', brows: 'thin', nose: 'button', mouth: 'smirk', extra: 'earrings' },
-  { id: 'freckles', label: 'Freckles', skin: 'pale', shape: 'round', eyes: 'wide', nose: 'button', mouth: 'gap', extra: 'freckles' },
-  { id: 'shades', label: 'Shades at night', skin: 'tan', shape: 'square', eyes: 'shades', nose: 'wide', mouth: 'smirk', extra: 'chin' },
-  { id: 'professor', label: 'Owl glasses', skin: 'deep', shape: 'long', eyes: 'round glasses', nose: 'button', mouth: 'flat' },
-  { id: 'sleepy', label: 'Half asleep', skin: 'tan', shape: 'pear', eyes: 'sleepy', brows: 'thick', nose: 'wide', mouth: 'flat' },
-  { id: 'braces', label: 'Braces', skin: 'peach', shape: 'heart', eyes: 'lashes', nose: 'button', mouth: 'braces', extra: 'blush' },
-  { id: 'monobrow', label: 'One long eyebrow', skin: 'peach', shape: 'square', eyes: 'dots', brows: 'one', nose: 'hook', mouth: 'frown', extra: 'stubble' },
-  { id: 'worrier', label: 'Born worried', skin: 'brown', shape: 'long', eyes: 'wide', brows: 'worried', nose: 'long', mouth: 'teeth' },
-  { id: 'mustache', label: 'Early mustache', skin: 'tan', shape: 'round', eyes: 'dots', brows: 'thick', nose: 'wide', mouth: 'flat', extra: 'mustache' },
-  { id: 'scrapper', label: 'Bandage on the cheek', skin: 'deep', shape: 'square', eyes: 'squint', brows: 'thick', nose: 'wide', mouth: 'smirk', extra: 'bandage' },
-  { id: 'jugs', label: 'Excellent ears', skin: 'peach', shape: 'long', eyes: 'dots', brows: 'worried', nose: 'long', mouth: 'gap', extra: 'big ears' },
-  { id: 'starlet', label: 'Beauty mark', skin: 'deep', shape: 'heart', eyes: 'lashes', brows: 'thin', nose: 'button', mouth: 'lips', extra: 'mole' },
-  { id: 'captain', label: 'Eye patch, no reason given', skin: 'pale', shape: 'long', eyes: 'patch', brows: 'thick', nose: 'hook', mouth: 'flat' },
-  { id: 'grin', label: 'All teeth', skin: 'brown', shape: 'pear', eyes: 'wide', brows: 'thick', nose: 'wide', mouth: 'teeth' },
+  { id: 'cateye', label: 'Big glasses', shape: 'heart', eyes: 'square glasses', nose: 'button', mouth: 'lips' },
+  { id: 'snacker', label: 'Round and hopeful', shape: 'pear', eyes: 'dots', brows: 'thin', nose: 'button', mouth: 'smile', extra: 'blush' },
+  { id: 'fixer', label: 'Steady gaze', shape: 'round', eyes: 'lashes', brows: 'thin', nose: 'button', mouth: 'smirk', extra: 'earrings' },
+  { id: 'freckles', label: 'Freckles', shape: 'round', eyes: 'dots', nose: 'button', mouth: 'gap', extra: 'freckles' },
+  { id: 'shades', label: 'Shades at night', shape: 'square', eyes: 'shades', nose: 'wide', mouth: 'smirk', extra: 'chin' },
+  { id: 'professor', label: 'Owl glasses', shape: 'long', eyes: 'round glasses', nose: 'button', mouth: 'flat' },
+  { id: 'sleepy', label: 'Half asleep', shape: 'pear', eyes: 'sleepy', brows: 'thick', nose: 'wide', mouth: 'flat' },
+  { id: 'braces', label: 'Braces', shape: 'heart', eyes: 'lashes', nose: 'button', mouth: 'braces', extra: 'blush' },
+  { id: 'monobrow', label: 'One long eyebrow', shape: 'square', eyes: 'dots', brows: 'one', nose: 'button', mouth: 'smirk' },
+  { id: 'worrier', label: 'Born worried', shape: 'long', eyes: 'dots', brows: 'worried', nose: 'long', mouth: 'wobble' },
+  { id: 'mustache', label: 'Early mustache', shape: 'round', eyes: 'dots', brows: 'thick', nose: 'wide', mouth: 'flat', extra: 'mustache' },
+  { id: 'scrapper', label: 'Bandage on the cheek', shape: 'square', eyes: 'lashes', nose: 'button', mouth: 'smirk', extra: 'bandage' },
+  { id: 'jugs', label: 'Excellent ears', shape: 'long', eyes: 'dots', brows: 'worried', nose: 'long', mouth: 'gap', extra: 'big ears' },
+  { id: 'starlet', label: 'Beauty mark', shape: 'heart', eyes: 'lashes', brows: 'thin', nose: 'button', mouth: 'lips', extra: 'mole' },
+  { id: 'captain', label: 'Eye patch, no reason given', shape: 'long', eyes: 'patch', brows: 'thick', nose: 'long', mouth: 'flat' },
+  { id: 'grin', label: 'Big grin', shape: 'pear', eyes: 'dots', brows: 'thick', nose: 'button', mouth: 'grin' },
 ];
 
 /** Half the width of the face on each row from 3 to 15. */
@@ -68,10 +69,8 @@ export function paintHead(p: Painter, head: Head, view: View, talking: boolean):
 
   const e = head.eyes;
   if (e === 'dots') p.both(8, EYE, 8, EYE + 1, 'k');
-  if (e === 'wide') p.both(7, EYE - 1, 9, EYE + 1, 'w').both(8, EYE, 8, EYE + 1, 'k');
   if (e === 'lashes') p.both(7, EYE - 1, 9, EYE - 1, 'k').both(7, EYE, 9, EYE + 1, 'w').both(8, EYE, 8, EYE + 1, 'k').both(6, EYE - 2, 6, EYE - 2, 'k');
-  if (e === 'sleepy') p.both(7, EYE - 1, 9, EYE, 'S').both(7, EYE + 1, 9, EYE + 1, 'k');
-  if (e === 'squint') p.both(7, EYE, 9, EYE, 'k').box(9, EYE + 1, 9, EYE + 1, 'k').box(14, EYE + 1, 14, EYE + 1, 'k');
+  if (e === 'sleepy') p.both(7, EYE - 1, 9, EYE - 1, 'S').both(7, EYE, 9, EYE, 'k').both(7, EYE + 1, 9, EYE + 1, 'w').both(8, EYE + 1, 8, EYE + 1, 'k');
   if (e === 'round glasses') p.both(6, EYE - 2, 10, EYE + 2, 'k').both(7, EYE - 1, 9, EYE + 1, 'w').both(8, EYE, 8, EYE, 'k').both(6, EYE - 2, 6, EYE - 2, 's').both(6, EYE + 2, 6, EYE + 2, 's');
   if (e === 'square glasses') p.box(5, EYE - 2, 18, EYE + 2, 'k').both(6, EYE - 1, 9, EYE + 1, 'w').both(8, EYE, 8, EYE + 1, 'k').box(11, EYE, 12, EYE + 2, 's').both(4, EYE - 2, 4, EYE - 2, 'k');
   if (e === 'shades') p.box(5, EYE - 1, 18, EYE - 1, 'k').both(6, EYE, 10, EYE + 1, 'k').both(7, EYE + 2, 9, EYE + 2, 'k').box(7, EYE, 7, EYE, 'w').box(14, EYE, 14, EYE, 'w');
@@ -87,12 +86,10 @@ export function paintHead(p: Painter, head: Head, view: View, talking: boolean):
   if (n === 'button') p.box(11, EYE + 3, 12, EYE + 3, 'S');
   if (n === 'long') p.box(12, EYE, 12, EYE + 3, 'S').box(11, EYE + 3, 12, EYE + 3, 'S');
   if (n === 'wide') p.box(10, EYE + 3, 13, EYE + 3, 'S');
-  if (n === 'hook') p.box(12, EYE - 1, 12, EYE + 2, 'S').box(10, EYE + 3, 13, EYE + 3, 'S');
 
   const x = head.extra;
   if (x === 'freckles') for (const [i, j] of [[6, 11], [8, 11], [7, 12]]) p.dot(i, j, 'S').dot(23 - i, j, 'S');
   if (x === 'blush') p.both(5, 11, 6, 11, 'r');
-  if (x === 'stubble') p.both(6, 13, 7, 14, 'S').box(8, 15, 15, 15, 'S').both(8, 12, 9, 12, 'S');
   if (x === 'mustache') p.box(8, MOUTH - 1, 15, MOUTH - 1, 'k').both(8, MOUTH - 1, 8, MOUTH, 'k');
   if (x === 'bandage') p.box(15, 11, 18, 12, 'w').dot(16, 11, 'r').dot(17, 12, 'r');
   if (x === 'mole') p.dot(15, 12, 'k');
@@ -100,7 +97,7 @@ export function paintHead(p: Painter, head: Head, view: View, talking: boolean):
 
   if (talking) {
     p.box(9, MOUTH - (x === 'mustache' ? 0 : 1), 14, MOUTH + 1, 'k');
-    if (head.mouth === 'teeth' || head.mouth === 'braces' || head.mouth === 'gap') p.box(10, MOUTH - 1, 13, MOUTH - 1, 'w');
+    if (head.mouth === 'grin' || head.mouth === 'braces' || head.mouth === 'gap') p.box(10, MOUTH - 1, 13, MOUTH - 1, 'w');
     p.box(11, MOUTH + 1, 12, MOUTH + 1, 'r');
     return;
   }
@@ -109,10 +106,11 @@ export function paintHead(p: Painter, head: Head, view: View, talking: boolean):
   if (m === 'flat') p.box(9, MOUTH, 14, MOUTH, 'k');
   if (m === 'smirk') p.box(10, MOUTH, 14, MOUTH, 'k').dot(15, MOUTH - 1, 'k');
   if (m === 'frown') p.box(9, MOUTH, 14, MOUTH, 'k').both(8, MOUTH + 1, 8, MOUTH + 1, 'k');
-  if (m === 'teeth') p.box(8, MOUTH - 1, 15, MOUTH + 1, 'k').box(9, MOUTH, 14, MOUTH, 'w');
-  if (m === 'braces') { p.box(8, MOUTH - 1, 15, MOUTH + 1, 'k').box(9, MOUTH, 14, MOUTH, 'w'); for (const i of [9, 11, 13]) p.dot(i, MOUTH, 'g'); }
+  if (m === 'grin') p.box(9, MOUTH, 14, MOUTH, 'w').both(8, MOUTH - 1, 8, MOUTH, 'k').box(9, MOUTH + 1, 14, MOUTH + 1, 'k');
+  if (m === 'wobble') for (let i = 9; i < 15; i++) p.dot(i, MOUTH + ((i >> 1) % 2), 'k');
+  if (m === 'braces') { p.box(9, MOUTH, 14, MOUTH, 'w').both(8, MOUTH - 1, 8, MOUTH - 1, 'k').box(9, MOUTH + 1, 14, MOUTH + 1, 'k'); for (const i of [9, 11, 13]) p.dot(i, MOUTH, 'g'); }
   if (m === 'gap') p.box(9, MOUTH, 14, MOUTH, 'k').both(10, MOUTH + 1, 10, MOUTH + 1, 'w').dot(11, MOUTH + 1, 'w').dot(12, MOUTH + 1, 'k').dot(13, MOUTH + 1, 'w');
-  if (m === 'lips') p.box(10, MOUTH, 13, MOUTH, 'r').box(11, MOUTH + 1, 12, MOUTH + 1, 'r');
+  if (m === 'lips') p.box(10, MOUTH, 13, MOUTH, 'l').box(11, MOUTH + 1, 12, MOUTH + 1, 'l');
 }
 
 /** Facing right. The skull reaches from 5 to 17 and the nose pokes out past it. */
@@ -131,10 +129,8 @@ function side(p: Painter, head: Head, talking: boolean): void {
   const eye = front - 3;
   const e = head.eyes;
   if (e === 'dots') p.box(eye, EYE, eye, EYE + 1, 'k');
-  if (e === 'wide') p.box(eye - 1, EYE - 1, eye + 1, EYE + 1, 'w').box(eye + 1, EYE, eye + 1, EYE + 1, 'k');
   if (e === 'lashes') p.box(eye - 1, EYE - 1, eye + 1, EYE - 1, 'k').box(eye - 1, EYE, eye, EYE + 1, 'w').box(eye + 1, EYE, eye + 1, EYE + 1, 'k').dot(eye - 2, EYE - 2, 'k');
-  if (e === 'sleepy') p.box(eye - 1, EYE - 1, eye + 1, EYE, 'S').box(eye - 1, EYE + 1, eye + 1, EYE + 1, 'k');
-  if (e === 'squint') p.box(eye - 1, EYE, eye + 1, EYE, 'k');
+  if (e === 'sleepy') p.box(eye - 1, EYE - 1, eye + 1, EYE - 1, 'S').box(eye - 1, EYE, eye + 1, EYE, 'k').box(eye - 1, EYE + 1, eye, EYE + 1, 'w').dot(eye + 1, EYE + 1, 'k');
   if (e === 'round glasses' || e === 'square glasses') {
     p.box(9, EYE - 1, eye, EYE - 1, 'k').box(eye - 2, EYE - 2, eye + 2, EYE + 2, 'k').box(eye - 1, EYE - 1, eye + 1, EYE + 1, 'w').dot(eye + 1, EYE, 'k');
   }
@@ -150,12 +146,10 @@ function side(p: Painter, head: Head, talking: boolean): void {
   p.box(front + 1, 10, front + 1, 11, 's');
   if (n === 'long') p.box(front + 1, 9, front + 3, 10, 's').dot(front + 1, 11, 'S');
   if (n === 'wide') p.box(front + 1, 9, front + 2, 11, 's');
-  if (n === 'hook') p.box(front + 1, 8, front + 2, 11, 's').dot(front + 2, 12, 's');
 
   const x = head.extra;
   if (x === 'freckles') p.dot(eye - 1, 11, 'S').dot(eye + 1, 11, 'S').dot(eye, 12, 'S');
   if (x === 'blush') p.box(eye - 1, 11, eye, 11, 'r');
-  if (x === 'stubble') p.box(eye - 2, 13, eye - 1, 14, 'S').box(eye - 1, 15, eye + 1, 15, 'S');
   if (x === 'mustache') p.box(front - 3, 12, front + 1, 12, 'k');
   if (x === 'bandage') p.box(eye - 3, 11, eye, 12, 'w').dot(eye - 2, 11, 'r').dot(eye - 1, 12, 'r');
   if (x === 'mole') p.dot(eye - 1, 12, 'k');
@@ -166,9 +160,10 @@ function side(p: Painter, head: Head, talking: boolean): void {
     return;
   }
   const m = head.mouth;
-  if (m === 'lips') p.box(lip - 2, MOUTH - 1, lip, MOUTH - 1, 'r').dot(lip - 1, MOUTH, 'r');
-  else if (m === 'teeth' || m === 'braces') p.box(lip - 4, MOUTH - 1, lip, MOUTH + 1, 'k').box(lip - 3, MOUTH, lip, MOUTH, 'w');
+  if (m === 'lips') p.box(lip - 2, MOUTH - 1, lip, MOUTH - 1, 'l').dot(lip - 1, MOUTH, 'l');
+  else if (m === 'braces') p.box(lip - 3, MOUTH, lip, MOUTH, 'w').dot(lip - 2, MOUTH, 'g').box(lip - 3, MOUTH + 1, lip, MOUTH + 1, 'k');
   else p.box(lip - 3, MOUTH, lip, MOUTH, 'k');
-  if (m === 'smile' || m === 'smirk') p.dot(lip - 4, MOUTH - 1, 'k');
+  if (m === 'grin') p.box(lip - 3, MOUTH, lip, MOUTH, 'w').box(lip - 3, MOUTH + 1, lip, MOUTH + 1, 'k');
+  if (m === 'smile' || m === 'smirk' || m === 'grin') p.dot(lip - 4, MOUTH - 1, 'k');
   if (m === 'frown') p.dot(lip - 4, MOUTH + 1, 'k');
 }

@@ -46,7 +46,7 @@ export const GAITS = {
   amble: { label: 'amble', stride: 24, lift: 10, knee: 40, swing: 38, carry: -6, elbow: 14, pump: 30, lean: -2, sway: 2, wide: 14, out: 26, beats: 12 },
   rattle: { label: 'rattle', stride: 30, lift: 36, knee: 80, swing: 46, carry: 28, elbow: 50, pump: 25, sway: 1, wide: 40, out: 24 },
   lumber: { label: 'lumber', stride: 24, lift: 12, knee: 36, swing: 34, carry: 16, elbow: 14, pump: 6, lean: 4, sway: 2, wide: 32, out: 14, crouch: 14, beats: 12 },
-  prowl: { label: 'prowl', stride: 32, lift: 18, knee: 50, swing: 18, carry: 34, elbow: 82, pump: 20, lean: 1, sway: 0, wide: 20, out: 18, crouch: 18 },
+  bounce: { label: 'bounce on their toes', stride: 28, lift: 20, knee: 60, swing: 42, elbow: 40, pump: 35, sway: 1, wide: 8, out: 30, hop: 2 },
   waddle: { label: 'waddle', stride: 13, lift: 4, knee: 14, swing: 20, elbow: 10, pump: 0, sway: 2, wide: 44, out: 14 },
 } as const satisfies Record<string, Gait>;
 export type GaitName = keyof typeof GAITS;

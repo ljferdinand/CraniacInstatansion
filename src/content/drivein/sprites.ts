@@ -168,21 +168,21 @@ aaaaaaaaaaaa
 const crumbHead = `
 ............
 ............
-....aaaa....
-...ssssssk..
+...ssssss...
 ..ssssssss..
 .ssssssssss.
-.sskkssskks.
-.ssssssssss.
-hskksssskksh
-hssksssskssh
-.ssssssssss.
-.sssssnsss..
+hssssssssssh
+hshhsssshhsh
+hssshsshsssh
+hswesssswesh
+hswesssswesh
+.ssssnnssss.
+.sshhhhhhss.
 .shhhhhhhhs.
-.hhsmmmmshh.
+.shhmmmmhhs.
 .ssssssssss.
 ..ssssssss..
-...kksskk...`;
+...rrkkrr...`;
 const pellHead = `
 ...hhhhhh...
 .hhhhhhhhhh.
@@ -227,11 +227,11 @@ const clerkHead = `
 ..hhhhhhhh..
 ..aaaaaaaa..
 .aassssssaa.
-.ksssssssss.
-.sskkssskks.
-.sssksssskss
-.ssssssssss.
-.sssssnsssss
+.sskksskkss.
+.sswesswess.
+.sswesswess.
+.ssnnssnnss.
+.sssssnssss.
 ..ssssssss..
 ..ssmmmmss..
 ..ssssssss..
@@ -261,7 +261,7 @@ const front = (height: number, shirt: (y: number, c: string) => string = (_, c) 
 export const clerk = sitter(rows(clerkHead), front(18, (y, c) => (c === 'S' && y > 1 && y < 14 ? 'w' : c)), { ...PINK_SKIN, ...BLACK_HAIR, h: 1, S: 3 });
 export const pell = sitter(rows(pellHead), front(6), { ...PINK_SKIN, h: [12, 15, 31], S: 4 });
 /** The manager gets legs, because he has to come and shout at people. */
-const crumbFrom = (height: number) => sitter(rows(crumbHead), front(height), { ...PINK_SKIN, ...BLACK_HAIR, h: 12, S: [15, 31, 1], p: 6 });
+const crumbFrom = (height: number) => sitter(rows(crumbHead), front(height), { ...PINK_SKIN, h: [12, 15, 31], r: 32, S: [15, 31, 1], p: 6 });
 export const crumb = { seated: crumbFrom(18), full: crumbFrom(35) };
 
 /** All anybody has ever seen of the man in the stall. */

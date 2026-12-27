@@ -3,7 +3,7 @@ import type { Actor, FrameSet, Game, Image } from '../format/types.ts';
 import { step } from '../content/canvas.ts';
 import { colorCode } from '../format/screen.ts';
 import { type Pose, headShift, paintBody } from './body.ts';
-import { COLORS, SHARED, SKIN, type ColorName } from './colors.ts';
+import { COLORS, SHARED, LIPS, SKIN, skins, type ColorName, type SkinTone } from './colors.ts';
 import { GAITS, type Gait } from './gaits.ts';
 import { hair, type Hair } from './hair.ts';
 import { heads, paintHead, type Head } from './heads.ts';
@@ -28,6 +28,7 @@ export type Cast = Record<string, Member>;
 export interface Parts {
   name: string;
   head: Head;
+  skin: SkinTone;
   hair: Hair;
   outfit: Outfit;
 }
@@ -35,13 +36,13 @@ export interface Parts {
 // ---- Drawing ----
 
 /** Ink to color, lit from the left like everybody else in the game: a bright left edge and a shaded right one. */
-function layer(rows: string[][], inks: Record<string, ColorName>, head: Head): string[][] {
+function layer(rows: string[][], inks: Record<string, ColorName>, skin: SkinTone): string[][] {
   return rows.map((row) => row.map((ink, x) => {
     if (ink === CLEAR) return CLEAR;
     const letter = ink.toLowerCase();
-    const [color, shadow] = letter === 's' ? SKIN[head.skin] : SHARED[letter] ?? COLORS[inks[letter]];
+    const [color, shadow] = letter === 's' ? SKIN[skin] : letter === 'l' ? [LIPS[skin], LIPS[skin]] : SHARED[letter] ?? COLORS[inks[letter]];
     if (letter !== ink) return colorCode(shadow);
-    if (letter === 'k' || letter === 's') return colorCode(color);
+    if (letter === 'k' || letter === 's' || letter === 'l') return colorCode(color);
     const open = (at: number) => (row[at] ?? CLEAR) === CLEAR;
     if (open(x + 1) || open(x + 2)) return colorCode(step(color, -1));
     return colorCode(open(x - 1) ? step(color, 1) : color);
@@ -49,7 +50,7 @@ function layer(rows: string[][], inks: Record<string, ColorName>, head: Head): s
 }
 
 /** One picture: hair that hangs behind, then the body, the head, and the rest of the hair. */
-export function draw({ head, hair: cut, outfit }: Omit<Parts, 'name'>, view: View, pose: Pose = 'stand', talking = false): Image {
+export function draw({ head, skin, hair: cut, outfit }: Omit<Parts, 'name'>, view: View, pose: Pose = 'stand', talking = false): Image {
   const loose = new Painter();
   if (view === 'front') cut.behind?.(loose);
   const body = new Painter();
@@ -61,7 +62,7 @@ export function draw({ head, hair: cut, outfit }: Omit<Parts, 'name'>, view: Vie
   const shift = headShift(outfit, view, pose);
   const top = new Painter().stamp(face, () => shift);
   const behind = new Painter().stamp(loose, () => shift);
-  const layers = [layer(top.rows, cut.inks, head), layer(body.rows, outfit.inks, head), layer(behind.rows, cut.inks, head)];
+  const layers = [layer(top.rows, cut.inks, skin), layer(body.rows, outfit.inks, skin), layer(behind.rows, cut.inks, skin)];
   const img = layers[0].map((row, y) => row.map((_, x) => layers.map((l) => l[y][x]).find((c) => c !== CLEAR) ?? CLEAR).join(''));
   // Only a picture that needs the margins keeps them, so standing kids are no wider to click on.
   const margin = CLEAR.repeat(MARGIN);
@@ -105,10 +106,11 @@ function deal<T>(seed: string, purpose: string, from: readonly T[], count: numbe
   return Array.from({ length: count }, () => left.splice(Math.floor(roll() * left.length), 1)[0]);
 }
 
-/** Different kids never share a name, head, haircut or outfit. Each kind has its own dice, so adding a hat doesn't change the names. */
+/** Different kids never share a name, head, skin, haircut or outfit. Each kind has its own dice, so adding a hat doesn't change the names. */
 export function roll(seed: string, count: number): Parts[] {
   const [n, h, c, o] = [deal(seed, 'name', names, count), deal(seed, 'head', heads, count), deal(seed, 'hair', hair, count), deal(seed, 'outfit', outfits, count)];
-  return n.map((name, i) => ({ name, head: h[i], hair: c[i], outfit: o[i] }));
+  const s = deal(seed, 'skin', skins, count);
+  return n.map((name, i) => ({ name, head: h[i], skin: s[i], hair: c[i], outfit: o[i] }));
 }
 
 /** No vowels, so a seed never spells anything. No 0 or 1 either: they look like letters. */

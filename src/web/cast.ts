@@ -1,6 +1,7 @@
 /** The cast sheet: every part to look at, and three kids to try them on. */
 import { type Parts, costume, draw, newSeed, roll } from '../cast/cast.ts';
 import { GAITS } from '../cast/gaits.ts';
+import { skins } from '../cast/colors.ts';
 import { hair } from '../cast/hair.ts';
 import { heads } from '../cast/heads.ts';
 import { names } from '../cast/names.ts';
@@ -58,7 +59,7 @@ function show(): void {
   });
 }
 
-const KINDS = { head: heads, hair, outfit: outfits, name: names } as const;
+const KINDS = { head: heads, skin: skins, hair, outfit: outfits, name: names } as const;
 type Kind = keyof typeof KINDS;
 const kinds = Object.keys(KINDS) as Kind[];
 
@@ -109,7 +110,7 @@ stage.addEventListener('click', (e) => {
 });
 
 /** Each part is shown on somebody plain, so it's the part you notice. */
-const plain = { head: heads[1], hair: hair.find((c) => c.id === 'buzz')!, outfit: outfits[4] };
+const plain = { head: heads[1], skin: skins[3], hair: hair.find((c) => c.id === 'buzz')!, outfit: outfits[4] };
 for (const kind of kinds) {
   KINDS[kind].forEach((part) => {
     const label = typeof part === 'string' ? part : part.label.replace(/^an? /, '');
@@ -118,7 +119,7 @@ for (const kind of kinds) {
       looks[chosen] = costume(cast[chosen]);
       mixed = true;
     });
-    if (typeof part === 'string') return;
+    if (kind === 'name') return;
     const canvas = document.createElement('canvas');
     const img = draw({ ...plain, [kind]: part }, 'front');
     const rows = kind === 'outfit' ? 52 : kind === 'hair' ? 28 : 18;
