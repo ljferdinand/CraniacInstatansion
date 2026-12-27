@@ -18,6 +18,7 @@ npm run build
 ```
 
 Then open `build/web/index.html` in a browser. It is one file, needs no server, and saves the game as you play.
+`build/web/cast.html` shows every part a kid can be made of, and lets you mix them.
 
 | Do this | With |
 | --- | --- |

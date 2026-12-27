@@ -17,7 +17,7 @@ export interface Head {
   brows?: 'thin' | 'thick' | 'one' | 'worried';
   nose: Nose;
   mouth: Mouth;
-  extra?: 'freckles' | 'stubble' | 'moustache' | 'blush' | 'plaster' | 'mole' | 'big ears' | 'earrings' | 'chin';
+  extra?: 'freckles' | 'stubble' | 'mustache' | 'blush' | 'bandage' | 'mole' | 'big ears' | 'earrings' | 'chin';
 }
 
 export const heads: Head[] = [
@@ -31,8 +31,8 @@ export const heads: Head[] = [
   { id: 'braces', label: 'Braces', skin: 'peach', shape: 'heart', eyes: 'lashes', nose: 'button', mouth: 'braces', extra: 'blush' },
   { id: 'monobrow', label: 'One long eyebrow', skin: 'peach', shape: 'square', eyes: 'dots', brows: 'one', nose: 'hook', mouth: 'frown', extra: 'stubble' },
   { id: 'worrier', label: 'Born worried', skin: 'brown', shape: 'long', eyes: 'wide', brows: 'worried', nose: 'long', mouth: 'teeth' },
-  { id: 'moustache', label: 'Early moustache', skin: 'tan', shape: 'round', eyes: 'dots', brows: 'thick', nose: 'wide', mouth: 'flat', extra: 'moustache' },
-  { id: 'scrapper', label: 'Plaster on the cheek', skin: 'deep', shape: 'square', eyes: 'squint', brows: 'thick', nose: 'wide', mouth: 'smirk', extra: 'plaster' },
+  { id: 'mustache', label: 'Early mustache', skin: 'tan', shape: 'round', eyes: 'dots', brows: 'thick', nose: 'wide', mouth: 'flat', extra: 'mustache' },
+  { id: 'scrapper', label: 'Bandage on the cheek', skin: 'deep', shape: 'square', eyes: 'squint', brows: 'thick', nose: 'wide', mouth: 'smirk', extra: 'bandage' },
   { id: 'jugs', label: 'Excellent ears', skin: 'peach', shape: 'long', eyes: 'dots', brows: 'worried', nose: 'long', mouth: 'gap', extra: 'big ears' },
   { id: 'starlet', label: 'Beauty mark', skin: 'deep', shape: 'heart', eyes: 'lashes', brows: 'thin', nose: 'button', mouth: 'lips', extra: 'mole' },
   { id: 'captain', label: 'Eye patch, no reason given', skin: 'pale', shape: 'long', eyes: 'patch', brows: 'thick', nose: 'hook', mouth: 'flat' },
@@ -93,13 +93,13 @@ export function paintHead(p: Painter, head: Head, view: View, talking: boolean):
   if (x === 'freckles') for (const [i, j] of [[6, 11], [8, 11], [7, 12]]) p.dot(i, j, 'S').dot(23 - i, j, 'S');
   if (x === 'blush') p.both(5, 11, 6, 11, 'r');
   if (x === 'stubble') p.both(6, 13, 7, 14, 'S').box(8, 15, 15, 15, 'S').both(8, 12, 9, 12, 'S');
-  if (x === 'moustache') p.box(8, MOUTH - 1, 15, MOUTH - 1, 'k').both(8, MOUTH - 1, 8, MOUTH, 'k');
-  if (x === 'plaster') p.box(15, 11, 18, 12, 'w').dot(16, 11, 'r').dot(17, 12, 'r');
+  if (x === 'mustache') p.box(8, MOUTH - 1, 15, MOUTH - 1, 'k').both(8, MOUTH - 1, 8, MOUTH, 'k');
+  if (x === 'bandage') p.box(15, 11, 18, 12, 'w').dot(16, 11, 'r').dot(17, 12, 'r');
   if (x === 'mole') p.dot(15, 12, 'k');
   if (x === 'chin') p.box(11, 15, 12, 15, 'S');
 
   if (talking) {
-    p.box(9, MOUTH - (x === 'moustache' ? 0 : 1), 14, MOUTH + 1, 'k');
+    p.box(9, MOUTH - (x === 'mustache' ? 0 : 1), 14, MOUTH + 1, 'k');
     if (head.mouth === 'teeth' || head.mouth === 'braces' || head.mouth === 'gap') p.box(10, MOUTH - 1, 13, MOUTH - 1, 'w');
     p.box(11, MOUTH + 1, 12, MOUTH + 1, 'r');
     return;
@@ -156,13 +156,13 @@ function side(p: Painter, head: Head, talking: boolean): void {
   if (x === 'freckles') p.dot(eye - 1, 11, 'S').dot(eye + 1, 11, 'S').dot(eye, 12, 'S');
   if (x === 'blush') p.box(eye - 1, 11, eye, 11, 'r');
   if (x === 'stubble') p.box(eye - 2, 13, eye - 1, 14, 'S').box(eye - 1, 15, eye + 1, 15, 'S');
-  if (x === 'moustache') p.box(front - 3, 12, front + 1, 12, 'k');
-  if (x === 'plaster') p.box(eye - 3, 11, eye, 12, 'w').dot(eye - 2, 11, 'r').dot(eye - 1, 12, 'r');
+  if (x === 'mustache') p.box(front - 3, 12, front + 1, 12, 'k');
+  if (x === 'bandage') p.box(eye - 3, 11, eye, 12, 'w').dot(eye - 2, 11, 'r').dot(eye - 1, 12, 'r');
   if (x === 'mole') p.dot(eye - 1, 12, 'k');
 
   const lip = front;
   if (talking) {
-    p.box(lip - 3, MOUTH - (x === 'moustache' ? 0 : 1), lip, MOUTH + 1, 'k').box(lip - 2, MOUTH + 1, lip - 1, MOUTH + 1, 'r');
+    p.box(lip - 3, MOUTH - (x === 'mustache' ? 0 : 1), lip, MOUTH + 1, 'k').box(lip - 2, MOUTH + 1, lip - 1, MOUTH + 1, 'r');
     return;
   }
   const m = head.mouth;

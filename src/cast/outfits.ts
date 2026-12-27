@@ -74,7 +74,7 @@ export const outfits: Outfit[] = [
     trim: (p, view) => { if (view === 'front') p.box(12, row, 12, row + 16, 'w').both(8, row, 9, row + 1, 'c'); },
   },
   {
-    id: 'overalls', label: 'dungarees', garment: 'dungarees', inks: { a: 'blue', b: 'orange', c: 'yellow', d: 'brown' },
+    id: 'overalls', label: 'overalls', garment: 'overalls', inks: { a: 'blue', b: 'orange', c: 'yellow', d: 'brown' },
     cloth: (a) => {
       if (a.region === 'shoe') return 'd';
       if (a.region === 'leg') return a.v > 11 ? 'A' : 'a';
