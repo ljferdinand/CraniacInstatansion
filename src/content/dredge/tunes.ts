@@ -1,6 +1,6 @@
 /** Temporary music: short loops to stand in until the real score. */
 import type { Instrument, Tune } from '../../format/types.ts';
-import { bars, bass, bell, chords, dread, drone, drums, held, hum, lead, loudHum, nobody, rumble, times } from '../tunes.ts';
+import { bass, bell, chords, dread, drone, drums, held, lead, nobody, rumble, times } from '../tunes.ts';
 
 /** Twelve steps to a bar: a waltz, because the house was built for them. */
 const oom = (...roots: [low: string, chord: string][]) => ({
@@ -93,8 +93,17 @@ const goingHome: Tune = {
 
 /** Dinner music, for a dinner that isn't going to finish. */
 const supper: Tune = { ...dredge, id: 'supper', step: 10, volume: 0.6, parts: dredge.parts.slice(0, 3).map((p) => ({ ...p, cutoff: 1100, vibrato: 0.7 })) };
-/** A lullaby with a hole in it, four towns over. */
-const lullaby: Tune = { ...upstairs, id: 'lullaby', volume: 0.5, parts: upstairs.parts.map((p) => ({ ...p, notes: bars(4, p.notes) })) };
+/** Old pipes with something to say. */
+const knocks = (id: string, step: number, volume: number): Tune => ({
+  id, step, volume,
+  parts: [
+    { ...drums, volume: 0.9, notes: 'kick . . kick . . kick . . kick . . . . . . | kick . . kick . . kick . . kick . . . . . .' },
+    { ...bell, wave: 'pulse', width: 0.2, volume: 0.35, decay: 0.12, release: 0.2, cutoff: 1400, notes: 'A2 . . A2 . . A2 . . A2 . . . . . . | Bb2 . . Bb2 . . Bb2 . . A2 . . . . . .' },
+    { ...drone, volume: 0.5, notes: `${held('A1')} | ${held('Bb1')}` },
+  ],
+});
+const knocking = knocks('knocking', 12, 0.7);
+const pounding = knocks('pounding', 6, 0.95);
 /** Ringing, a long way off. */
 const ringing: Tune = {
   id: 'ringing', step: 8, volume: 0.6,
@@ -115,4 +124,4 @@ const booked: Tune = {
   ],
 };
 
-export const tunes: Tune[] = [dredge, hill, parlor, pantry, upstairs, below, goingHome, dread, hum, loudHum, rumble, nobody, supper, lullaby, ringing, sales, booked];
+export const tunes: Tune[] = [dredge, hill, parlor, pantry, upstairs, below, goingHome, dread, knocking, pounding, rumble, nobody, supper, ringing, sales, booked];

@@ -6,7 +6,7 @@ import type { Rule, Step } from '../../format/types.ts';
 import { AUNT, KIDS, at, ego, flag, has, lost, narrator, on, pair, says, state, talk, when } from './script.ts';
 
 /** Back to the music there was before a scene brought its own: the room's, or the noise of the furnace. */
-export const resume: Step[] = [{ if: [flag('roaring')], then: [{ tune: 'hum' }], else: [{ tune: null }] }];
+export const resume: Step[] = [{ if: [flag('roaring')], then: [{ tune: 'knocking' }], else: [{ tune: null }] }];
 
 // ---- Getting out ----
 

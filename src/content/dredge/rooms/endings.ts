@@ -2,49 +2,106 @@
 import { colorOf } from '../../../format/screen.ts';
 import { Canvas } from '../../canvas.ts';
 import {
-  AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, DARK, DUSK, GREEN, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PURPLE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW, sky,
+  AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, DARK, DUSK, GREEN, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PINE, PURPLE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW, sky,
 } from '../../palette.ts';
-import { canvas as porch } from './porch.ts';
 import { noHills } from './yard.ts';
 
 /** Nothing at all. */
 export const dark = new Canvas(160, 136, BLACK).toImage();
 export const white = new Canvas(160, 136, WHITE).toImage();
 
-// ---- The furnace: the house, coming apart in the light ----
+// ---- The furnace: the hill, from as far off as anybody can run ----
 
-const front = porch.cut(56, 0, 160, 136);
-front.rect(109, 38, 30, 36, WHITE).rect(145, 38, 6, 30, WHITE).rect(47, 34, 16, 68, WHITE);
-export const glare = [0.12, 0.35, 0.6, 0.85].map((amount) => front.cut(0, 0, 160, 136).bleach(amount).toImage());
-
-/** A small bedroom, four towns over, and somebody who is supposed to be asleep. */
-const room = new Canvas(160, 136, NAVY);
-room.ramp(0, 0, 160, 98, [NAVY, MIDNIGHT, NAVY]).ramp(0, 98, 160, 38, [UMBER, BLACK]).rect(0, 97, 160, 1, BLACK);
-for (let y = 8, r = 0; y < 90; y += 14, r++) for (let x = r % 2 ? 4 : 11; x < 160; x += 14) room.rect(x, y, 1, 2, DUSK);
-room.rect(52, 14, 62, 54, BLACK).rect(53, 15, 60, 52, WOOD).ramp(56, 18, 54, 46, [BLACK, NAVY, MIDNIGHT, BLUE]);
-for (const [x, y] of [[60, 24], [71, 31], [88, 22], [101, 28], [95, 40], [66, 42]]) room.speck(x, y, WHITE);
-for (let x = 56; x < 110; x += 0.5) room.rect(x, 58 - Math.round(3 * Math.sin(x / 9)), 0.5, 6 + Math.round(3 * Math.sin(x / 9)), BLACK);
-room.rect(82, 18, 2, 46, WOOD).rect(56, 39, 54, 2, WOOD).rect(50, 66, 66, 4, WOOD).rect(50, 69, 66, 1, BLACK);
-// A toy rocket on the sill, a mobile, a bed.
-room.rect(105, 54, 4, 12, SILVER).rect(106, 50, 2, 4, RED).rect(103, 62, 8, 4, RED).rect(20, 0, 0.5, 16, MID).rect(12, 16, 17, 1, MID).oval(13, 24, 2, 4, AMBER).oval(28, 26, 2, 4, TEAL).rect(13, 17, 0.5, 4, MID).rect(28, 17, 0.5, 6, MID);
-room.rect(0, 90, 74, 46, BLACK).ramp(1, 92, 72, 44, [BLUE, NAVY]).rect(1, 92, 72, 2, DUSK);
-for (let x = 6; x < 72; x += 11) room.oval(x, 108, 2, 4, DUSK).oval(x + 5, 122, 2, 4, DUSK);
-/** Kneeling on the bed, elbows on the sill, seen from behind. */
-const child = (c: Canvas, lit: boolean) => {
-  c.oval(68, 66, 6, 12, BLACK).oval(68, 65, 5, 11, lit ? BLACK : BROWN).rect(60, 78, 17, 30, BLACK).rect(61, 79, 15, 29, lit ? BLACK : PALE);
-  if (!lit) for (let y = 82; y < 106; y += 5) c.rect(61, y, 15, 2, TEAL);
-  return c.rect(75, 70, 9, 5, BLACK).rect(75, 71, 8, 3, lit ? BLACK : TAN);
+/** Where the house stands, and where the road the kids are on begins. */
+const [HILL, TOP, ROAD] = [106, 77, 112];
+const hillAt = (x: number) => 92 - Math.round((92 - TOP) * Math.exp(-(((x - HILL) / 17) ** 2)) + 1.5 * Math.sin(x / 5));
+/** Everything between the sky and the road. `heat` is how much light comes off the hill, and `out` how much of the town has gone dark. */
+const valley = (c: Canvas, heat: number, out: number): Canvas => {
+  for (let x = 0; x < 160; x += 0.5) {
+    const y = hillAt(x);
+    const near = Math.abs(x - HILL) / 80;
+    c.rect(x, y, 0.5, ROAD - y, BLACK).rect(x, y, 0.5, 1, heat > near ? [DUSK, BRICK, AMBER][Math.min(2, Math.floor((heat - near) * 3))] : NAVY);
+  }
+  // The town: a few streets, nearest last.
+  for (let row = 0; row < 5; row++) {
+    if (row < out) continue;
+    for (let i = 0; i < 26; i++) {
+      const x = ((i * 53 + row * 31) % 300) / 2 + 4;
+      const y = 95 + row * 3;
+      if (y > hillAt(x) + 3) c.rect(x, y, row > 2 ? 1 : 0.5, row > 2 ? 2 : 1, [AMBER, YELLOW, CREAM][(i + row) % 3]);
+    }
+  }
+  return c;
 };
-export const bedroom = child(room.cut(0, 0, 160, 136), false).toImage();
-const flash = room.cut(0, 0, 160, 136);
-for (const x of [56, 84]) flash.rect(x, 18, 26, 21, WHITE).rect(x, 41, 26, 23, WHITE);
-flash.pool(83, 42, 90, 90, 1).pool(83, 42, 60, 60, 1);
-child(flash, true);
-/** Dark again, with a glow over the hills that wasn't there. */
-const after = room.cut(0, 0, 160, 136);
-after.ramp(56, 40, 26, 16, [MIDNIGHT, MAROON, BRICK]).ramp(84, 40, 26, 16, [MIDNIGHT, MAROON, BRICK]).rect(56, 39, 54, 2, WOOD);
-child(after, false);
-export const bedroomLit = [flash.toImage(), after.toImage(), flash.cut(0, 0, 160, 136).bleach(0.6).toImage()];
+/** The end of the road: gravel, a rail, and a sign for the tourists. */
+const lookout = (c: Canvas, heat: number): Canvas => {
+  c.ramp(0, ROAD, 160, 136 - ROAD, heat > 0.6 ? [WOOD, UMBER, BLACK] : [DARK, INK, BLACK]).grain(0, ROAD, 160, 24, 5).grain(0, ROAD, 160, 24, 11, 1).rect(0, ROAD, 160, 1, BLACK);
+  for (let x = 2; x < 160; x += 22) c.rect(x, 100, 3, 17, BLACK).rect(x + 0.5, 101, 2, 15, WOOD).rect(x + 0.5, 101, 2, 1, heat ? AMBER : TAN);
+  c.rect(0, 103, 160, 5, BLACK).rect(0, 104, 160, 3, heat ? LIGHT : MID).rect(0, 104, 160, 1, heat ? CREAM : LIGHT);
+  c.rect(10, 82, 2, 38, BLACK).rect(10.5, 82, 1, 37, WOOD).rect(1, 64, 32, 20, BLACK).rect(2, 65, 30, 18, PINE).frame(2, 65, 30, 18, CREAM);
+  return c.text(5, 67, 'SCENIC', CREAM).text(5, 75, 'VIEW', CREAM);
+};
+const night = () => sky(new Canvas(160, 136, BLACK), 96);
+/** The house, small enough to cover with a thumb. */
+const house = (c: Canvas, wall: number, window: number) => {
+  c.rect(HILL - 7, TOP - 12, 14, 15, wall).rect(HILL + 6, TOP - 19, 4, 22, wall).rect(HILL - 10, TOP - 7, 4, 10, wall).rect(HILL - 5, TOP - 21, 1.5, 7, wall);
+  for (let k = 0; k < 7; k++) c.rect(HILL - k - 0.5, TOP - 19 + k, k * 2 + 1, 1, wall);
+  for (let k = 0; k < 8; k++) c.rect(HILL + 8 - k * 0.3, TOP - 27 + k, k * 0.6 + 0.5, 1, wall);
+  for (const [x, y] of [[-5, -10], [-1, -10], [3, -10], [-5, -4], [3, -4], [7.5, -15], [7.5, -7], [-8.5, -4]]) c.rect(HILL + x, TOP + y, 1.5, 3, window);
+  return c.rect(HILL - 1, TOP - 4, 2, 6, window);
+};
+/** Firelight on the sky, as far out as `reach`, and `strength` from 0 to 1. */
+const glow = (c: Canvas, y: number, reach: number, strength: number) =>
+  c.blend([null, MAROON, BRICK, AMBER, CREAM], (px, py) => (py < 98 ? strength * (1 - Math.hypot(px - HILL, (py - y) / 1.7) / reach) : null));
+/** A roll of smoke: where it is, and how far it reaches across and down. */
+type Puff = [x: number, y: number, rx: number, ry: number];
+/** Rolls of smoke in front of each other, last one nearest. The fire is inside, so they are brightest underneath and dark along their edges. */
+const billow = (c: Canvas, puffs: Puff[], colors: number[], heat: number) =>
+  c.blend(colors, (px, py) => {
+    for (let k = puffs.length - 1; k >= 0; k--) {
+      const [x, y, rx, ry] = puffs[k];
+      const [u, v] = [(px + 0.25 - x) / rx, (py - y) / ry];
+      const d = u * u + v * v;
+      if (d <= 1) return heat + 0.34 * v - 0.42 * d * d - 0.16 * Math.abs(px - HILL) / 40 + 0.07 * (k % 3);
+    }
+    return null;
+  });
+/** A cloud on a stalk: `y` is the middle of the cap, and `w` and `h` how far it reaches. */
+const mushroom = (c: Canvas, y: number, w: number, h: number, colors: number[], heat: number) => {
+  const foot = TOP + 5;
+  // Smoke going up the stalk, wider at both ends.
+  const stalk = (py: number) => {
+    const at = (py - y) / (foot - y);
+    return w * (0.15 + 0.16 * (1 - at) ** 3 + 0.16 * at ** 4);
+  };
+  c.blend(colors, (px, py) => {
+    if (py < y || py > foot) return null;
+    const u = (px + 0.25 - HILL) / (stalk(py) + 0.7 * Math.sin(py / 2.2));
+    return Math.abs(u) > 1 ? null : heat + 0.3 - 0.6 * u * u + 0.1 * Math.sin(px * 1.9 + py / 3);
+  });
+  // Dust rolling out along the ground, a ring round the stalk, and the cap from back to front.
+  const ground = [-0.62, 0.62, -0.42, 0.42, -0.2, 0.2, 0].map((dx): Puff => [HILL + dx * w, foot + 1 - Math.abs(dx) * 2, w * 0.17, h * 0.24]);
+  const ring = [-0.4, 0.4, -0.22, 0.22, 0].map((dx): Puff => [HILL + dx * w, y + h * 0.72, w * 0.16, h * 0.2]);
+  const cap = [[-0.62, 6], [-0.28, 8], [0.08, 9], [0.42, 9], [0.76, 6]].flatMap(([dy, n], row) =>
+    Array.from({ length: n }, (_, i): Puff => {
+      const across = ((i + 0.5) / n) * 2 - 1;
+      const reach = Math.sqrt(1 - Math.min(0.95, dy * dy)) * (dy > 0.5 ? 0.95 : 0.86);
+      return [HILL + across * reach * w, y + (dy + 0.1 * Math.sin(i * 2.3 + row) + 0.12 * across * across) * h * 0.8, w * (0.2 + 0.03 * Math.sin(i * 4.1 + row)), h * (0.33 + 0.05 * Math.sin(i * 3.1 + row * 2))];
+    }).sort((p, q) => Math.abs(q[0] - HILL) - Math.abs(p[0] - HILL)));
+  return billow(billow(billow(c, ground, colors, heat), ring, colors, heat + 0.12), cap, colors, heat);
+};
+export const overlook = lookout(house(valley(night(), 0, 0), BLACK, YELLOW), 0).toImage();
+const FIRE = [MAROON, BRICK, AMBER, CREAM, WHITE];
+const EMBERS = [BLACK, INK, MAROON, BRICK, AMBER];
+/** The windows, the walls, and then not a house any more. No flash: it only grows. */
+export const cloud = [
+  lookout(house(valley(glow(night(), TOP - 8, 46, 0.7), 0.3, 0), CREAM, WHITE), 0),
+  lookout(valley(billow(glow(night(), TOP - 4, 90, 0.95), [[HILL, TOP, 15, 27], [HILL - 7, TOP + 4, 10, 15], [HILL + 7, TOP + 4, 10, 15], [HILL, TOP + 6, 11, 18]], FIRE, 0.75), 0.7, 0), 0.7),
+  lookout(mushroom(valley(glow(night(), 58, 105, 0.85), 1, 0), 46, 21, 16, FIRE, 0.62), 1),
+  lookout(mushroom(valley(glow(night(), 44, 125, 0.8), 1, 1), 33, 37, 24, FIRE, 0.5), 1),
+  lookout(mushroom(valley(glow(night(), 40, 100, 0.7), 0.6, 3), 30, 45, 27, [INK, ...FIRE.slice(0, 4)], 0.45), 0.5),
+  lookout(mushroom(valley(glow(night(), 50, 70, 0.5), 0.25, 5), 28, 49, 28, EMBERS, 0.42), 0),
+].map((c) => c.toImage());
 
 // ---- The family portrait ----
 
