@@ -201,7 +201,7 @@ export const night: Game = {
     { id: 'wick', name: 'Cousin Wick', color: 8, voice: voices.wick, traits: ['person'], at: { room: 'wickRoom', ...spot(116, 108, 'S') }, stand: spot(148, 114, 'W'), costume: wick },
     { id: 'lodger', name: 'Lodger', color: 15, voice: voices.lodger, traits: ['person'], at: { room: 'hall', ...spot(232, 91, 'S') }, stand: spot(232, 110, 'N'), costume: lodger },
     { id: 'portrait', name: 'Great-Grandmother', color: 21, voice: voices.portrait, traits: ['person'], at: { room: 'landing', ...spot(104, 55, 'S') }, stand: spot(104, 110, 'N'), costume: portrait },
-    { id: 'sly', name: 'Sly Shallow', color: AMBER, voice: voices.sly, traits: ['person'], at: { room: 'yard', ...spot(88, 97, 'S') }, stand: spot(124, 112, 'W'), costume: sly },
+    { id: 'sly', name: 'Sly Hullabaloo', color: AMBER, voice: voices.sly, traits: ['person'], at: { room: 'yard', ...spot(88, 97, 'S') }, stand: spot(124, 112, 'W'), costume: sly },
   ],
   rooms,
   rules,
