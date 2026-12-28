@@ -1,7 +1,8 @@
 /** Ways for things to go wrong that any scenario can use. */
 import type { KidLoss, Ruin } from '../generator/catalog.ts';
 import type { Facing, Image, Room, RoomObject, Rule, Step, Verb } from '../format/types.ts';
-import { flag, lost, narrator, on, says, when } from './script.ts';
+import type { Reader } from '../script/use.ts';
+import { flag, lost, on, when } from './script.ts';
 
 // ---- Wasting something ----
 
@@ -40,19 +41,18 @@ interface Scene {
   after: Step[];
 }
 
-/** For a scenario's kids, a way to lose one. `resume` brings back the music there was before. */
-export const taking = <Kid extends string>(KIDS: readonly Kid[], resume: Step[]) => (
+/** For a scenario's kids, a way to lose one. `resume` brings back the music there was before, and the scenario's script has what is said about it. */
+export const taking = <Kid extends string>(KIDS: readonly Kid[], resume: Step[], { cue, word }: Pick<Reader, 'cue' | 'word'>) => (
   about: Pick<KidLoss, 'id' | 'name' | 'withoutGiver'>, [verb, thing]: [string, string], sign: Rule, [room, x]: [string, number], thinksTwice: Step[], scene: (k: Kid) => Scene,
 ): KidLoss => {
   const warned = `${about.id}Warned`;
   const warning = { verb: sign.verb, a: sign.a };
-  const ego = (line: string) => says('ego', line);
   return {
     ...about, sign: warning,
     rules: [
       sign,
       when([flag(warned, false)], on(verb, thing, { set: warned, to: true }, ...thinksTwice)),
-      when([flag('alone')], on(verb, thing, ego("No. There's nobody left to come looking for me."))),
+      when([flag('alone')], on(verb, thing, ...cue('When nobody is left to come looking'))),
       ...KIDS.map((k) => when([{ kid: k, is: true }], on(verb, thing,
         ...scene(k).before,
         // The camera stays on the spot, and there's nobody in it.
@@ -66,9 +66,9 @@ export const taking = <Kid extends string>(KIDS: readonly Kid[], resume: Step[])
         { if: [flag('lostOne')], then: [{ set: 'alone', to: true }, { set: 'ruined', to: true }], else: [{ set: 'lostOne', to: true }] },
         { lost: 'ego', as: about.id },
         ...resume,
-        narrator(`Whatever {${k}} was carrying is in your pockets now. Nobody handed it to you.`),
-        { if: [flag('alone')], then: [ego("...Hello? Anybody? It's just me, isn't it.")], else: [ego(`...{${k}}? {${k}}! That isn't funny!`)] }))),
+        ...cue('After a kid is gone', 1, { blanks: { them: k } }),
+        { if: [flag('alone')], then: cue('After a kid is gone', 2), else: cue('After a kid is gone', 3, { blanks: { them: k } }) }))),
     ],
-    dooms: [{ id: 'aloneDoom', name: 'Losing two kids', when: [flag('alone')], sign: warning }],
+    dooms: [{ id: 'aloneDoom', name: word('Names of the ways to lose a kid', 'aloneDoom'), when: [flag('alone')], sign: warning }],
   };
 };

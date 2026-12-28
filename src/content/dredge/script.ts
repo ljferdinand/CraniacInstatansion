@@ -1,8 +1,9 @@
 /** Shorthand for writing the rules of the house on Dredge Hill. */
 import type { Cond, Rule, Spot, Step } from '../../format/types.ts';
 import { pair } from '../script.ts';
+import { library } from '../scripts.ts';
 
-export { at, flag, has, lost, narrator, on, pair, says, state, talk, voiceOver, when } from '../script.ts';
+export { at, flag, has, lost, on, pair, state, talk, when } from '../script.ts';
 
 /**
  * One has a merit badge for everything, one tapes everything, and one has never turned down a dare. The friend they came for is `pal`,
@@ -11,12 +12,9 @@ export { at, flag, has, lost, narrator, on, pair, says, state, talk, voiceOver, 
 export const KIDS = ['badge', 'tape', 'dare'] as const;
 export type Kid = (typeof KIDS)[number];
 
-/** What the kid being played says: one line for everybody, or one each. */
-export function ego(all: string): Step;
-export function ego(badge: string, tape: string, dare: string): Step;
-export function ego(badge: string, tape?: string, dare?: string): Step {
-  return { say: 'ego', line: tape === undefined ? badge : { badge, tape, dare: dare! } };
-}
+/** The scripts, which hold every word that is said or read. */
+export const open = library('dredge', { kids: KIDS, others: ['pal', 'palIn', 'aunt', 'uncle', 'wick', 'lodger', 'portrait', 'sly', '$boss', 'ham', 'machine', 'chess'] });
+
 export const kid = (id: Kid, is = true): Cond => ({ kid: id, is });
 
 /** Using an item on something or giving it: two ways to say one thing. */

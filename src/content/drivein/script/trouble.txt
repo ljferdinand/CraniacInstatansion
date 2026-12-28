@@ -1,0 +1,592 @@
+# Drive-In of the Damned: everything that can go wrong, and the bad endings.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# ROXY has seen the movie eleven times, GUS is hungry and DEE fixes cars. They are parts: every night casts three other kids in them.
+# KID: is said by whichever of them is being played. When all three have a line in a row, only the one being played says theirs.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the ways to lose a kid
+longSlide: Down the slide
+sayWhen: Somebody to push
+otherSide: The other stall
+yourCall: A call for you
+aloneDoom: Losing two kids
+
+WORDS: Names of the ways to go wrong
+ateIt: Eating it
+raccoonAteIt: Feeding the raccoon
+wrongMouth: Feeding the usher the wrong snack
+letThemGo: Letting the fireflies out
+deadBatteries: Using up the flashlight
+brokeLamp: Breaking the headlight
+soaked: Wetting the toilet paper
+confiscated: Handing the tickets to the manager
+unknit: Pulling the thread on the scarf
+blewFuse: Blowing the fuse
+swallowed: Feeding the pay phone
+feathers: Opening the pillow
+exposed: Opening the film reel
+sevenDoom: Letting Reel Seven run
+
+WORDS: Names of the bad endings
+nowShowing: Now Showing
+theBackSeat: The Back Seat
+audioOnly: Audio Only
+longVersion: The Long Version
+madeToMeasure: Made to Measure
+headcount: Headcount
+theLift: A Lift Home
+intermission: Intermission
+lostAndFound: Lost and Found
+reelSeven: Reel Seven
+
+WORDS: Names of other things
+sevenCan: unmarked reel
+
+
+== Losing a kid ==
+
+SCENE: When nobody is left to come looking
+KID: No. There's nobody left to come looking for me.
+
+SCENE: After a kid is gone
+NARRATOR: Whatever {them} was carrying is in your pockets now. Nobody handed it to you.
+[if that leaves only one]
+KID: ...Hello? Anybody? It's just me, isn't it.
+[otherwise]
+KID: ...{them}? {them}! That isn't funny!
+
+SCENE: Down the slide
+NARRATOR: "JOLLY JIM SAYS: ONE AT A TIME! WAIT FOR THE LAST ONE TO COME OUT!"
+KID: Under it somebody has kept a tally. Eleven went in. Seven came out.
+[a moment later]
+KID: It's only nine feet long. ...Why can't I see the bottom from here? No. No, thank you.
+[a moment later]
+ROXY: Nine feet. The hero always goes first.
+GUS: If there's a snack at the bottom, I'm keeping it.
+DEE: I don't trust these welds. I'll be quick.
+[a moment later]
+NARRATOR: *wheeeeeeeee*
+[a pause]
+NARRATOR: It is a nine-foot slide. It has been a minute.
+[a pause]
+NARRATOR: *wheeeeeeeee* That came from a lot farther down.
+[a pause]
+NARRATOR: Jolly Jim is still smiling. He has more teeth than he did.
+
+SCENE: Somebody to push
+NARRATOR: Scratched into the seat: "HE PUSHES UNTIL YOU SAY WHEN."
+KID: Who does?
+[a moment later]
+NARRATOR: *squeeeeak*
+KID: Whee! Okay, who's pushing? ...No, really. Who's pushing? I'm getting off.
+[a moment later]
+NARRATOR: *squeak* ...*squeak*
+ROXY: There's that push again. Higher! It's like flying!
+GUS: Higher! I can see the snack bar!
+DEE: Nice, steady push. Whoever you are, you've done this before.
+[a moment later]
+NARRATOR: *squeak* ...*squeak* ...*squeak*
+NARRATOR: Higher. Higher than the chains are long.
+[a pause]
+NARRATOR: The swing comes back down by itself. The seat is still warm.
+[a pause]
+NARRATOR: *squeak* Somebody goes on pushing it.
+
+SCENE: The other stall
+NARRATOR: "NOPE." And under it, smaller: "I MEAN IT. IT GOES BACK FARTHER THAN THAT."
+KID: Than what?
+[a moment later]
+KID: It isn't even locked. ...There's a breeze coming out. I'm going to do what the sign says.
+[a moment later]
+ROXY: One peek. The audience would never forgive me.
+GUS: I bet this is where they keep the GOOD paper.
+DEE: It's three walls and a door. ...So where's the back wall?
+[a moment later]
+NARRATOR: *creeeeak* ...*click*
+[a pause]
+NARRATOR: Footsteps, going away. The stall is four feet deep. They go on for a long time.
+[a pause]
+STALL MAN: ...Hello? Is somebody in that one?
+[a pause]
+NARRATOR: For just a moment, the sign says "YEP."
+
+SCENE: A call for you
+KID: A pay phone. Somebody scratched into it: "IF IT ASKS FOR YOU, YOU ARE NOT HERE."
+[a moment later]
+VOICE: "Hello," says the phone. "Who is this, please?"
+KID: Nobody! Wrong number! ...I didn't dial anything. I'm hanging up.
+[a moment later]
+VOICE: "Hello again," says the phone. "Is {them} there?"
+ROXY: Speaking! Who is calling?
+GUS: Yeah, that's me! Is this about a pizza?
+DEE: ...Yes. That's me. How do you know my name?
+[a pause]
+KID: Uh-huh. ...Uh-huh. ...Oh. What, right NOW?
+[a moment later]
+NARRATOR: The receiver swings at the end of its cord.
+[a pause]
+VOICE: "Thank you," it says. "Is there anybody else there?"
+
+
+== Eating it ==
+
+SCENE: Open: it, as GUS, holding it
+KID: Just one. To test it.
+[a pause; and it is wasted]
+KID: ...That was all of them. I tested all of them.
+
+SCENE: What is: it
+ROXY: {item.Name}. Keep {gus} away from it. I've seen that look.
+GUS: {item.Name}. If I open this, I'll not be able to stop. Somebody take it from me.
+DEE: {item.Name}. If {gus} opens it, we can kiss it goodbye.
+
+
+== Feeding the raccoon ==
+
+SCENE: Give / Use: it to crate
+NARRATOR: *sniff* *sniff*
+NARRATOR: {item.sound}
+[and it is wasted]
+KID: He kept it. He didn't even say thank you.
+
+SCENE: Read: crate
+NARRATOR: "DO NOT FEED. HE EATS IT AND YOU GET NOTHING."
+KID: Fair warning.
+
+
+== Feeding the usher the wrong snack ==
+
+SCENE: Give / Use: it to crate (Feeding the usher the wrong snack)
+NARRATOR: *sniff* *sniff*
+NARRATOR: {item.sound}
+[and it is wasted]
+KID: He ate it, and he's still waiting for the right one.
+
+SCENE: Read: crate (Feeding the usher the wrong snack)
+NARRATOR: "USHER. TRADES FOR ONE SNACK ONLY. ANY OTHER SNACK, HE JUST EATS."
+KID: So bring him the right one. He keeps sniffing. That must be a hint.
+
+
+== Letting the fireflies out ==
+
+SCENE: Open: jar of fireflies
+NARRATOR: *pop*
+KID: Just a little air for the...
+[and it is wasted; a pause]
+KID: Oh. There they go. All of them. They're not coming back for a sequel.
+
+
+== Using up the flashlight ==
+
+SCENE: Turn on: flashlight
+NARRATOR: *click*
+KID: Wow. That's bright. That's really...
+NARRATOR: *fzzzt*
+[and it is wasted]
+KID: One last use, it said. That was it.
+
+
+== Breaking the headlight ==
+
+SCENE: Open: headlight
+NARRATOR: *crack* *tinkle*
+[and it is wasted]
+KID: Now it's just glass. It did say.
+
+
+== Wetting the toilet paper ==
+
+SCENE: Use: toilet paper with sink
+NARRATOR: *glorp*
+[and it is wasted]
+KID: It's not paper anymore. It's a noise.
+
+SCENE: Read: sink
+NARRATOR: "TWO-PLY MELTS IN HERE. ASK ME HOW I KNOW."
+
+
+== Handing the tickets to the manager ==
+
+SCENE: Handing the tickets to the manager, wasted
+CRUMB: MY TICKETS! All four hundred!
+[and it is wasted]
+CRUMB: I'm gonna count 'em. Then I'm gonna sleep on 'em.
+
+
+== Pulling the thread on the scarf ==
+
+SCENE: Rewind: endless scarf
+KID: What does this little thread do?
+NARRATOR: *zzzzzzzzzzzzzip*
+[and it is wasted]
+KID: It was all one thread. Now it's only a thread.
+
+
+== Blowing the fuse ==
+
+SCENE: Use: glass fuse with popcorn machine
+NARRATOR: *POP*
+[and it is wasted]
+CLERK: Yeah. It says so right on the machine.
+
+SCENE: Read: popcorn machine
+NARRATOR: "BLOWS EVERY FUSE YOU PUT IN IT. EVERY ONE."
+KID: Then it can go without.
+
+
+== Feeding the pay phone ==
+
+SCENE: Use: it with pay phone
+NARRATOR: *clink* ...*gulp*
+[and it is wasted]
+NARRATOR: "The number you have dialed is still at the movies."
+KID: It kept it. It said it would.
+
+SCENE: Read: pay phone
+NARRATOR: "OUT OF ORDER. EATS COINS. EATS TOKENS. DOES NOT GIVE THEM BACK."
+
+
+== Opening the pillow ==
+
+SCENE: Open: good pillow
+NARRATOR: *FWUMP*
+[and it is wasted]
+KID: It was all feathers, and it was all at once.
+
+
+== Opening the film reel ==
+
+SCENE: Open: reel three
+KID: Let me just check that it's the right one.
+[and it is wasted; a pause]
+KID: It was. Now it's forty minutes of nothing. Film really does hate light.
+
+
+== Now Showing ==
+
+SCENE: Read: projector
+NARRATOR: "FORWARD. OFF. REWIND. WHILE RUNNING, DO NOT OPEN. IT LOOKS BACK."
+
+SCENE: Now Showing
+KID: I only want to see how the light gets... oh.
+[the mummy in the film goes; ROXY appears; GUS appears; DEE appears; we see Reel three; a pause; music: crypt]
+ROXY (only): {gus}? {dee}? Why are we gray?
+DEE (only): There is glass here. I can feel it. It is warm.
+[GUS walks]
+GUS (only): HEY! HEY! WE ARE IN HERE!
+[we see the lot; a pause]
+NARRATOR: *HONK* *HONK* *HOOONK*
+NARRATOR: The cars love it. It is so realistic.
+[we see only the dark]
+NARRATOR: STARRING {roxy}. {gus}. {dee}. As themselves.
+NARRATOR: Somebody yawns, reaches over, and switches the projector off.
+[the music stops; a pause]
+ENDING: NOW SHOWING. Every night at nine.
+
+
+== The Back Seat ==
+
+SCENE: Read: windshield
+NARRATOR: In the dust: "SHUT THE DOORS AT NIGHT. THEY LIKE A WARM SEAT."
+KID: Who does?
+
+SCENE: The Back Seat
+NARRATOR: *kcalckcalckcalckcalc*
+[we see the lot; movie screen: running without him; a pause; that kid appears]
+ROXY: I was IN it. I was in reel THREE.
+GUS: I walked out backward! I un-tripped!
+DEE: We are never telling anyone how that worked.
+[that kid appears; movie screen: at the end; a pause; if that kid is gone]
+KID: We did it. Come on. The car is right over there, with the door open.
+[otherwise]
+KID: We did it. Come on. The car is right over there, with the door open.
+[either way; the music stops; we see the ride home; music: car radio; a pause]
+NARRATOR: The drive home is warm, and everybody talks at once.
+[if a kid is gone]
+NARRATOR: Well, nearly everybody. The driver looks in the mirror and counts heads. One. Two.
+[a pause; the music stops; the mirror changes]
+NARRATOR: One. Two.
+[a pause; music: dread]
+NARRATOR: Three.
+[otherwise; the mirror changes]
+NARRATOR: The driver looks in the mirror and counts heads. One. Two. Three.
+[a pause; the music stops; the mirror changes]
+NARRATOR: One. Two. Three.
+[a pause; music: dread]
+NARRATOR: Four.
+[either way; a pause]
+ENDING: THE BACK SEAT. Nobody remembers shutting the car door.
+
+
+== Audio Only ==
+
+SCENE: Read: speaker
+NARRATOR: "DO NOT TAKE SPEAKER HOME. IT HAS BEEN LISTENING."
+KID: To what?
+
+SCENE: Audio Only
+KID: Nobody would miss one speaker.
+NARRATOR: *snip*
+[the music stops; we see a bedroom; a pause]
+NARRATOR: Weeks later it sits on a shelf, plugged into nothing.
+[the speaker changes; music: crackle; a pause]
+VOICE: "This picture is TERRIBLE," it says, one night. Then: "Is he with the snack bar?"
+NARRATOR: It plays everything you all said, in order, very quietly.
+[a pause]
+NARRATOR: Tonight it gets to the end, and keeps going.
+[a pause; if a kid is gone; if that kid is gone]
+VOICE: "It's me," it says, in {them}'s voice. "I found the way back. I'm in the room."
+[either way; otherwise]
+VOICE: "{roxy}? {roxy}, wake up," it says, in your voice. "It is in the room."
+[either way; the speaker changes; the music stops; a pause]
+ENDING: AUDIO ONLY. You have not said that yet.
+
+
+== The Long Version ==
+
+SCENE: Read: sign at the gate
+NARRATOR: "NO HONKING! Honkers will be lectured IN PERSON. HONK TWICE AND YOU GET THE LONG VERSION. -W. Crumb, Mgr."
+KID: In person. So he would have to come out. Once.
+
+SCENE: The Long Version
+NARRATOR: *HOOOOOOOONK*
+[the music stops]
+CRUMB OUT: TWICE. You honked it TWICE.
+[a pause]
+CRUMB OUT: Then we're starting at the beginning. In 1931 my grandfather bought a field.
+[a pause; we see only the dark; music: muzak]
+NARRATOR: Four hours later, he is up to 1938.
+[a pause; if a kid is gone]
+NARRATOR: Forty years later the lot is a parking garage. Everybody has a cane.
+[otherwise]
+NARRATOR: Forty years later the lot is a parking garage. {roxy} has a cane. {gus} has grandchildren.
+[either way]
+NARRATOR: He is up to 1952.
+[a pause]
+ENDING: THE LONG VERSION. There are slides.
+
+
+== Made to Measure ==
+
+SCENE: What is: hole
+KID: The hole he climbed out of. Funny. It isn't his shape. It's mine, right down to the hair.
+KID: I should not stand this close. I keep standing this close.
+
+SCENE: Made to Measure
+KID: It has my shoulders. It has my {them.garment}.
+[a pause]
+KID: It was made for me. I only want to see if it fits.
+[we see Behind the screen; that kid is gone; a pause; music: dread]
+NARRATOR: It is a perfect fit. It only goes forward.
+[a pause]
+NARRATOR: In the morning a worker comes to patch the screen, and walks around to see the other side.
+NARRATOR: The hole goes in shaped like {them}.
+[a pause]
+NARRATOR: It comes out much longer.
+[a pause]
+ENDING: MADE TO MEASURE. There are two more, a little further along.
+
+
+== Headcount ==
+
+SCENE: Open: crate, before the first try
+NARRATOR: *hisssss*
+[a moment later]
+KID: That was a lot of hissing for one raccoon. I'll not be doing that again.
+
+SCENE: Headcount
+NARRATOR: *creeeeak*
+[the music stops; we see the crate; a pause]
+NARRATOR: One raccoon.
+[music: scurry; more eyes change; a pause]
+NARRATOR: That is not one raccoon.
+[more eyes change; a pause]
+NARRATOR: The crate is bigger on the inside. They have had it since 1974.
+[more eyes change]
+NARRATOR: They have been waiting for somebody to bring dinner. Somebody did.
+[a pause]
+ENDING: HEADCOUNT. The scoreboard out front reads VISITORS 400, HOME 0.
+
+
+== A Lift Home ==
+
+SCENE: What is: road home
+KID: The road home. We wait for our own ride. That was the one rule: nobody else's headlights.
+
+SCENE: Walk to: road home, before the first try
+KID: It's only two miles. ...No. We said we would wait for our ride. I should turn around.
+
+SCENE: A Lift Home
+KID: It's only two miles.
+[the music stops; we see the highway; a pause; music: late radio; the headlights change]
+NARRATOR: Nobody has put a thumb out. The car slows down anyway.
+[the headlights change; a pause]
+VOICE: "Get in," says the driver. "You must be frozen, {gus}."
+[a pause]
+NARRATOR: It is warm in there. It smells of popcorn. It goes right past your street.
+[if DEE is gone]
+VOICE: "That was our house," says somebody in the back.
+[otherwise]
+VOICE: "That was us," says {dee}. "That was our house."
+[either way; a pause]
+VOICE: "I know," says the driver.
+[a pause]
+ENDING: A LIFT HOME. Nobody had told him your names.
+
+
+== Intermission ==
+
+SCENE: Intermission
+NARRATOR: Every speaker in the lot says it at once: "TEN MINUTES TO SHOWTIME!"
+[a while later]
+NARRATOR: "FIVE MINUTES TO SHOWTIME!" There is one fewer car in the lot than there was.
+[a while later; the music stops]
+NARRATOR: "ONE MINUTE TO SHOWTIME!" You can hear the gravel. You can not hear any cars.
+[a while later; the music stops; we see the lot; Mrs. Pell goes; mummy goes; ROXY appears; GUS appears; DEE appears; a pause]
+NARRATOR: "It's SHOWTIME!"
+[a pause; music: showtime]
+NARRATOR: Nothing comes on. Then: "TEN MINUTES TO SHOWTIME!"
+[DEE is gone; a pause]
+NARRATOR: "FIVE MINUTES TO SHOWTIME!"
+[GUS is gone; a pause]
+NARRATOR: "ONE MINUTE TO SHOWTIME!"
+[a pause; the music stops; ROXY is gone]
+ENDING: INTERMISSION. Please remain in your cars.
+
+
+== Lost and Found ==
+
+SCENE: Lost and Found
+NARRATOR: Your ticket stub is in your pocket, where it was. It is blank now.
+[a while later]
+NARRATOR: Somebody walks past and says good evening to the empty place beside you.
+[a while later; the music stops]
+NARRATOR: You wave at a car. The driver turns around, to see who you could be waving at.
+NARRATOR: Your shoes have stopped making a sound on the gravel.
+[a while later; the music stops; we see the front gate; ROXY appears; GUS appears; DEE appears; a pause]
+NARRATOR: Headlights at the gate. It is your ride home, right on time.
+GUS (only): Over here! HEY! We are right here!
+[a pause]
+NARRATOR: They look left. They look right. They look straight through you.
+NARRATOR: They wait a while, trying to remember what for. Then they drive home.
+[we see only the dark; music: nobody; a pause]
+NARRATOR: At home, your room is a sewing room. It has always been a sewing room.
+[a pause]
+ENDING: LOST AND FOUND. Nobody has reported you missing.
+
+
+== Reel Seven ==
+
+SCENE: Read: note
+NARRATOR: "Gone for a sandwich. Back in 5. Do NOT run the one with no label. -Reg, 1974"
+KID: He never came back for it. Or for the sandwich.
+
+SCENE: Read: shelf of reels
+NARRATOR: "1. 2. 4." Behind them is a can with no number. Somebody has written "NO" on it.
+KID: No what?
+
+SCENE: What is: shelf of reels
+ROXY: Reels one, two and four. And behind them, one with no label.
+GUS: Movie wheels. One is missing, and one is hiding.
+DEE: Reels. A gap where three goes, and a spare at the back with no label.
+
+SCENE: Pick up: shelf of reels, before it is taken
+KID: The one with no label. It's warm.
+
+SCENE: What is: unmarked reel
+KID: A reel with no label. It's warm, and it's heavier than it was a minute ago.
+
+SCENE: Read: unmarked reel
+NARRATOR: Under the tape: "SEVEN. NOT A MOVIE. DO NOT RUN. DO NOT RUN. DO NOT RUN."
+KID: Somebody pressed so hard, the pen went through.
+
+SCENE: Open: unmarked reel
+KID: There's light coming out of the edges. I'm going to leave that alone.
+
+SCENE: Rewind: unmarked reel
+KID: It's wound very tight. I don't want to be there when it stops being.
+
+SCENE: Turn off: projector, once reel seven runs, once the lever broke
+KID: The lever is on the floor. There's nothing left to turn.
+
+SCENE: Turn off: projector, once reel seven runs
+NARRATOR: *clack* ...*tick* ...*tick* ...*tick*
+KID: It stopped. The film crumbled when I touched it. I think that's the best thing it could have done.
+
+SCENE: Turn on: projector, once reel seven runs
+KID: It is ON. That's the problem.
+
+SCENE: Rewind: projector, once reel seven runs
+NARRATOR: The film runs backward. The light does not.
+
+SCENE: Open: projector, once reel seven runs
+KID: I can feel my eyebrows from here.
+
+SCENE: What is: projector, once reel seven runs, once the lever broke
+KID: No bulb, no power, no lever. It doesn't need any of them.
+
+SCENE: What is: projector, once reel seven runs
+KID: It's running with no bulb and no power. It can still be turned off. I think it can.
+
+SCENE: Use: anything with projector, once reel seven runs
+KID: I'm not putting my hand in there.
+
+SCENE: Use: unmarked reel with projector, the film loaded
+KID: There's a reel on it already. Good.
+
+SCENE: Use: unmarked reel with projector
+KID: It fits. It went in by itself, really.
+[a pause]
+KID: It's running. I didn't turn it on. There's no bulb in... where is the light coming from?
+
+SCENE: What is: the gauge, the gauge at COLD
+KID: A gauge on the projector. It says COLD.
+
+SCENE: What is: the gauge, the gauge at WARM
+KID: The gauge says WARM. It said COLD a minute ago.
+
+SCENE: What is: the gauge, the gauge at HOT
+KID: The gauge says HOT. I should turn that projector off.
+
+SCENE: What is: the gauge
+KID: The needle has gone all the way around, and it's still going.
+
+SCENE: Read: the gauge
+KID: "COLD. WARM. HOT. GO HOME."
+
+SCENE: Reel Seven
+NARRATOR: Over the snack bar, light leaks out between the bricks of the projection booth.
+[a while later; the gauge: at HOT]
+NARRATOR: Every cricket for a mile stops at the same moment. In the booth, a needle moves to HOT.
+[a while later; music: hum]
+NARRATOR: All the speakers in the lot start to hum one note. Somebody should turn that projector off. Now.
+[a while later; we see the projection booth; the gauge: at GO; a pause]
+NARRATOR: *tink*
+NARRATOR: The projector's lever drops off, glowing, and rolls under the shelf.
+[a while later; music: loud hum]
+NARRATOR: The hum gets louder. Every gate is open. Nothing is stopping you from running.
+[a while later; we see the lot; movie screen: white; a pause]
+NARRATOR: The screen has gone white, and it is still getting brighter.
+[a while later; the music stops]
+NARRATOR: The hum stops. That is worse.
+NARRATOR: Every shadow in the county is pointing away from here.
+[a while later; the music stops; we see the lot; a pause]
+NARRATOR: From farther off, you only see it better.
+[we see the lot; a pause; if a kid is gone]
+NARRATOR: Somebody takes your hand. You do not look to see who.
+[otherwise]
+NARRATOR: {dee} takes your hand. {gus} has stopped chewing.
+[either way; a pause; we see the lot; we see Everywhere; we see Two towns over; music: kitchen radio]
+NARRATOR: Two towns over, somebody is washing the dishes. They look up.
+[the light changes; a pause]
+NARRATOR: The birds outside start singing. Then they stop. So does the radio.
+[the music stops; the light changes; a pause]
+NARRATOR: There is just time to put down the plate.
+[the light changes; a pause; we see Everywhere; music: rumble]
+ENDING: REEL SEVEN. It was not a movie.

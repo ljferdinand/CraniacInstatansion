@@ -1,0 +1,467 @@
+# Drive-In of the Damned: whoever has something the kids need, and what it takes to get it. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# ROXY has seen the movie eleven times, GUS is hungry and DEE fixes cars. They are parts: every night casts three other kids in them.
+# KID: is said by whichever of them is being played. When all three have a line in a row, only the one being played says theirs.
+# docs/scripts.md explains the rest.
+
+
+== Mr. Crumb's booth ==
+
+SCENE: Up the ladder for the first time
+ROXY: The projector. No movie, no hum, and there's a reel missing.
+GUS: So this is where movies are made.
+DEE: No reel three. Let me see what else is wrong with it.
+
+SCENE: First look at reel three, in the ticket booth
+NARRATOR: Meanwhile, at the front gate...
+CRUMB: No, ma'am, it's not BROKEN. It's an INTERMISSION.
+CRUMB: Reel three's right here behind me, where nobody can climb out of it.
+[back to the kids]
+KID: I can't explain it, but I suddenly want to see that ticket booth.
+
+SCENE: What is: ticket booth
+KID: The ticket booth. He has a roll of tickets in there as big as his head.
+
+SCENE: Pick up: the thing, holding it
+KID: I already have it.
+
+SCENE: Robbing the booth
+KID: {gift.line}
+[we see where he went; the scolding ends; music: storming; Mr. Crumb, out of his booth walks; he is back in his booth; back to the kids]
+CRUMB: What are you doing at my window?
+KID: Just admiring the counter.
+
+WORDS: Getting each thing from Mr. Crumb's booth
+reel: Reel three! The good one!
+tickets: Four hundred tickets, unattended.
+
+
+== Mr. Crumb's booth, by honking ==
+
+SCENE: Walk to: a way out, he has hold of this kid
+CRUMB OUT: I'm not finished! Back in '74 a kid honked TWICE...
+KID: He could go all night. Somebody else will have to do it.
+
+SCENE: Use / Turn on: horn, once the booth is robbed
+NARRATOR: *honk*
+KID: He's not coming twice. We got what we needed.
+
+SCENE: Use / Turn on: horn, with Mr. Crumb right there
+CRUMB OUT: I'm RIGHT HERE!
+
+SCENE: Use / Turn on: horn
+NARRATOR: *HOOOOOOOONK*
+[we see the front gate]
+CRUMB: Honking? HONKING? On MY lot?
+[Mr. Crumb goes; ticket window: empty; a pause; back to the kids]
+CRUMB OUT: WHO! HONKED! THAT! HORN!
+[a moment later]
+ROXY: Oh no. He's coming over here. He's coming over here FAST.
+GUS: He's coming! Act natural! What's natural?
+DEE: Here he comes. He walks like he's late for his own parade.
+[the kid turns]
+CRUMB OUT: YOU! Don't move. You and I are gonna have a talk about the SIGN.
+ROXY: He left the ticket booth empty. I'm stuck here, but my friends aren't.
+GUS: I'm stuck here. Somebody go look in that ticket booth!
+DEE: Worth it. Now, who's near the ticket booth?
+
+SCENE: Robbing the booth after the horn
+CRUMB OUT: ...and THAT'S why there's a sign. Now scram.
+
+SCENE: Read: sign at the gate
+NARRATOR: "NO HONKING! Honkers will be lectured IN PERSON. -W. Crumb, Mgr."
+ROXY: In person. So he would have to come out.
+GUS: He leaves his booth for that?
+DEE: In person, huh?
+
+
+== Mr. Crumb's booth, by putting out the light ==
+
+SCENE: Use / Turn off / Pick up: playground switch, before the booth is robbed
+NARRATOR: *clack*
+[we see the front gate]
+CRUMB: My floodlight! Somebody is being YOUNG over there!
+[Mr. Crumb goes; ticket window: empty; a pause; we see the playground]
+CRUMB OUT: WHO! TOUCHED! MY LIGHT!
+[a moment later]
+CRUMB OUT: Come on, you. Shine. SHINE! That's an ORDER!
+[back to the kids]
+ROXY: He's off to look at a light bulb. Who is looking at the ticket booth?
+GUS: He runs pretty well for a man made of coupons. So, that ticket booth...
+DEE: He'll be a while. He doesn't know about this switch. The booth is empty.
+
+SCENE: Use / Turn on: playground switch, with Mr. Crumb under the light
+NARRATOR: *clack*
+[we see the playground]
+CRUMB OUT: Ha! Fixed it. I only had to SHOUT at it.
+[he is back in his booth; back to the kids]
+KID: And he's back in his booth.
+
+SCENE: Robbing the booth after the light
+CRUMB OUT: Loose bulb. Knew it. I should charge for that. Now scram, whoever you are.
+
+SCENE: What is: sign at the gate
+KID: A sign. It's about the playground, and it's upset.
+
+SCENE: Read: sign at the gate (Mr. Crumb's booth, by putting out the light)
+NARRATOR: "IF THE PLAYGROUND LIGHT GOES OUT, I COME RUNNING. -W. Crumb, Mgr."
+ROXY: Running? Him? I'd pay to see that.
+GUS: He leaves his booth for that?
+DEE: So where does that light get switched off?
+
+SCENE: What is: Mr. Crumb, out of his booth
+KID: Mr. Crumb. He's waving his fist at a floodlight.
+
+SCENE: Heckle: Mr. Crumb, out of his booth
+KID: Have you tried jiggling it?
+CRUMB OUT: I INVENTED jiggling it.
+
+
+== The snack clerk ==
+
+SCENE: Use / Give: the snack with snack clerk
+CLERK: {food.cry}
+ROXY: It was in a hot car.
+GUS: It hurts me to do this.
+DEE: Since last summer, I think.
+[the snack is eaten]
+CLERK: That's how I like them.
+[a pause]
+NARRATOR: {food.sound}
+[they get the thing]
+CLERK: {gift.line}
+
+SCENE: What is: snack clerk, once the clerk is fed
+KID: The snack clerk. That might be a smile. It might be gas.
+
+SCENE: Heckle: snack clerk, once the clerk is fed
+KID: Feeling better?
+
+SCENE: Bribe: snack clerk with anything, before the clerk is fed
+CLERK: No thanks. Unless it's {food.kind}. I'd trade anything for {food.kind}.
+
+SCENE: Give: anything to snack clerk, before the clerk is fed
+CLERK: Is it {food.kind}? No? Then I'm good.
+
+SCENE: What is: snack clerk
+ROXY: The snack clerk. Name tag says "ASK ME ABOUT {food.shout}."
+GUS: The snack clerk. They're out of {food.kind} and it shows.
+DEE: The snack clerk. Dead inside, but on time.
+
+SCENE: Heckle: snack clerk
+ROXY: Is there any service here?
+GUS: Hey! My nachos had a hair in them!
+DEE: Does anything in here work?
+[snack clerk says something from the "notice" reactions]
+CLERK: Sorry, I just work here. We're even out of {food.kind}. I'd trade {gift.a} for some {food.kind}.
+
+WORDS: Getting each thing from the snack clerk
+jar: Here. Take the jar. If anyone asks, there was never a jar.
+token: Here. My restroom token. I don't get breaks anyway.
+quarter: Here. My tip jar. All of it.
+popcornBox: Here. A box of popcorn. It blinked, so I closed the lid.
+hat: Here, a party hat. It was my birthday. I was at work.
+flashlight: Here. A flashlight. For finding the exit. I never have.
+fuse: Here. This fell out of the popcorn machine. It runs better without it, and I'm scared.
+
+REACTION: chat, point
+[news: clerkWants; if not clerkFed]
+ROXY: The snack clerk would trade {gift.a} for {food.kind}. It is a tragic scene in there.
+GUS: The snack bar's out of {food.kind}. I'm not okay. The clerk will swap {gift.a} for some.
+DEE: The snack clerk has {gift.a}, and wants {food.kind} for it.
+
+
+== The raccoon ==
+
+SCENE: Feeding the raccoon
+NARRATOR: *sniff* *sniff*
+[the snack is eaten]
+NARRATOR: {food.sound}
+[they get the thing]
+NARRATOR: {gift.line}
+
+SCENE: First look at reel three, in the crate
+NARRATOR: Meanwhile, behind the screen...
+NARRATOR: *rustle* *rustle* Something is making its bed out of reel three.
+[back to the kids]
+KID: I can't explain it, but I suddenly want to look in a crate.
+
+SCENE: What is: crate, once the raccoon is fed
+KID: He's asleep on his back, with one hand on his belly.
+
+SCENE: Heckle: crate, once the raccoon is fed
+NARRATOR: *burp*
+
+SCENE: Give: anything to crate, before the raccoon is fed
+NARRATOR: *sniff*
+KID: It sniffed it, and gave it back. It wants {food.kind}. I can tell.
+
+SCENE: What is: crate
+ROXY: Two eyes in a crate. He's sitting on {gift.a}.
+GUS: A raccoon! He's sitting on {gift.a}, and he looks hungry. I know the look.
+DEE: A raccoon, guarding {gift.a}. Smells like {food.smell} in there.
+
+SCENE: Read: crate
+NARRATOR: "USHER. WILL TRADE FOR {food.shout}."
+KID: Somebody gave him a sign.
+
+WORDS: Getting each thing from the raccoon
+flashlight: A small gray hand pushes out a flashlight. He really is an usher.
+quarter: A small gray hand pushes out a quarter. He washed it first.
+token: A small gray hand pushes out a restroom token. He won't be needing it.
+hat: A small gray hand pushes out a party hat. The party is over.
+fuse: A small gray hand pushes out a glass fuse. So THAT is where it went.
+reel: Two small gray hands roll out reel three. He has been sleeping in it.
+jar: A small gray hand pushes out the jar. It is spotless.
+pillow: Two small gray hands push out a pillow. He is giving up a lot here.
+
+REACTION: chat, point
+[news: usherWants; if not raccoonFed]
+ROXY: There is a raccoon behind the screen, guarding {gift.a}. He has range.
+GUS: There's a raccoon behind the screen with {gift.a}. I think he wants {food.kind}. I would.
+DEE: A raccoon has {gift.a}, in a crate behind the screen. It smells like {food.smell} in there.
+
+
+== Mrs. Pell ==
+
+SCENE: Mending Mrs. Pell's speaker
+NARRATOR: *crackle* "...and now a word from Uncle Lou's Mattress Barn!"
+PELL: Oh, my program! You clever thing. {cone.fix}
+[they get the thing]
+PELL: {gift.line}
+
+SCENE: Use: anything with dead speaker, torn
+KID: That won't sit right. It wants something light, papery and cone-shaped.
+
+SCENE: What is: dead speaker, torn
+ROXY: Her speaker has a hole in it. The paper cone is torn.
+GUS: Broken. The pointy paper bit inside is all ripped.
+DEE: Torn cone. A speaker is just a paper cone and a magnet.
+
+SCENE: Turn on: dead speaker, torn
+NARRATOR: *pffffft*
+KID: Torn. It needs a new paper cone.
+
+SCENE: Pick up: dead speaker, torn
+PELL: Put that back, dear. It is broken enough.
+
+SCENE: Give: the cone to Mrs. Pell
+PELL: Not for me, dear. It is my speaker that needs one.
+
+SCENE: What is: Mrs. Pell, torn
+ROXY: Mrs. Pell. She comes for the sound. Tonight there isn't any.
+GUS: Mrs. Pell. She gives out raisins at Halloween.
+DEE: Mrs. Pell. Nice car. Dead speaker.
+
+SCENE: Heckle: Mrs. Pell, torn
+KID: How are you doing, Mrs. Pell?
+[Mrs. Pell says something from the "notice" reactions]
+PELL: I can't hear my program, dear. The little cone in my speaker is torn. I would give {gift.a} to hear it again.
+
+WORDS: Getting each thing from Mrs. Pell
+token: Here's a restroom token, dear. At my age you carry spares.
+quarter: Here's a quarter, dear. Don't spend it all in one place. You couldn't.
+scarf: Take my knitting, dear. I started it in 1961. I never did find out what it was.
+flashlight: Take my flashlight, dear. I use it to look disappointed in people.
+jar: Take my butterscotch jar, dear. It is empty. It was a long first reel.
+pillow: Take my good pillow, dear. I have sat through four sequels on it.
+
+
+== The man in the stall ==
+
+SCENE: Telling him the ending
+KID: Hey! It was the UNCLE! The mummy is his own UNCLE!
+STALL MAN: ...His UNCLE. Eleven tickets, and I never made it to the end.
+[they get the thing]
+STALL MAN: {gift.line}
+
+SCENE: First look at reel three, in the stall
+NARRATOR: Meanwhile, in the restroom...
+STALL MAN: Reel three... reel three... it must say how it ENDS on here somewhere.
+[back to the kids]
+KID: I can't explain it, but I suddenly want to see that restroom.
+
+SCENE: Heckle: occupied stall / the man in the stall, once the man in the stall knows
+KID: You okay in there?
+
+SCENE: Heckle: occupied stall / the man in the stall, as ROXY
+KID: A spoiler fixed something. That has to be a first.
+
+SCENE: Heckle: occupied stall / the man in the stall, ROXY is gone
+KID: {roxy} would know this. {roxy} told us so many times... Wait. I DO know this.
+[a moment later]
+KID: Thanks, {roxy}. Wherever you are.
+
+SCENE: Heckle: occupied stall / the man in the stall
+KID: Hey! You done in there?
+STALL MAN: Not until I know how the movie ends. I have {gift.a}, and I can WAIT.
+ROXY: I could just tell him.
+GUS: I always fall asleep. {roxy} has seen it eleven times, though.
+DEE: I walked out. {roxy} is the one who knows the ending.
+
+SCENE: What is: occupied stall / the man in the stall, once the man in the stall knows
+KID: He's at peace now. I hope.
+
+SCENE: What is: occupied stall / the man in the stall
+KID: Somebody's shoes, with somebody in them. He has {gift.a} in there.
+
+SCENE: Give: anything to occupied stall / the man in the stall
+STALL MAN: Is it the ending? Then I don't want it.
+
+SCENE: Bribe: the man in the stall with anything
+STALL MAN: Is it the ending? Then I don't want it.
+
+WORDS: Getting each thing from the man in the stall
+paper: Take the roll. I don't need it. I have closure.
+reel: I took reel three to look for the ending myself. Here. I am free.
+tickets: I bought the whole roll, to keep coming back until I saw it. Take it.
+quarter: Here. That is what I saved on ticket number twelve.
+
+REACTION: chat, point
+[news: stallWants; if not gotRoll]
+ROXY: A man in the restroom never saw the ending. I have so much to tell him.
+GUS: There's a guy in the stall with {gift.a}. He won't come out until he knows how the movie ends.
+DEE: Man in the stall, sitting on {gift.a}. He wants the ending. That is one for {roxy}.
+
+REACTION: chat, point
+[news: stallWants; if not gotRoll; if lostRoxy]
+GUS, DEE: The man in the stall wants the ending. We've heard {roxy} tell it eleven times. We can do it.
+
+
+== The pay phone ==
+
+SCENE: Open / Pick up / Use: coin return, once it paid out
+KID: Empty. It had {gift.a} in it, and one dream.
+
+SCENE: Open / Pick up / Use: coin return, as GUS
+KID: Stand back. I've done this to every vending machine in town.
+NARRATOR: *WHAM* ...clink.
+[they get the thing]
+KID: {gift.line}
+
+SCENE: Open / Pick up / Use: coin return, GUS is gone
+KID: {gus} always hit them right HERE. With the hip. Like this.
+NARRATOR: *wham* ...*WHAM* ...clink.
+[they get the thing]
+KID: {gift.line}
+KID: That was for {gus}.
+
+SCENE: Open / Pick up / Use: coin return
+ROXY: There's {gift.a} stuck in there. This is a job for {gus}.
+GUS: I know this trick.
+DEE: Jammed, with {gift.a} in it. {gus} has a way with vending machines.
+
+SCENE: What is: coin return, once it paid out
+KID: An empty coin return.
+
+SCENE: What is: coin return
+KID: There's {gift.a} stuck in the coin return.
+
+SCENE: What is: pay phone, before it paid out
+KID: A pay phone. Something is stuck in the coin return.
+
+WORDS: Getting each thing from the pay phone
+quarter: One quarter. The phone and I are even.
+token: One restroom token. Somebody tried to call the restroom.
+
+REACTION: chat, point
+[news: coinStuck; if not gotQuarter]
+ROXY: There's {gift.a} stuck in the pay phone. {gus} knows a trick. I'd rather not know how.
+GUS: There's {gift.a} jammed in the pay phone. I know EXACTLY where to hit it.
+DEE: The pay phone's got {gift.a} stuck in it. {gus} has a way with those.
+
+REACTION: chat, point
+[news: coinStuck; if not gotQuarter; if lostGus]
+ROXY, DEE: There's {gift.a} stuck in the pay phone. We've all seen {gus} do it. How hard can it be?
+
+
+== Under the hood ==
+
+SCENE: Pick up: the thing, as DEE
+KID: {gift.line}
+
+SCENE: Pick up: the thing, DEE is gone
+KID: What would {dee} do? Lefty loosey. Righty... no. Lefty.
+[they get the thing]
+NARRATOR: *pop*
+KID: {dee} made that look easier. {dee} made everything look easier.
+
+SCENE: Pick up: the thing
+ROXY: I'd only pull out something important. {dee} does engines.
+GUS: It all looks like car to me. {dee}'s the one who knows engines.
+DEE: Give me a second with it.
+
+SCENE: Open: hood, hood shut
+ROXY: Engine! I assume.
+GUS: Nothing in here is food.
+DEE: Hello, beautiful. Straight six, and {gift.a} that nobody is using.
+
+WORDS: Getting each thing from Under the hood
+fuse: Out you come. Thirty amps. That would run a small theater.
+headlight: Out you come. Two screws and a grudge. That would light up half the county.
+
+
+== The clown slide ==
+
+SCENE: Heckle: slide, once it spat
+KID: That's all it had.
+
+SCENE: Heckle: slide
+ROXY: I've seen better clowns in a deck of CARDS!
+GUS: You're not funny, and you're not even STEEP!
+DEE: Your welds are a DISGRACE!
+[a pause]
+NARRATOR: *hrrrk* ...*PTOO*
+[they get the thing]
+KID: {gift.line}
+
+SCENE: What is: slide, once it spat
+KID: A clown slide. It looks hurt.
+
+SCENE: What is: slide
+KID: A slide shaped like a clown. Something is stuck behind its teeth.
+
+SCENE: Read: slide
+NARRATOR: "JOLLY JIM CAN TAKE A JOKE." Under it: "no he can NOT."
+
+SCENE: Open / Pick up / Use: slide, before it spat
+KID: Its teeth are clenched. Something is in there. I'll not be reaching for it.
+
+WORDS: Getting each thing from the clown slide
+hat: A party hat! The clown was wearing it on the inside.
+token: A restroom token. The clown has been holding it.
+quarter: A quarter! Heads, clown loses.
+sardines: A tin of sardines. That explains the smile.
+licorice: A licorice rope. Six feet of it. It just kept coming.
+marshmallows: A bag of marshmallows. It cushioned the fall.
+
+REACTION: chat, point
+[news: clownFull; if not clownSpat]
+ROXY: The clown slide has something behind its teeth. I bet it cannot take a joke.
+GUS: That clown slide's got its mouth full. I've never been so jealous, or so scared.
+DEE: Something's stuck in that clown slide. Its sign says it can take a joke. I have doubts.
+
+
+== The paper cones ==
+
+SCENE: Pick up: paper cones, before one is taken
+CLERK: {gift.line}
+ROXY: A paper cone. No ice, no syrup. Just potential.
+GUS: An empty snow cone. This is a tragedy.
+DEE: Light, stiff paper. Decent little cone.
+
+SCENE: Pick up: paper cones
+KID: One paper cone is plenty.
+
+WORDS: Getting each thing from the paper cones
+cup: Cups are free. It's the ice that broke us.
+
+
+== The supply cabinet ==
+
+SCENE: Open: supply cabinet, supply cabinet shut
+KID: Nearly empty!
+CLERK: Some kids used every last napkin on a mummy. Last night. Different mummy.

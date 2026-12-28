@@ -18,6 +18,7 @@ export const INV_COLS = 2;
 export const INV_SLOTS = 4;
 export const INV_COL_W = 168;
 export const INV_NAME_MAX = 18;
+export const VERB_NAME_MAX = 8;
 /** Scroll arrows sit between the columns, one per row, when a kid carries more than fits. */
 export const INV_ARROW_X = 152;
 

@@ -3,6 +3,8 @@
 A game is one JSON file holding only data, never code. `src/format/types.ts` is the full
 definition; this page explains the ideas. `npm run build:data` checks a game and writes the file.
 
+The words in a game come from text files that anybody can edit, which [scripts.md](scripts.md) explains. This page is about everything else.
+
 ## Pictures
 
 The look is a C64 game as people remember it: chunky shapes and the C64's own colors, but with finer
@@ -78,7 +80,7 @@ over when it runs out, and the others fall silent. Every piece has to make sense
 Facts are things that can happen, with where they can be seen. A kid knows one after seeing it, or after hearing a piece that `tells` it.
 The step `{ "bond": 1, "to": "gus" }` moves a friendship up or down. When a kid sees something new happen next to a friend, the game's `aside` talk runs.
 
-Rules can't ask about any of this. So the solver ignores talk, and nothing anybody says can change whether a game can be won. It also means a clue
+The pieces are written in `script/talk.txt`, as reactions. Rules can't ask about any of this. So the solver ignores talk, and nothing anybody says can change whether a game can be won. It also means a clue
 that a player can't do without belongs in a rule, not in a piece.
 
 
@@ -122,13 +124,13 @@ definition, and `src/content/dredge/catalog` and `src/content/drivein/catalog` a
 | Ruin | A way to waste an item, with its doom and its sign |
 | Loss | A way to lose a kid, with its sign, its rules, and the doom for losing too many |
 | Ending | A bad ending, with the rooms, rules and clock it brings along |
-| Dialog | The talks, facts and pieces above. Givers can bring their own. Pieces about things that aren't in a run are left out |
+| Dialog | The talks and facts above, with the pieces from `script/talk.txt`. Givers can bring their own. Pieces about things that aren't in a run are left out |
 
 The generator deals backward from the goals: pick an item for each need, a giver for each item, then an item for whatever
 that giver wants. Rules leave blanks for what was dealt: `$gift` is the id of the thing a giver has, and `{gift.a}` is a word about it, such as "a jar of
 fireflies". Any giver's lines have to make sense with everything it can hold.
 
-To add a scenario, give it a folder with a catalog and add it to `src/content/shows.ts`. The page, the demos, the tools and the
+To add a scenario, give it a folder with a catalog and the five scripts, and add it to `src/content/shows.ts`. The page, the demos, the tools and the
 general tests pick it up from there.
 
 A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
@@ -203,6 +205,8 @@ the ones the dictionary doesn't know. Spell those by hand in `src/content/lexico
 
 ## What gets checked
 
+The scripts come first: `npm run check:scripts` lists what is wrong with them by file and line, and no build starts until that's nothing.
+
 The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, a blank was never filled in, a talk
 could leave somebody with nothing to say, or text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
@@ -218,4 +222,4 @@ carries or on something kids can open and close, and any kid must be able to giv
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
 - Two or more kids work, but "New kid" steps through them in order.
 - All good endings share the `finale`. Bad ones bring their own music with `tune`, and tunes always loop.
-- Tunes, babble and speech are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game for each scenario, and a new version of a game starts over.
+- Tunes, babble and speech are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game for each scenario, and a new version of a game starts over, unless only its words are new.

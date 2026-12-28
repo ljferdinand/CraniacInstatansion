@@ -1,18 +1,16 @@
 /** Shorthand for writing the Drive-In's rules. */
 import type { Cond, Rule, Step } from '../../format/types.ts';
 import { pair } from '../script.ts';
+import { library } from '../scripts.ts';
 
-export { at, flag, has, lost, narrator, on, pair, says, state, talk, voiceOver, when } from '../script.ts';
+export { at, flag, has, lost, on, pair, state, talk, when } from '../script.ts';
 
 export const KIDS = ['roxy', 'gus', 'dee'] as const;
 export type Kid = (typeof KIDS)[number];
 
-/** What the kid being played says: one line for everybody, or one each. */
-export function ego(all: string): Step;
-export function ego(roxy: string, gus: string, dee: string): Step;
-export function ego(roxy: string, gus?: string, dee?: string): Step {
-  return { say: 'ego', line: gus === undefined ? roxy : { roxy, gus, dee: dee! } };
-}
+/** The scripts, which hold every word that is said or read. */
+export const open = library('drivein', { kids: KIDS, others: ['mummy', 'pell', 'crumbOut', 'crumb', 'clerk', 'stallMan', 'filmMummy'] });
+
 export const kid = (id: Kid, is = true): Cond => ({ kid: id, is });
 
 /** Using an item on something, giving it, or bribing somebody with it: three ways to say one thing. */

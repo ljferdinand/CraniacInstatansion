@@ -12,7 +12,9 @@ import { validate } from '../src/format/validate.ts';
 import { showOf, shows } from '../src/content/shows.ts';
 import { generate, prove } from '../src/generator/generate.ts';
 import { fill, readSeed, recast } from '../src/cast/cast.ts';
+import { stopOnMistakes } from './check-scripts.ts';
 
+stopOnMistakes();
 const args = process.argv.slice(2);
 const { scenario, smallTalk, handmade } = showOf(args[0]) ?? showOf('drivein')!;
 if (showOf(args[0])) args.shift();

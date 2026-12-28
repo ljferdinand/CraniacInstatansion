@@ -6,74 +6,76 @@
  */
 import type { KidLoss } from '../../../generator/catalog.ts';
 import { taking } from '../../trouble.ts';
-import { KIDS, ego, narrator, on } from '../script.ts';
+import { KIDS, on, open } from '../script.ts';
 import { resume } from '../rules.ts';
 
-const loss = taking(KIDS, resume);
+const { cue, word } = open('trouble');
+
+const loss = taking(KIDS, resume, { cue, word });
 
 export const losses: KidLoss[] = [
-  loss({ id: 'downTheChute', name: 'Down the laundry chute' }, ['use', 'laundryChute'],
-    on('read', 'laundryChute', narrator('"DIRT." And scratched underneath: "I have been falling since lunch."'), ego('...Which lunch?')),
+  loss({ id: 'downTheChute', name: word('Names of the ways to lose a kid', 'downTheChute') }, ['use', 'laundryChute'],
+    on('read', 'laundryChute', ...cue('Down the laundry chute')),
     ['landing', 160],
-    [ego("I could fit. ...I can't hear a bottom. I'm not going to fit.")],
+    cue('Down the laundry chute', 2),
     () => ({
-      before: [ego('Feet first, arms crossed. That is how the handbook does it.', "I'll tape the echo. It'll be GREAT.", 'It is a SLIDE! It is an INDOOR SLIDE! WHEEEEE...')],
+      before: cue('Down the laundry chute', 3),
       after: [
-        narrator('*fwump* *whoooooosh*'),
+        ...cue('Down the laundry chute', 4),
         { wait: 90 },
-        narrator('Two floors and a cellar. That should take about three seconds.'),
+        ...cue('Down the laundry chute', 5),
         { wait: 120 },
-        narrator('*...whoooooosh*'),
+        ...cue('Down the laundry chute', 6),
         { wait: 60 },
-        narrator('Out in the yard, there is one more shirt on the washing line. Nobody has been out there to hang it.'),
+        ...cue('Down the laundry chute', 7),
       ],
     })),
-  loss({ id: 'oneMoreRoom', name: 'The third door' }, ['open', 'thirdDoor'],
-    on('read', 'thirdDoor', narrator('Scratches, low down: "it is only a door from this side."'), ego('What is it from the other side?')),
+  loss({ id: 'oneMoreRoom', name: word('Names of the ways to lose a kid', 'oneMoreRoom') }, ['open', 'thirdDoor'],
+    on('read', 'thirdDoor', ...cue('The third door')),
     ['landing', 372],
-    [ego("There's a light on in there, and somebody is saying my name. In MY voice. I'm going to close this very gently.")],
+    cue('The third door', 2),
     () => ({
-      before: [ego('One quick look. I will be right back. I am always right back.', "That's my own voice in there. I have to hear what I'm saying.", 'I DARE me!')],
+      before: cue('The third door', 3),
       after: [
-        narrator('*click*'),
+        ...cue('The third door', 4),
         { wait: 60 },
-        narrator('It takes a moment to see what is wrong with the third door.'),
+        ...cue('The third door', 5),
         { wait: 90 },
-        narrator('It is painted on the wall. The paint is old. It has been there for years.'),
+        ...cue('The third door', 6),
         { wait: 60 },
-        narrator('There is a light painted in the keyhole, and somebody small in front of it.'),
+        ...cue('The third door', 7),
       ],
     })),
-  loss({ id: 'fullHouse', name: 'The dollhouse' }, ['open', 'dollhouse'],
-    on('read', 'dollhouse', narrator('A sign in tiny letters, over a tiny door: "ROOM FOR ONE MORE."'), ego('One more what?')),
+  loss({ id: 'fullHouse', name: word('Names of the ways to lose a kid', 'fullHouse') }, ['open', 'dollhouse'],
+    on('read', 'dollhouse', ...cue('The dollhouse')),
     ['attic', 184],
-    [ego('Three little kids, standing in a little attic, looking at a little dollhouse. ...One of them just looked up. I am closing it.')],
+    cue('The dollhouse', 2),
     (k) => ({
-      before: [ego('Somebody left the front open. I will just tuck it back...', 'There is a tiny tape playing in there. If I put my ear right up to it...', "I bet I can get my whole HEAD in there!")],
+      before: cue('The dollhouse', 3),
       after: [
-        narrator('*tick* ...*tick* ...*tick*'),
+        ...cue('The dollhouse', 4),
         { wait: 90 },
-        narrator('The dollhouse is shut. In the smallest window, a light goes on.'),
+        ...cue('The dollhouse', 5),
         { wait: 60 },
-        narrator(`Somebody the size of a thumb is standing in it, in {${k}.wearing}, both hands on the glass.`),
+        ...cue('The dollhouse', 6, { blanks: { them: k } }),
         { wait: 90 },
-        narrator('The light goes off.'),
+        ...cue('The dollhouse', 7),
       ],
     })),
-  loss({ id: 'softSpot', name: 'The armchair' }, ['use', 'armchair'],
-    on('read', 'armchair', narrator('A tag, under the cushion: "HOLDS ONE. KEEPS ONE."'), ego('Keeps?')),
+  loss({ id: 'softSpot', name: word('Names of the ways to lose a kid', 'softSpot') }, ['use', 'armchair'],
+    on('read', 'armchair', ...cue('The armchair')),
     ['dining', 160],
-    [ego('Oh, that is soft. That is very... It is getting deeper. UP. I am getting UP.')],
+    cue('The armchair', 2),
     () => ({
-      before: [ego('Two minutes. I have been on my feet all night.', 'It sighs when you sit in it. Hear that? One more time...', "This is the best chair in the WORLD! It's giving me a HUG!")],
+      before: cue('The armchair', 3),
       after: [
-        narrator('*pffffffff*'),
+        ...cue('The armchair', 4),
         { wait: 90 },
-        narrator('It is a very comfortable chair. It looks fuller than it did.'),
+        ...cue('The armchair', 5),
         { wait: 60 },
-        narrator('The cushion goes slowly up. And slowly down.'),
+        ...cue('The armchair', 6),
         { wait: 90 },
-        narrator('*burp*'),
+        ...cue('The armchair', 7),
       ],
     })),
 ];

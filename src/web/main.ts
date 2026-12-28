@@ -7,6 +7,7 @@ import { type Save, type Warn, World } from '../core/world.ts';
 import { assemble, generate, plan } from '../generator/generate.ts';
 import { playing } from '../core/autoplay.ts';
 import { render } from '../core/render.ts';
+import { openDesk, rehearsed } from './desk.ts';
 import { Sound } from './sound.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
@@ -47,10 +48,14 @@ const write = (key: string, value: unknown): void => {
   }
 };
 
-/** How things look and sound, and what people say, doesn't matter to a save. */
+/** How things look and sound, and what they're called, doesn't matter to a save. */
 const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line', 'aloud', 'talks', 'pieces', 'facts']);
-/** Saves only fit a night with the same rules, things and people. */
-const editionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
+const NAMES = new Set(['name', 'title', 'end']);
+/** Saves only fit a night with the same rules, things and people. How much is said, and what, can change halfway. */
+const editionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) || NAMES.has(key) ? undefined : Array.isArray(value) ? value.filter((v) => !v?.say) : value)).length;
+/** The same, for saves from when any change to the words counted. */
+const strictEditionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
+const fits = (game: Game, save: number): boolean => editionOf(game) === save || strictEditionOf(game) === save;
 /** Saves from before nights were dealt. They belong to the Drive-In's handmade night, and the first two had the original kids. */
 const EARLIER = [435661, 76150, 76337];
 
@@ -114,7 +119,7 @@ function load(): void {
       const handmade = show.handmade?.night;
       const old = !!handmade && EARLIER.includes(last.edition);
       const uncast = old || last.handmade || !last.seed ? handmade : assembleNight(last.seed, last.edition);
-      if (uncast && (old || editionOf(uncast) === last.edition)) {
+      if (uncast && (old || fits(uncast, last.edition))) {
         begin({ seed: last.seed ?? null, handmade: uncast === handmade }, uncast, last.save, last.before);
         busy = false;
         // This is the night the link asked for, so the next one can be any other.
@@ -131,7 +136,7 @@ function load(): void {
 function assembleNight(seed: string, wantedEdition: number): Game | null {
   for (let attempt = 0; attempt < 20; attempt++) {
     const game = assemble(show.scenario, plan(show.scenario, seed, attempt));
-    if (editionOf(game) === wantedEdition) return game;
+    if (fits(game, wantedEdition)) return game;
   }
   return null;
 }
@@ -173,7 +178,7 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !started || busy || demo) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || !started || busy || demo || desk.open) return;
   if (e.key === '.') return world.skip();
   const verb = show.scenario.base.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
@@ -394,6 +399,13 @@ $('#stop').addEventListener('click', () => {
   draw();
 });
 
+// ---- What everybody says ----
+
+const desk = $<HTMLDialogElement>('#desk');
+/** The last page of speech, so that the script opens where it is. */
+let said: string | null = null;
+openDesk(() => show, () => said);
+
 // ---- Which scenario to play ----
 
 const cards = shows.map((s) => {
@@ -422,6 +434,7 @@ $('#shows').append(...cards);
 /** Puts on another scenario, with its own saved game, sound, endings and demos. */
 function choose(next: Show): void {
   show = next;
+  said = null;
   write(SHOW_KEY, show.scenario.base.id);
   wanted = null;
   sound.perform(show.scenario.base);
@@ -461,7 +474,7 @@ const SPEECH_SPEED = 2;
 let shown = '';
 function loop(now: number): void {
   // After a hidden tab comes back, carry on from where it was instead of racing to catch up.
-  const running = !busy && (demo ? !paused : started);
+  const running = !busy && !desk.open && (demo ? !paused : started);
   const rush = demo ? Number(speed.value) : 1;
   // Speech takes as long as it takes, even in a demo.
   owed += running ? Math.min(now - last, 250) * (sound.speaking ? 1 : rush) : 0;
@@ -476,6 +489,7 @@ function loop(now: number): void {
     world.speak = sound.talking === 'speech' && rush <= SPEECH_SPEED ? (who, text) => sound.speak(who, who === 'narrator' ? undefined : world.ix.actor(who).voice, text) : null;
     const before = world.speech;
     world.tick();
+    if (world.speech) said = world.speech.text.replaceAll('\n', ' ');
     if (sound.speaking && world.speech !== before) aloud = world.speech;
     if (world.syllable && world.speech !== aloud) sound.say(world.ix.actor(world.syllable.who).voice!, world.syllable.which);
     moved = true;
@@ -507,8 +521,10 @@ function loop(now: number): void {
   }
   requestAnimationFrame(loop);
 }
-if (warn) setWarn(warn);
-stage();
-load();
-if (!busy) draw();
-requestAnimationFrame(loop);
+if (rehearsed()) {
+  if (warn) setWarn(warn);
+  stage();
+  load();
+  if (!busy) draw();
+  requestAnimationFrame(loop);
+}
