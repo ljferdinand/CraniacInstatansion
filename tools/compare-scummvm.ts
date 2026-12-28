@@ -108,6 +108,8 @@ try {
     let best = Infinity;
     let rgb: Buffer = Buffer.alloc(0);
     for (const end = Date.now() + PATIENCE; best && Date.now() < end; ) {
+      // The game may not have been listening yet when the pointer was put in place, so keep nudging it until the opening is over.
+      if (!i) run('xdotool', 'mousemove_relative', '--sync', '--', '2', '0', 'mousemove_relative', '--sync', '--', '-2', '0');
       await sleep(50);
       rgb = grab();
       if (pages.length && !difference(pages[0].area, rgb)) {

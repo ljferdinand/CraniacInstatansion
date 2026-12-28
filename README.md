@@ -3,8 +3,13 @@
 A point-and-click adventure in the style of the Commodore 64's Maniac Mansion. The goal is a
 game that builds a new, solvable story each time you play, in the browser or in ScummVM.
 
-So far there is one scenario, **Drive-In of the Damned**: three kids, nine places and one unraveling
-mummy. Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
+There are two scenarios to choose from:
+
+- **The House on Dredge Hill**: a friend went up to the old house to use the phone, and is still there. Ten rooms, a
+  family with alarming house rules, and something in the cellar that gives the orders.
+- **Drive-In of the Damned**: nine places and one unraveling mummy, who has climbed out of his movie.
+
+Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. It also casts three different kids from 16 heads, 5 skin
 colors, 16 haircuts, 16 outfits and 16 names. A solver proves each night can be won before it starts, and
 that only the planted choices can ruin it. The game can tell you when you've ruined a night, and let you take it back.
@@ -19,7 +24,8 @@ npm install
 npm run build
 ```
 
-Then open `build/web/index.html` in a browser. It is one file, needs no server, and saves the game as you play.
+Then open `build/web/index.html` in a browser. It is one file, needs no server, and saves the game as you play, one game for each scenario.
+**Other scenarios** goes back to choosing. A link can end in `?show=drivein&night=K7Q2M` to open a certain night.
 `build/web/cast.html` shows every part a kid can be made of, and lets you mix them.
 
 | Do this | With |
@@ -34,7 +40,7 @@ Look at another kid (What is) to hear what they've seen, and heckle one to find 
 
 **Watch a demo** makes the game play itself, at double speed: a full win, a win with a kid missing, then every way to lose a kid, every way to ruin a night, and every
 bad ending. Pick any of them from the list. Your own game waits, and nothing in a demo is saved or counts. After changing the
-catalog, run `npm run build:demos` to work the demos out again. Demos are for the browser only.
+catalog, run `npm run build:demos` to work the demos out again, or `npm run build:demos -- dredge` for one scenario. Demos are for the browser only.
 
 ## Export it to ScummVM
 
@@ -45,8 +51,8 @@ npm run scummc        # once: fetches and builds the ScummC compiler into vendor
 npm run build:scumm   # writes build/scummvm
 ```
 
-That exports the first handmade night. To export a night you played, use the number shown under
-the game: `npm run build:data -- K7Q2M` first, then `npm run build:scumm`. In ScummVM the game always tells you when
+That exports the Drive-In's first handmade night. To export a night you played, use its scenario and the number shown under
+the game: `npm run build:data -- dredge K7Q2M` first, then `npm run build:scumm -- dredge`. The scenarios are `dredge` and `drivein`. In ScummVM the game always tells you when
 you've ruined the night. Save it yourself if you want to take things back.
 
 In ScummVM, choose Add Game and pick `build/scummvm`. ScummVM lists it as "Day of the Tentacle",
@@ -62,6 +68,8 @@ npm run compare -- smallTalk   # the same for a stroll that only talks to people
 npm run compare -- reelSeven   # the same for a bad ending, or a way to ruin the night
 ```
 
+Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In, once it has been exported.
+
 `compare` needs `scummvm`, `Xvfb`, `xdotool` and ImageMagick, and leaves its screenshots in `build/compare`.
 
 ## Where things are
@@ -69,7 +77,7 @@ npm run compare -- reelSeven   # the same for a bad ending, or a way to ruin the
 | Folder | What it holds |
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
-| `src/content` | Drive-In of the Damned: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for the story and jokes that are in every night, `catalog/` for the pieces nights are dealt from, `night.ts` for the first handmade night, `tunes.ts` and `voices.ts` for sound. What people say that depends on the night is in `catalog/dialog.ts` |
+| `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for the story and jokes that are in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. What people say that depends on the night is in `catalog/dialog.ts`. `drivein/night.ts` is the first handmade night. Files next to them are shared by all scenarios |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `names.ts`, and `cast.ts`, which rolls and draws them |
 | `src/core` | Rules, solver, movement, drawing and the synthesizer, with no browser code |
