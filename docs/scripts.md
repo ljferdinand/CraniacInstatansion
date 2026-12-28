@@ -39,8 +39,8 @@ DEE: Here he comes. He walks like he's late for his own parade.
 ## Try it out
 
 **In the game:** press **Edit the script** under the picture. It opens at the last thing that was said. Press **Use it**, and your game carries on with the
-new words. They are kept in your browser, only for you, until you put the original back. **Download** saves the file, so that it can replace the one in the
-project for everybody.
+new words. They are kept in your browser, only for you, until you put the original back. **Copy** or **Download** gets
+the text out, so that it can replace the file in the project for everybody.
 
 **In the project:** change the file, then run
 

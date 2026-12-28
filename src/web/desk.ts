@@ -148,7 +148,7 @@ export function openDesk(getShow: () => Show, lastSaid: () => string | null): vo
         return link;
       }));
     }
-    if (![...trying].every(([path, source]) => keep(path, source === original(path) ? null : source))) return say("This browser doesn't let the page keep anything, so it can't use your script. You can still copy or download it.");
+    if (![...trying].every(([path, source]) => keep(path, source === original(path) ? null : source))) return say("This browser doesn't let the page keep anything, so it can't use your script. You can still copy it.");
     sitOut(false);
     location.reload();
   });
@@ -175,6 +175,8 @@ export function openDesk(getShow: () => Show, lastSaid: () => string | null): vo
       say('The browser would not let the page copy this. It is selected, so you can copy it yourself.');
     });
   });
+  // A page inside another one is seldom allowed to download anything.
+  $('#download').hidden = window.self !== window.top;
   $('#download').addEventListener('click', () => {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([page.value], { type: 'text/plain' }));
