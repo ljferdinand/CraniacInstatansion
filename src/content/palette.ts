@@ -1,4 +1,4 @@
-import type { Canvas } from '../../canvas.ts';
+import type { Canvas } from './canvas.ts';
 
 export const [BLACK, WHITE, RED, CYAN, PURPLE, GREEN, BLUE, YELLOW, ORANGE, BROWN, PINK, DARK, MID, , , LIGHT] =
   Array.from({ length: 16 }, (_, i) => i);

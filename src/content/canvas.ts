@@ -1,5 +1,5 @@
 import type { Image } from '../format/types.ts';
-import { colorCode } from '../format/screen.ts';
+import { colorCode, colorOf } from '../format/screen.ts';
 
 /** Capital letters three units across, for signs inside rooms. */
 const TINY: Record<string, string> = {
@@ -79,6 +79,15 @@ export class Canvas {
     });
   }
 
+  /** Colors by any rule: `f` says how far along them each real pixel is, from 0 to 1, dithered in between. Null leaves what's there. */
+  blend(colors: (number | null)[], f: (x: number, y: number) => number | null): this {
+    return this.each(0, 0, this.w, this.h, (was, i, j) => {
+      const at = f(i / 2, j);
+      if (at === null) return was;
+      return colors[Math.min(colors.length - 1, Math.floor(Math.max(0, Math.min(1, at)) * (colors.length - 1) + BAYER[(j % 4) * 4 + (i % 4)]))] ?? was;
+    });
+  }
+
   /** Darken (negative) or lighten (positive) what's there, by a number of steps. */
   shade(x: number, y: number, w: number, h: number, by: number): this {
     return this.each(x, y, w, h, (c) => step(c, by));
@@ -89,6 +98,14 @@ export class Canvas {
     return this.each(cx - rx, cy - ry, rx * 2, ry * 2, (c, i, j) => {
       const d = Math.hypot((i / 2 - cx) / rx, (j - cy) / ry);
       return (1 - d) * 2.5 > BAYER[(j % 4) * 4 + (i % 4)] ? step(c, by) : c;
+    });
+  }
+
+  /** The dark closing in around an ellipse of light, until there's only black. */
+  vignette(cx: number, cy: number, rx: number, ry: number): this {
+    return this.each(0, 0, this.w, this.h, (c, i, j) => {
+      const d = Math.hypot((i / 2 - cx) / rx, (j - cy) / ry);
+      return d * 1.6 - 0.6 > BAYER[(j % 4) * 4 + (i % 4)] ? 0 : step(c, -1);
     });
   }
 
@@ -114,6 +131,12 @@ export class Canvas {
   /** Overexpose: at 0 nothing changes, at 1 everything is one color, and in between it comes through dot by dot. */
   bleach(amount: number, c = 1): this {
     return this.each(0, 0, this.w, this.h, (was, i, j) => (BAYER[(j % 4) * 4 + (i % 4)] < amount ? c : amount > 0.3 ? step(was, 1) : was));
+  }
+
+  /** A finished picture, such as somebody from the cast, put on top. Its clear pixels stay clear, and `by` lights or darkens the rest. */
+  stamp(image: Image, x: number, y: number, by = 0): this {
+    image.forEach((row, j) => [...row].forEach((code, i) => { if (code !== '.') this.put(x * 2 + i, y + j, step(colorOf(code), by)); }));
+    return this;
   }
 
   /** Swap one color for whatever another picture has in the same place, starting at a row. */

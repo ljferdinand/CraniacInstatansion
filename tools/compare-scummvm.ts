@@ -6,6 +6,8 @@
  *   npm run compare -- reelSeven    plays one of its other endings, or one way to ruin it
  *   npm run compare -- smallTalk    goes round talking to everybody
  *
+ * Set COMPARE_GAME=dredge for another scenario than the Drive-In.
+ *
  * Several can run at once, each with a COMPARE_DISPLAY of its own.
  */
 import { execFileSync, spawn } from 'node:child_process';
@@ -20,8 +22,9 @@ import { drawText, render } from '../src/core/render.ts';
 import { play, settle } from '../src/core/autoplay.ts';
 import type { Move } from '../src/core/solver.ts';
 
-const game = JSON.parse(readFileSync('build/drivein.game.json', 'utf8')) as Game;
-const routes = JSON.parse(readFileSync('build/drivein.moves.json', 'utf8')) as Record<string, Move[]>;
+const name = process.env.COMPARE_GAME ?? 'drivein';
+const game = JSON.parse(readFileSync(`build/${name}.game.json`, 'utf8')) as Game;
+const routes = JSON.parse(readFileSync(`build/${name}.moves.json`, 'utf8')) as Record<string, Move[]>;
 const route = process.argv[2] ?? 'theEnd';
 if (!routes[route]) throw new Error(`This night has: ${Object.keys(routes).join(', ')}`);
 const world = new World(game);
@@ -105,6 +108,8 @@ try {
     let best = Infinity;
     let rgb: Buffer = Buffer.alloc(0);
     for (const end = Date.now() + PATIENCE; best && Date.now() < end; ) {
+      // The game may not have been listening yet when the pointer was put in place, so keep nudging it until the opening is over.
+      if (!i) run('xdotool', 'mousemove_relative', '--sync', '--', '2', '0', 'mousemove_relative', '--sync', '--', '-2', '0');
       await sleep(50);
       rgb = grab();
       if (pages.length && !difference(pages[0].area, rgb)) {

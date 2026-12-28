@@ -6,7 +6,7 @@ import { canvases as lot, parts as lotParts } from '../rooms/lot.ts';
 import { canvases as snack } from '../rooms/snackbar.ts';
 import {
   AMBER, BLACK, BLUE, BRICK, CREAM, CYAN, GREEN, INK, LIGHT, MAROON, MID, MOSS, PALE, PINK, RED, SILVER, TAN, WHITE, YELLOW,
-} from '../rooms/palette.ts';
+} from '../../palette.ts';
 
 /** Food, eight wide, standing on the given row. */
 const foods: Record<string, (c: Canvas, floor: number) => Canvas> = {

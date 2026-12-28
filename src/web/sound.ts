@@ -8,7 +8,7 @@ const KEY = 'craniac:sound';
 export class Sound {
   /** What the player wants to hear. */
   readonly on: Record<Kind, boolean> = { music: true, voices: true };
-  private readonly game: Game;
+  private game: Game;
   private context: AudioContext | null = null;
   private volume: Record<Kind, GainNode> | null = null;
   private readonly rounds = new Map<string, { samples: Uint8Array[]; length: number }>();
@@ -42,9 +42,24 @@ export class Sound {
       return node;
     };
     this.volume = { music: gain('music'), voices: gain('voices') };
+    this.speak();
+  }
+
+  /** Works out everybody's syllables. */
+  private speak(): void {
     for (const a of this.game.actors) {
       if (a.voice) this.voices.set(a.id, Array.from({ length: SYLLABLES }, (_, i) => this.buffer(renderSyllable(a.voice!, i))));
     }
+  }
+
+  /** Changes to another game's tunes and voices. */
+  perform(game: Game): void {
+    if (game === this.game) return;
+    this.play(undefined);
+    this.game = game;
+    for (const known of [this.rounds, this.tunes, this.voices]) known.clear();
+    if (this.context) this.speak();
+    setTimeout(() => this.prepare());
   }
 
   toggle(kind: Kind): void {

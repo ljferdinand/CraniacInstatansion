@@ -111,11 +111,12 @@ rejects the game if there isn't one.
 ## The catalog
 
 A scenario can be one handmade game, or a catalog that nights are dealt from. `src/generator/catalog.ts` is the full
-definition, and `src/content/drivein/catalog` is the Drive-In's. A catalog is data too, so that people can add to it one day.
+definition, and `src/content/dredge/catalog` and `src/content/drivein/catalog` are the two there are. A catalog is data too, so that people can add to it one day.
 
 | Piece | What it is |
 | --- | --- |
 | Need | Something the night takes, such as light, and how things that meet it are used. `goals` are the needs of every night |
+| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist` |
 | Item | Something to carry, the needs it serves, and words about it |
 | Giver | Somebody or something that hands over one item, and what they want first |
 | Ruin | A way to waste an item, with its doom and its sign |
@@ -126,6 +127,9 @@ definition, and `src/content/drivein/catalog` is the Drive-In's. A catalog is da
 The generator deals backward from the goals: pick an item for each need, a giver for each item, then an item for whatever
 that giver wants. Rules leave blanks for what was dealt: `$gift` is the id of the thing a giver has, and `{gift.a}` is a word about it, such as "a jar of
 fireflies". Any giver's lines have to make sense with everything it can hold.
+
+To add a scenario, give it a folder with a catalog and add it to `src/content/shows.ts`. The page, the demos, the tools and the
+general tests pick it up from there.
 
 A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
 
@@ -144,6 +148,8 @@ Until a game is cast, its lines can use these words, where `gus` is any kid's id
 | `{gus.garment}` | "bowling shirt", to fit "It would ruin my ..." |
 | `{gus.remark}` | What a friend says about the hair |
 | `{you}`, `{you.wearing}` | The same, for whichever kid is listening. Only in dialog pieces |
+
+A character who isn't one of the three can be cast too, with `"castAs": { "role": "pal" }`. They get a look and a name that nobody else has that night.
 
 A dialog piece can also be for one outfit only, with `"wearing": "hotdog"`.
 
@@ -184,7 +190,7 @@ The build stops if a picture is the wrong size or uses a color that doesn't exis
 could leave somebody with nothing to say, or text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
 if a ruined game doesn't reach a bad ending, or if it can't be won once a kid is lost. In the browser, a night gets a quicker proof as it is dealt: everything but the bad endings and lost kids.
-`npm run build:data -- K7Q2M` does the full one.
+`npm run build:data -- dredge K7Q2M` does the full one.
 
 The solver treats situations as the same when kids could simply walk, trade items or shut a door to get
 from one to the other. For that to be true, a rule for walking between rooms can't depend on what a kid
@@ -195,4 +201,4 @@ carries or on something kids can open and close, and any kid must be able to giv
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
 - Two or more kids work, but "New kid" steps through them in order.
 - All good endings share the `finale`. Bad ones bring their own music with `tune`, and tunes always loop.
-- Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game, and a new version of a game starts over.
+- Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game for each scenario, and a new version of a game starts over.

@@ -1,7 +1,8 @@
 /** Ways to ruin a night, and the bad endings. Every one has a warning somewhere, named in its `sign`. */
 import type { BadEnding, Ruin } from '../../../generator/catalog.ts';
-import type { Facing, Image, Room, RoomObject, Rule, Step } from '../../../format/types.ts';
+import type { Step } from '../../../format/types.ts';
 import { KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, on, pair, says, state, when } from '../script.ts';
+import { prop, put, ruin, show, stage, telling, waste } from '../../trouble.ts';
 import { SCREEN_X } from '../rules.ts';
 import { verbs } from '../verbs.ts';
 import * as art from '../rooms/endings.ts';
@@ -9,11 +10,7 @@ import { canvases as booth } from '../rooms/booth.ts';
 
 // ---- Wasting something the night can't do without ----
 
-/** Loses the item for good. Once `ruined` is set, the clock of tonight's drifting ending starts. */
-const waste = (id: string): Step[] => [{ lose: '$item' }, { set: id, to: true }, { set: 'ruined', to: true }];
-const ruin = (id: string, name: string, sign: Ruin['sign'], items: string[], rules: Rule[], extra: Partial<Ruin> = {}): Ruin =>
-  ({ id, name, sign, items, rules, when: [flag(id)], ...extra });
-
+const scene = telling(verbs);
 const foods = ['pickles', 'sardines', 'marshmallows', 'licorice'];
 
 export const ruins: Ruin[] = [
@@ -65,28 +62,6 @@ export const ruins: Ruin[] = [
     on('open', 'reel', ego("Let me just check that it's the right one."), ...waste('exposed'), { wait: 60 }, ego("It was. Now it's forty minutes of nothing. Film really does hate light.")),
   ]),
 ];
-
-// ---- How a bad ending goes ----
-
-/**
- * The room's music stops, for the ending to bring its own once it has been quiet for a while, and the verbs leave the screen a few at a time until only one is left. `last` is that one.
- */
-function scene(last: string, ...steps: Step[]): Step[] {
-  const leaving = verbs.map((v) => v.id).filter((v) => v !== last);
-  const out: Step[] = [{ hush: true }];
-  steps.forEach((s, i) => {
-    out.push(s);
-    for (const v of leaving.splice(0, Math.ceil(leaving.length / Math.max(1, steps.length - 1 - i)))) out.push({ drop: v });
-  });
-  return out;
-}
-
-const stage = (id: string, name: string, image: Image, objects: RoomObject[] = []): Room =>
-  ({ id, name, image, walk: { x1: 24, y1: 108, x2: 296, y2: 130 }, objects });
-const prop = (id: string, [x, y, w, h]: [number, number, number, number], images: Image[], more: Partial<RoomObject> = {}): RoomObject =>
-  ({ id, name: id, x, y, w, h, traits: [], stand: { x: 160, y: 110, face: 'N' }, scenery: true, images, ...more });
-const show = (room: string): Step => ({ cut: room, x: 160 });
-const put = (id: string, room: string, x: number, y: number, face: Facing): Step => ({ place: id, room, at: { x, y, face } });
 
 const dark = stage('dark', 'Nowhere', art.dark);
 /** Out of sight. */

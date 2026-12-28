@@ -1,6 +1,6 @@
 /** Inside the film: 320 by 136, and in black and white. */
 import { Canvas } from '../../canvas.ts';
-import { BLACK, DARK, LIGHT, MID, SILVER, WHITE } from './palette.ts';
+import { BLACK, DARK, LIGHT, MID, SILVER, WHITE } from '../../palette.ts';
 
 const tomb = new Canvas(160, 136, MID);
 tomb.ramp(0, 0, 160, 90, [DARK, MID, MID, MID]).grain(0, 0, 160, 90, 9);

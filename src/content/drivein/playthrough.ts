@@ -1,10 +1,5 @@
 import type { Move } from '../../core/solver.ts';
-
-/** "verb thing thing", or "next kid". */
-const moves = (script: string): Move[] => script.trim().split('\n').map((line) => {
-  const [verb, a, b] = line.trim().split(' ');
-  return verb === 'next' ? null : { verb, a, ...(b ? { b } : {}) };
-});
+import { moves } from '../demos.ts';
 
 /** The whole night with some wrong turns: every kid, every room, every verb. */
 export const playthrough: Move[] = moves(`

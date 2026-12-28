@@ -7,7 +7,7 @@
  *   `{gift.a}`         a word about it, from the item's `words`
  * `$gift` is what a giver hands over. Any other slot is named after a need, such as `light` or `food`.
  */
-import type { Clock, Doom, Ending, Fact, Game, Loss, Talk, Piece, Image, Room, RoomObject, Rule } from '../format/types.ts';
+import type { Actor, Clock, Doom, Ending, Fact, Game, Loss, Talk, Piece, Image, Room, RoomObject, Rule } from '../format/types.ts';
 
 type Words = Record<string, string>;
 
@@ -86,11 +86,29 @@ export interface KidLoss extends Loss {
   dooms: NamedDoom[];
 }
 
+/**
+ * Something about a run that isn't a thing to find, such as who is behind it all. A run has one twist of each `kind`, and any line can mention it:
+ * for the kind `boss`, `{boss.name}` is one of its words and `$boss` is its id, which is also its character's.
+ */
+export interface Twist {
+  id: string;
+  kind: string;
+  words: Words;
+  /** Needs that a run with this twist has to meet, on top of the scenario's own. */
+  goals: string[];
+  actor?: Actor;
+  /** Its rules, for when no other piece has a better idea. */
+  rules: Rule[];
+  facts?: Fact[];
+  pieces?: Piece[];
+}
+
 /** A bad ending, with everything it needs brought along. */
 export interface BadEnding extends Ending {
   /** `always` is in every run. `drift` is where a ruined run ends up, and a run has one. The rest are dealt. */
   kind: 'always' | 'drift' | 'dealt';
   withGiver?: string;
+  withTwist?: string;
   rules: Rule[];
   flags?: string[];
   rooms?: Room[];
@@ -116,6 +134,7 @@ export interface Scenario {
   needs: Need[];
   items: Item[];
   givers: Giver[];
+  twists?: Twist[];
   ruins: Ruin[];
   losses: KidLoss[];
   endings: BadEnding[];
@@ -126,6 +145,8 @@ export interface Scenario {
 
 /** Everything that was decided for one run. */
 export interface Plan {
+  /** One of each kind, if the scenario has any. */
+  twists?: string[];
   /** Which needs are no trouble tonight. */
   spared: string[];
   /** The item meeting each need: goals by name, and what a giver wants or an item is made from as `giver.need`. */

@@ -2,7 +2,7 @@
 import { Canvas } from '../../canvas.ts';
 import {
   AMBER, BLACK, BLUE, CYAN, DUSK, GREEN, LIGHT, MID, MIDNIGHT, MOSS, PALE, RED, SILVER, TEAL, WHITE, YELLOW,
-} from './palette.ts';
+} from '../../palette.ts';
 
 const wc = new Canvas(160, 136, LIGHT);
 wc.ramp(0, 0, 160, 92, [MID, LIGHT, SILVER, LIGHT, MID]);

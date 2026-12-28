@@ -3,7 +3,7 @@ import { Canvas } from '../../canvas.ts';
 import {
   AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, CYAN, DUSK, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, ORANGE, PALE, PINK, RED, SILVER, TEAL,
   UMBER, WHITE, WOOD, YELLOW,
-} from './palette.ts';
+} from '../../palette.ts';
 
 const snack = new Canvas(160, 136, BROWN);
 snack.ramp(0, 0, 160, 88, [WOOD, WOOD, BROWN, BROWN]).grain(0, 0, 160, 88, 9);
