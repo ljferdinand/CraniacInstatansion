@@ -113,5 +113,5 @@ export const needs: Need[] = [
     ],
   },
   mute('muteHam'), mute('muteMachine'), mute('muteChess'),
-  { id: 'chime' }, { id: 'quiet' }, { id: 'nap' },
+  { id: 'chime' }, { id: 'quiet' }, { id: 'nap' }, { id: 'disguise' },
 ];

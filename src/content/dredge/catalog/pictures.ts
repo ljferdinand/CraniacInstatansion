@@ -30,6 +30,8 @@ export const inFridge = each(() => kitchen.fridgeOpen.cut(4, 32, 8, 16), {
 
 /** In the attic trunk: 12 wide, 16 high. */
 export const inTrunk = each(() => attic.trunkOpen.cut(8, 16, 12, 16), {
+  jokeGlasses: (c) => c.rect(1, 5, 4, 5, BLACK).rect(7, 5, 4, 5, BLACK).rect(2, 6, 2, 3, PALE).rect(8, 6, 2, 3, PALE).rect(5, 6, 2, 1, BLACK).oval(5.5, 10, 1.5, 2, BLACK).oval(5.5, 10, 1, 1, PINK).rect(3, 12, 6, 2, BLACK),
+  flowerpot: (c) => c.rect(3, 9, 6, 6, BLACK).rect(3.5, 10, 5, 4, BRICK).rect(3, 9, 6, 1, ORANGE).rect(5.5, 5, 0.5, 4, GREEN).oval(5.5, 4, 1.5, 2, WHITE).rect(5.5, 4, 0.5, 1, YELLOW),
   earmuffs: (c) => c.oval(5.5, 5, 3, 4, BLACK).oval(5.5, 6, 2, 4, INK).oval(2, 9, 1, 3, PINK).oval(9, 9, 1, 3, PINK),
   stringLights: (c) => { for (let i = 0; i < 10; i++) c.rect(1 + i, 7 + Math.round(2 * Math.sin(i * 1.7)), 1, 1, GREEN).rect(1 + i, 9 + Math.round(2 * Math.sin(i * 1.7)), 1, 2, [RED, YELLOW, CYAN, ORANGE][i % 4]); return c; },
   checker: (c) => c.oval(5.5, 9, 3, 3, BLACK).oval(5.5, 8, 3, 2, RED).oval(5.5, 8, 2, 1, MAROON),

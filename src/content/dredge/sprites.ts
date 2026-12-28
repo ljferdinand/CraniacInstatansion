@@ -3,7 +3,7 @@ import type { FrameSet, Image } from '../../format/types.ts';
 import { Canvas } from '../canvas.ts';
 import { body, finish, rows, sitter, type Materials } from '../figure.ts';
 import {
-  AMBER, BLACK, BRICK, BROWN, CREAM, CYAN, DARK, GREEN, INK, LIGHT, MAROON, MID, ORANGE, PALE, PINE, PINK, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW,
+  AMBER, BLACK, BRICK, BROWN, CREAM, CYAN, DARK, GREEN, INK, LIGHT, MAROON, MID, NAVY, ORANGE, PALE, PINE, PINK, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW,
 } from '../palette.ts';
 
 /** Heads, in the letters `finish` understands. Also: h hair, r a ribbon or a bow tie. */
@@ -103,7 +103,7 @@ export const portrait = sitter(rows(portraitHead), body().slice(0, 18).map((r, y
 const eyes = (blink: boolean): Image => finish(blink ? ['............', '............', '.kkkkkkkkkk.', '.kkkkkkkkkk.', '............', '............'] : ['............', '.kkkkkkkkkk.', '.kwwwkkwwwk.', '.kwwekkwwek.', '.kkkkkkkkkk.', '............'], {});
 export const lodger: { S: FrameSet } = { S: { stand: eyes(false), walk: [eyes(false)], talk: eyes(true) } };
 
-// ---- In the cellar ----
+// ---- Cut out of a picture ----
 
 /** Shows the background through this color, which nothing here is painted in. */
 const CLEAR = 13;
@@ -116,6 +116,35 @@ const cutOut = (w: number, h: number, draw: (c: Canvas, talking: boolean) => voi
   const still = picture(false);
   return { S: { stand: still, walk: [still], talk: picture(true) } };
 };
+
+/** Up to the waist in the sandbox, if a worm has one. All rings, and sunglasses, which are for not being recognized. */
+export const sly = cutOut(18, 44, (c, talking) => {
+  // Leaning, so that nobody can say it was standing there.
+  const at = (y: number) => 8.5 + Math.round(5 * Math.sin((y - 4) / 12)) / 2;
+  // Each ring bulges a little.
+  const wide = (y: number) => (y < 5 ? [2, 3.5, 4.5, 5.5, 6][y] : 6 + (y % 6 > 0 && y % 6 < 5 ? 0.5 : 0));
+  for (let y = 0; y < 44; y++) {
+    const [x, w] = [at(y), wide(y)];
+    c.rect(x - w, y, w * 2, 1, BLACK);
+    if (!y) continue;
+    c.rect(x - w + 0.5, y, w * 2 - 1, 1, y % 6 === 5 ? AMBER : YELLOW);
+    if (y % 6 === 5) c.rect(x + w - 3, y, 2.5, 1, WOOD);
+    else c.rect(x + w - 2.5, y, 2, 1, AMBER).rect(x - w + 1.5, y, 1, 1, y % 6 === 2 ? WHITE : CREAM);
+  }
+  const g = at(9);
+  c.rect(g - 6.5, 8, 13, 1, BLACK);
+  for (const x of [g - 5, g + 0.5]) c.rect(x, 8, 4.5, 5, BLACK).rect(x + 0.5, 9, 3.5, 3, NAVY).rect(x + 0.5, 9, 1, 1, CYAN).speck(x + 2, 10, CYAN);
+  const m = at(20);
+  if (talking) {
+    c.oval(m - 0.5, 20, 3.5, 5, WOOD).oval(m - 0.5, 20, 3, 4, BLACK);
+    // Teeth all the way around, pointing in.
+    for (const [dx, dy] of [[-0.5, -4], [-0.5, 3], [-3, -1], [2, -1], [-2.5, -3], [1.5, -3], [-2.5, 2], [1.5, 2]]) c.rect(m + dx, 20 + dy, 0.5, 2, WHITE);
+  } else c.rect(m - 2.5, 20, 5, 1, BLACK).rect(m + 2.5, 19, 1, 1, BLACK).rect(m - 1.5, 21, 0.5, 1, WHITE).rect(m + 1, 21, 0.5, 1, WHITE);
+  // Sand, where it comes up.
+  c.rect(at(43) - 7, 42, 14, 2, CREAM).rect(at(43) - 5, 41, 2, 1, CREAM).rect(at(43) + 1, 41, 4, 1, TAN).rect(at(43) - 7, 43, 14, 1, TAN);
+});
+
+// ---- In the cellar ----
 
 /** On a silver platter, on a barrel. Two slices of pineapple, and a cherry in each. */
 export const ham = cutOut(20, 56, (c, talking) => {

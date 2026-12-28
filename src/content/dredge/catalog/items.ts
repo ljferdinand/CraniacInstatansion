@@ -189,4 +189,16 @@ const naps: Item[] = [
     on('open', 'houseRules', ego('"Rule 4,112. Concerning spoons. A spoon is..." Hm? What? I was resting my eyes.'))),
 ];
 
-export const items: Item[] = [...keys, ...lights, ...cords, ...slippery, ...muzzles, ...bells, ...hushes, ...naps];
+const disguises: Item[] = [
+  item('jokeGlasses', 'joke glasses', 'disguise', { a: 'a pair of joke glasses', kind: 'with a mustache on it', love: 'A MUSTACHE. Worms do not have those. It is PERFECT.', worn: 'the joke glasses, over the sunglasses' },
+    on('whatis', 'jokeGlasses', ego("Joke glasses, with a big nose and a mustache. Your own mother wouldn't know you.")),
+    on('use', 'jokeGlasses', ego('How do I look? ...That bad?', 'It pinches. I sound like a duck.', "I'm a BANKER!"))),
+  item('flowerpot', 'flowerpot', 'disguise', { a: 'a flowerpot', kind: 'with a daisy in it', love: "I'm a DAISY. Who looks twice at a daisy? Nobody.", worn: 'a flowerpot, with a daisy on top' },
+    on('whatis', 'flowerpot', ego("A flowerpot with a plastic daisy in it. Upside down, it's nearly a hat. You could hide under that.")),
+    on('use', 'flowerpot', ego("I'd only get dirt in my ears."))),
+  item('paperBag', 'paper bag', 'disguise', { a: 'a paper bag', kind: 'with eyeholes in it', love: "It says GROCERIES. I'm GROCERIES now. This changes everything.", worn: 'a paper bag that says GROCERIES' },
+    on('whatis', 'paperBag', ego('A paper bag with two eyeholes. Somebody has gone out in this. Somebody who wanted to be groceries.')),
+    on('read', 'paperBag', ego('"GROCERIES."'))),
+];
+
+export const items: Item[] = [...keys, ...lights, ...cords, ...slippery, ...muzzles, ...bells, ...hushes, ...naps, ...disguises];

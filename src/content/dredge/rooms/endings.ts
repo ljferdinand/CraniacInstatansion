@@ -1,9 +1,11 @@
 /** Places that only exist once a night has gone wrong. Each is 320 by 136. */
+import { colorOf } from '../../../format/screen.ts';
 import { Canvas } from '../../canvas.ts';
 import {
-  AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, DARK, DUSK, GREEN, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PURPLE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW,
+  AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, DARK, DUSK, GREEN, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PURPLE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW, sky,
 } from '../../palette.ts';
 import { canvas as porch } from './porch.ts';
+import { noHills } from './yard.ts';
 
 /** Nothing at all. */
 export const dark = new Canvas(160, 136, BLACK).toImage();
@@ -133,3 +135,25 @@ suspect(20, 30, 42, CREAM, BRICK, '1');
 suspect(62, 36, 66, PURPLE, MAROON, '2');
 suspect(112, 30, 38, GREEN, UMBER, '3');
 export const lineUp = lineup.toImage();
+
+// ---- The yard, without its hills ----
+
+const skyOnly = sky(new Canvas(160, 136, BLACK), 100);
+export const flat = noHills.toImage();
+/** Something behind the house stands up, and goes on standing up. It has rings, like a tree, and nothing else to compare it to. */
+export const rising = [46, 14].map((top) => {
+  const c = noHills.cut(0, 0, 160, 136);
+  for (let x = 40; x < 160; x += 0.5) {
+    const y = Math.round(top + ((x - 108) / 9) ** 2 * 0.9);
+    if (y > 100) continue;
+    c.rect(x, y, 0.5, 100 - y, BLACK).rect(x, y, 0.5, 1, DUSK);
+    for (let r = y + 11; r < 98; r += 13) c.rect(x, r, 0.5, 1, INK);
+  }
+  // The sandbox, the well and the washing are still in front of it.
+  for (const [x, y, w, h] of [[31, 88, 27, 20], [60, 36, 44, 72], [108, 40, 50, 66]]) {
+    const near = noHills.cut(x, y, w, h).toImage();
+    const plain = skyOnly.cut(x, y, w, h).toImage();
+    near.forEach((row, j) => [...row].forEach((p, i) => { if (y + j < 100 && p !== plain[j][i]) c.rect(x + i / 2, y + j, 0.5, 1, colorOf(p)); }));
+  }
+  return c.toImage();
+});

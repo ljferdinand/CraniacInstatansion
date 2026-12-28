@@ -226,6 +226,43 @@ const uncle: Giver = {
   ],
 };
 
+/** Convinced that nobody can see a sandworm in a sandbox. */
+const sly: Giver = {
+  id: 'sly', needs: ['disguise'],
+  holds: {
+    cellarKey: "Take this key. It says CELLAR. I buried it. I'm good at that.",
+    skeletonKey: "Take this skeleton key. The skeleton isn't using it.",
+    oilCan: "Take this oil can. I thought it was lunch. It was not lunch.",
+    woodenNickel: "Take this wooden nickel. It's from my secret fortune. That IS my secret fortune.",
+    checker: "Take this checker. I swallowed the board. I'm sorry about the board.",
+    domino: "Take this domino. I sneaked up on it. It never knew.",
+    flashlight: "Take this flashlight. What do I want with being SEEN?",
+    hatpin: "Take this hatpin. I found it the hard way.",
+    cowbell: "Take this cowbell. You try sneaking around in a cowbell.",
+  },
+  facts: [{ id: 'slyWants', when: [flag('slyPaid', false)], in: 'yard' }],
+  pieces: news('slyWants', [flag('slyPaid', false)], "Sly has {gift.a} buried in that sandbox, and wants a disguise for it. Something {disguise.kind}. We are helping a worm hide from us.",
+    "Sly will swap {gift.a} for a disguise. Something {disguise.kind}. I said I could hear the worm. The worm said no, I couldn't.", "Sly's got {gift.a}! And wants a DISGUISE! Something {disguise.kind}! I LOVE Sly!"),
+  rules: [
+    ...['sly', 'sandbox'].flatMap((id) => offer('$disguise', id,
+      says('sly', 'Is that what I think it is? Turn around. Don\'t look.'),
+      { lose: '$disguise' },
+      { face: 'ego', to: 'E' },
+      narrator('*rustle* *rustle* *shuffle*'),
+      { face: 'ego', to: 'W' },
+      says('sly', '{disguise.love}'),
+      { take: '$gift' },
+      { set: 'slyPaid', to: true },
+      says('sly', '{gift.line}'),
+      ego('Sly? Where did you go?', "I can't hear a worm anywhere.", 'WHOA! Where did SLY go?'),
+      says('sly', '...Heh heh heh.'))),
+    when([flag('slyPaid')], on('whatis', 'sly', ego('Sly, in {disguise.worn}. I am not going to say anything. Look how happy that worm is.'), says('sly', 'Nice evening. For somebody who is not a worm. Like me.'))),
+    when([flag('slyPaid', false)], pair('give', '*', 'sly', says('sly', "Can I HIDE in it? I need something {disguise.kind}. I'd give you {gift.a} for that."))),
+    when([flag('slyPaid', false)], on('whatis', 'sly', ego('Sly, a sandworm in sunglasses. Sly thinks that nobody can see that.', "Sly. That's the loudest whisper I've ever heard.", "It's SLY! Sly is a WORM! This is the best yard in the WORLD!"),
+      says('sly', "You SAW me? It's the glasses. I need a better disguise. Get me something {disguise.kind}, and I'll dig up {gift.a}."))),
+  ],
+};
+
 // ---- Things that take a certain kid, or somebody who remembers how that kid did it ----
 
 const frame: Giver = {
@@ -317,6 +354,7 @@ const linenCloset: Giver = {
     teaCozy: 'A tea cozy. Or a hat for a very round person.',
     hairTonic: 'A bottle of hair tonic, tucked up in a pillowcase.',
     tinsel: 'A rope of tinsel, ironed flat.',
+    paperBag: 'A paper bag with eyeholes, folded in with the good napkins.',
     stringLights: 'A string of holiday lights, coiled up very neatly.',
   },
   facts: [{ id: 'closetShut', when: [flag('closetOpen', false)], in: 'landing' }],
@@ -356,6 +394,7 @@ const well: Giver = {
   holds: {
     oilCan: 'An oil can, in the bucket. That must be why the rope only squeaks a bit.', cowbell: 'A cowbell, in the bucket. I am choosing not to think about the cow.',
     woodenNickel: 'A wooden nickel. Somebody made a very cheap wish.', apple: 'An apple, bobbing in the bucket. It is the cleanest thing in this house.', domino: 'A domino. That explains the splash.',
+    flowerpot: 'A flowerpot, in the bucket. The daisy is plastic. It is still the healthiest thing out here.',
     lantern: 'A lantern, in the bucket. Still lit a second ago. I do not want to know.',
   },
   facts: [{ id: 'wellHeavy', when: [flag('wellDone', false)], in: 'yard' }],
@@ -371,6 +410,7 @@ const mailbox: Giver = {
   holds: {
     woodenNickel: 'A wooden nickel. "Enclosed please find your refund."', orderSign: 'A sign. "OUT OF ORDER." The mail carrier has given up.', domino: 'A domino, by registered mail.',
     houseRules: 'The House Rules, volume nine. There is a mailing list.', bikeBell: 'A bicycle bell. The card says, "Please stop taking ours."', butter: 'A stick of butter. First class.',
+    jokeGlasses: 'Joke glasses. "Dear Occupant, you may already be a banker."', paperBag: 'A paper bag with eyeholes. The return address says "NOBODY."',
   },
   rules: [
     when([state('mailbox', 0), flag('mailTaken', false)], on('open', 'mailbox', { state: 'mailbox', to: 1 }, { take: '$gift' }, { set: 'mailTaken', to: true }, ego('{gift.line}'))),
@@ -393,6 +433,7 @@ const dumbwaiter: Giver = {
   holds: {
     dinnerBell: 'A dinner bell. Whoever rang it got tired of waiting.', cocoa: 'A mug of cocoa. It is hot. Who is DOWN there?', butter: 'A stick of butter, on a doily.', apple: 'An apple. One bite would be a mistake, so nobody has.',
     oilCan: 'An oil can. The dumbwaiter has been looking after itself.', warmMilk: 'A bottle of warm milk, with a note: "FOR ORRIN. OVER MY DEAD BODY. -V."', mustard: 'A jar of mustard. Something down there sent it BACK.', teaCozy: 'A tea cozy. The teapot went down without it.',
+    flowerpot: 'A flowerpot. The daisy has a bite out of it.',
   },
   rules: [
     ...['pull', 'use'].flatMap((verb) => ['rope', 'dumbwaiter'].map((id) => when([flag('liftDone', false)], on(verb, id,
@@ -411,9 +452,9 @@ const fridge: Giver = {
 };
 
 const trunk: Giver = {
-  id: 'trunk', needs: [], holds: { earmuffs: '', stringLights: '', checker: '', domino: '', cowbell: '', bikeBell: '', tinsel: '', houseRules: '' },
+  id: 'trunk', needs: [], holds: { earmuffs: '', stringLights: '', checker: '', domino: '', cowbell: '', bikeBell: '', tinsel: '', houseRules: '', jokeGlasses: '', flowerpot: '' },
   shows: { room: 'attic', box: [88, 72, 24, 16], stand: { x: 100, y: 110, face: 'N' }, within: 'trunk', pictures: pictures.inTrunk },
   rules: [],
 };
 
-export const givers: Giver[] = [auntByBell, auntByClock, wick, lodger, uncle, frame, tank, linenCloset, well, mailbox, piano, dumbwaiter, fridge, trunk];
+export const givers: Giver[] = [auntByBell, auntByClock, wick, lodger, uncle, sly, frame, tank, linenCloset, well, mailbox, piano, dumbwaiter, fridge, trunk];

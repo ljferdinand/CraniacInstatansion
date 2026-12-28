@@ -10,10 +10,11 @@ import * as study from './rooms/study.ts';
 import * as title from './rooms/title.ts';
 import * as wickRoom from './rooms/wick.ts';
 import * as yard from './rooms/yard.ts';
+import { AMBER } from '../palette.ts';
 import { dee, gus, roxy } from '../drivein/sprites.ts';
 import { rules } from './rules.ts';
 import { AUNT, KIDS, PAL_IN, narrator, says, state, talk } from './script.ts';
-import { aunt, lodger, portrait, uncle, wick } from './sprites.ts';
+import { aunt, lodger, portrait, sly, uncle, wick } from './sprites.ts';
 import { tunes } from './tunes.ts';
 import { verbs } from './verbs.ts';
 import { voices } from './voices.ts';
@@ -97,7 +98,8 @@ const rooms: Room[] = [
       thing('well', 'well', [128, 32, 80, 72]),
       thing('washing', 'washing', [216, 40, 88, 32]),
       thing('yardPath', 'garden path', [288, 72, 32, 40], way(spot(292, 114, 'E'))),
-      thing('hills', 'hills', [56, 56, 72, 48]),
+      thing('sandbox', 'sandbox', [64, 88, 56, 24], { stand: spot(124, 112, 'W') }),
+      thing('hills', 'hills', [56, 56, 72, 32]),
     ],
   },
   {
@@ -199,6 +201,7 @@ export const night: Game = {
     { id: 'wick', name: 'Cousin Wick', color: 8, voice: voices.wick, traits: ['person'], at: { room: 'wickRoom', ...spot(116, 108, 'S') }, stand: spot(148, 114, 'W'), costume: wick },
     { id: 'lodger', name: 'Lodger', color: 15, voice: voices.lodger, traits: ['person'], at: { room: 'hall', ...spot(232, 91, 'S') }, stand: spot(232, 110, 'N'), costume: lodger },
     { id: 'portrait', name: 'Great-Grandmother', color: 21, voice: voices.portrait, traits: ['person'], at: { room: 'landing', ...spot(104, 55, 'S') }, stand: spot(104, 110, 'N'), costume: portrait },
+    { id: 'sly', name: 'Sly Shallow', color: AMBER, voice: voices.sly, traits: ['person'], at: { room: 'yard', ...spot(88, 97, 'S') }, stand: spot(124, 112, 'W'), costume: sly },
   ],
   rooms,
   rules,

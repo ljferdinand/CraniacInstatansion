@@ -148,6 +148,18 @@ const outside: Rule[] = [
   on('use', 'well', ego("I'm not thirsty enough for that.")),
   on('whatis', 'washing', ego('Two sheets, a red vest and a very small towel. It has been waving at us.', "Washing. It's flapping, and there isn't any wind.", "Laundry. One of those sheets has eyeholes. They're not even HIDING it.")),
   ...['pickup', 'pull'].map((verb) => on(verb, 'washing', ego("It's still wet. It says it's been out since Sunday. It doesn't say which."))),
+  on('whatis', 'sly', ego("Sly. A sandworm in sunglasses. At night.", "Sly. That's the loudest whisper I've ever heard.", "It's SLY! Sly is a WORM! This is the best yard in the WORLD!"), talk('notice', 'sly'), talk('small', 'sly')),
+  pair('give', '*', 'sly', says('sly', "Not here! Somebody might see me. They'd see YOU, handing something to nobody.")),
+  pair('use', '*', 'sly', says('sly', "Ow! How did you know where I was?")),
+  on('push', 'sly', says('sly', "You just bumped into thin air. That's all that was."), ego('The air is a bit rubbery.')),
+  on('pull', 'sly', narrator('*stretch* ...*boing*'), says('sly', "Nobody's here. Quit pulling nobody.")),
+  on('pickup', 'sly', ego("There's a lot more of Sly down there than there is sandbox.")),
+  on('whatis', 'sandbox', ego("A sandbox. It's eight inches deep. Sly is not eight inches long. I don't want to think about it.")),
+  on('read', 'sandbox', narrator('"SAND." Under it, in very small letters: "NO WORM IN HERE."'), ego('That is just what a worm would write.')),
+  ...['push', 'use'].map((verb) => on(verb, 'sandbox', narrator('*thump*'), says('sly', "Nobody's home!"))),
+  ...['pickup', 'pull', 'open'].map((verb) => on(verb, 'sandbox', ego("I got a handful of sand. It wriggled, so I put it back."))),
+  pair('use', '*', 'sandbox', says('sly', "No littering in the desert.")),
+  pair('give', '*', 'sandbox', says('sly', "No littering in the desert.")),
   on('whatis', 'hills', ego('Hills. Behind them, more hills, and then people who have never heard of this place. Lucky them.')),
 ];
 

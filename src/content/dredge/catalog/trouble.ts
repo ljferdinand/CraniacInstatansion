@@ -62,6 +62,10 @@ export const ruins: Ruin[] = [
     ...both('$item', 'well', narrator('*sploosh*'), ...waste('wellKeeps'), { wait: 60 }, narrator('"Thank you," says the well.'), ego('...I would like it back now. ...Hello?')),
     on('read', 'well', narrator('"ASK." And under the moss: "THE WELL KEEPS WHAT IT IS GIVEN."')),
   ]),
+  ruin('swallowed', 'Feeding it to Sly', { verb: 'read', a: 'sandbox' }, ['apple', 'butter', 'mustard', 'checker', 'domino', 'cocoa', 'dinnerBell', 'cottonBalls'], [
+    ...both('$item', 'sly', says('sly', 'For ME?'), narrator('*gulp*'), ...waste('swallowed'), { wait: 60 }, says('sly', "Delicious. What was it?"), ego('We needed that.'), says('sly', "It's a long way down. You don't want to wait.")),
+    on('read', 'sandbox', narrator('"SAND." Under it, on a card: "DO NOT FEED. IT DOES NOT COME BACK UP."')),
+  ]),
 ];
 
 const dark = stage('dark', 'Nowhere', art.dark);
@@ -227,6 +231,45 @@ const signedIn: BadEnding = {
       { wait: 60 },
       narrator('There is always a next page.'),
       { wait: 90 }), { end: 'SIGNED IN. Checkout is at noon. Noon is a room upstairs.', as: 'signedIn' }))),
+  ],
+};
+
+/** Where a small sandworm comes from. */
+const mothersDay: BadEnding = {
+  id: 'mothersDay', name: "Mother's Day", good: false, kind: 'dealt',
+  sign: { verb: 'whatis', a: 'hills' },
+  rooms: [stage('flatYard', 'The back yard', art.flat, [prop('rising', [0, 0, 320, 136], art.rising)]), dark],
+  rules: [
+    on('whatis', 'hills', ego('Hills. I would have said there were four. There are three.'), says('sly', "Don't stare. And whatever you do, don't KNOCK on my box. Knocking wakes up Mom.")),
+    ...['push', 'use'].map((verb) => on(verb, 'sandbox', ego('Knock, knock! Anybody home?'), ...scene('close',
+      narrator('*thump* ...*thump* ...*thump*'),
+      { wait: 60 },
+      says('sly', '...You KNOCKED.'),
+      { wait: 60 },
+      { hide: 'sly' },
+      narrator('Sly is gone. For once, you really did not see it happen.'),
+      { wait: 90 },
+      narrator('It is very quiet. Even the washing has stopped waving.'),
+      show('flatYard'),
+      { wait: 120 },
+      narrator('It takes you a moment to see what is wrong with the view.'),
+      { wait: 60 },
+      narrator('There are no hills. There were hills.'),
+      { wait: 90 },
+      { tune: 'rumble' },
+      { state: 'rising', to: 1 },
+      { wait: 120 },
+      narrator('Behind the house, something stands up. It goes on standing up.'),
+      { state: 'rising', to: 2 },
+      { wait: 120 },
+      narrator('"WHO KNOCKED?" It is not a loud voice. It is only everywhere.'),
+      { wait: 60 },
+      goneOr(() => narrator('Two hands go up. It is only polite.'), [narrator('Three hands go up. It is only polite.')]),
+      show('dark'),
+      { hush: true },
+      { wait: 120 },
+      narrator('"You must be the little friends," says the dark. "Stay for supper."'),
+      { wait: 90 }), { end: "MOTHER'S DAY. Next time, just leave a card.", as: 'mothersDay' })),
   ],
 };
 
@@ -504,5 +547,5 @@ const pilotLight: BadEnding = {
 };
 
 export const endings: BadEnding[] = [
-  pilotLight, dinnerTime, visitingHours, familyPortrait, housePhone, wellWish, houseArrest, dictation, signedIn, secondHelping, exactChange, yourMove,
+  pilotLight, dinnerTime, visitingHours, familyPortrait, housePhone, wellWish, houseArrest, dictation, signedIn, mothersDay, secondHelping, exactChange, yourMove,
 ];

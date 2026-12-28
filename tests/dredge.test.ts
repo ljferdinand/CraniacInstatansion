@@ -50,7 +50,7 @@ test('no doom is a false alarm', () => {
 });
 
 test('everybody in the family has something to say about every outfit', () => {
-  for (const by of ['aunt', 'uncle', 'wick', 'portrait']) {
+  for (const by of ['aunt', 'uncle', 'wick', 'portrait', 'sly']) {
     const said = scenario.dialog.pieces.filter((p) => p.talk === 'notice' && p.by === by && p.wearing).map((p) => p.wearing);
     assert.deepEqual(said.sort(), outfits.map((o) => o.id).sort(), by);
   }

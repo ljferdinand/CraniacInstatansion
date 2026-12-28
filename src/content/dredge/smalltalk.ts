@@ -30,6 +30,10 @@ export const smallTalk: Move[] = moves(`
   pickup stove
   walk yardDoor
   whatis washing
+  whatis sly
+  whatis sly
+  push sly
+  whatis sandbox
   walk yardPath
   whatis badge
   whatis badge
