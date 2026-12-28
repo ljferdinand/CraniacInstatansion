@@ -1,4 +1,8 @@
 /** Places that only exist once a night has gone wrong. Each is 320 by 136. */
+import { draw } from '../../../cast/cast.ts';
+import { hair } from '../../../cast/hair.ts';
+import { heads } from '../../../cast/heads.ts';
+import { outfits } from '../../../cast/outfits.ts';
 import { Canvas } from '../../canvas.ts';
 import {
   AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, CYAN, DARK, DUSK, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PINE, RED, SILVER, TAN, TEAL,
@@ -98,29 +102,32 @@ export const glare = [0.12, 0.35, 0.6, 0.85].map((amount) => shot.cut(0, 0, 160,
 
 /** A stranger's kitchen, two towns over. */
 const sink = new Canvas(160, 136, INK);
-sink.ramp(0, 0, 160, 100, [UMBER, BROWN, UMBER]).ramp(0, 100, 160, 36, [BLACK, INK]);
-for (let y = 8; y < 100; y += 10) sink.rect(0, y, 160, 1, BLACK);
-for (let x = 0; x < 160; x += 10) sink.rect(x, 0, 1, 100, BLACK);
-sink.rect(48, 12, 64, 52, BLACK).rect(50, 14, 60, 48, WOOD).ramp(52, 16, 56, 44, [NAVY, MIDNIGHT, BLUE, DUSK]);
-for (let x = 52; x < 108; x++) sink.rect(x, 54 - Math.round(2 * Math.sin(x / 5)), 1, 6 + Math.round(2 * Math.sin(x / 5)), BLACK);
-sink.rect(79, 16, 2, 44, WOOD).rect(52, 37, 56, 2, WOOD);
-for (const [x, y] of [[58, 22], [70, 28], [90, 20], [101, 30], [96, 26]]) sink.speck(x, y, WHITE);
-sink.rect(0, 84, 160, 4, SILVER).rect(0, 88, 160, 2, BLACK).ramp(0, 90, 160, 46, [CREAM, TAN, WOOD]);
-for (let x = 10; x < 160; x += 38) sink.frame(x, 95, 32, 38, WOOD).rect(x + 28, 112, 2, 4, BLACK);
-sink.rect(66, 74, 28, 10, SILVER).rect(68, 76, 24, 8, MID).rect(84, 64, 2, 11, LIGHT).rect(80, 64, 6, 2, LIGHT);
-for (const x of [116, 121, 126]) sink.oval(x, 77, 1, 7, WHITE).oval(x, 77, 0, 5, PALE);
+sink.ramp(0, 0, 160, 128, [UMBER, BROWN, UMBER]).ramp(0, 126, 160, 10, [BLACK, INK]);
+for (let y = 8; y < 126; y += 10) sink.rect(0, y, 160, 1, BLACK);
+for (let x = 0; x < 160; x += 10) sink.rect(x, 0, 1, 126, BLACK);
+sink.rect(48, 32, 64, 52, BLACK).rect(50, 34, 60, 48, WOOD).ramp(52, 36, 56, 44, [NAVY, MIDNIGHT, BLUE, DUSK]);
+for (let x = 52; x < 108; x++) sink.rect(x, 74 - Math.round(2 * Math.sin(x / 5)), 1, 6 + Math.round(2 * Math.sin(x / 5)), BLACK);
+sink.rect(79, 36, 2, 44, WOOD).rect(52, 57, 56, 2, WOOD);
+for (const [x, y] of [[58, 42], [70, 48], [90, 40], [101, 50], [96, 46]]) sink.speck(x, y, WHITE);
+// A cupboard on each side, and a frill over the window that somebody was proud of.
+for (const x of [4, 118]) {
+  sink.rect(x, 6, 38, 46, BLACK).ramp(x + 1, 7, 36, 44, [TAN, WOOD]).shade(x, 52, 38, 5, -1);
+  for (const at of [x + 3, x + 20]) sink.frame(at, 10, 15, 38, UMBER);
+  sink.rect(x + 16, 30, 1, 5, BLACK).rect(x + 21, 30, 1, 5, BLACK);
+}
+sink.rect(46, 26, 68, 14, BLACK).ramp(47, 27, 66, 12, [RED, MAROON]);
+for (let x = 47; x < 113; x += 4) sink.rect(x, 28, 1, 11, BRICK).rect(x + 1, 38, 2, 1, CREAM);
+// The counter, at the height of somebody's elbows.
+sink.rect(0, 102, 160, 3, SILVER).rect(0, 105, 160, 1, BLACK).ramp(0, 106, 160, 20, [CREAM, TAN, WOOD]).rect(0, 125, 160, 1, BLACK);
+for (let x = 10; x < 160; x += 38) sink.frame(x, 108, 32, 16, WOOD).rect(x + 28, 114, 2, 3, BLACK);
+sink.rect(66, 97, 28, 7, SILVER).rect(68, 98, 24, 5, MID).rect(86, 88, 1, 10, LIGHT).rect(82, 88, 5, 1, LIGHT);
+for (const x of [116, 121, 126]) sink.oval(x, 95, 1, 6, WHITE).oval(x, 95, 0, 4, PALE);
 // Somebody washing up, from behind.
-const person = (c: Canvas, x: number, y: number, lit: boolean) => {
-  c.rect(x - 10, y + 26, 21, 60, BLACK).rect(x - 9, y + 27, 19, 59, lit ? BLACK : TEAL).oval(x, y + 14, 6, 13, BLACK).oval(x, y + 13, 5, 11, lit ? BLACK : BRICK).rect(x - 9, y + 60, 19, 2, lit ? BLACK : WHITE);
-  c.rect(x + 9, y + 34, 9, 6, BLACK).rect(x + 9, y + 35, 8, 4, lit ? BLACK : TAN);
-};
-const calm = sink.cut(0, 0, 160, 136);
-person(calm, 62, 36, false);
-export const kitchen = calm.toImage();
+const washer = draw({ head: heads.find((h) => h.id === 'sleepy')!, hair: hair.find((h) => h.id === 'bowl')!, outfit: outfits.find((o) => o.id === 'plaid')!, skin: 'tan' }, 'back');
+export const kitchen = sink.cut(0, 0, 160, 136).pool(78, 130, 12, 5, -1).stamp(washer, 72, 79).toImage();
 const lit = sink.cut(0, 0, 160, 136);
-for (const [x, w] of [[52, 27], [81, 27]]) lit.rect(x, 16, w, 21, WHITE).rect(x, 39, w, 21, WHITE);
-lit.pool(80, 40, 90, 90, 1).pool(80, 40, 60, 60, 1);
-person(lit, 62, 36, true);
+for (const [x, w] of [[52, 27], [81, 27]]) lit.rect(x, 40, w, 17, WHITE).rect(x, 59, w, 21, WHITE);
+lit.pool(80, 60, 90, 90, 1).pool(80, 60, 60, 60, 1).pool(78, 132, 16, 6, -2).stamp(washer, 72, 79, -2);
 export const kitchenLit = [lit.toImage(), lit.cut(0, 0, 160, 136).bleach(0.45).toImage(), lit.cut(0, 0, 160, 136).bleach(0.8).toImage()];
 
 // ---- In the booth ----

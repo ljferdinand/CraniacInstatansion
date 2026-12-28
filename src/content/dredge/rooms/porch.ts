@@ -47,5 +47,4 @@ paper(c, 2, 78, 11, 10).text(4, 80, 'HO', BLACK).rect(6, 88, 2, 16, WOOD);
 const open = c.cut(16, 56, 20, 24);
 open.rect(3, 7, 14, 13, BLACK).rect(4, 8, 12, 11, INK).rect(4, 19, 13, 3, LIGHT).rect(4, 21, 13, 1, BLACK);
 export const image = c.toImage();
-export const canvas = c;
 export const parts = { mailOpen: open.toImage() };
