@@ -1,25 +1,40 @@
 /** Plays a game's tunes and voices with Web Audio. */
-import type { Game } from '../format/types.ts';
+import { lexicon } from '../content/lexicon.ts';
+import type { Game, Voice } from '../format/types.ts';
+import { NOBODY, renderSpeech, speakerOf } from '../core/speech.ts';
 import { RATE, SYLLABLES, renderSyllable, renderTune } from '../core/synth.ts';
 
 type Kind = 'music' | 'voices';
+/** Talking is spoken words, or one blip per syllable, or silent. */
+export type Talking = 'speech' | 'babble' | 'off';
+const TALKING: Talking[] = ['speech', 'babble', 'off'];
 const KEY = 'craniac:sound';
+/** How loud music stays while somebody speaks, and how many seconds it takes to get there. */
+const UNDER_SPEECH = 0.4;
+const DUCK = 0.08;
 
 export class Sound {
   /** What the player wants to hear. */
-  readonly on: Record<Kind, boolean> = { music: true, voices: true };
+  music = true;
+  talking: Talking = 'speech';
   private game: Game;
   private context: AudioContext | null = null;
   private volume: Record<Kind, GainNode> | null = null;
   private readonly rounds = new Map<string, { samples: Uint8Array[]; length: number }>();
   private readonly tunes = new Map<string, AudioBuffer>();
-  private readonly voices = new Map<string, AudioBuffer[]>();
+  /** Everybody's syllables, worked out when they first talk. */
+  private readonly voices = new WeakMap<Voice, AudioBuffer[]>();
+  /** The line being spoken. */
+  private line: AudioBufferSourceNode | null = null;
   private playing: { tune: string; source: AudioBufferSourceNode } | null = null;
 
   constructor(game: Game) {
     this.game = game;
     try {
-      Object.assign(this.on, JSON.parse(localStorage.getItem(KEY) ?? '{}'));
+      // Before there was speech, voices were only on or off.
+      const { music = true, voices = true } = JSON.parse(localStorage.getItem(KEY) ?? '{}') as { music?: boolean; voices?: Talking | boolean };
+      this.music = music;
+      this.talking = typeof voices === 'string' && TALKING.includes(voices) ? voices : voices ? 'speech' : 'off';
     } catch {
       // No storage: everything stays on.
     }
@@ -35,21 +50,13 @@ export class Sound {
     if (this.context || typeof AudioContext === 'undefined') return;
     this.context = new AudioContext();
     void this.context.resume();
-    const gain = (kind: Kind) => {
+    const gain = () => {
       const node = this.context!.createGain();
-      node.gain.value = this.on[kind] ? 1 : 0;
       node.connect(this.context!.destination);
       return node;
     };
-    this.volume = { music: gain('music'), voices: gain('voices') };
-    this.speak();
-  }
-
-  /** Works out everybody's syllables. */
-  private speak(): void {
-    for (const a of this.game.actors) {
-      if (a.voice) this.voices.set(a.id, Array.from({ length: SYLLABLES }, (_, i) => this.buffer(renderSyllable(a.voice!, i))));
-    }
+    this.volume = { music: gain(), voices: gain() };
+    this.volume.music.gain.value = this.music ? 1 : 0;
   }
 
   /** Changes to another game's tunes and voices. */
@@ -57,19 +64,57 @@ export class Sound {
     if (game === this.game) return;
     this.play(undefined);
     this.game = game;
-    for (const known of [this.rounds, this.tunes, this.voices]) known.clear();
-    if (this.context) this.speak();
+    for (const known of [this.rounds, this.tunes]) known.clear();
+    this.hush();
     setTimeout(() => this.prepare());
   }
 
+  /** Music goes on or off, and talking to the next of its three ways. */
   toggle(kind: Kind): void {
-    this.on[kind] = !this.on[kind];
-    if (this.volume) this.volume[kind].gain.value = this.on[kind] ? 1 : 0;
+    if (kind === 'music') this.music = !this.music;
+    else {
+      this.talking = TALKING[(TALKING.indexOf(this.talking) + 1) % TALKING.length];
+      this.hush();
+    }
+    this.balance();
     try {
-      localStorage.setItem(KEY, JSON.stringify(this.on));
+      localStorage.setItem(KEY, JSON.stringify({ music: this.music, voices: this.talking }));
     } catch {
       // It just won't be remembered.
     }
+  }
+
+  /** Music makes room for speech. */
+  private balance(): void {
+    this.volume?.music.gain.setTargetAtTime(!this.music ? 0 : this.line ? UNDER_SPEECH : 1, this.context!.currentTime, DUCK);
+  }
+
+  /** Somebody is speaking, so nobody has to babble. */
+  get speaking(): boolean {
+    return !!this.line;
+  }
+
+  /** Speaks a page of speech, and tells how many sixtieths of a second it takes. The narrator lends a voice to what can't be seen. */
+  speak(who: string, voice: Voice | undefined, text: string): number {
+    this.hush();
+    if (!this.context || (!voice && who !== 'narrator')) return 0;
+    const samples = renderSpeech(text, voice ? speakerOf(voice) : NOBODY, lexicon);
+    if (!samples.length) return 0;
+    const line = this.start(this.buffer(samples), 'voices');
+    line.onended = () => {
+      if (this.line === line) this.hush();
+    };
+    this.line = line;
+    this.balance();
+    return (samples.length / RATE) * 60;
+  }
+
+  /** Stops whoever is speaking. */
+  hush(): void {
+    const { line } = this;
+    this.line = null;
+    line?.stop();
+    this.balance();
   }
 
   /** Keeps a tune going, or changes to another. Call it as often as you like. */
@@ -83,9 +128,11 @@ export class Sound {
     this.playing = { tune, source };
   }
 
-  say(who: string, which: number): void {
-    const sounds = this.voices.get(who);
-    if (sounds && this.on.voices) this.start(sounds[which], 'voices');
+  say(voice: Voice, which: number): void {
+    if (!this.context || this.talking === 'off') return;
+    let sounds = this.voices.get(voice);
+    if (!sounds) this.voices.set(voice, (sounds = Array.from({ length: SYLLABLES }, (_, i) => this.buffer(renderSyllable(voice, i)))));
+    this.start(sounds[which], 'voices');
   }
 
   private start(buffer: AudioBuffer, kind: Kind): AudioBufferSourceNode {

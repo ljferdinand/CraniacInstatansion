@@ -75,6 +75,8 @@ export interface Voice {
   rasp?: number;
   cutoff?: number;
   volume?: number;
+  /** How they sound when they speak instead of babble. What isn't given is worked out from the rest. See `Speaker` in core/phonetics.ts. */
+  speech?: { hz?: number; size?: number; pace?: number; swing?: number; breath?: number };
 }
 
 export interface Actor {
@@ -198,7 +200,8 @@ export interface Fact {
 
 export type Step =
   /** `ego` is whichever kid the player is controlling; `narrator` has no body. */
-  | { say: string; line: Line }
+  /** With `aloud`, for the narrator only, whatever is between double quotes is heard, in the voice of something that isn't there. */
+  | { say: string; line: Line; aloud?: boolean }
   /**
    * Says something put together from pieces. `who` can also be `friend`, whichever other kid is in the room, if there is one, or `it`, the first
    * thing of the command.

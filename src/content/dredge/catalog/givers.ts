@@ -1,7 +1,7 @@
 /** Everybody and everything that has something a kid needs, and what it takes to get it. Lines are in the order badge, tape, dare. */
 import type { Giver } from '../../../generator/catalog.ts';
 import type { Rule, Step } from '../../../format/types.ts';
-import { AUNT, KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, offer, on, pair, says, state, when } from '../script.ts';
+import { AUNT, KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, offer, on, pair, says, state, voiceOver, when } from '../script.ts';
 import { auntHome, resume } from '../rules.ts';
 import { news, recalling } from './dialog.ts';
 import * as pictures from './pictures.ts';
@@ -366,7 +366,7 @@ const linenCloset: Giver = {
       when([flag('closetOpen')], on(verb, 'linenCloset', ego('Sheets, pillowcases and a hot water bottle in a tiny bed. That is all.'))),
       when([kid('tape')], on(verb, 'linenCloset',
         ego('Side B. Hang on. *whirr* ...*click*'),
-        narrator('"Open up, dear," says the tape recorder, in two polite notes.'),
+        voiceOver('"Open up, dear," says the tape recorder, in two polite notes.'),
         narrator('*creak* The closet opens at once, and stands up straighter.'),
         { take: '$gift' },
         { set: 'closetOpen', to: true },

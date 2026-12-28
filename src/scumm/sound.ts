@@ -26,3 +26,17 @@ export function soundFile(samples: Uint8Array): Buffer {
   file.writeUInt32BE(file.length, 4);
   return file;
 }
+
+/** Samples a second in a recording of speech. Half of what everything else gets, since the PC speaker has nothing up there and there is a lot of it. */
+export const VOICE_RATE = 11025;
+const VOICE_VOC_RATE = 0xa5;
+/** A Creative Voice File, which ScummC gathers into the game's file of recordings. */
+export function voiceFile(samples: Uint8Array): Buffer {
+  const size = samples.length + 2;
+  const head = Buffer.alloc(26);
+  head.write('Creative Voice File\x1a', 'latin1');
+  head.writeUInt16LE(26, 20);
+  head.writeUInt16LE(0x010a, 22);
+  head.writeUInt16LE(0x1129, 24);
+  return Buffer.concat([head, Buffer.from([1, size & 0xff, (size >> 8) & 0xff, size >> 16, VOICE_VOC_RATE, 0]), samples, Buffer.from([0])]);
+}

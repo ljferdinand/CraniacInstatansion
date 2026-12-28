@@ -184,6 +184,23 @@ A character's `voice` is the babble they make while talking: a kind of wave, a m
 far it strays (`spread`) and how hoarse it is (`rasp`). Characters without one, and the narrator, are silent.
 Lines get one syllable for every three letters, and a breath at punctuation.
 
+### Speaking out loud
+
+The same `voice` also speaks, the way a home computer did through its built-in speaker. How that sounds follows from the babble, unless the voice has a `speech` of its own:
+
+```json
+{ "wave": "pulse", "pitch": 60, "spread": 3, "speech": { "hz": 130, "size": 1.05, "pace": 1, "swing": 1, "breath": 0 } }
+```
+
+`hz` is the pitch, `size` raises or lowers the whole throat (smaller people have higher numbers), `pace` stretches the words, `swing` is how much the
+tune of a sentence moves and `breath` turns voice into whisper.
+
+The narrator is only read, never heard. When a narrator line quotes something nobody can see, such as a voice down a well, add `"aloud": true`
+to the step (or write `voiceOver(...)` instead of `narrator(...)`). The words in quotes are then whispered.
+
+Pronunciations come from `src/content/words.json`. After writing new lines, run `npm run build:words`. It looks up every word people say and lists
+the ones the dictionary doesn't know. Spell those by hand in `src/content/lexicon.ts`. A word in neither is read by simple letter rules, so it always comes out as something.
+
 ## What gets checked
 
 The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, a blank was never filled in, a talk
@@ -201,4 +218,4 @@ carries or on something kids can open and close, and any kid must be able to giv
 - One rectangular floor per room, and nothing in a room can hide a character walking behind it.
 - Two or more kids work, but "New kid" steps through them in order.
 - All good endings share the `finale`. Bad ones bring their own music with `tune`, and tunes always loop.
-- Tunes and voices are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game for each scenario, and a new version of a game starts over.
+- Tunes, babble and speech are the only sounds; rules can't play a sound effect yet. The browser player keeps one saved game for each scenario, and a new version of a game starts over.

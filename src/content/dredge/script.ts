@@ -2,7 +2,7 @@
 import type { Cond, Rule, Spot, Step } from '../../format/types.ts';
 import { pair } from '../script.ts';
 
-export { at, flag, has, lost, narrator, on, pair, says, state, talk, when } from '../script.ts';
+export { at, flag, has, lost, narrator, on, pair, says, state, talk, voiceOver, when } from '../script.ts';
 
 /**
  * One has a merit badge for everything, one tapes everything, and one has never turned down a dare. The friend they came for is `pal`,

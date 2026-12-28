@@ -2,13 +2,16 @@
   "name": "craniac-instansion",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "check": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "build": "npm run build:data && npm run build:web",
     "build:data": "node tools/build-data.ts",
     "build:demos": "node tools/build-demos.ts",
+    "build:words": "node tools/build-words.ts",
     "build:web": "node tools/build-web.ts",
     "scummc": "bash tools/get-scummc.sh",
     "build:scumm": "node tools/build-scumm.ts",
@@ -16,6 +19,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "cmu-pronouncing-dictionary": "^3.0.0",
     "esbuild": "^0.25.0",
     "typescript": "^5.8.0"
   }

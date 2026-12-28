@@ -33,7 +33,7 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | Pick a verb, then a thing | Left click or tap, or the keys `QWERT` / `ASDFG` / `ZXCVB`, laid out like the verbs |
 | What is (look) | Right click |
 | Switch kids | The verb New kid |
-| Turn music or voices off | The buttons under the game (browser only) |
+| Turn music off, or make people speak, babble or keep quiet | The buttons under the game (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
 Look at another kid (What is) to hear what they've seen, and heckle one to find out how they take it. Friends remember.
@@ -58,6 +58,9 @@ you've ruined the night. Save it yourself if you want to take things back.
 In ScummVM, choose Add Game and pick `build/scummvm`. ScummVM lists it as "Day of the Tentacle",
 because it only recognizes version 6 games by filename. You can rename it there.
 
+People speak out loud there too, which makes the export about 60 MB. ScummVM hides words that are spoken unless you ask for them: press Ctrl+T
+in the game until it says "Speech and Subtitles". For babble instead, and a tenth of the size, run `npm run build:scumm -- dredge babble`.
+
 ## Check it
 
 ```sh
@@ -80,12 +83,13 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for the story and jokes that are in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. What people say that depends on the night is in `catalog/dialog.ts`. `drivein/night.ts` is the first handmade night. Files next to them are shared by all scenarios |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `names.ts`, and `cast.ts`, which rolls and draws them |
-| `src/core` | Rules, solver, movement, drawing and the synthesizer, with no browser code |
+| `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
 | `src/web` | The browser page |
 | `src/scumm` | The ScummVM exporter |
 
 ## Credits
 
 - Font: [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper, public domain.
+- Pronunciations: the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), Carnegie Mellon University. Its license is in `src/content/lexicon.ts`.
 - ScummVM games are compiled with [ScummC](https://github.com/AlbanBedel/scummc) by Alban Bedel (GPL). It is
   downloaded as a separate tool and is not part of this repository.

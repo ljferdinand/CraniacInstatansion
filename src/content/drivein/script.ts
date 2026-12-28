@@ -2,7 +2,7 @@
 import type { Cond, Rule, Step } from '../../format/types.ts';
 import { pair } from '../script.ts';
 
-export { at, flag, has, lost, narrator, on, pair, says, state, talk, when } from '../script.ts';
+export { at, flag, has, lost, narrator, on, pair, says, state, talk, voiceOver, when } from '../script.ts';
 
 export const KIDS = ['roxy', 'gus', 'dee'] as const;
 export type Kid = (typeof KIDS)[number];

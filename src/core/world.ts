@@ -8,6 +8,7 @@ import {
   COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
   TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
 } from '../format/screen.ts';
+import { heard } from '../format/spoken.ts';
 import { paginate } from '../format/text.ts';
 import { SYLLABLE_FRAMES, babble } from './synth.ts';
 import {
@@ -31,6 +32,8 @@ export interface Body {
 /** What the player hears about it when they can no longer win. */
 export type Warn = 'quiet' | 'tell' | 'undo';
 export const DOOMED = 'You can no longer win.';
+/** Sixtieths of a second from the last word of a page to the next page. */
+const BREATH = 12;
 
 export interface Save {
   state: State;
@@ -61,6 +64,8 @@ export class World {
   mouse = { x: 160, y: 100 };
   /** Speech on screen, or null. */
   speech: { who: string; text: string; color: number; ticks: number } | null = null;
+  /** Says a page of speech out loud, and tells how many sixtieths of a second that takes. Without it, nothing is spoken. */
+  speak: ((who: string, text: string) => number) | null = null;
   /** The syllable somebody starts on this frame, for the sound of talking. */
   syllable: { who: string; which: number } | null = null;
   /** What's left of the page being spoken. */
@@ -355,7 +360,7 @@ export class World {
       applyStep(this.ix, this.state, step, cmd);
       if ('take' in step) this.invTop = this.invMax;
       this.invTop = Math.min(this.invTop, this.invMax);
-      if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line);
+      if ('say' in step) yield* this.say(step.say === 'ego' ? this.state.ego : step.say, step.line, step.aloud);
       else if ('talk' in step) {
         const { ego } = this.state;
         const friend = friendOf(this.ix, this.state);
@@ -409,10 +414,14 @@ export class World {
     }
   }
 
-  private *say(who: string, line: Line): Script {
+  private *say(who: string, line: Line, aloud = false): Script {
     const color = who === 'narrator' ? COLOR.narrator : this.ix.actor(who).color;
-    for (const text of paginate(typeof line === 'string' ? line : line[this.state.ego])) {
+    const whole = typeof line === 'string' ? line : line[this.state.ego];
+    const words = heard(who, whole, aloud);
+    for (const [i, text] of paginate(whole).entries()) {
       this.speech = { who, text, color, ticks: TALK_BASE + TALK_PER_CHAR * text.length };
+      // Whoever plays the sound says how long it takes, and the words stay up until it's over.
+      if (words[i] && this.speak) this.speech.ticks = Math.max(this.speech.ticks, this.speak(who, words[i]) + BREATH);
       this.babble = who !== 'narrator' && this.ix.actor(who).voice ? { who, frame: 0, sounds: babble(text) } : null;
       this.transcript.push({ text, color });
       while (this.speech) yield;
