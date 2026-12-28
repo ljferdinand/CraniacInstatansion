@@ -1,7 +1,7 @@
 /** Ways to ruin a night, and the bad endings. Every one has a warning somewhere, named in its `sign`. */
 import type { BadEnding, Ruin } from '../../../generator/catalog.ts';
 import type { Step } from '../../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, on, pair, says, state, when } from '../script.ts';
+import { KIDS, type Kid, at, ego, flag, has, kid, lost, narrator, on, pair, says, state, voiceOver, when } from '../script.ts';
 import { prop, put, ruin, show, stage, telling, waste } from '../../trouble.ts';
 import { SCREEN_X } from '../rules.ts';
 import { verbs } from '../verbs.ts';
@@ -166,15 +166,15 @@ const audioOnly: BadEnding = {
       { state: 'speakerGlow', to: 1 },
       { tune: 'crackle' },
       { wait: 60 },
-      narrator('"This picture is TERRIBLE," it says, one night. Then: "Is he with the snack bar?"'),
+      voiceOver('"This picture is TERRIBLE," it says, one night. Then: "Is he with the snack bar?"'),
       narrator('It plays everything you all said, in order, very quietly.'),
       { wait: 60 },
       narrator('Tonight it gets to the end, and keeps going.'),
       { wait: 90 },
       {
         if: [flag('lostOne')],
-        then: KIDS.map((k): Step => ({ if: [flag(lost(k))], then: [narrator(`"It's me," it says, in {${k}}'s voice. "I found the way back. I'm in the room."`)] })),
-        else: [narrator('"{roxy}? {roxy}, wake up," it says, in your voice. "It is in the room."')],
+        then: KIDS.map((k): Step => ({ if: [flag(lost(k))], then: [voiceOver(`"It's me," it says, in {${k}}'s voice. "I found the way back. I'm in the room."`)] })),
+        else: [voiceOver('"{roxy}? {roxy}, wake up," it says, in your voice. "It is in the room."')],
       },
       { state: 'speakerGlow', to: 0 },
       { hush: true },
@@ -271,16 +271,16 @@ const theLift: BadEnding = {
       { state: 'headlights', to: 2 },
       { wait: 60 },
       { state: 'headlights', to: 3 },
-      narrator('"Get in," says the driver. "You must be frozen, {gus}."'),
+      voiceOver('"Get in," says the driver. "You must be frozen, {gus}."'),
       { wait: 60 },
       narrator('It is warm in there. It smells of popcorn. It goes right past your street.'),
       {
         if: [flag(lost('dee'))],
-        then: [narrator('"That was our house," says somebody in the back.')],
-        else: [narrator('"That was us," says {dee}. "That was our house."')],
+        then: [voiceOver('"That was our house," says somebody in the back.')],
+        else: [voiceOver('"That was us," says {dee}. "That was our house."')],
       },
       { wait: 60 },
-      narrator('"I know," says the driver.'),
+      voiceOver('"I know," says the driver.'),
       { wait: 90 }), { end: 'A LIFT HOME. Nobody had told him your names.', as: 'theLift' }),
   ],
 };

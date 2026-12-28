@@ -6,7 +6,7 @@
  */
 import type { KidLoss } from '../../../generator/catalog.ts';
 import { taking } from '../../trouble.ts';
-import { KIDS, ego, narrator, on, says } from '../script.ts';
+import { KIDS, ego, narrator, on, says, voiceOver } from '../script.ts';
 import { resume } from '../rules.ts';
 
 const loss = taking(KIDS, resume);
@@ -62,10 +62,10 @@ export const losses: KidLoss[] = [
   loss({ id: 'yourCall', name: 'A call for you' }, ['pickup', 'phone'],
     on('whatis', 'phone', ego('A pay phone. Somebody scratched into it: "IF IT ASKS FOR YOU, YOU ARE NOT HERE."')),
     ['gate', 160],
-    [narrator('"Hello," says the phone. "Who is this, please?"'), ego("Nobody! Wrong number! ...I didn't dial anything. I'm hanging up.")],
+    [voiceOver('"Hello," says the phone. "Who is this, please?"'), ego("Nobody! Wrong number! ...I didn't dial anything. I'm hanging up.")],
     (k) => ({
       before: [
-        narrator(`"Hello again," says the phone. "Is {${k}} there?"`),
+        voiceOver(`"Hello again," says the phone. "Is {${k}} there?"`),
         ego('Speaking! Who is calling?', "Yeah, that's me! Is this about a pizza?", "...Yes. That's me. How do you know my name?"),
         { wait: 60 },
         ego('Uh-huh. ...Uh-huh. ...Oh. What, right NOW?'),
@@ -73,7 +73,7 @@ export const losses: KidLoss[] = [
       after: [
         narrator('The receiver swings at the end of its cord.'),
         { wait: 90 },
-        narrator('"Thank you," it says. "Is there anybody else there?"'),
+        voiceOver('"Thank you," it says. "Is there anybody else there?"'),
       ],
     })),
 ];

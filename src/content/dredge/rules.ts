@@ -3,7 +3,7 @@
  * come first. Lines are in the order badge, tape, dare.
  */
 import type { Rule, Step } from '../../format/types.ts';
-import { AUNT, KIDS, at, ego, flag, has, lost, narrator, on, pair, says, state, talk, when } from './script.ts';
+import { AUNT, KIDS, at, ego, flag, has, lost, narrator, on, pair, says, state, talk, voiceOver, when } from './script.ts';
 
 /** Back to the music there was before a scene brought its own: the room's, or the noise of the furnace. */
 export const resume: Step[] = [{ if: [flag('roaring')], then: [{ tune: 'hum' }], else: [{ tune: null }] }];
@@ -81,7 +81,7 @@ const doors: Rule[] = [
   on('walk', 'atticHatch', { goto: 'landing', at: { x: 432, y: 112, face: 'W' } }, ...comeIn),
   when([flag('cellarOpen')], on('walk', 'cellarDoor', { goto: 'cellar', at: { x: 64, y: 114, face: 'E' } },
     { if: [dark], then: [ego("It's pitch dark past the third step. We need a light down here.")], else: comeIn })),
-  on('walk', 'cellarDoor', narrator('*rattle* From behind it, far down: "Hello? HELLO? Is somebody UP there?"'), ego("That's {pal}! It's locked!", 'That voice is {pal}. The door is locked.', "{pal}! HANG ON! ...It's LOCKED!")),
+  on('walk', 'cellarDoor', voiceOver('*rattle* From behind it, far down: "Hello? HELLO? Is somebody UP there?"'), ego("That's {pal}! It's locked!", 'That voice is {pal}. The door is locked.', "{pal}! HANG ON! ...It's LOCKED!")),
   on('walk', 'cellarStairs', { goto: 'hall', at: { x: 324, y: 110, face: 'S' } }, ...comeIn),
   on('walk', 'homePath', ego("We don't leave anybody behind. There's a badge for that.", "Not without {pal}. I'd have to erase the whole tape.", "Go HOME? We only just got to the GOOD part!")),
   on('walk', 'thirdDoor', ego("I'd have to open it first. I don't like how much I want to.")),

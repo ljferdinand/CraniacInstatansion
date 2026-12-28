@@ -48,7 +48,7 @@ const write = (key: string, value: unknown): void => {
 };
 
 /** How things look and sound, and what people say, doesn't matter to a save. */
-const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line', 'talks', 'pieces', 'facts']);
+const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line', 'aloud', 'talks', 'pieces', 'facts']);
 /** Saves only fit a night with the same rules, things and people. */
 const editionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
 /** Saves from before nights were dealt. They belong to the Drive-In's handmade night, and the first two had the original kids. */
@@ -252,7 +252,7 @@ function remember(ending: string | null): void {
 for (const kind of ['music', 'voices'] as const) {
   const button = $<HTMLButtonElement>(`#${kind}`);
   const label = () => {
-    button.textContent = `${kind === 'music' ? 'Music' : 'Voices'}: ${sound.on[kind] ? 'on' : 'off'}`;
+    button.textContent = kind === 'music' ? `Music: ${sound.music ? 'on' : 'off'}` : `Voices: ${sound.talking}`;
   };
   button.addEventListener('click', () => {
     sound.toggle(kind);
@@ -453,12 +453,18 @@ Object.assign(window, { craniac: { get world() { return world; }, get busy() { r
 
 let last = performance.now();
 let owed = 0;
+/** The page of speech being spoken out loud. */
+let aloud: World['speech'] = null;
+/** Demos faster than this only babble. */
+const SPEECH_SPEED = 2;
 /** What the buttons under the game were last drawn for. */
 let shown = '';
 function loop(now: number): void {
   // After a hidden tab comes back, carry on from where it was instead of racing to catch up.
   const running = !busy && (demo ? !paused : started);
-  owed += running ? Math.min(now - last, 250) * (demo ? Number(speed.value) : 1) : 0;
+  const rush = demo ? Number(speed.value) : 1;
+  // Speech takes as long as it takes, even in a demo.
+  owed += running ? Math.min(now - last, 250) * (sound.speaking ? 1 : rush) : 0;
   last = now;
   let moved = false;
   for (; owed >= frameTime; owed -= frameTime) {
@@ -467,8 +473,11 @@ function loop(now: number): void {
       owed = 0;
       break;
     }
+    world.speak = sound.talking === 'speech' && rush <= SPEECH_SPEED ? (who, text) => sound.speak(who, who === 'narrator' ? undefined : world.ix.actor(who).voice, text) : null;
+    const before = world.speech;
     world.tick();
-    if (world.syllable) sound.say(world.syllable.who, world.syllable.which);
+    if (sound.speaking && world.speech !== before) aloud = world.speech;
+    if (world.syllable && world.speech !== aloud) sound.say(world.ix.actor(world.syllable.who).voice!, world.syllable.which);
     moved = true;
     // Nothing in a demo counts: it isn't saved, and the album is for endings somebody got to.
     if (demo) continue;
@@ -482,6 +491,8 @@ function loop(now: number): void {
       saved = true;
     }
   }
+  // Skipped, or the game has moved on to something else altogether.
+  if (sound.speaking && world.speech !== aloud) sound.hush();
   if (moved && demo) {
     sound.play(world.tune);
     draw();

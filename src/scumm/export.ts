@@ -5,10 +5,13 @@ import {
   VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED, colorOf,
 } from '../format/screen.ts';
 import { ARROW_DOWN, ARROW_UP } from '../format/font.ts';
+import { heard } from '../format/spoken.ts';
 import { paginate } from '../format/text.ts';
 import { Index, arrival } from '../core/logic.ts';
+import type { Lexicon } from '../core/phonetics.ts';
+import { NOBODY, renderSpeech, speakerOf } from '../core/speech.ts';
 import { SYLLABLES, SYLLABLE_FRAMES, babble, renderSyllable, renderTune, tuneFrames } from '../core/synth.ts';
-import { SCUMMVM_FRAME, soundFile } from './sound.ts';
+import { SCUMMVM_FRAME, VOICE_RATE, soundFile, voiceFile } from './sound.ts';
 import { DOOMED } from '../core/world.ts';
 import { BOND_FELT, BOND_MOST, pairOf } from '../core/talk.ts';
 import { FIRST_COLOR, boxFile, costumeBmp, fontFile, roomBmp } from './bmp.ts';
@@ -24,14 +27,20 @@ const talk = (id: string) => `talk_${id}`;
 /** What a kid knows is kept as bits, this many to a number. */
 const BITS = 14;
 
+/** Where recordings are declared, once every line has been written and it's known which there are. */
+const VOICES = '// RECORDINGS';
+
 export interface Export {
   files: Map<string, string | Buffer>;
   /** Costume scripts to compile, without extension. */
   costumes: string[];
 }
 
-/** With `tell`, the game says so when it can no longer be won. Going back a step isn't possible there, but ScummVM has its own saves. */
-export function exportScumm(game: Game, tell = true): Export {
+/**
+ * With `tell`, the game says so when it can no longer be won. Going back a step isn't possible there, but ScummVM has its own saves.
+ * With a `lexicon`, everybody speaks. Without one, they babble.
+ */
+export function exportScumm(game: Game, { tell = true, lexicon }: { tell?: boolean; lexicon?: Lexicon } = {}): Export {
   const { endings = [], clocks = [], dooms = [], talks = [], pieces = [], facts = [] } = game;
   const ix = new Index(game);
   const files = new Map<string, string | Buffer>();
@@ -72,15 +81,37 @@ export function exportScumm(game: Game, tell = true): Export {
     const flags = (from: number) => sounds.slice(from, from + 14).reduce<number>((all, x, i) => all + (x === null ? 2 ** i : 0), 0);
     return [`babble(${who === 'who' ? who : who === 'ego' ? 'VAR_EGO' : thing(who)}, ${sounds.length}, ${page.length}, ${flags(0)}, ${flags(14)});`];
   };
-  const say = (who: string, line: string): string[] => {
+  /** Every page that is spoken out loud, once for each voice that says it. */
+  const recordings = new Map<string, string>();
+  /** The name of the recording of a page, if somebody can be heard saying it. */
+  const recording = (who: string, words: string, lexicon: Lexicon): string | null => {
+    const voice = who === 'narrator' ? undefined : ix.actor(who).voice;
+    if (!words || (!voice && who !== 'narrator')) return null;
+    const key = `${who}: ${words}`;
+    let name = recordings.get(key);
+    if (name === undefined) {
+      const samples = renderSpeech(words, voice ? speakerOf(voice) : NOBODY, lexicon, VOICE_RATE);
+      name = samples.length ? `say_${recordings.size}` : '';
+      recordings.set(key, name);
+      if (name) files.set(`${name}.voc`, voiceFile(samples));
+    }
+    return name || null;
+  };
+  /** `by` is who says it, when `who` is only known by a name in the script. */
+  const say = (who: string, line: string, { aloud, by = who }: { aloud?: boolean; by?: string } = {}): string[] => {
+    // The same words sound different from each kid.
+    if (lexicon && by === 'ego') return kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line, { by: k })));
     const speaker = who === 'who' ? who : who === 'ego' ? 'VAR_EGO' : who === 'narrator' ? '255' : thing(who);
-    return paginate(line).flatMap((page) => {
+    const words = heard(by, line, aloud);
+    return paginate(line).flatMap((page, i) => {
+      const name = lexicon && by !== 'who' ? recording(by, words[i], lexicon) : null;
+      if (name) return [`actorSay(${speaker}, "%V{${name}}${str(page).slice(1)});`, 'waitForMessage();'];
       const sounds = chatter(who, page);
       return [...sounds, `actorSay(${speaker}, ${str(page)});`, 'waitForMessage();', ...(sounds.length ? ['stopScript(babble);'] : [])];
     });
   };
-  const speech = (who: string, line: Line): string[] =>
-    typeof line === 'string' ? say(who, line) : kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line[k])));
+  const speech = (who: string, line: Line, aloud?: boolean): string[] =>
+    typeof line === 'string' ? say(who, line, { aloud }) : kids.flatMap((k) => guarded([`VAR_EGO == ${thing(k)}`], say(who, line[k], { aloud, by: who === 'ego' ? k : who })));
 
   // ---- Talk put together from pieces. See core/talk.ts, which this has to match ----
 
@@ -125,7 +156,7 @@ export function exportScumm(game: Game, tell = true): Export {
           ...(p.tells ? [
             ...kids.flatMap((k) => guarded([`you == ${thing(k)}`], learn(k, p.tells!, [`yours${wordOf(p.tells!)} = ${know(k, wordOf(p.tells!))};`]))),
           ] : []),
-          ...say('who', p.line),
+          ...say('who', p.line, { by: p.by }),
           ...(p.last ? ['return;'] : []),
         ])),
       ] : [];
@@ -176,7 +207,7 @@ ${talks.map(talkScript).join('\n')}` : '';
     return who !== null && canLose.includes(who) ? guarded([`${lostBit(who)} == 0`], plainStep(s)) : plainStep(s);
   };
   const plainStep = (s: Step): string[] => {
-    if ('say' in s) return speech(s.say, s.line);
+    if ('say' in s) return speech(s.say, s.line, s.aloud);
     if ('talk' in s) {
       // Only a rule about a character has anybody to call `it`.
       const it = about && ix.actors.has(about) ? thing(about) : about?.startsWith('#') && all.some((id) => ix.actors.has(id) && ix.traits(id).includes(about!.slice(1))) ? 'a' : null;
@@ -459,6 +490,7 @@ room Main {
 ${game.actors.map((a) => `    cost c_${a.id} = "${a.id}.cost";`).join('\n')}
 ${tunes.flatMap((t) => [0, 1].map((i) => `    sound t_${t.id}_${i} = "${t.id}_${i}.soun";`)).join('\n')}
 ${talkers.flatMap((a) => Array.from({ length: SYLLABLES }, (_, i) => `    sound s_${a.id}_${i} = "${a.id}_${i}.soun";`)).join('\n')}
+${VOICES}
 ${chatterbox}${jukebox}${converse}
     script showInventory(int obj) {
         invMax = ((getInventoryCount(VAR_EGO) + ${INV_COLS - 1}) / ${INV_COLS}) * ${INV_COLS} - ${INV_SLOTS};
@@ -706,7 +738,7 @@ ${tunes.length ? '        jukebox();\n' : ''}        lock();
 ${talks.length ? '        notice();\n' : ''}        unlock();
     }
 }
-`);
+`.replace(VOICES, () => [...recordings.values()].filter(Boolean).map((name) => `    voice ${name} = { "${name}.voc" };`).join('\n')));
   return { files, costumes };
 }
 

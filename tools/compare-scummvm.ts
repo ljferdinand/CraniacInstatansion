@@ -54,7 +54,7 @@ const xvfb = spawn('Xvfb', [display, '-screen', '0', '1280x960x24'], { stdio: 'i
 await sleep(1000);
 const scummvm = spawn('scummvm', [
   `--path=${resolve('build/scummvm')}`, '--auto-detect', '--no-fullscreen', '--gfx-mode=opengl',
-  `--window-size=${screen.replace('x', ',')}`, '--no-aspect-ratio',
+  `--window-size=${screen.replace('x', ',')}`, '--no-aspect-ratio', '--subtitles',
 ], { env, stdio: 'ignore' });
 
 /** How many pixels differ, from the top of the screen to the end of the given frame. White is a shade darker in ScummVM, so allow a little. */

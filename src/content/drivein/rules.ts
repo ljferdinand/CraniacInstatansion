@@ -1,6 +1,6 @@
 /** What can happen at the Drive-In on any night, when nothing in catalog/ has a better idea. The first rule that fits wins, so exceptions come first. */
 import type { Rule, Step } from '../../format/types.ts';
-import { KIDS, type Kid, at, ego, flag, lost, narrator, on, pair, says, state, talk, when } from './script.ts';
+import { KIDS, type Kid, at, ego, flag, lost, narrator, on, pair, says, state, talk, voiceOver, when } from './script.ts';
 
 /** In front of the screen, where everything comes to a head. */
 export const SCREEN_X = 752;
@@ -221,7 +221,7 @@ const grounds: Rule[] = [
 const phone: Rule[] = [
   ...['open', 'pickup', 'use'].map((verb) => on(verb, 'coinReturn', ego('Empty. It had one dream, and that was a quarter.'))),
   on('whatis', 'coinReturn', ego('An empty coin return.')),
-  pair('use', 'quarter', 'phone', narrator('"The number you have dialed is still at the movies."'), ego('And it gave the quarter back. Nice phone.')),
+  pair('use', 'quarter', 'phone', voiceOver('"The number you have dialed is still at the movies."'), ego('And it gave the quarter back. Nice phone.')),
   on('use', 'phone', ego('It wants a quarter, and I have nobody to call.')),
   on('whatis', 'phone', ego('A pay phone. The last thing here that takes money and admits it.')),
   on('pickup', 'phone', narrator('*boooooooop*'), ego("It's for nobody.")),
@@ -357,14 +357,14 @@ const mummy: Rule[] = [
 ];
 
 const speaker: Rule[] = [
-  on('turnon', 'speaker', { set: 'speakerOn', to: true }, narrator('"Professor! He is unraveling! Only a fresh wrapping can send him back!"'),
+  on('turnon', 'speaker', { set: 'speakerOn', to: true }, voiceOver('"Professor! He is unraveling! Only a fresh wrapping can send him back!"'),
     ego('The picture died, but the sound kept going. Subtle.', 'Fresh wrap? Now I want a burrito.', 'So the picture is out, but the sound still works.')),
   when([flag('speakerOn')], on('turnoff', 'speaker', { set: 'speakerOn', to: false }, narrator('*click*'))),
   on('turnoff', 'speaker', ego("It's off. That's just the wind.")),
   on('use', 'speaker', ego('It has a knob. I should turn it on.')),
   on('whatis', 'speaker', ego('A drive-in speaker. Mono, and proud of it.', "It's a tiny drive-thru that never takes your order.", 'A speaker. This one works.')),
   on('heckle', 'speaker', ego('Get to the plot!', 'Nobody talks like that!', 'Turn it down! Or up!')),
-  on('rewind', 'speaker', narrator('"!kcab mih dnes nac gnipparw hserf a ylnO"')),
+  on('rewind', 'speaker', voiceOver('"!kcab mih dnes nac gnipparw hserf a ylnO"')),
 ];
 
 const kids: Rule[] = [
