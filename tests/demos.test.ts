@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { recast } from '../src/cast/cast.ts';
-import { scenario } from '../src/content/drivein/catalog/index.ts';
-import { demoName, demos, freshDemo } from '../src/content/drivein/demos.ts';
+import { demoNames, freshDemo } from '../src/content/demos.ts';
+import { shows } from '../src/content/shows.ts';
 import { playing, settle } from '../src/core/autoplay.ts';
 import { doomOf } from '../src/core/logic.ts';
 import { DOOMED, World } from '../src/core/world.ts';
@@ -11,13 +11,13 @@ import { act } from './night.ts';
 
 const stale = 'The catalog has changed: npm run build:demos';
 
-test('there is a demo of everything that can go wrong, and of winning', () => {
+for (const { scenario, demos } of shows) test(`${scenario.base.title} has a demo of everything that can go wrong, and of winning`, () => {
   const wanted = ['theEnd', 'without', 'smallTalk', ...scenario.losses.map((l) => l.id), ...new Set(scenario.losses.flatMap((l) => l.dooms.map((d) => d.id))), ...scenario.ruins.map((r) => `${r.id}Doom`), ...scenario.endings.flatMap((e) => [e.id, ...(e.dooms ?? []).map((d) => d.id)])];
   assert.deepEqual(demos.map((d) => d.id).sort(), wanted.sort(), stale);
-  for (const { id } of demos) assert.notEqual(demoName(id), id);
+  assert.deepEqual([...demoNames(scenario).keys()].sort(), wanted);
 });
 
-test('every demo gets to where it says, with the pointer gliding', () => {
+for (const { scenario, demos } of shows) test(`every demo of ${scenario.base.title} gets to where it says, with the pointer gliding`, () => {
   for (const { id, kind, seed, attempt, moves } of demos) {
     const world = new World(recast(assemble(scenario, plan(scenario, seed, attempt)), seed));
     settle(world);
@@ -40,7 +40,7 @@ test('every demo gets to where it says, with the pointer gliding', () => {
   }
 });
 
-test('a new night to watch is one whose own bad endings are not in the way', () => {
-  const run = freshDemo();
+for (const { scenario } of shows) test(`a new night of ${scenario.base.title} to watch is one whose own bad endings are not in the way`, () => {
+  const run = freshDemo(scenario);
   assert.equal(act(recast(run.game, run.seed), run.solution.moves!).state.ending, 'theEnd');
 });

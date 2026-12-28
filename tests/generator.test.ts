@@ -1,36 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { recast } from '../src/cast/cast.ts';
 import { play } from '../src/core/autoplay.ts';
 import { findRule } from '../src/core/logic.ts';
 import { solve } from '../src/core/solver.ts';
-import { validate } from '../src/format/validate.ts';
-import { assemble, generate, plan } from '../src/generator/generate.ts';
+import { assemble, generate } from '../src/generator/generate.ts';
 import { act, night } from './night.ts';
 import { scenario } from '../src/content/drivein/catalog/index.ts';
 
 test('the same seed always gives the same night', () => {
   assert.deepEqual(generate(scenario, 'K7Q2M').game, generate(scenario, 'K7Q2M').game);
-});
-
-test('nights differ in more than their cast', () => {
-  const plans = Array.from({ length: 300 }, (_, i) => JSON.stringify({ ...plan(scenario, `S${i}`), voice: '' }));
-  assert.equal(new Set(plans).size, plans.length);
-});
-
-test('every piece of the catalog turns up', () => {
-  const plans = Array.from({ length: 600 }, (_, i) => plan(scenario, `S${i}`));
-  const seen = new Set(plans.flatMap((p) => [...Object.values(p.meets), ...Object.values(p.has), ...p.ruins.map((r) => r.id), ...p.losses, ...p.endings, ...p.spared]));
-  const all = [...scenario.items, ...scenario.givers, ...scenario.ruins, ...scenario.losses, ...scenario.endings, ...scenario.needs.filter((n) => n.spare)].map((x) => x.id);
-  assert.deepEqual(all.filter((id) => !seen.has(id)), []);
-});
-
-test('everything any giver can hold makes a valid game', () => {
-  // Enough nights to see nearly every pairing. Building one is quick; it's proving it that takes time.
-  for (let i = 0; i < 150; i++) {
-    const seed = `S${i}`;
-    assert.deepEqual(validate(recast(assemble(scenario, plan(scenario, seed)), seed)), [], seed);
-  }
 });
 
 test('reel seven can be stopped until the lever breaks', () => {

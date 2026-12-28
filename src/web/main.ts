@@ -1,9 +1,8 @@
 import { fill, newSeed, readSeed, recast } from '../cast/cast.ts';
-import { scenario } from '../content/drivein/catalog/index.ts';
-import { type Demo, demoName, demos, freshDemo } from '../content/drivein/demos.ts';
-import { night as handmade, originals } from '../content/drivein/night.ts';
+import { type Demo, demoNames, freshDemo } from '../content/demos.ts';
+import { type Show, showOf, shows } from '../content/shows.ts';
 import type { Game } from '../format/types.ts';
-import { PALETTE, SCREEN_H, SCREEN_W, TICKS_PER_FRAME } from '../format/screen.ts';
+import { PALETTE, SCREEN_H, SCREEN_W, TICKS_PER_FRAME, colorOf } from '../format/screen.ts';
 import { type Save, type Warn, World } from '../core/world.ts';
 import { assemble, generate, plan } from '../generator/generate.ts';
 import { playing } from '../core/autoplay.ts';
@@ -28,11 +27,9 @@ interface Saved extends Night {
   before?: Save | null;
 }
 
-/** The game saves itself after every move. Storage can be switched off, and then a reload starts over. */
-const SAVE_KEY = `craniac:${scenario.base.id}`;
-/** What somebody chose to be told, and the endings they have seen. Those outlive any one game. */
+/** What somebody chose to play last, and to be told. Those outlive any one game. */
+const SHOW_KEY = 'craniac:show';
 const WARN_KEY = 'craniac:warn';
-const ALBUM_KEY = `craniac:${scenario.base.id}:album`;
 const read = <T>(key: string): T | null => {
   try {
     return JSON.parse(localStorage.getItem(key) ?? 'null') as T | null;
@@ -54,10 +51,14 @@ const write = (key: string, value: unknown): void => {
 const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line', 'talks', 'pieces', 'facts']);
 /** Saves only fit a night with the same rules, things and people. */
 const editionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
-/** Saves from before nights were dealt. They belong to the handmade night, and the first two had the original kids. */
+/** Saves from before nights were dealt. They belong to the Drive-In's handmade night, and the first two had the original kids. */
 const EARLIER = [435661, 76150, 76337];
 
 const asked = new URLSearchParams(location.search);
+let show: Show = showOf(asked.get('show')) ?? showOf(read<string>(SHOW_KEY)) ?? shows[0];
+/** Each scenario has one saved game, which saves itself after every move, and an album of endings. Without storage a reload starts over. */
+const saveKey = () => `craniac:${show.scenario.base.id}`;
+const albumKey = () => `craniac:${show.scenario.base.id}:album`;
 /** A link can ask for a night. It waits for "New night" if there's a game to finish. */
 let wanted = readSeed(asked.get('night') ?? asked.get('cast'));
 let warn: Warn | null = read<Warn>(WARN_KEY);
@@ -70,7 +71,7 @@ let saved = true;
 let started = false;
 /** A night is being dealt. */
 let busy = true;
-const sound = new Sound(scenario.base);
+const sound = new Sound(show.scenario.base);
 
 const castOf = (game: Game): string => {
   const who = game.actors.filter((a) => a.kid).map((a) => a.name);
@@ -78,7 +79,7 @@ const castOf = (game: Game): string => {
 };
 function begin(next: Night, uncast: Game, save?: Save, before?: Save | null): void {
   night = next;
-  const game = next.seed ? recast(uncast, next.seed) : fill(uncast, originals);
+  const game = next.seed ? recast(uncast, next.seed) : fill(uncast, show.handmade!.originals);
   edition = editionOf(uncast);
   world = new World(game, save, warn ?? 'tell');
   world.before = before ?? null;
@@ -89,10 +90,13 @@ function begin(next: Night, uncast: Game, save?: Save, before?: Save | null): vo
 /** Deals a night. Proving that it can be won takes a moment, so the curtain comes down first. */
 function deal(seed: string): void {
   busy = true;
-  curtain('Threading the film...');
+  const dealing = show;
+  curtain(show.curtain);
   // Two frames, so the curtain is on screen before the work starts.
   requestAnimationFrame(() => setTimeout(() => {
-    begin({ seed }, generate(scenario, seed).game);
+    // Somebody may have picked another scenario in the meantime.
+    if (show !== dealing) return;
+    begin({ seed }, generate(show.scenario, seed).game);
     busy = false;
     curtain(started ? null : 'Click to start');
     draw();
@@ -104,10 +108,11 @@ function fresh(): void {
   deal(seed);
 }
 function load(): void {
-  const last = read<Saved>(SAVE_KEY);
+  const last = read<Saved>(saveKey());
   if (last?.save) {
     try {
-      const old = EARLIER.includes(last.edition);
+      const handmade = show.handmade?.night;
+      const old = !!handmade && EARLIER.includes(last.edition);
       const uncast = old || last.handmade || !last.seed ? handmade : assembleNight(last.seed, last.edition);
       if (uncast && (old || editionOf(uncast) === last.edition)) {
         begin({ seed: last.seed ?? null, handmade: uncast === handmade }, uncast, last.save, last.before);
@@ -125,13 +130,13 @@ function load(): void {
 /** The night a save belongs to. It was proven when it was dealt, so it only has to be put together again. */
 function assembleNight(seed: string, wantedEdition: number): Game | null {
   for (let attempt = 0; attempt < 20; attempt++) {
-    const game = assemble(scenario, plan(scenario, seed, attempt));
+    const game = assemble(show.scenario, plan(show.scenario, seed, attempt));
     if (editionOf(game) === wantedEdition) return game;
   }
   return null;
 }
 const store = (save: Save | null): void =>
-  write(SAVE_KEY, save && { edition, ...night, save, before: world.before } satisfies Saved);
+  write(saveKey(), save && { edition, ...night, save, before: world.before } satisfies Saved);
 
 function draw(): void {
   render(world, buffer);
@@ -170,7 +175,7 @@ canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || !started || busy || demo) return;
   if (e.key === '.') return world.skip();
-  const verb = scenario.base.verbs.find((v) => v.key === e.key.toLowerCase());
+  const verb = show.scenario.base.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
 });
 
@@ -184,6 +189,8 @@ function curtain(label: string | null): void {
   startButton.disabled = busy;
   // Asked once, before the first night. After that it's under the game.
   $('#ask').hidden = warn !== null || busy || !!demo;
+  // While a night is dealt halfway through playing, there's nothing to choose.
+  $('#shows').hidden = started || !!demo;
 }
 startButton.addEventListener('click', () => {
   if (warn === null) setWarn('tell');
@@ -226,8 +233,8 @@ $('#again').addEventListener('click', (e) => {
 function refresh(): void {
   undo.hidden = !(world?.before && warn === 'undo');
   $('#again').hidden = !world?.state.ended;
-  const seen = read<string[]>(ALBUM_KEY) ?? [];
-  const all = [...(scenario.base.endings ?? []), ...scenario.endings];
+  const seen = read<string[]>(albumKey()) ?? [];
+  const all = [...(show.scenario.base.endings ?? []), ...show.scenario.endings];
   $('#found').textContent = `Endings found: ${all.filter((e) => seen.includes(e.id)).length} of ${all.length}`;
   $('#album ol').replaceChildren(...all.map((e) => {
     const li = document.createElement('li');
@@ -237,9 +244,9 @@ function refresh(): void {
 }
 /** Adds an ending to the album. */
 function remember(ending: string | null): void {
-  const seen = read<string[]>(ALBUM_KEY) ?? [];
+  const seen = read<string[]>(albumKey()) ?? [];
   const id = ending ?? 'theEnd';
-  if (!seen.includes(id)) write(ALBUM_KEY, [...seen, id]);
+  if (!seen.includes(id)) write(albumKey(), [...seen, id]);
 }
 
 for (const kind of ['music', 'voices'] as const) {
@@ -290,14 +297,20 @@ const group = (label: string, options: [string, string][]) => {
   g.append(...options.map(([value, text]) => new Option(text, value)));
   return g;
 };
-const listed = (kind: Demo['kind']) => demos.filter((d) => d.kind === kind).map((d): [string, string] => [d.id, demoName(d.id)]);
-pick.append(
-  group('A full win', [...listed('win').map(([id]): [string, string] => [id, 'To the good ending']), ...listed('without'), [FRESH, 'A brand new night, to the good ending']]),
-  group('Only talk', listed('talk')),
-  group('Ways to lose a kid', listed('loss')),
-  group('Ways to ruin a night', listed('ruin')),
-  group('Bad endings', listed('ending')),
-);
+/** The demos of the scenario being played, by name. */
+let names = new Map<string, string>();
+const demoName = (id: string): string => names.get(id) ?? id;
+function listDemos(): void {
+  names = demoNames(show.scenario);
+  const listed = (kind: Demo['kind']) => show.demos.filter((d) => d.kind === kind).map((d): [string, string] => [d.id, demoName(d.id)]);
+  pick.replaceChildren(
+    group('A full win', [...listed('win').map(([id]): [string, string] => [id, 'To the good ending']), ...listed('without'), [FRESH, 'A brand new night, to the good ending']]),
+    group('Only talk', listed('talk')),
+    group('Ways to lose a kid', listed('loss')),
+    group('Ways to ruin a night', listed('ruin')),
+    group('Bad endings', listed('ending')),
+  );
+}
 
 function* perform({ kind, moves }: Demo): Generator<void> {
   while (!world.idle) yield;
@@ -310,15 +323,15 @@ function showDemo(id: string): void {
   pick.value = id;
   pause(false);
   if (id !== FRESH) {
-    const shot = demos.find((d) => d.id === id)!;
-    return roll(shot, assemble(scenario, plan(scenario, shot.seed, shot.attempt)));
+    const shot = show.demos.find((d) => d.id === id)!;
+    return roll(shot, assemble(show.scenario, plan(show.scenario, shot.seed, shot.attempt)));
   }
   busy = true;
   demo = null;
   $('#reel').textContent = 'Dealing a new night...';
-  curtain('Threading the film...');
+  curtain(show.curtain);
   requestAnimationFrame(() => setTimeout(() => {
-    const { seed, attempt, solution, game } = freshDemo();
+    const { seed, attempt, solution, game } = freshDemo(show.scenario);
     busy = false;
     curtain(null);
     // Unless it was called off in the meantime.
@@ -328,9 +341,9 @@ function showDemo(id: string): void {
 /** What's showing, and a line about it. */
 function caption(line: string): void {
   const { id, kind } = demo!.shot;
-  const at = demos.indexOf(demo!.shot);
+  const at = show.demos.indexOf(demo!.shot);
   const what = { win: 'A full win', without: 'A full win, one kid short', loss: `Lost: ${demoName(id)}`, talk: `Only talk: ${demoName(id)}`, ruin: `Ruined: ${demoName(id)}`, ending: `Bad ending: ${demoName(id)}` }[kind];
-  $('#reel').textContent = `${at < 0 ? '' : `${at + 1} of ${demos.length}. `}${what}\n${line}`;
+  $('#reel').textContent = `${at < 0 ? '' : `${at + 1} of ${show.demos.length}. `}${what}\n${line}`;
 }
 function roll(shot: Demo, uncast: Game): void {
   const game = recast(uncast, shot.seed);
@@ -341,8 +354,8 @@ function roll(shot: Demo, uncast: Game): void {
 }
 /** After the last one it starts over with the first. */
 function nextDemo(): void {
-  const at = demo ? demos.indexOf(demo.shot) : -1;
-  showDemo(demos[(at + 1) % demos.length].id);
+  const at = demo ? show.demos.indexOf(demo.shot) : -1;
+  showDemo(show.demos[(at + 1) % show.demos.length].id);
 }
 function pause(now: boolean): void {
   paused = now;
@@ -361,7 +374,7 @@ $('#demo').addEventListener('click', () => {
   mine = world;
   sound.unlock();
   watching(true);
-  showDemo(demos[0].id);
+  showDemo(show.demos[0].id);
 });
 pick.addEventListener('change', () => {
   if (!busy) showDemo(pick.value);
@@ -376,14 +389,67 @@ $('#stop').addEventListener('click', () => {
   mine = null;
   demo = null;
   watching(false);
-  if (!started) curtain(read<Saved>(SAVE_KEY) ? 'Click to carry on' : 'Click to start');
+  if (!started) curtain(read<Saved>(saveKey()) ? 'Click to carry on' : 'Click to start');
   refresh();
   draw();
 });
 
+// ---- Which scenario to play ----
+
+const cards = shows.map((s) => {
+  const { title, id, rooms } = s.scenario.base;
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.dataset.show = id;
+  // The title picture, as it opens the game.
+  const picture = document.createElement('canvas');
+  const { image: rows } = rooms.find((r) => r.id === 'title')!;
+  [picture.width, picture.height] = [rows[0].length, rows.length];
+  const pixels = picture.getContext('2d')!.createImageData(picture.width, picture.height);
+  rows.forEach((row, y) => [...row].forEach((c, x) => pixels.data.set([...PALETTE[colorOf(c)], 255], (y * picture.width + x) * 4)));
+  picture.getContext('2d')!.putImageData(pixels, 0, 0);
+  const name = document.createElement('strong');
+  name.textContent = title;
+  const blurb = document.createElement('span');
+  blurb.textContent = s.blurb;
+  card.append(picture, name, blurb);
+  card.addEventListener('click', () => {
+    if (show !== s) choose(s);
+  });
+  return card;
+});
+$('#shows').append(...cards);
+/** Puts on another scenario, with its own saved game, sound, endings and demos. */
+function choose(next: Show): void {
+  show = next;
+  write(SHOW_KEY, show.scenario.base.id);
+  wanted = null;
+  sound.perform(show.scenario.base);
+  stage();
+  load();
+  if (!busy) draw();
+}
+/** Everything around the game that depends on which one it is. */
+function stage(): void {
+  const { title, id } = show.scenario.base;
+  document.title = title;
+  canvas.setAttribute('aria-label', `${title}, a point-and-click adventure`);
+  for (const card of cards) card.setAttribute('aria-pressed', String(card.dataset.show === id));
+  listDemos();
+}
+$('#other').addEventListener('click', (e) => {
+  if (busy || demo) return;
+  (e.currentTarget as HTMLElement).blur();
+  // Anything said halfway is lost, and the game is as it was after the last command.
+  started = false;
+  sound.play(undefined);
+  load();
+  if (!busy) draw();
+});
+
 const frameTime = (1000 / 60) * TICKS_PER_FRAME;
 // Lets a test reach into the game.
-Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; } } });
+Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; }, get show() { return show.scenario.base.id; } } });
 
 let last = performance.now();
 let owed = 0;
@@ -431,6 +497,7 @@ function loop(now: number): void {
   requestAnimationFrame(loop);
 }
 if (warn) setWarn(warn);
+stage();
 load();
 if (!busy) draw();
 requestAnimationFrame(loop);

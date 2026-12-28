@@ -1,11 +1,10 @@
 /** Nights the game can play by itself, to show one way to win and everything that can go wrong. */
-import type { Move } from '../../core/solver.ts';
-import { newSeed, recast } from '../../cast/cast.ts';
-import { play, settle } from '../../core/autoplay.ts';
-import { World } from '../../core/world.ts';
-import { type Run, generate } from '../../generator/generate.ts';
-import { scenario } from './catalog/index.ts';
-import list from './demos.json' with { type: 'json' };
+import { newSeed, recast } from '../cast/cast.ts';
+import { play, settle } from '../core/autoplay.ts';
+import type { Move } from '../core/solver.ts';
+import { World } from '../core/world.ts';
+import type { Scenario } from '../generator/catalog.ts';
+import { type Run, generate } from '../generator/generate.ts';
 
 export interface Demo {
   /** The ending it reaches, the doom it brings about, or the way it loses a kid. The one that is only talk gets nowhere. */
@@ -18,23 +17,23 @@ export interface Demo {
   moves: Move[];
 }
 
-export const demos = list as Demo[];
-
-const names = new Map<string, string>([
+/** What to call each demo a scenario can have, in the order they're listed. */
+export const demoNames = (scenario: Scenario): Map<string, string> => new Map<string, string>([
   ['theEnd', 'The good ending'],
   ['without', 'To the good ending, one kid short'],
   ['smallTalk', 'Three kids, one night'],
+  ...scenario.losses.map((l) => [l.id, l.name] as const),
   ...scenario.ruins.map((r) => [`${r.id}Doom`, r.name] as const),
-  ...scenario.losses.flatMap((l) => [[l.id, l.name] as const, ...l.dooms.map((d) => [d.id, d.name] as const)]),
-  ...scenario.endings.flatMap((e) => [[e.id, e.name] as const, ...(e.dooms ?? []).map((d) => [d.id, d.name] as const)]),
+  ...scenario.losses.flatMap((l) => l.dooms.map((d) => [d.id, d.name] as const)),
+  ...scenario.endings.flatMap((e) => (e.dooms ?? []).map((d) => [d.id, d.name] as const)),
+  ...scenario.endings.map((e) => [e.id, e.name] as const),
 ]);
-export const demoName = (id: string): string => names.get(id) ?? id;
 
 /**
  * Deals a new night along with the moves that win it. Those are worked out without the bad endings, and about one time in five they
  * would walk into one, so this plays them through and deals again if they do.
  */
-export function freshDemo(): Run {
+export function freshDemo(scenario: Scenario): Run {
   for (;;) {
     const run = generate(scenario, newSeed());
     const world = new World(recast(run.game, run.seed));
@@ -43,3 +42,9 @@ export function freshDemo(): Run {
     if (world.state.ending === 'theEnd') return run;
   }
 }
+
+/** Moves written out one to a line, for a route made by hand: a verb and what it's for, or `next kid`. */
+export const moves = (script: string): Move[] => script.trim().split('\n').map((line) => {
+  const [verb, a, b] = line.trim().split(' ');
+  return verb === 'next' ? null : { verb, a, ...(b ? { b } : {}) };
+});

@@ -1,11 +1,11 @@
-/** Exports a built game to ScummVM: build/<id>.game.json becomes build/scummvm/. */
+/** Exports a built game to ScummVM: build/<scenario>.game.json becomes build/scummvm/. `npm run build:scumm -- dredge` does another than the Drive-In. */
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Game } from '../src/format/types.ts';
 import { exportScumm } from '../src/scumm/export.ts';
 
-const game = JSON.parse(readFileSync(process.argv[2] ?? 'build/drivein.game.json', 'utf8')) as Game;
+const game = JSON.parse(readFileSync(`build/${process.argv[2] ?? 'drivein'}.game.json`, 'utf8')) as Game;
 const work = resolve('build/scummc-src');
 const out = resolve('build/scummvm');
 rmSync(work, { recursive: true, force: true });

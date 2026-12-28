@@ -7,7 +7,8 @@ import type { Move } from '../src/core/solver.ts';
 import { DOOMED, type Warn, World } from '../src/core/world.ts';
 import type { Game } from '../src/format/types.ts';
 import { generate, prove } from '../src/generator/generate.ts';
-import { scenario } from '../src/content/drivein/catalog/index.ts';
+import type { Scenario } from '../src/generator/catalog.ts';
+import { scenario as drivein } from '../src/content/drivein/catalog/index.ts';
 
 export const act = (game: Game, moves: Move[], warn: Warn = 'tell'): World => {
   const world = new World(game, undefined, warn);
@@ -16,21 +17,21 @@ export const act = (game: Game, moves: Move[], warn: Warn = 'tell'): World => {
   return world;
 };
 
-export function night(seed: string) {
+export function night(seed: string, scenario: Scenario = drivein) {
   const run = generate(scenario, seed);
   const game = recast(run.game, seed);
   return { run, game, ...prove(game) };
 }
 
-export function checkNight(seed: string): void {
-  const { run, game, flaw, solution } = night(seed);
+export function checkNight(seed: string, scenario: Scenario = drivein): void {
+  const { run, game, flaw, solution } = night(seed, scenario);
 
   test(`night ${seed} can be won, and only planted choices can ruin it`, () => {
     assert.equal(flaw, null);
     assert.equal(run.plan.endings.length, 4);
     const world = act(game, solution.moves!);
     assert.equal(world.state.ending, 'theEnd');
-    assert.equal(world.tune, 'happyEnd');
+    assert.equal(world.tune, scenario.base.finale);
   });
 
   test(`night ${seed} says so when it has been ruined, and lets the player take it back`, () => {
@@ -79,7 +80,7 @@ export function checkNight(seed: string): void {
     const world = act(game, solution.without!);
     assert.equal(world.state.ending, 'theEnd');
     assert.equal(Object.keys(world.state.lost).length, 1);
-    assert.match(world.state.ended!, /is still out there/);
+    assert.match(world.state.ended!, /is still (out|in) there/);
   });
 
   test(`every bad ending of night ${seed} plays out, never to the music of the room, and with one verb left`, () => {
