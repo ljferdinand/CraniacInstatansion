@@ -1,0 +1,990 @@
+# Drive-In of the Damned: the opening, the ending, and everything there is to look at and use on any night.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# ROXY has seen the movie eleven times, GUS is hungry and DEE fixes cars. They are parts: every night casts three other kids in them.
+# KID: is said by whichever of them is being played. When all three have a line in a row, only the one being played says theirs.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of things in the rooms
+horn: horn
+tire: front tire
+rearTire: back tire
+windshield: windshield
+hood: hood
+frontDoor: car door
+backDoor: back seat
+trunk: trunk
+roofRack: roof rack
+gateRoad: way to the gate
+ladder: ladder
+snackDoor: snack bar
+restroomDoor: restroom
+convertible: convertible
+deadSpeaker: dead speaker
+speaker: speaker
+screen: movie screen
+swingsPath: playground path
+coinReturn: coin return
+phone: pay phone
+marquee: marquee
+ticketWindow: ticket window
+honkSign: sign
+lotRoad: way to the lot
+ticketBooth: ticket booth
+road: road home
+cups: paper cones
+cabinet: supply cabinet
+lotDoor: way out
+poster: poster
+menu: menu
+popcorn: popcorn machine
+restroomOut: way out
+mirror: mirror
+sink: sink
+dryer: hand dryer
+graffiti: graffiti
+stall: occupied stall
+otherStall: other stall
+lamp: lamp
+reelOn: film
+beam: beam
+hatch: ladder down
+shelf: shelf of reels
+note: note
+boothWindow: window
+projector: projector
+fireflies: fireflies
+floodlight: floodlight
+darkness: darkness
+lotPath: way to the lot
+swings: swings
+backPath: back of the screen
+slide: slide
+playSwitch: switch
+fuseSocket: fuse socket
+breakers: breaker box
+playPath: way out
+hole: hole
+crate: crate
+hieroglyphs: hieroglyphs
+torch: torch
+sarcophagus: sarcophagus
+audience: audience
+
+WORDS: About the scenario
+title: Drive-In of the Damned
+
+WORDS: Names of the people
+mummy: mummy
+pell: Mrs. Pell
+crumbOut: Mr. Crumb
+crumb: Mr. Crumb
+clerk: snack clerk
+stallMan: shoes
+filmMummy: mummy
+
+
+== The opening ==
+
+SCENE: The opening
+NARRATOR: Tonight only: "CURSE OF THE LOOSE THREAD"
+[back to the kids]
+MUMMY: {pay.opening}
+
+
+== Mr. Crumb and his booth ==
+
+SCENE: Use / Turn on: horn
+NARRATOR: *HOOOOOOOONK*
+[we see the front gate]
+CRUMB: I HEARD that! It's going on your BILL!
+[back to the kids]
+KID: He's not budging for a honk. Not tonight.
+
+SCENE: What is: horn
+ROXY: The horn. The sign at the gate says I must never.
+GUS: A horn. Oh, I want to.
+DEE: The horn. It works. Everything loud on this car works.
+
+SCENE: Turn off: horn
+KID: It's off. Peaceful, isn't it?
+
+SCENE: What is: Mr. Crumb
+ROXY: Mr. Crumb. He runs the place like a submarine.
+GUS: Mr. Crumb. He once shushed me for chewing.
+DEE: Mr. Crumb. Guards that booth like it has a crown in it.
+
+SCENE: Heckle: Mr. Crumb
+ROXY: Your picture broke!
+GUS: Your nachos are mostly air!
+DEE: Your wiring is a crime!
+
+SCENE: Bribe: Mr. Crumb with anything
+CRUMB: Nice try, pal. I had two older brothers.
+
+SCENE: Give: anything to Mr. Crumb
+CRUMB: If that's a complaint, the box is out back. It's a trash can.
+
+SCENE: What is: Mr. Crumb, out of his booth
+KID: Mr. Crumb. He's warming up.
+
+SCENE: Heckle: Mr. Crumb, out of his booth
+KID: Is there going to be a test?
+CRUMB OUT: There is NOW.
+
+SCENE: What is: ticket window
+KID: The ticket window, and for once nobody in it.
+
+SCENE: What is: ticket booth
+KID: The ticket booth. Mr. Crumb keeps everything he confiscates in there.
+
+SCENE: Open: ticket booth
+KID: It locks from the inside. So does he.
+
+SCENE: What is: sign at the gate
+KID: A sign. It has strong feelings.
+
+SCENE: Read: sign at the gate
+NARRATOR: "NO HONKING! Honkers will be BILLED. -W. Crumb, Mgr."
+KID: Billed. Not even yelled at.
+
+SCENE: Pick up: sign at the gate
+KID: It's nailed down. He knew.
+
+
+== The car, every inch of it ==
+
+SCENE: Open: trunk, trunk shut
+KID: It wasn't even locked.
+
+SCENE: What is: trunk
+ROXY: The trunk. Somebody packed for a siege.
+GUS: A trunk. Trunks have snacks. That's science.
+DEE: The trunk. The latch is hanging by a thread.
+
+SCENE: Open: hood, hood shut
+ROXY: Engine! I assume.
+GUS: Nothing in here is food.
+DEE: Hello, beautiful. Straight six. Nothing in here we need, though.
+
+SCENE: What is: hood
+ROXY: The hood. That's where they keep the car parts.
+GUS: The hood. I burned my hand on one once. I was cooking.
+DEE: The hood. I'd love a look under there.
+
+SCENE: Open: car door, car door shut
+KID: Keys aren't in it. The horn never needs keys.
+
+SCENE: What is: car door, car door shut
+KID: The front door. The steering wheel is right behind it.
+
+SCENE: What is: car door
+KID: Vinyl seats. A steering wheel. A big, tempting horn.
+
+SCENE: Open: back door
+KID: Child lock. It knows about us.
+
+SCENE: What is: back door
+ROXY: The back seat. Three towels and a law textbook.
+GUS: The back seat. There's a fry in there from March.
+DEE: The back seat. Somebody lives here on weekends.
+
+SCENE: What is: windshield
+KID: A windshield. Bugs have given everything to it.
+
+SCENE: Read: windshield
+KID: Somebody wrote "WASH ME." Somebody else wrote "NO."
+
+SCENE: What is: roof rack
+ROXY: A roof rack. For when the trunk is full.
+GUS: A roof rack. You'd put big snacks there.
+DEE: A roof rack. The trunk must be packed.
+
+SCENE: What is: front tire
+ROXY: A tire. Round. Good work, everybody.
+GUS: A tire. I kicked it. It won.
+DEE: A tire. It's bald, but it's distinguished.
+
+SCENE: What is: any other part of the car
+KID: Another tire. Same as the other one.
+
+SCENE: Open: any other part of the car
+KID: That part doesn't open. Other parts do.
+
+SCENE: Heckle: any other part of the car
+ROXY: Nice wood paneling!
+GUS: Hey, wagon! Got any food?
+DEE: You need an oil change!
+
+SCENE: Pick up: any other part of the car
+KID: It's a car. Parts of it open, though.
+
+SCENE: Use: any other part of the car
+ROXY: I can't drive for two more years. I could open things, though.
+GUS: I'd rather open it.
+DEE: No keys. But plenty of it opens.
+
+SCENE: Turn on: any other part of the car
+KID: No keys. The horn would work, though.
+
+SCENE: Unlock: any other part of the car
+KID: It isn't locked. Nobody steals a wagon.
+
+
+== Getting around ==
+
+SCENE: The mummy goes home
+MUMMY: There's my light. There's my good side. I'm going in.
+[mummy walks; mummy goes; movie screen: showing him; a pause]
+NARRATOR: "Ah. Home. ...But I am NOT lying down until {pay.until}!"
+
+SCENE: Walk to: restroom
+ROXY: Locked. It takes a token. What a world.
+GUS: Locked! Who locks a restroom? We're all in this together!
+DEE: Locked. There's a slot for a token.
+
+SCENE: Walk to: road home
+ROXY: I'm not leaving before the ending.
+GUS: I still have popcorn money.
+DEE: And walk home? Along the highway? With a mummy loose?
+
+SCENE: Open: snack bar
+KID: It's open. The hinges gave up in '79.
+
+SCENE: Close: snack bar
+KID: It has forgotten how.
+
+SCENE: What is: snack bar
+ROXY: The snack bar. Smells like butter and doubt.
+GUS: The snack bar. My home away from home.
+DEE: The snack bar. Two health inspectors went in.
+
+SCENE: What is: ladder
+KID: A ladder up to the projection booth.
+
+SCENE: Read: any way out
+KID: It says which way to go. I respect that.
+
+SCENE: What is: any way out
+KID: That's the way to somewhere else.
+
+SCENE: Open: any way out
+KID: It's open. It's mostly air.
+
+
+== Mrs. Pell, her speaker, and the restroom ==
+
+SCENE: Use: anything with dead speaker
+KID: It's working. Let's not.
+
+SCENE: What is: dead speaker, dead speaker mended
+KID: Her speaker. It plays nothing but ads, beautifully.
+
+SCENE: Turn on: dead speaker, dead speaker mended
+KID: It's on. Uncle Lou has a LOT of mattresses.
+
+SCENE: Pick up: dead speaker
+PELL: Put that back, dear.
+
+SCENE: What is: Mrs. Pell, dead speaker mended
+KID: Mrs. Pell. She's having the best night of anyone here.
+
+SCENE: Heckle: Mrs. Pell, dead speaker mended
+KID: Enjoying the show?
+
+SCENE: Give: anything to Mrs. Pell
+PELL: How thoughtful. No.
+
+SCENE: Bribe: Mrs. Pell with anything
+PELL: I was a judge for thirty years, dear. Try that again.
+
+SCENE: What is: convertible
+KID: A convertible, waxed by someone with time.
+
+SCENE: Open: convertible
+PELL: Hands, dear.
+
+SCENE: Pick up: convertible
+PELL: Hands, dear.
+
+SCENE: Unlock: restroom with anything, once the restroom is open
+KID: It's already open.
+
+SCENE: Unlock: restroom with anything
+KID: That doesn't fit the slot. It wants a token.
+
+SCENE: Open: restroom, once the restroom is open
+KID: It's open. You can tell from here.
+
+SCENE: Open: restroom
+KID: Locked. There's a slot for a token.
+
+SCENE: What is: restroom
+KID: The restroom. Somebody propped it open.
+
+SCENE: Heckle: occupied stall / the man in the stall
+KID: Hey! You done in there?
+
+SCENE: What is: occupied stall / the man in the stall
+KID: Somebody's shoes, with somebody in them.
+
+SCENE: Open: occupied stall / the man in the stall
+STALL MAN: OCCUPIED! I missed the ending AGAIN, and I am NOT coming out!
+
+SCENE: Give: anything to occupied stall / the man in the stall
+STALL MAN: Not now. I am grieving a plot.
+
+SCENE: Pick up: occupied stall / the man in the stall
+STALL MAN: HEY.
+
+SCENE: Bribe: the man in the stall with anything
+STALL MAN: Not now. I am grieving a plot.
+
+SCENE: Read: graffiti
+NARRATOR: "WRAP UR MUMMY." Under it: "{wrap.graffiti}"
+ROXY: Every restroom has a poet.
+GUS: Deep.
+DEE: Oddly specific.
+
+SCENE: What is: graffiti
+KID: Somebody scratched a message into the stall.
+
+SCENE: What is: other stall
+KID: It says NOPE. I believe it.
+
+SCENE: Open: other stall
+KID: No. There are things a door is for.
+
+SCENE: Read: other stall
+KID: "NOPE."
+
+SCENE: What is: mirror
+ROXY: There I am. Eleven viewings and I don't look a day over ten.
+GUS: Hey, handsome. You have mustard on you.
+DEE: I look like someone with a plan. Good.
+
+SCENE: Heckle: mirror
+KID: It heckled me right back.
+
+SCENE: What is: sink
+KID: A sink. Hot, cold and brown.
+
+SCENE: Turn on: sink
+NARRATOR: *glorp*
+KID: No, thank you.
+
+SCENE: Turn on: hand dryer
+NARRATOR: *WHIRRRRRR*
+KID: It dries nothing, loudly.
+
+SCENE: What is: hand dryer
+KID: A hand dryer. Push button, receive noise.
+
+
+== The snack bar ==
+
+SCENE: Bribe: snack clerk with anything
+CLERK: I can't be bought. I can barely be scheduled.
+
+SCENE: Give: anything to snack clerk
+CLERK: I just got this counter clean.
+
+SCENE: What is: snack clerk
+ROXY: The snack clerk. Name tag says "ASK ME LATER."
+GUS: The snack clerk. We have an understanding. It's about nachos.
+DEE: The snack clerk. Dead inside, but on time.
+
+SCENE: Heckle: snack clerk
+ROXY: Is there any service here?
+GUS: Hey! My nachos had a hair in them!
+DEE: Does anything in here work?
+
+SCENE: Rewind: snack clerk
+CLERK: Please don't. If this shift starts over, I'll scream.
+
+SCENE: Pick up: snack clerk
+CLERK: I get off at never.
+
+SCENE: Pick up: paper cones
+KID: No ice, no syrup. No point.
+
+SCENE: What is: paper cones
+KID: Paper cones for snow cones. The machine died, the cups live on.
+
+SCENE: Turn on: paper cones
+KID: The machine is dead. The cups are free, though.
+
+SCENE: Read: poster
+NARRATOR: "NEW! Now 2-PLY! Holds ANYTHING together!"
+KID: {wrap.poster}
+
+SCENE: What is: poster
+KID: A poster about paper goods. There's small print to read.
+
+SCENE: Pick up: poster
+KID: It's load-bearing.
+
+SCENE: Turn on: popcorn machine
+KID: It's on. It has been on since Tuesday.
+
+SCENE: Turn off: popcorn machine
+CLERK: Touch that and we both go up.
+
+SCENE: Open: popcorn machine
+CLERK: Don't let them out.
+
+SCENE: What is: popcorn machine
+ROXY: Popcorn. It moves when I look away.
+GUS: Popcorn! ...It blinked at me.
+DEE: That thermostat is a cry for help.
+
+SCENE: Open: supply cabinet, supply cabinet shut
+KID: Empty!
+CLERK: Some kids used every last napkin on a mummy. Last night. Different mummy.
+
+SCENE: What is: supply cabinet
+KID: The supply cabinet.
+
+SCENE: Read: menu
+ROXY: "HOT DOGS. WARM ICE." They mean water.
+GUS: "HOT DOGS. WARM ICE." I have tried both. Never again. Friday.
+DEE: "WARM ICE." At least they are honest.
+
+SCENE: What is: menu
+KID: The menu. It's short, and still too long.
+
+
+== Light: a jar, a dark playground, and some volunteers ==
+
+SCENE: Playground lights out
+NARRATOR: *clack*
+KID: Playground off. Enjoy the dark, whoever is out there.
+
+SCENE: Playground lights on
+NARRATOR: *clack*
+KID: Playground on.
+
+SCENE: Pick up: fireflies
+KID: They slip right through my fingers. Good for them.
+
+SCENE: Use: anything with fireflies
+KID: They'd get out of that. Besides, they look busy.
+
+SCENE: What is: fireflies
+ROXY: Fireflies! Nobody rehearsed this, and it shows.
+GUS: Fireflies. Bright little fellas. I wonder if... no. No eating.
+DEE: Fireflies. No wires, no switch. Show-offs.
+
+SCENE: What is: floodlight, the dark there
+KID: It's off, and the fireflies came out.
+
+SCENE: What is: floodlight
+ROXY: A floodlight. Fireflies won't come out with that thing on.
+GUS: So bright. No wonder you never see fireflies here.
+DEE: A floodlight. The wire runs off behind the screen.
+
+SCENE: Turn off: floodlight
+KID: There's no switch here. The wire goes round behind the screen.
+
+SCENE: Turn on: floodlight
+KID: There's no switch here. The wire goes round behind the screen.
+
+SCENE: What is: swings
+ROXY: Swings. One is haunted. You can tell by the squeak.
+GUS: Swings. I'm not allowed. There was an incident.
+DEE: Swings. Those bolts are a lawsuit.
+
+SCENE: Use: swings
+NARRATOR: *squeeeeak*
+KID: Whee. That's enough whee.
+
+SCENE: What is: slide
+KID: A slide shaped like a clown the lawyers got to.
+
+SCENE: Use: slide
+KID: I'd get stuck, and then this is a different movie.
+
+SCENE: Heckle: slide
+KID: It just keeps smiling.
+
+SCENE: Open: breaker box, breaker box shut
+KID: P for playground, B for booth. Both fuses look fine.
+
+SCENE: Read: breaker box
+KID: "DANGER. ZAP." Brief, but I got it.
+
+SCENE: What is: breaker box
+KID: A breaker box. It runs the whole drive-in.
+
+SCENE: What is: playground switch
+KID: The switch marked P. For playground, I hope.
+
+SCENE: Read: playground switch
+KID: "P." For playground.
+
+SCENE: Use: anything with fuse socket
+KID: That's not a fuse. That's a way to get on the news.
+
+SCENE: What is: fuse socket, fuse socket filled
+KID: The booth's fuse. Humming like it means it.
+
+SCENE: Pick up: fuse socket, fuse socket filled
+KID: Leave it. It's holding up show business.
+
+SCENE: Read: fuse socket
+KID: "B. 30A." Booth, thirty amps.
+
+SCENE: What is: hole
+KID: The hole he climbed out of. From here it looks like the night has arms.
+
+SCENE: Walk to: hole
+KID: It only goes to the other side of the screen. I've had days like that.
+
+SCENE: What is: crate
+ROXY: Two eyes in a crate. A raccoon, or a very committed usher.
+GUS: A raccoon! We nodded at each other. He knows.
+DEE: A raccoon. That's who has been at the wiring.
+
+SCENE: Open: crate
+NARRATOR: *hisssss*
+KID: It's taken.
+
+SCENE: Pick up: crate
+NARRATOR: *hisssss*
+KID: We have agreed to stay strangers.
+
+SCENE: Heckle: crate
+NARRATOR: *chitter*
+KID: That was uncalled for. And accurate.
+
+SCENE: Give: anything to crate
+KID: It washed it, looked at it and gave it back.
+
+
+== The pay phone, and what Gus can do to one ==
+
+SCENE: Open / Pick up / Use: coin return
+KID: Empty. It had one dream, and that was a quarter.
+
+SCENE: What is: coin return
+KID: An empty coin return.
+
+SCENE: Use: quarter with pay phone
+VOICE: "The number you have dialed is still at the movies."
+KID: And it gave the quarter back. Nice phone.
+
+SCENE: Use: pay phone
+KID: It wants a quarter, and I have nobody to call.
+
+SCENE: What is: pay phone
+KID: A pay phone. The last thing here that takes money and admits it.
+
+SCENE: Pick up: pay phone
+NARRATOR: *boooooooop*
+KID: It's for nobody.
+
+SCENE: Read: marquee
+NARRATOR: "NOW SHOWING. CURSE OF THE LOOSE THREAD. {pay.marquee}"
+KID: {pay.marqueeEgo}
+
+SCENE: What is: marquee
+KID: The marquee. Half the bulbs work. They're doing their best.
+
+SCENE: What is: road home
+KID: The road home. It can wait.
+
+
+== The projector ==
+
+SCENE: Starting the projector
+NARRATOR: *clackclackclackclack*
+ROXY: {light.liveRoxy}
+GUS: {light.liveGus}
+DEE: {light.liveDee}
+[unless he is wrapped]
+MUMMY: My film! My scene! ...I can't go on like THIS. Look at me. I am in tatters.
+
+SCENE: Winding the film back
+NARRATOR: *kcalckcalckcalckcalc*
+[we see the lot; a pause; the kid appears; if he is asleep]
+ROXY: I was IN it. I was in reel THREE.
+GUS: I walked out backward! I un-tripped!
+DEE: We are never telling anyone how that worked.
+[the kid appears]
+ROXY: So? How does it end?
+GUS: Did they have snacks in there?
+DEE: You are still a little bit gray.
+[a pause; movie screen: at the end; the kid says something from the "lookBack" reactions]
+CRUMB OUT: WHAT is going on over here?
+[a moment later]
+CRUMB OUT: {pay.crumb}
+[if that kid is gone; a pause]
+NARRATOR: The car has three seats taken on the way here, and two on the way home.
+NARRATOR: Nobody sits where {them} sat.
+ENDING: THE END. {pay.end} {them} is still out there.
+[either way]
+ENDING: THE END. {pay.end}
+[if he is still up]
+ROXY: I'm out! He's still sulking. He wants {pay.thing}.
+GUS: I'm out! He still wants {pay.thing}.
+DEE: Out. He is not budging without {pay.thing}.
+
+SCENE: Use: anything with projector
+KID: That's not a projector part. Not even a loose one.
+
+SCENE: Turn on: projector, the beam on
+KID: It's running. {light.on}
+
+SCENE: Turn on: projector, the lamp out
+KID: Nothing. The bulb is burnt out. It needs something bright in there.
+
+SCENE: Turn on: projector, the film missing
+KID: No use. Reel three is missing.
+
+SCENE: Turn on: projector, fuse socket empty
+KID: Click. Click. There's no power up here. There must be a breaker box.
+
+SCENE: Turn off: projector, the beam on
+KID: After all that? No.
+
+SCENE: Turn off: projector
+KID: It couldn't be more off.
+
+SCENE: Rewind: projector, the beam on
+NARRATOR: *kcalckcalckcalc*
+KID: Everything went backward for a second. Then it caught up.
+
+SCENE: Rewind: projector
+KID: It has a rewind lever. It's no use until the film is running.
+
+SCENE: What is: projector
+KID: The projector. It has a big lever marked REWIND.
+[if the lamp out]
+KID: The bulb's burnt out. Anything bright enough would do.
+[either way; if the film missing]
+KID: Reel three is missing.
+[either way; if fuse socket empty]
+KID: And there's no power.
+[either way; if the beam on]
+KID: It's running beautifully.
+
+SCENE: Use: projector
+KID: I should turn it on.
+
+SCENE: Read: projector
+KID: "FORWARD. OFF. REWIND."
+
+SCENE: Open: projector
+KID: The lamp housing's open already. The bulb in there's toast.
+
+SCENE: What is: shelf of reels
+ROXY: Reels one, two and four. Three is the good one.
+GUS: Movie wheels. One is missing.
+DEE: Reels. There's a gap where three goes.
+
+SCENE: Pick up: shelf of reels
+KID: We don't need one, two or four. Nobody does.
+
+SCENE: Read: shelf of reels
+KID: "1. 2. 4." Even I can see the problem.
+
+SCENE: Read: note
+NARRATOR: "Gone for a sandwich. Back in 5. -Reg, 1974"
+ROXY: That must be some sandwich.
+GUS: I get it, Reg.
+DEE: So nobody has fixed this since 1974.
+
+SCENE: What is: note
+KID: A note from the projectionist.
+
+SCENE: What is: window
+KID: You can see the whole lot from up here.
+
+SCENE: Heckle: window
+KID: DOWN IN FRONT!
+NARRATOR: "YOU down in front!"
+
+
+== The mummy, out here and in there ==
+
+SCENE: Rewind: mummy with anything, once he is wrapped
+MUMMY: I am wrapped. I am ready. I need my picture back on.
+
+SCENE: Rewind: mummy with anything
+KID: Right idea. Wrong material.
+
+SCENE: Bribe: mummy with anything
+MUMMY: I was buried with better.
+
+SCENE: Give: anything to mummy
+MUMMY: Will that hold me together? No? Then no.
+
+SCENE: What is: mummy, once he is wrapped
+KID: Fully wrapped, and he knows it. He's waiting for the movie to start.
+
+SCENE: Heckle: mummy, once he is wrapped
+KID: Looking sharp!
+MUMMY: I KNOW. Now get my picture back on.
+
+SCENE: Heckle: mummy
+ROXY: Down in front!
+GUS: Hey! You make a better door than a window!
+DEE: Your seams are showing!
+[mummy says something from the "notice" reactions]
+MUMMY: I am AWARE that I am unraveling, thank you. And {pay.want}.
+
+SCENE: Open: mummy
+MUMMY: Excuse me!
+
+SCENE: Pick up: mummy
+KID: He comes away in my hand. A little.
+MUMMY: Put that BACK.
+
+SCENE: Read: mummy
+KID: It says "Dry clean only."
+
+SCENE: Walk to: movie screen, movie screen showing him, with a kid in there
+KID: One at a time. It's a small movie.
+
+SCENE: Walk to: movie screen, movie screen showing him
+ROXY: I'm in reel three. I'm IN REEL THREE. Everything is gray!
+GUS: I'm in the movie! Why can't I taste anything?
+DEE: I'm inside a movie. In black and white. Fine.
+
+SCENE: Walk to: movie screen, movie screen running without him
+KID: I could walk right in. But not without the star.
+
+SCENE: Walk to: movie screen
+KID: With the picture off it's only a hole.
+
+SCENE: What is: movie screen, movie screen showing him
+KID: He's sitting on his coffin with his arms crossed. Somebody should go in.
+
+SCENE: What is: movie screen, movie screen running without him
+KID: The film is running, but nobody is in it.
+
+SCENE: What is: movie screen
+ROXY: "Curse of the Loose Thread." It has a mummy-shaped hole in it.
+GUS: A movie screen. The mummy part is missing.
+DEE: The picture died the second he climbed out. That's cause and effect.
+
+SCENE: Heckle: movie screen
+ROXY: The book was better!
+GUS: More explosions!
+DEE: I can see the zipper!
+
+SCENE: Rewind: movie screen
+KID: You can't rewind a movie from out here. That takes a projector.
+
+SCENE: Rewind: the mummy in the film with anything
+FILM MUMMY: I am wound just fine. I am also without {pay.a}.
+
+SCENE: Give: anything to the mummy in the film
+FILM MUMMY: {pay.wrong}
+
+SCENE: Bribe: the mummy in the film with anything
+FILM MUMMY: {pay.wrong}
+
+SCENE: What is: the mummy in the film
+KID: He's home, he's wrapped, and he's still owed {pay.a}.
+
+SCENE: Heckle: the mummy in the film
+KID: Bedtime!
+FILM MUMMY: {pay.gripe}
+
+SCENE: What is: sarcophagus, sarcophagus closed
+KID: Closed. I can hear snoring.
+
+SCENE: What is: sarcophagus
+KID: His bed. Lid open, light on, nobody in it.
+
+SCENE: Open: sarcophagus, sarcophagus closed
+KID: No! It took all night to get him in there!
+
+SCENE: Open: sarcophagus
+KID: It's open. It's the mummy that won't get in.
+
+SCENE: Close: sarcophagus
+KID: He'd have to be in it first.
+
+SCENE: Read: hieroglyphs
+KID: An eye. A bird. {pay.glyph}. A reel. Wavy bits.
+KID: "Pay the sleeper what he is owed. Then wind back the day."
+
+SCENE: What is: hieroglyphs
+KID: Hieroglyphs. They look readable, for a movie.
+
+SCENE: What is: torch
+KID: A torch. It's a light bulb in a paper bag.
+
+SCENE: Pick up: torch
+KID: It's painted on.
+
+SCENE: What is: audience
+KID: I can see the lot from here. Everybody is staring.
+
+SCENE: Walk to: audience
+KID: It's flat! The film only runs one way. Somebody would have to run it backward.
+
+SCENE: Heckle: audience
+KID: HEY! SOMEBODY GO UP AND REWIND THIS THING!
+
+SCENE: Turn on: speaker
+VOICE: "Professor! He is unraveling! Only a fresh wrapping can send him back!"
+ROXY: The picture died, but the sound kept going. Subtle.
+GUS: Fresh wrap? Now I want a burrito.
+DEE: So the picture is out, but the sound still works.
+
+SCENE: Turn off: speaker, once it is on
+NARRATOR: *click*
+
+SCENE: Turn off: speaker
+KID: It's off. That's just the wind.
+
+SCENE: Use: speaker
+KID: It has a knob. I should turn it on.
+
+SCENE: What is: speaker
+ROXY: A drive-in speaker. Mono, and proud of it.
+GUS: It's a tiny drive-thru that never takes your order.
+DEE: A speaker. This one works.
+
+SCENE: Heckle: speaker
+ROXY: Get to the plot!
+GUS: Nobody talks like that!
+DEE: Turn it down! Or up!
+
+SCENE: Rewind: speaker
+VOICE: "!kcab mih dnes nac gnipparw hserf a ylnO"
+
+SCENE: Give: something carried to a friend
+ROXY: Here. Hold this.
+GUS: Hold this. Don't eat it.
+DEE: Hold this. Don't drop it.
+
+SCENE: Use: something carried with a friend
+KID: Here. You use it.
+
+SCENE: Bribe: a friend with anything
+KID: We're all on the same side. Give it to them instead.
+
+SCENE: Rewind: a friend
+KID: We have all said things tonight.
+
+SCENE: What is: anything
+KID: Exactly what it looks like.
+
+SCENE: Pick up: a person
+KID: We're not on those terms.
+
+SCENE: Pick up: something carried
+KID: I already have it.
+
+SCENE: Close: anything
+KID: It's as closed as it gets.
+
+SCENE: Read: anything
+ROXY: I'll wait for the movie.
+GUS: No menu on it. Not interested.
+DEE: Nothing to read. No manual, either.
+
+SCENE: Unlock: anything
+KID: No keyhole. I looked.
+
+SCENE: Turn on: a person
+KID: This isn't that kind of movie.
+
+SCENE: Turn on: anything
+KID: No switch.
+
+SCENE: Turn off: anything
+KID: It's as off as it's going to be.
+
+SCENE: Rewind: anything
+KID: I can't take that back.
+
+SCENE: Bribe: anything
+KID: It has principles.
+
+SCENE: Bribe: anything with anything
+KID: No deal.
+
+SCENE: Give: anything
+KID: That isn't mine to give.
+
+SCENE: Use: anything
+KID: Use it how?
+
+
+== What the night takes ==
+
+SCENE: Wrapping the mummy
+ROXY: {wrap.wrapRoxy}
+GUS: {wrap.wrapGus}
+DEE: {wrap.wrapDee}
+[the wrapping is used up; a pause]
+MUMMY: {wrap.ahh}
+[if movie screen dark]
+MUMMY: But I can't go home to a dark screen. Somebody get my picture back on.
+
+SCENE: Paying the mummy
+ROXY: {pay.payRoxy}
+GUS: {pay.payGus}
+DEE: {pay.payDee}
+[the payment is used up]
+FILM MUMMY: {pay.ahh}
+FILM MUMMY: {pay.never}
+[the mummy in the film goes; sarcophagus: closed; a pause]
+ROXY: He's down. Now, how do I get out of a movie?
+GUS: Night, buddy. ...Hey, how do I get out?
+DEE: Good. Now somebody out there has to get me back.
+
+SCENE: Putting the fuse in
+NARRATOR: *FZZT* ...hummmmmm.
+ROXY: Power to the booth! I have always wanted to say that.
+GUS: I did electricity!
+DEE: Snug. The projection booth has power.
+
+SCENE: Opening the restroom
+NARRATOR: *clunk*
+ROXY: And we are in. Lucky us.
+GUS: Sweet freedom!
+DEE: One use only. I'll wedge it open.
+
+SCENE: Use: the reel with projector
+ROXY: Over, under, through the gate. I have read about this.
+GUS: I just kept looping it until it stopped falling off.
+DEE: Threaded. It's only a sewing machine for light.
+
+SCENE: Use: the light with projector
+ROXY: {light.fitRoxy}
+GUS: {light.fitGus}
+DEE: {light.fitDee}
+
+SCENE: Open: breaker box, breaker box shut (What the night takes)
+KID: P for playground, B for booth. The booth is missing a fuse.
+[otherwise]
+KID: P for playground, B for booth. Both humming.
+
+SCENE: What is: fuse socket, without a fuse
+ROXY: An empty socket marked B, for booth. A fuse goes there.
+GUS: An empty hole marked B. It wants a doodad.
+DEE: No fuse for the booth. A big car fuse would fit.
+
+SCENE: Use / Give: the payment with mummy
+MUMMY: {pay.later}
+
+SCENE: What is: restroom, before the restroom is open
+KID: The restroom. The door takes tokens.
+
+WORDS: When there is light already
+liveRoxy: It lives! Somebody was in there the whole time!
+liveGus: It's going! It's going!
+liveDee: There she goes. They built them right in 1951.
+on: Beautifully.
+thanks: And the bulb never even flickered.

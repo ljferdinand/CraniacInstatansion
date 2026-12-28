@@ -44,6 +44,21 @@
     #stage:has(#cover:not([hidden])) { min-height: 390px; }
   }
   .watching footer > :not(#music, #voices) { display: none; }
+  #desk { box-sizing: border-box; width: 1100px; max-width: 96vw; height: 92vh; height: 92dvh; max-height: none; padding: 12px; background: #352879; color: inherit; border: 2px solid #cfc9ee; }
+  #desk[open] { display: flex; flex-direction: column; gap: 10px; }
+  #desk::backdrop { background: #000a; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .tools label { min-width: 0; max-width: 100%; }
+  .tools select, .tools input { font-size: 16px; max-width: 100%; }
+  #search { width: 14em; color: #fff; background: #000; border: 1px solid #6c5eb5; padding: 2px 6px; }
+  #page { flex: 1; min-height: 0; resize: none; box-sizing: border-box; padding: 8px; font: 16px/24px ui-monospace, Menlo, Consolas, monospace; background: #000; color: #fff; border: 1px solid #6c5eb5; tab-size: 2; }
+  #report { max-height: 30%; overflow: auto; }
+  #report p { margin: 0 0 4px; }
+  #report button { border: 0; padding: 2px 4px; text-align: left; text-decoration: underline; color: #fff; }
+  .button { border: 1px solid #6c5eb5; padding: 2px 10px; }
+  .button:hover, .button:focus-within { background: #6c5eb5; color: #fff; }
+  #upload { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  #use { background: #6c5eb5; color: #fff; }
   button { font: inherit; color: inherit; background: none; border: 1px solid #6c5eb5; padding: 2px 10px; cursor: pointer; }
   button:hover, button:focus-visible { background: #6c5eb5; color: #fff; }
 </style>
@@ -84,9 +99,26 @@
   <button type="button" id="again" hidden>Same night again</button>
   <button type="button" id="demo" title="The game plays itself. Shows how everything goes.">Watch a demo</button>
   <button type="button" id="restart" title="New puzzles, new trouble and a new cast">New night</button>
+  <button type="button" id="edit" title="Change what anybody says, and play with it">Edit the script</button>
   <button type="button" id="other" title="Your game here is kept">Other scenarios</button>
   <details id="album"><summary id="found">Endings found</summary><ol></ol></details>
 </footer>
+<dialog id="desk" aria-label="The script">
+  <div class="tools">
+    <label>Script <select id="script"></select></label>
+    <label>Find <input id="search" type="search" enterkeyhint="search" placeholder="and press Enter"></label>
+  </div>
+  <textarea id="page" wrap="off" spellcheck="false" aria-label="Text of the script"></textarea>
+  <div id="report" aria-live="polite"></div>
+  <div class="tools">
+    <button type="button" id="use" title="Checks it, and carries on with your game">Use it</button>
+    <button type="button" id="reset">Put the original back</button>
+    <button type="button" id="copy">Copy</button>
+    <button type="button" id="download">Download</button>
+    <label class="button">Open a file<input id="upload" type="file" accept=".txt,text/plain"></label>
+    <button type="button" id="shut">Close</button>
+  </div>
+</dialog>
 <script>/*SCRIPT*/</script>
 </body>
 </html>

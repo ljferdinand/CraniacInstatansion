@@ -1,0 +1,707 @@
+# The House on Dredge Hill: whoever has something the kids need, and what it takes to get it. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# BADGE has a merit badge for everything, TAPE records everything and DARE never says no. They are parts: every night casts three other kids in them.
+# KID: is said by whichever of them is being played. When all three have a line in a row, only the one being played says theirs.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of whoever gives the orders
+ham: The Ham
+machine: The Machine
+chess: The Chess Set
+
+
+== Whoever gives the orders ==
+
+SCENE: Anything else with the boss, once quiet
+KID: It's finally quiet. I'm not going to touch it.
+
+SCENE: Give / Use: anything to the boss, once quiet
+KID: It's finally quiet. I'm not going to touch it.
+
+SCENE: Give / Use: anything to the boss
+KID: It didn't mind that at all. It has to be something it HATES.
+
+
+== The Ham ==
+
+SCENE: The ham, once quiet, and handed the wrong thing
+KID: A cold ham. A quiet, ordinary ham. I may never eat lunch again.
+[a moment later]
+BOSS: What is THAT? Put it on the table. Everything goes on the TABLE.
+
+SCENE: What is: ham
+KID: The ham. It's been on that plate since 1957, giving orders. It keeps looking around for {boss.fears}.
+HAM: I do not see a FORK in your hand.
+
+SCENE: Read: ham
+NARRATOR: A small flag on a toothpick: "HONEY GLAZED."
+HAM: EYES on your own plate.
+
+SCENE: Open: ham
+HAM: I am not that kind of ham.
+
+SCENE: Push / Pull / Pick up / Use: ham
+HAM: NOT until everyone is SEATED.
+
+SCENE: Turn on / Turn off: ham
+KID: If only. There are no buttons on a ham.
+
+WORDS: The Ham
+name: the ham
+order: More GUESTS, Verity. A table looks so EMPTY without guests.
+always: They always stay long. Set the table. SET THE TABLE.
+hello: Company! Lovely. Wipe your feet. Now SIT. Dinner is... any year now.
+sit: SIT DOWN. Nobody leaves the table before the HAM.
+seenBadge: It's a ham. A TALKING ham. There is no badge for this.
+seenTape: The voice of the whole house is a HAM. I need a bigger tape.
+seenDare: A HAM? We were scared of a HAM? ...I am a LITTLE scared of the ham.
+tube: Is somebody THERE? Have you been FED?
+board: NO CONDIMENTS IN THE CELLAR. NO FRUIT. IT GETS UPSET.
+fears: mustard, or apples
+quiet: It's only a ham. ...I bought it in 1957. It was on sale.
+gripe: It wants the table set for eight. It has wanted that since 1957.
+end: The Dredges had soup. Nobody made them.
+
+
+== The Machine ==
+
+SCENE: The machine, once quiet, and handed the wrong thing
+KID: A dark snack machine. One bag of pretzels is still hanging by a corner. Some things never change.
+[a moment later]
+BOSS: THAT IS NOT LEGAL TENDER. THAT IS NOT EVEN TENDER.
+
+SCENE: What is: machine
+KID: A snack machine. It's been giving orders for thirty years. It's nervous about {boss.fears}.
+MACHINE: PLEASE MAKE A SELECTION. YOU HAVE BEEN SELECTED.
+
+SCENE: Read: machine
+NARRATOR: "B4: PRETZELS. B5: MINTS. B6: DO AS I SAY."
+MACHINE: THANK YOU FOR READING.
+
+SCENE: Open: machine
+MACHINE: ONLY AUTHORIZED PERSONNEL MAY HAVE A SNACK.
+
+SCENE: Turn off: machine
+KID: The plug goes into the wall, and the wall is holding on to it.
+
+SCENE: Push / Pull / Pick up / Use / Turn on: machine
+MACHINE: TILTING THE MACHINE WILL RESULT IN DINNER.
+
+WORDS: The Machine
+name: the machine
+order: INSERT GUEST. INSERT GUEST. INSERT GUEST.
+always: ALL SALES ARE FINAL. MAKE ANOTHER SELECTION.
+hello: WELCOME, VALUED GUESTS. PLEASE STAND ON THE CARPET. PLEASE KEEP STANDING THERE.
+sit: NO REFUNDS. NO RETURNS. RETURN TO YOUR SLOT.
+seenBadge: It's a snack machine. It should not know my name.
+seenTape: I know that hum! That is the hum! The house has been humming SNACKS!
+seenDare: It's a SNACK machine! Does anybody have a quarter?
+tube: YOU ARE NUMBER... NINE. YOUR CALL IS IMPORTANT.
+board: NEVER GIVE IT BAD MONEY. NEVER HANG A SIGN ON IT. IT BELIEVES SIGNS.
+fears: fake money, or a sign with bad news on it
+quiet: It has stopped. ...It came with the house. We thought it was the landlord.
+gripe: It takes exact change and gives inexact orders.
+end: The machine gave everybody one free mint.
+
+
+== The Chess Set ==
+
+SCENE: The chess set, once quiet, and handed the wrong thing
+KID: Thirty-one chess pieces and one bad idea. Not a word out of any of them.
+[a moment later]
+BOSS: That is not a move. Try to keep up.
+
+SCENE: What is: chess
+KID: A chess set, with a little screen. It moves by itself, and then everybody upstairs moves. It can't stand {boss.fears}.
+CHESS: You are standing on a black square. Please do not.
+
+SCENE: Read: chess
+NARRATOR: "WHITE TO MOVE. 1957."
+CHESS: We are THINKING.
+
+SCENE: Open: chess
+CHESS: We opened thirty years ago. With the queen. It was a mistake.
+
+SCENE: Pull: chess
+CHESS: Hands behind your back, please.
+
+SCENE: Push / Pick up / Use: chess
+CHESS: It is NOT your turn.
+
+SCENE: Turn on / Turn off: chess
+KID: There's a clock on it. It only has one side.
+
+WORDS: The Chess Set
+name: the chess set
+order: We are short of pieces, Verity. Bring us three more.
+always: They will stay until the end of the game. Nobody has seen the end of the game.
+hello: Ah. New pieces. Stand on a square, please. Do not speak until moved.
+sit: Illegal move. Back to your square.
+seenBadge: It's a chess set. I have a chess badge. I am giving it back.
+seenTape: *tick* *tick* *tick* That ticking. It was somebody THINKING.
+seenDare: We have been pushed around by a BOARD GAME?
+tube: Pawn to the hall. Pawn to the hall. PAWN TO THE HALL.
+board: ONLY CHESS IN THE CELLAR. ANY OTHER GAME MAKES IT LOSE ITS PLACE.
+fears: any other game
+quiet: Whose move is it? ...Nobody's. Well. Isn't that nice.
+gripe: It has been thinking about one move since 1957.
+end: The Dredges took up cards.
+
+
+== Aunt Verity's hook ==
+
+SCENE: Pick up: the thing, holding it
+KID: I already have it.
+
+SCENE: What is: hook board, Aunt Verity in the kitchen
+KID: There's {gift.a} on Aunt Verity's hook, right behind her. She won't budge.
+
+SCENE: Pick up / Open / Pull / Use: hook board, Aunt Verity in the kitchen
+AUNT: Hands, dear. Those are for OTHER people's business.
+KID: I need her out of this kitchen.
+
+SCENE: Robbing the hook
+KID: {gift.line}
+[we see where he went; the scolding ends; Aunt Verity walks; she is back in the kitchen; back to the kids]
+AUNT: What are you doing by my hook, dear?
+KID: Admiring it.
+
+WORDS: Getting each thing from Aunt Verity's hook
+cellarKey: The cellar key! It's still warm from her looking at it.
+skeletonKey: A skeleton key. Funny thing to keep next to the oven mitts.
+hatpin: A hatpin, on its own hook. It's either very precious or very dangerous.
+lantern: A lantern. It has "CELLAR ONLY" painted on it.
+flashlight: A flashlight. So that's how she sees who's under the bed.
+
+
+== Aunt Verity's hook, by the doorbell ==
+
+SCENE: Walk to: a way out, she has hold of this kid
+AUNT: I haven't got to the weather yet, dear.
+KID: She's still going. Somebody else will have to do it.
+
+SCENE: Read: doorbell
+NARRATOR: "PRESS ONCE. SOMEBODY WILL BE ALONG TO TELL YOU ALL ABOUT IT."
+BADGE: Then she would have to come to the door.
+TAPE: All about what?
+DARE: Ooh. Then who would be in the kitchen?
+
+SCENE: Push / Use: doorbell, once the hook is empty
+NARRATOR: *DING* ...*dong*
+KID: She isn't falling for it twice. We've got what we needed.
+
+SCENE: Push / Use: doorbell, Aunt Verity in the front of the house
+AUNT: I'm right here, dear.
+
+SCENE: Push / Use: doorbell
+NARRATOR: *DING* ...*dong*
+[we see the kitchen]
+AUNT: The DOOR! With my apron on!
+[Aunt Verity walks; Aunt Verity goes; hook board: free; a pause; back to the kids; Aunt Verity appears; the kid turns]
+AUNT: Visitors! We do not get visitors. We only get guests. Let me tell you about the HOUSE, dear. It was built in the usual way...
+BADGE: She's left the kitchen empty. I'm stuck here, but my friends aren't.
+TAPE: I'm stuck here. Somebody go look at that hook. I'll tape this.
+DARE: I'm TRAPPED! It's being POLITE at me! Somebody go look in the KITCHEN!
+
+SCENE: Robbing the hook after the doorbell
+AUNT: ...and that is why we do not discuss the weather. Run along, dear. My oven.
+
+REACTION: chat, point
+[news: hookGuarded; if not gotHook; if aunt is in kitchen]
+BADGE: There's {gift.a} on Aunt Verity's hook. We need her somewhere else. She does love a proper doorbell.
+TAPE: Aunt Verity has {gift.a}, and she won't leave the kitchen. I bet she'd go for a doorbell.
+DARE: There's {gift.a} right behind Aunt Verity! Somebody go make a NOISE at the front door!
+
+
+== Aunt Verity's hook, by the clock ==
+
+SCENE: Read: tall clock
+NARRATOR: "AT SEVEN, THE TABLE IS SET. NOT BEFORE. NOT AFTER. -V.D."
+BADGE: It says it's five past one. It would only take a push.
+TAPE: It is five past one. The hands are loose. I can hear them rattle.
+DARE: It's only five past one! ...Unless somebody PUSHES it.
+
+SCENE: Read: icebox
+NARRATOR: "7:00, SET TABLE. 7:01, SET TABLE. 7:02, SET TABLE."
+KID: She does love a schedule.
+
+SCENE: Push / Use / Fix: tall clock, once the hook is empty
+KID: We got what we needed. She's set enough tables tonight.
+
+SCENE: Push / Use / Fix: tall clock, tall clock at five past one
+NARRATOR: *tick* *tick* *tickticktick* *BONG* *BONG* *BONG* *BONG* *BONG* *BONG* *BONG*
+[we see the kitchen]
+AUNT: Seven! And the forks not even COUNTED!
+[Aunt Verity walks; Aunt Verity goes; hook board: free; a pause; we see the dining room; Aunt Verity appears]
+AUNT: One for you. One for you. One for whoever that is...
+[back to the kids]
+BADGE: She's setting the table. Nobody is watching that hook.
+TAPE: I can hear forks. She'll be at that for a while.
+DARE: It WORKED! Quick! The KITCHEN!
+
+SCENE: Push / Use / Fix: tall clock
+KID: It's already seven. It's going to be seven for a while.
+
+SCENE: Pull: tall clock, tall clock at seven, before the hook is empty
+NARRATOR: *kcit* *kcit* *kcit*
+[we see the dining room]
+AUNT: Five past one? Then who set this TABLE?
+[she is back in the kitchen; back to the kids]
+KID: And now she's back in the kitchen.
+
+SCENE: What is: Aunt Verity, Aunt Verity in the dining room
+KID: Aunt Verity. She's counted that fork four times.
+
+SCENE: What is: tall clock, tall clock at seven
+KID: A tall clock. It says seven. It's wrong, and it's helping.
+
+SCENE: What is: tall clock
+KID: A tall clock. The whole house runs by it, and it runs by whoever pushes it.
+
+SCENE: Robbing the hook after the clock
+AUNT: ...seven, eight. EIGHT forks. Now, what did I leave on the stove?
+
+REACTION: chat, point
+[news: hookGuarded; if not gotHook; if aunt is in kitchen]
+BADGE: There's {gift.a} on Aunt Verity's hook. She only leaves the kitchen at seven. That clock says one.
+TAPE: Aunt Verity has {gift.a}, right behind her. Everything she does, she does by that clock.
+DARE: There's {gift.a} right behind Aunt Verity! She leaves at SEVEN! Can we MAKE it seven?
+
+
+== Cousin Wick ==
+
+SCENE: Use / Give: the bell with Cousin Wick
+NARRATOR: {chime.ring}
+WICK: {chime.love}
+[the bell is used up; they get the thing]
+WICK: {gift.line}
+
+SCENE: Use / Give: the bell with collection
+WICK: Let me SEE it! No, don't hang it. GIVE it!
+
+SCENE: What is: Cousin Wick, once the trade
+KID: Cousin Wick, listening to one bell with both ears. I've never seen anybody so happy.
+WICK: {chime.ring}! Ha!
+
+SCENE: Give: anything to Cousin Wick, before the trade
+WICK: Does it RING? I'd give {gift.a} for a bell I haven't got. I'm still missing {chime.kind}.
+
+SCENE: What is: Cousin Wick, before the trade
+BADGE: Cousin Wick. Collects doorbells. Leaves a card where each one was.
+TAPE: Cousin Wick. The only person I know who likes sound more than I do.
+DARE: Cousin Wick! Steals DOORBELLS! I've never been so impressed!
+WICK: I've got every bell on this side of the valley! Except {chime.kind}. I'd swap {gift.a} for {chime.kind}!
+
+SCENE: Read: collection, before the trade
+NARRATOR: "MRS. PLUNK, 1981. THE DENTIST, 1983. SOME CHURCH, 1984." And an empty nail: "WANTED: {chime.kind}."
+
+WORDS: Getting each thing from Cousin Wick
+skeletonKey: Take my skeleton key! It gets me onto any porch. I'm retired. Until Thursday.
+stringLights: Take my holiday lights! They blink, but they never RING.
+checker: Take this checker! I pressed it for an hour. Nothing.
+flashlight: Take my flashlight! I only collect at night.
+orderSign: Take this sign! It was on Mrs. Plunk's bell. It LIED.
+cottonBalls: Take my cotton balls! They're for ears. I've never once needed them.
+woodenNickel: Take this wooden nickel! I left it on a porch, and they gave it BACK.
+oilCan: Take my oil can! It was for a squeaky bell. I decided that I love the squeak.
+
+REACTION: chat, point
+[news: wickWants; if not wickPaid]
+BADGE: Cousin Wick has {gift.a}, and collects bells. I'd say {chime.kind} would do it.
+TAPE: Cousin Wick has every bell there is, except {chime.kind}. I've heard the whole board. There's a gap.
+DARE: Cousin Wick would trade {gift.a} for a new bell! I'd trade a LOT for that bell board!
+
+
+== The Lodger ==
+
+SCENE: Use / Give: the earplugs with the Lodger / cupboard
+LODGER: Is that... for ears?
+[the earplugs is used up; they get the thing]
+LODGER: {quiet.thanks}
+LODGER: {gift.line}
+
+SCENE: What is: the Lodger / cupboard, once the trade
+KID: The Lodger. The eyes are closed. Somebody finally got some sleep.
+
+SCENE: Give: anything to the Lodger / cupboard, before the trade
+LODGER: Will it stop the HUMMING? Then no. I want something {quiet.kind}, for my ears.
+
+SCENE: What is: the Lodger / cupboard
+KID: A pair of eyes, in a slot, in a very small door.
+LODGER: Can you hear that hum? I pay RENT. I would give {gift.a} for something {quiet.kind} to put over my ears.
+
+SCENE: Open: cupboard, once the trade
+LODGER: zzz.
+
+SCENE: Read: cupboard
+NARRATOR: "LODGER. PAID UP TO 1994. QUIET, PLEASE. PLEASE. PLEASE."
+
+WORDS: Getting each thing from the Lodger
+cellarKey: Here. The cellar key. I asked for a room with a view.
+oilCan: Here. An oil can. My door used to squeak. Now nobody knows I am in.
+domino: Here. A domino. It came through the slot with the mail.
+nightLight: Here. My night-light. With this on, I shall not need to see.
+hatpin: Here. A hatpin. I was saving it for the landlord.
+apple: Here. An apple. It is all I have ever paid in rent.
+tinsel: Here. Some tinsel. I did the place up. It is a very small place.
+
+REACTION: chat, point
+[news: lodgerWants; if not lodgerPaid]
+BADGE: Somebody lives under the stairs, and can't sleep for the humming. They'd trade {gift.a} for something {quiet.kind}.
+TAPE: There's a lodger in that little cupboard who HATES noise. We're not going to be friends. They do have {gift.a}.
+DARE: There's a person in the CUPBOARD! They'll swap {gift.a} for something {quiet.kind}, for their ears!
+
+
+== Uncle Orrin ==
+
+SCENE: Use / Give: the sleepy thing with Uncle Orrin / desk
+UNCLE: For me? Nobody ever... {nap.how}
+[the sleepy thing is used up; a pause]
+NARRATOR: *thud*
+[they get the thing]
+KID: {gift.line}
+
+SCENE: What is: Uncle Orrin, once he is asleep
+KID: Uncle Orrin. Asleep with his eyes open. The pen's still going. It's writing 'z.'
+
+SCENE: Give: anything to Uncle Orrin, once he is asleep
+KID: Let him sleep. He's thirty years behind.
+
+SCENE: Use: anything with Uncle Orrin, once he is asleep
+KID: Let him sleep. He's thirty years behind.
+
+SCENE: Push / Pull: Uncle Orrin, once he is asleep
+UNCLE: zzz... yes, dear... zzz... eight forks...
+
+SCENE: Give: anything to Uncle Orrin
+UNCLE: I can't. I mustn't. Not unless it's something {nap.kind}. And it mustn't be something {nap.kind}.
+
+SCENE: What is: Uncle Orrin
+KID: Uncle Orrin. He writes down whatever the tube says. He hasn't slept since 1957.
+UNCLE: If I nod off, somebody could walk away with {gift.a}. So nobody must bring me anything {nap.kind}. *yaaawn*
+
+WORDS: Getting each thing from Uncle Orrin
+cellarKey: The cellar key was under his elbow. It left a dent.
+hairTonic: There's a bottle of hair tonic in his hat. That explains the hat.
+lantern: The lantern was by his foot. He has been working by the light of being told to.
+orderSign: He was sitting on a sign. "OUT OF ORDER." You said it, Uncle Orrin.
+checker: A red checker rolled out of his sleeve. He has been cheating at something.
+pianoWire: There's a piano wire holding his glasses on. He won't need those until morning.
+mustard: A jar of mustard, hidden behind the minutes. It has a skull drawn on it.
+
+REACTION: chat, point
+[news: uncleWants; if not uncleAsleep]
+BADGE: Uncle Orrin hasn't slept since 1957. Something {nap.kind} would do it. And he's guarding {gift.a}.
+TAPE: Uncle Orrin yawns every nine seconds. I timed it. One nudge and he's gone, and then we can get {gift.a}.
+DARE: Uncle Orrin has {gift.a}, and he can hardly keep his eyes OPEN! Give him something {nap.kind}!
+
+
+== Sly Hullabaloo ==
+
+SCENE: Use / Give: the disguise with Sly Hullabaloo / sandbox
+SLY: Is that what I think it is? Turn around. Don't look.
+[the disguise is used up; the kid turns]
+NARRATOR: *rustle* *rustle* *shuffle*
+[the kid turns]
+SLY: {disguise.love}
+[they get the thing]
+SLY: {gift.line}
+BADGE: Sly? Where did you go?
+TAPE: I can't hear a worm anywhere.
+DARE: WHOA! Where did SLY go?
+SLY: ...Heh heh heh.
+
+SCENE: What is: Sly Hullabaloo, once the trade
+KID: Sly, in {disguise.worn}. I am not going to say anything. Look how happy that worm is.
+SLY: Nice evening. For somebody who is not a worm. Like me.
+
+SCENE: Give: anything to Sly Hullabaloo, before the trade
+SLY: Can I HIDE in it? I need something {disguise.kind}. I'd give you {gift.a} for that.
+
+SCENE: What is: Sly Hullabaloo, before the trade
+BADGE: Sly, a sandworm in sunglasses. Sly thinks that nobody can see that.
+TAPE: Sly. That's the loudest whisper I've ever heard.
+DARE: It's SLY! Sly is a WORM! This is the best yard in the WORLD!
+SLY: You SAW me? It's the glasses. I need a better disguise. Get me something {disguise.kind}, and I'll dig up {gift.a}.
+
+WORDS: Getting each thing from Sly Hullabaloo
+cellarKey: Take this key. It says CELLAR. I buried it. I'm good at that.
+skeletonKey: Take this skeleton key. The skeleton isn't using it.
+oilCan: Take this oil can. I thought it was lunch. It was not lunch.
+woodenNickel: Take this wooden nickel. It's from my secret fortune. That IS my secret fortune.
+checker: Take this checker. I swallowed the board. I'm sorry about the board.
+domino: Take this domino. I sneaked up on it. It never knew.
+flashlight: Take this flashlight. What do I want with being SEEN?
+hatpin: Take this hatpin. I found it the hard way.
+cowbell: Take this cowbell. You try sneaking around in a cowbell.
+
+REACTION: chat, point
+[news: slyWants; if not slyPaid]
+BADGE: Sly has {gift.a} buried in that sandbox, and wants a disguise for it. Something {disguise.kind}. We are helping a worm hide from us.
+TAPE: Sly will swap {gift.a} for a disguise. Something {disguise.kind}. I said I could hear the worm. The worm said no, I couldn't.
+DARE: Sly's got {gift.a}! And wants a DISGUISE! Something {disguise.kind}! I LOVE Sly!
+
+
+== The crooked portrait ==
+
+SCENE: Fix / Push / Pull: picture frame / Great-Grandmother, once it is straight
+PORTRAIT: Leave it. LEAVE it. It is perfect.
+
+SCENE: Fix / Push / Pull: picture frame / Great-Grandmother, as BADGE
+KID: Thumb up. One eye shut. And... half an inch.
+[picture frame: straight]
+NARRATOR: *scrape* ...*tink*
+[they get the thing]
+PORTRAIT: {gift.line}
+
+SCENE: Fix / Push / Pull: picture frame / Great-Grandmother, BADGE is gone
+KID: What did {badge} always do? Thumb up. One eye shut.
+[picture frame: straight]
+NARRATOR: *scrape* *scrape* ...*tink*
+[they get the thing]
+PORTRAIT: {gift.line}
+KID: {badge} would have got it in one.
+
+SCENE: Fix / Push / Pull: picture frame / Great-Grandmother
+NARRATOR: *scrape*
+PORTRAIT: LEFT. No. Your OTHER left. Now I am worse.
+BADGE: Half an inch.
+TAPE: I can't tell when it's level. {badge} has a badge for that.
+DARE: It keeps going too FAR! {badge} is the one who can do straight!
+
+SCENE: What is: picture frame / Great-Grandmother, before it is straight
+KID: Great-Grandmother Dredge, hanging crooked. There's something stuck behind her.
+PORTRAIT: Thirty years at an ANGLE. Is there nobody in this house with a steady hand?
+
+SCENE: Fix: picture frame with anything
+PORTRAIT: Not with THAT. By hand. By a steady one.
+
+WORDS: Getting each thing from the crooked portrait
+hatpin: My good hatpin! It has been holding me up. Take it. I am level now.
+woodenNickel: There's a wooden nickel behind me. He put it there in 1957, and called that straight.
+skeletonKey: There. And take that awful key from behind me. It is digging into my landscape.
+nightLight: And take that night-light. I was painted in daylight, and I prefer it.
+oilCan: And take his oil can. He was going to oil me. I am an oil PAINTING. He never listens.
+tinsel: And take this tinsel down. It has been the holidays since 1971.
+domino: There was a domino under my corner. That man would prop up a house with toast.
+
+REACTION: chat, point
+[news: frameCrooked; if not frameDone]
+BADGE: That portrait upstairs is crooked. I have a badge in straight. I can't stop thinking about it.
+TAPE: The painting on the landing wants straightening. {badge} has a badge for that. There's something behind it. It rattles.
+DARE: The lady in the painting YELLED at me! She's crooked! {badge} loves a straight line!
+
+REACTION: chat, point
+[news: frameCrooked; if not frameDone; if lostBadge]
+TAPE, DARE: That portrait is still crooked. {badge} would have fixed it first thing. We know how. Thumb up, one eye shut.
+
+
+== The fish tank ==
+
+SCENE: Open / Pick up / Use: fish tank, once it is empty
+KID: There's only gravel in there now, and Harold.
+
+SCENE: Open / Pick up / Use: fish tank, as DARE
+KID: Everybody WATCH! I'm putting my WHOLE ARM IN!
+NARRATOR: *splish* *SPLOSH* *chomp*
+KID: Ow! Ha! He's got a GOOD one!
+[they get the thing]
+KID: {gift.line}
+
+SCENE: Open / Pick up / Use: fish tank, DARE is gone
+KID: I dare me. ...That is how {dare} does it. I DARE me.
+NARRATOR: *splish* *chomp*
+[they get the thing]
+KID: Got it! {dare}, did you see... Oh. Right.
+
+SCENE: Open / Pick up / Use: fish tank
+BADGE: There's {gift.a} in there, under a fish with TEETH. That's one for {dare}.
+TAPE: It snapped at me. I got it on tape. {dare} might be silly enough.
+DARE: Watch THIS!
+
+SCENE: What is: fish tank, once it is empty
+KID: A fish tank. Harold looks impressed. It's hard to tell.
+
+SCENE: What is: fish tank
+KID: A fish tank. There's {gift.a} at the bottom, and a fish on top of it. He has eyebrows, and teeth.
+
+WORDS: Getting each thing from the fish tank
+cellarKey: The cellar key! It was under the little castle! GROSS! GREAT!
+woodenNickel: A wooden nickel! It was floating the whole TIME!
+checker: A checker! He was using it as a PLATE!
+cowbell: A COWBELL! In a FISH TANK! This house is AMAZING!
+bikeBell: A bicycle bell! I bet he rings it when he wants FOOD!
+domino: A domino! He had it standing UP!
+skeletonKey: A skeleton key! He was GUARDING it!
+
+REACTION: chat, point
+[news: tankFull; if not tankDone]
+BADGE: There's {gift.a} at the bottom of that fish tank. My badges aren't waterproof. {dare} would do it. {dare} would do it for nothing.
+TAPE: There's {gift.a} in with that fish. I'm not reaching in there. {dare}?
+DARE: There's {gift.a} in the FISH TANK! Dare me? Somebody DARE me!
+
+REACTION: chat, point
+[news: tankFull; if not tankDone; if lostDare]
+BADGE, TAPE: There's still {gift.a} in that tank. {dare} would have had an arm in there by now. I think it's our turn.
+
+
+== The linen closet ==
+
+SCENE: Open / Pull / Use: linen closet, once it opened
+KID: Sheets, pillowcases and a hot water bottle in a tiny bed. That is all.
+
+SCENE: Open / Pull / Use: linen closet, as TAPE
+KID: Side B. Hang on. *whirr* ...*click*
+VOICE: "Open up, dear," says the tape recorder, in two polite notes.
+NARRATOR: *creak* The closet opens at once, and stands up straighter.
+[they get the thing]
+KID: {gift.line}
+
+SCENE: Open / Pull / Use: linen closet, TAPE is gone
+KID: {tape} could do her voice. How did it go? ...Open UP, dear.
+[a pause]
+NARRATOR: *creak* The closet opens. It does not look sure.
+[they get the thing]
+KID: {gift.line}
+KID: Good one, {tape}.
+
+SCENE: Open / Pull / Use: linen closet
+NARRATOR: *click* It holds itself shut.
+BADGE: It only opens for Aunt Verity's voice. {tape} has been taping everybody.
+TAPE: Side B.
+DARE: I yelled at it! It wants Aunt Verity to ask! {tape} has her on TAPE!
+
+SCENE: What is: linen closet, once it opened
+KID: The linen closet, open. It looks like it's hoping nobody tells her.
+
+SCENE: What is: linen closet
+KID: The linen closet. There's {gift.a} in there, I can see it through the keyhole. The door is waiting to be asked. By HER.
+
+SCENE: Read: linen closet
+NARRATOR: "OPENS ONLY WHEN SPOKEN TO. BY VERITY."
+
+WORDS: Getting each thing from the linen closet
+earmuffs: Pink earmuffs, folded in with the sheets.
+cottonBalls: Cotton balls. A lifetime supply, if you have small ears.
+nightLight: A night-light. It's still smiling, after all that time in the dark.
+teaCozy: A tea cozy. Or a hat for a very round person.
+hairTonic: A bottle of hair tonic, tucked up in a pillowcase.
+tinsel: A rope of tinsel, ironed flat.
+paperBag: A paper bag with eyeholes, folded in with the good napkins.
+stringLights: A string of holiday lights, coiled up very neatly.
+
+REACTION: chat, point
+[news: closetShut; if not closetOpen]
+BADGE: The linen closet only opens for Aunt Verity. For her VOICE. {tape} has that on tape.
+TAPE: That closet upstairs only listens to Aunt Verity. Luckily, I've got her on side B.
+DARE: The linen closet won't open! It says I'm not Aunt Verity! {tape}, play the THING!
+
+REACTION: chat, point
+[news: closetShut; if not closetOpen; if lostTape]
+BADGE, DARE: That closet only listens to Aunt Verity. {tape} used to do her voice at lunch. We all learned it.
+
+
+== The well ==
+
+SCENE: Pull: well, before it is empty
+NARRATOR: *squeak* *squeak* *squeak*
+[they get the thing]
+KID: {gift.line}
+
+SCENE: What is: well, before it is empty
+KID: A well. The rope is pulled tight. Something heavy is on the end of it.
+
+WORDS: Getting each thing from the well
+oilCan: An oil can, in the bucket. That must be why the rope only squeaks a bit.
+cowbell: A cowbell, in the bucket. I am choosing not to think about the cow.
+woodenNickel: A wooden nickel. Somebody made a very cheap wish.
+apple: An apple, bobbing in the bucket. It is the cleanest thing in this house.
+domino: A domino. That explains the splash.
+flowerpot: A flowerpot, in the bucket. The daisy is plastic. It is still the healthiest thing out here.
+lantern: A lantern, in the bucket. Still lit a second ago. I do not want to know.
+
+REACTION: chat, point
+[news: wellHeavy; if not wellDone]
+BADGE: There's something in the bucket of that well. That rope is too tight for water.
+TAPE: That well rope creaks like there's something heavy on it. Give it a pull.
+DARE: Something is DOWN that well! Pull the ROPE!
+
+
+== The mailbox ==
+
+SCENE: Open: mailbox, mailbox shut, before it is empty
+KID: {gift.line}
+
+SCENE: What is: mailbox, before it is empty
+KID: A mailbox. The flag is up. There's something in it.
+
+WORDS: Getting each thing from the mailbox
+woodenNickel: A wooden nickel. "Enclosed please find your refund."
+orderSign: A sign. "OUT OF ORDER." The mail carrier has given up.
+domino: A domino, by registered mail.
+houseRules: The House Rules, volume nine. There is a mailing list.
+bikeBell: A bicycle bell. The card says, "Please stop taking ours."
+butter: A stick of butter. First class.
+jokeGlasses: Joke glasses. "Dear Occupant, you may already be a banker."
+paperBag: A paper bag with eyeholes. The return address says "NOBODY."
+
+
+== The piano ==
+
+SCENE: Open / Fix: piano, before the wire is out
+NARRATOR: *creak* ...*PINNNNG*
+[they get the thing]
+BADGE: A wire just came loose. I hardly touched it.
+TAPE: That was middle C. I have it. I mean, I HAVE it.
+DARE: It SHOT at me! It MISSED!
+
+SCENE: What is: piano, before the wire is out
+KID: A piano. The lid is bulging. One of the wires inside wants out.
+
+SCENE: Use: piano, before the wire is out
+NARRATOR: *plink* *plonk* *BZZZZT*
+KID: One of the wires in there is loose.
+
+SCENE: Use: piano, once the wire is out
+NARRATOR: *plink* *plonk* *...*
+KID: There used to be a note there.
+
+WORDS: Getting each thing from the piano
+pianoWire: One piano wire. Middle C.
+
+
+== The dumbwaiter ==
+
+SCENE: Pull / Use: rope / dumbwaiter, before it is empty
+NARRATOR: *squeak* *squeak* ...*ding*
+[they get the thing]
+KID: {gift.line}
+
+SCENE: What is: dumbwaiter, before it is empty
+KID: A dumbwaiter. It's stuck between floors, with something on it. There's a rope.
+
+SCENE: What is: rope, before it is empty
+KID: The rope for the dumbwaiter. There's weight on it.
+
+WORDS: Getting each thing from the dumbwaiter
+dinnerBell: A dinner bell. Whoever rang it got tired of waiting.
+cocoa: A mug of cocoa. It is hot. Who is DOWN there?
+butter: A stick of butter, on a doily.
+apple: An apple. One bite would be a mistake, so nobody has.
+oilCan: An oil can. The dumbwaiter has been looking after itself.
+warmMilk: A bottle of warm milk, with a note: "FOR ORRIN. OVER MY DEAD BODY. -V."
+mustard: A jar of mustard. Something down there sent it BACK.
+teaCozy: A tea cozy. The teapot went down without it.
+flowerpot: A flowerpot. The daisy has a bite out of it.
+
+
+== The icebox ==
+
+SCENE: Open: icebox, Aunt Verity in the kitchen
+AUNT: Close it when you are done, dear. The cold gets lonely.

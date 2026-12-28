@@ -42,6 +42,12 @@ Look at another kid (What is) to hear what they've seen, and heckle one to find 
 bad ending. Pick any of them from the list. Your own game waits, and nothing in a demo is saved or counts. After changing the
 catalog, run `npm run build:demos` to work the demos out again, or `npm run build:demos -- dredge` for one scenario. Demos are for the browser only.
 
+## Rewrite what they say
+
+Every line in both scenarios is in plain text files, laid out like a screenplay. Press **Edit the script** under the game to change them and carry on
+playing with your own words, or edit `src/content/drivein/script` and `src/content/dredge/script` for good. Rewording a line can't break a puzzle, and a mistake is
+pointed out by file and line. [docs/scripts.md](docs/scripts.md) explains how the files work.
+
 ## Export it to ScummVM
 
 This needs git, gcc, make, bison and xsltproc.
@@ -65,6 +71,7 @@ in the game until it says "Speech and Subtitles". For babble instead, and a tent
 
 ```sh
 npm run check     # types
+npm run check:scripts   # what's wrong with the scripts, by file and line
 npm test          # rules, solver, and full playthroughs by mouse
 npm run compare   # same clicks in both players, comparing speech and every pixel, to the good ending
 npm run compare -- smallTalk   # the same for a stroll that only talks to people
@@ -80,7 +87,8 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | Folder | What it holds |
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
-| `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for the story and jokes that are in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. What people say that depends on the night is in `catalog/dialog.ts`. `drivein/night.ts` is the first handmade night. Files next to them are shared by all scenarios |
+| `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `script/` for every word that is said or read, `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for what happens in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. `drivein/night.ts` is the first handmade night. Files next to them are shared by all scenarios |
+| `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `names.ts`, and `cast.ts`, which rolls and draws them |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |

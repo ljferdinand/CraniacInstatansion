@@ -1,6 +1,6 @@
 /** Finds mistakes in a game before either player sees it. Returns readable messages. */
 import type { Cond, FrameSet, Game, Image, Line, Point, Room, Step } from './types.ts';
-import { ACTOR_W, ACTOR_W_MAX, INV_NAME_MAX, PALETTE, ROOM_H, TICKS_PER_FRAME, colorOf, VERB_COLS, VERB_ROWS } from './screen.ts';
+import { ACTOR_W, ACTOR_W_MAX, INV_NAME_MAX, PALETTE, ROOM_H, TICKS_PER_FRAME, colorOf, VERB_COLS, VERB_NAME_MAX, VERB_ROWS } from './screen.ts';
 import { FONT_FIRST, FONT_LAST } from './font.ts';
 import { paginate } from './text.ts';
 import { Index, arrival } from '../core/logic.ts';
@@ -32,7 +32,7 @@ export function validate(game: Game): string[] {
   for (const id of ids) if (!/^[a-z][a-zA-Z0-9]*$/.test(id)) err(`Bad id "${id}": use letters and digits`);
 
   if (game.verbs.length > VERB_COLS * VERB_ROWS) err('Too many verbs for the screen');
-  for (const v of game.verbs) if (v.name.length > 8) err(`Verb name "${v.name}" is longer than 8 letters`);
+  for (const v of game.verbs) if (v.name.length > VERB_NAME_MAX) err(`Verb name "${v.name}" is longer than ${VERB_NAME_MAX} letters`);
   for (const id of ['walk', 'newkid']) if (!verbs.has(id)) err(`Missing the built-in verb "${id}"`);
   if (!kids.some((k) => k.id === game.start.kid)) err('start.kid must be a kid');
   if (game.actors.length > 12) err('At most 12 characters');

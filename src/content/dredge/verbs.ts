@@ -1,20 +1,25 @@
 import type { Verb } from '../../format/types.ts';
+import { VERB_NAME_MAX } from '../../format/screen.ts';
+import { open } from './script.ts';
+
+const { word } = open('things');
 
 /** Drawn in reading order, five to a row. */
-export const verbs: Verb[] = [
-  { id: 'push', name: 'Push', key: 'q' },
-  { id: 'open', name: 'Open', key: 'w' },
-  { id: 'walk', name: 'Walk to', key: 'e' },
-  { id: 'unlock', name: 'Unlock', key: 'r', prep: 'with', promptOn: ['lockable'] },
-  { id: 'turnon', name: 'Turn on', key: 't' },
-  { id: 'pull', name: 'Pull', key: 'a' },
-  { id: 'close', name: 'Close', key: 's' },
-  { id: 'whatis', name: 'What is', key: 'd', far: true },
-  { id: 'use', name: 'Use', key: 'f', prep: 'with', promptOn: ['item'] },
-  { id: 'turnoff', name: 'Turn off', key: 'g' },
-  { id: 'give', name: 'Give', key: 'z', prep: 'to', promptOn: ['item'] },
-  { id: 'read', name: 'Read', key: 'x' },
-  { id: 'newkid', name: 'New kid', key: 'c' },
-  { id: 'pickup', name: 'Pick up', key: 'v' },
-  { id: 'fix', name: 'Fix', key: 'b', prep: 'with', promptOn: ['broken'] },
+const all: Omit<Verb, 'name'>[] = [
+  { id: 'push', key: 'q' },
+  { id: 'open', key: 'w' },
+  { id: 'walk', key: 'e' },
+  { id: 'unlock', key: 'r', prep: 'with', promptOn: ['lockable'] },
+  { id: 'turnon', key: 't' },
+  { id: 'pull', key: 'a' },
+  { id: 'close', key: 's' },
+  { id: 'whatis', key: 'd', far: true },
+  { id: 'use', key: 'f', prep: 'with', promptOn: ['item'] },
+  { id: 'turnoff', key: 'g' },
+  { id: 'give', key: 'z', prep: 'to', promptOn: ['item'] },
+  { id: 'read', key: 'x' },
+  { id: 'newkid', key: 'c' },
+  { id: 'pickup', key: 'v' },
+  { id: 'fix', key: 'b', prep: 'with', promptOn: ['broken'] },
 ];
+export const verbs: Verb[] = all.map((v) => ({ ...v, name: word('Names of the verbs', v.id, VERB_NAME_MAX) }));
