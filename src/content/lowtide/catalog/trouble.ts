@@ -25,7 +25,8 @@ const spent = (id: string, scene: string, verbsFor: string, sign: string, items:
 
 export const ruins: Ruin[] = [
   kept('gulped', 'Feeding it to Gerald', 'nest', ['gull', 'nest'], ['gum', 'rubberLobster', 'candles', 'glowworms', 'coupon', 'postcard', 'hallPass', 'woolHat']),
-  kept('sunkIn', 'Dropping it in the still pool', 'stillPool', ['stillPool'], ['conch', 'tankCastle', 'oldBoot', 'radio', 'bigCork', 'bikePump', 'teapot', 'paidStamp']),
+  // Only things that are no use before the gate is open, since the pool is on the other side of it.
+  kept('sunkIn', 'Dropping it in the still pool', 'stillPool', ['stillPool'], ['bigCork', 'paidStamp', 'teapot', 'birdhouse', 'newspaper', 'ticketPunch', 'jigsaw', 'waterBottle', 'coupon']),
   kept('inTheSoup', 'Putting it in the chowder', 'pot', ['pot'], ['oldBoot', 'bathMat', 'balloon', 'yarn', 'waterBottle', 'jigsaw', 'candles', 'conch', 'bigCork']),
   kept('nowAPrize', 'Feeding it to the claw', 'claw', ['claw'], ['yarn', 'jigsaw', 'rubberLobster', 'tankCastle', 'balloon', 'ticketPunch', 'fishHook', 'woolHat', 'teapot']),
   kept('posted', 'Mailing it', 'mailbox', ['mailbox'], ['postcard', 'newspaper', 'coupon', 'hallPass', 'whaleRecord', 'gateKey', 'bakingTrays', 'paidStamp']),
@@ -33,10 +34,10 @@ export const ruins: Ruin[] = [
   kept('soldBack', 'Giving it to Mr. Tidewell', 'salesSign', ['tidewell', 'register'], ['conch', 'rubberLobster', 'teapot', 'birdhouse', 'whaleRecord', 'pogoStick', 'skateboard', 'newspaper', 'waterBottle', 'wobblyStool']),
   spent('burntOut', 'Using up the light', 'turnon', 'read', ['bigBulb', 'candles']),
   spent('letLoose', 'Letting the glowworms out', 'open', 'read', ['glowworms']),
-  spent('chewed', 'Chewing the gum', 'open use', 'read', ['gum']),
+  spent('chewed', 'Chewing the gum', 'open', 'read', ['gum']),
   spent('unwound', 'Pulling the yarn', 'pull', 'whatis', ['yarn']),
   spent('popped', 'Popping the balloon', 'push', 'read', ['balloon']),
-  spent('allUsedUp', 'Trying out the stamp', 'use', 'read', ['paidStamp']),
+  spent('allUsedUp', 'Trying out the stamp', 'push', 'read', ['paidStamp']),
 ];
 
 // ---- How a bad ending goes ----

@@ -265,7 +265,7 @@ DOUBT: You're not like other people, {you}. You're consistent.
 SHELL: I'd put you in my pocket, {you}. The good pocket.
 SHELL: You can hold Kevin, {you}. I don't let everybody hold Kevin.
 DEAL: I'd trade a lot of things, {you}. I wouldn't trade you.
-DEAL: If they were selling {you}s, I'd buy two. FULL price. One.
+DEAL: If they were selling more of you, {you}, I'd buy two. FULL price. Well. One.
 
 REACTION: chat, point
 [not speaking]

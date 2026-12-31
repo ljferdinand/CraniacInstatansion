@@ -110,7 +110,7 @@ openDeal: *SNIP* Why pay for a key?
 SCENE: What is: big fish hook
 KID: A big fish hook. You could pick a lock with that, or a fight with a tuna.
 
-SCENE: Use: big fish hook
+SCENE: Push: big fish hook
 KID: I'm not putting my own thumb on it.
 
 WORDS: Big fish hook
@@ -125,7 +125,7 @@ openDeal: *click* Ha! A nickel hook beats a six-dollar lock.
 SCENE: What is: snowshoes
 KID: Snowshoes. In a town with no snow. Everything here is ready for the wrong thing.
 
-SCENE: Use: snowshoes
+SCENE: Pull: snowshoes
 KID: I'd need something soft to walk on. Like snow, or very bad ground.
 
 SCENE: Read: snowshoes
@@ -143,7 +143,7 @@ crossDeal: One pair, three kids, one path. That is what I call value.
 SCENE: What is: tennis rackets
 KID: Two tennis rackets. They're flat, they're wide, and there's a pair of them.
 
-SCENE: Use: tennis rackets
+SCENE: Push: tennis rackets
 KID: Serve! ...Nobody returned it.
 
 WORDS: Tennis rackets
@@ -248,7 +248,7 @@ KID: A pack of gum, twenty sticks. It's the kind that never comes off anything.
 SCENE: Read: pack of gum
 KID: "STICKS TO EVERYTHING. CHEW IT ONCE, AND IT'S CHEWED."
 
-SCENE: Open / Use: pack of gum
+SCENE: Open: pack of gum
 KID: I'd better save it. It's the sticky sort.
 
 WORDS: Pack of gum
@@ -281,7 +281,7 @@ KID: A rubber stamp. It says "PAID," backwards. There's ink on it for one good t
 SCENE: Read: PAID stamp
 KID: "PAID." And on the side: "ONE USE. THINK FIRST."
 
-SCENE: Use: PAID stamp
+SCENE: Push: PAID stamp
 KID: I haven't got a bill. ...I wonder who has.
 
 WORDS: PAID stamp
@@ -444,7 +444,7 @@ after: You heard! Mind the step, ladies and gentlemen! We have ARRIVED!
 SCENE: What is: ticket punch
 KID: A ticket punch. Somebody somewhere is standing in a line, waiting for that.
 
-SCENE: Use / Push: ticket punch
+SCENE: Push: ticket punch
 NARRATOR: *click*
 KID: It makes a tiny hole in the shape of a heart.
 
@@ -462,8 +462,8 @@ after: Tickets, please! *click* Mind the step! *click* We have ARRIVED! *click* 
 SCENE: What is: wool hat
 KID: A wool hat, with a pompom. It's enormous. Whose HEAD was this for?
 
-SCENE: Use: wool hat
-KID: It came down to my knees. It was very warm in there, though.
+SCENE: Pull: wool hat
+KID: I pulled it on, and it came down to my knees. It was very warm in there, though.
 
 WORDS: Wool hat
 a: a wool hat
@@ -511,8 +511,8 @@ thanks: LOBSTER! Lobster, in MY pot! ...It squeaks. I do not care. It is the bes
 SCENE: What is: old boot
 KID: An old boot. It's been at the bottom of the harbor so long that it tastes like it. I assume.
 
-SCENE: Use: old boot
-KID: Somebody was here first. There are toe prints.
+SCENE: Pull: old boot
+KID: I pulled it on. Somebody was here first. There are toe prints.
 
 SCENE: Open: old boot
 KID: Sand, one pebble, and a smell like the whole ocean.
@@ -542,8 +542,8 @@ thanks: A little castle! And it has got real seaweed on it! Ooh, you can taste t
 SCENE: What is: big seashell
 KID: A big seashell. Hold it up to your ear, and there's the sea. So THAT's where it went.
 
-SCENE: Use: big seashell
-KID: *shhhhhhh* ...It wants to go home.
+SCENE: Turn on: big seashell
+KID: *shhhhhhh* ...It was already on.
 
 WORDS: Big seashell
 a: a big seashell
@@ -570,7 +570,7 @@ thanks: Whales. And behind them... waves. *yawn* I know that one. That is a Tues
 SCENE: What is: broken radio
 KID: A broken radio. It only gets one station, and that station is "shhhhhh."
 
-SCENE: Turn on / Use: broken radio
+SCENE: Turn on: broken radio
 NARRATOR: *kssshhhhhh* ...*kssshhhhhh*
 KID: It goes in and out. It sounds like the beach.
 
@@ -588,7 +588,7 @@ thanks: Is that... It sounds just like waves on stones. *yawn* Do not fix it. Ne
 SCENE: What is: pogo stick
 KID: A pogo stick. The ground goes up and down, and all you have to do is hang on.
 
-SCENE: Use: pogo stick
+SCENE: Push: pogo stick
 NARRATOR: *boing* *boing* *crash*
 KID: The ground is much stiller than I am.
 
@@ -603,7 +603,7 @@ thanks: WOAH! Ha! Up she goes! That is a heavy sea! That is a REAL sea! I can fe
 SCENE: What is: skateboard
 KID: A skateboard. One of the wheels is odd, so it never quite stands still.
 
-SCENE: Use: skateboard
+SCENE: Push: skateboard
 NARRATOR: *rumble* *rumble* *thud*
 KID: It leans to the left. So do I, now.
 
@@ -618,7 +618,7 @@ thanks: She ROLLS! She rolls to port! Now she rolls to starboard! Oh, I have mis
 SCENE: What is: wobbly stool
 KID: A stool with one short leg. It rocks whichever way you're not expecting.
 
-SCENE: Use: wobbly stool
+SCENE: Push: wobbly stool
 NARRATOR: *tk* *tk*
 KID: I feel a bit seasick.
 
@@ -636,7 +636,7 @@ thanks: It rocks! Look at that! One short leg, and it is just like the bridge in
 SCENE: What is: bicycle pump
 KID: A bicycle pump. There's a lot of air in there, if you work for it.
 
-SCENE: Use / Push: bicycle pump
+SCENE: Push: bicycle pump
 NARRATOR: *fsst* *fsst*
 KID: I pumped up the night a little.
 
@@ -665,7 +665,7 @@ thanks: AIR! *gasp* A WHOLE BIRTHDAY OF AIR! ...WHY IS MY VOICE LIKE THIS?
 SCENE: What is: bellows
 KID: Bellows, for a fireplace. They breathe in, they breathe out. Somebody ought to.
 
-SCENE: Use / Push: bellows
+SCENE: Push: bellows
 NARRATOR: *whoosh* ...*whoosh*
 KID: My hair moved.
 

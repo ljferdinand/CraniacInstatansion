@@ -55,6 +55,13 @@ export const spelled: Lexicon = {
   timberrrrr: 'T IH1 M B ER1 ER1 ER0', tracksuit: 'T R AE1 K S UW2 T', understudies: 'AH1 N D ER0 S T AH2 D IY0 Z', unhand: 'AH0 N HH AE1 N D',
   viewings: 'V Y UW1 IH0 NG Z', whee: 'W IY1', wheeeee: 'W IY1 IY1 IY1', wriggled: 'R IH1 G AH0 L D', wriggling: 'R IH1 G AH0 L IH0 NG',
   yuki: 'Y UW1 K IY0', zzz: 'Z Z Z', lupe: 'L UW1 P EY0', dr: 'D AA1 K T ER0',
+  // Slack Harbor.
+  fogged: 'F AO1 G D', glorp: 'G L AO1 R P', glowworm: 'G L OW1 W ER2 M', glowworms: 'G L OW1 W ER2 M Z', gumball: 'G AH1 M B AO2 L', "here'll": 'HH IH1 R AH0 L',
+  hnngh: 'HH AH1 N NG', inkwell: 'IH1 NG K W EH2 L', limpet: 'L IH1 M P IH0 T', minty: 'M IH1 N T IY0', mislay: 'M IH0 S L EY1', "nobody'll": 'N OW1 B AA2 D IY0 L',
+  ohhh: 'OW1 OW1', "one'll": 'W AH1 N AH0 L', oooo: 'UW1 UW1', periwinkle: 'P EH1 R IY0 W IH2 NG K AH0 L', porthole: 'P AO1 R T HH OW2 L', purl: 'P ER1 L', pym: 'P IH1 M', "pym's": 'P IH1 M Z',
+  "shan't": 'SH AE1 N T', shhhh: 'SH SH SH SH', shhhhhh: 'SH SH SH SH SH', skraw: 'S K R AO1', slops: 'S L AA1 P S', snorkels: 'S N AO1 R K AH0 L Z', somebodies: 'S AH1 M B AA2 D IY0 Z',
+  speckles: 'S P EH1 K AH0 L Z', swishy: 'S W IH1 SH IY0', "thing'll": 'TH IH1 NG AH0 L', tidewell: 'T AY1 D W EH2 L', tidying: 'T AY1 D IY0 IH0 NG', tighty: 'T AY1 T IY0',
+  tobogganing: 'T AH0 B AA1 G AH0 N IH0 NG', unposted: 'AH0 N P OW1 S T IH0 D', wheee: 'W IY1 IY1', woah: 'W OW1', wobbles: 'W AA1 B AH0 L Z',
   // The trailer, played backward.
   ylno: 'IH0 L N OW1', hserf: 'HH S ER1 F', gnipparw: 'N IH1 P AH0 R AW2', nac: 'N AE1 K', dnes: 'D N EH1 Z', mih: 'M IH1', kcab: 'K AE1 B',
   // Spelled one way and said two. This is the one we use more.

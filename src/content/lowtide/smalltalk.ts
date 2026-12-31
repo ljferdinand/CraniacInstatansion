@@ -49,8 +49,8 @@ export const smallTalk: Move[] = moves(`
   use telescope
   read logBook
   walk lightOut
-  whatis doubt
-  whatis doubt
+  whatis shell
+  whatis shell
   walk toTown
   walk shopDoor
   read seaJars
