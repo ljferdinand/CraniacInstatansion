@@ -113,7 +113,7 @@ rejects the game if there isn't one.
 ## The catalog
 
 A scenario can be one handmade game, or a catalog that nights are dealt from. `src/generator/catalog.ts` is the full
-definition, and `src/content/dredge/catalog` and `src/content/drivein/catalog` are the two there are. A catalog is data too, so that people can add to it one day.
+definition, and `src/content/dredge/catalog`, `src/content/drivein/catalog` and `src/content/lowtide/catalog` are the three there are. A catalog is data too, so that people can add to it one day.
 
 | Piece | What it is |
 | --- | --- |

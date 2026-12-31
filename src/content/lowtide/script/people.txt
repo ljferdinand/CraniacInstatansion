@@ -1,0 +1,765 @@
+# Low Tide: whoever took the sea, whatever was under it, and whoever has something the kids need. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# DOUBT has a normal explanation for everything, SHELL makes friends with anything in a shell and DEAL has never paid full price. They are parts:
+# every night casts three other kids in them. KID: is said by whichever of them is being played. When all three have a line in a row, only the one
+# being played says theirs. THIEF is whoever took the sea tonight, and UNDER is whatever was under it.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of whoever took the sea
+clerk: The Clerk
+octopus: Miss Inkwell
+crab: Mr. Pinch
+
+WORDS: Names of whoever was under it
+mayor: The Mayor Below
+ship: The Purser
+egg: The Egg
+
+
+== Whoever took the sea ==
+
+SCENE: What is: whoever took the sea, once it is given back
+THIEF: {thief.done}
+
+SCENE: What is: whoever took the sea, the first time
+THIEF: {thief.hello}
+DOUBT: {thief.seenDoubt}
+SHELL: {thief.seenShell}
+DEAL: {thief.seenDeal}
+
+SCENE: Give / Use: anything to whoever took the sea, once it is given back
+KID: We've got the sea back. Let's not start again.
+
+SCENE: Give / Use: anything to whoever took the sea
+KID: That didn't do it. It has to be {thief.wants}.
+
+
+== The Clerk ==
+
+SCENE: What is: the clerk
+KID: A clerk from the Water Department, with a desk, on the bottom of the sea. What would help is {thief.wants}.
+
+SCENE: Read: the clerk
+KID: There's a name tag. "WATER DEPARTMENT. HOW MAY I DECLINE TO HELP YOU?"
+
+SCENE: Push / Pull: the clerk
+CLERK: There's a form for pushing.
+
+SCENE: Open: the clerk
+CLERK: We're open nine to five. It is never nine to five.
+
+SCENE: Use / Pick up: the clerk
+CLERK: Please take a number. We're on four.
+KID: I'm number nine hundred.
+
+SCENE: Give / Use: anything to the clerk
+CLERK: I can't accept that. I can't accept anything. It's most of the job.
+
+WORDS: The clerk
+name: the clerk
+order: When the bill is paid. Until then, the water is off. ALL of the water.
+hello: Good evening. Slack Harbor? You are sixty years behind on your water. I have shut it off. It is all here. I counted.
+excuse: It's nothing personal. I've turned off rivers. I once turned off a cloud.
+seenDoubt: It got turned off. For not paying the BILL. ...That is a perfectly normal explanation, and I hate it.
+seenShell: You've got the whole sea behind your desk. Is it all right? Has anybody been feeding it?
+seenDeal: Sixty YEARS? And nobody even asked for a discount?
+trace: A desk. Right out there on the bottom of the sea. Somebody's sitting at it, stamping something.
+gossip: "WATER DEPARTMENT. FINAL PINK NOTICE. AFTER THIS THERE IS ONLY RED."
+wants: proof that the bill is paid, or a really good discount
+done: File closed. I may take a holiday. I have heard good things about the seaside.
+tale: A TIE! A TIE TOOK IT! NOBODY LISTENS TO GERALD!
+end: The clerk took a holiday, and spent it at the sea.
+
+
+== Miss Inkwell ==
+
+SCENE: What is: Miss Inkwell
+KID: An octopus in an apron. She's folded the sea into a laundry basket. What she needs is {thief.wants}.
+
+SCENE: Read: Miss Inkwell
+KID: There's writing on the apron. "A PLACE FOR EVERYTHING." She's added: "INCLUDING YOU."
+
+SCENE: Push / Pull: Miss Inkwell
+OCTOPUS: Mind the arms, dear. No, the other arms. No, dear, the OTHER ones.
+
+SCENE: Open: Miss Inkwell
+OCTOPUS: I'm an open book, dear. I'm alphabetical, too.
+
+SCENE: Use / Pick up: Miss Inkwell
+OCTOPUS: *splat* Oh, a cuddle! ...No? Then kindly wipe your hands, dear.
+
+SCENE: Give / Use: anything to Miss Inkwell
+OCTOPUS: Very nice, dear. I've put it away. ...Now I've put it back. That was hardly any trouble at all.
+
+WORDS: Miss Inkwell
+name: Miss Inkwell
+order: When I'm finished, dear. It was left lying about in a dreadful heap. I'm doing the corners now.
+hello: Oh, visitors! Don't look, it's a mess. I only came in to do the shallow end, and one thing led to another.
+excuse: I'll put it straight back, dear, as soon as there's nothing left to tidy.
+seenDoubt: It's an octopus, doing the laundry. ...I would like to go back to not having an explanation.
+seenShell: You did all this by yourself? It's folded so NICELY. ...I think the fish would like to be unfolded, though.
+seenDeal: You folded an OCEAN? What do you charge? No, really. What do you charge?
+trace: Somebody's out there, folding something very big and very wet. In quarters. They've got plenty of hands for it.
+gossip: "NO MESS TOO BIG. MISS INKWELL, TIDYING. EIGHT HANDS, NO WAITING. ASK AT LOW WATER."
+wants: something to keep eight hands busy
+done: I shan't be a moment, dear. I've only got the one arm free, and it's counting.
+tale: ARMS! TOO MANY ARMS! ARMS TOOK IT!
+end: Miss Inkwell knitted the lighthouse a scarf.
+
+
+== Mr. Pinch ==
+
+SCENE: What is: Mr. Pinch
+KID: A very small hermit crab, in a shell as big as a bus. The sea's in there with him. He'd leave it for {thief.wants}.
+
+SCENE: Read: Mr. Pinch
+KID: There's a mat in front of the shell. "PINCH. PLEASE KNOCK. PLEASE DON'T COME IN."
+
+SCENE: Push / Pull: Mr. Pinch
+CRAB: Oh, please don't rock it! It slops!
+
+SCENE: Open: Mr. Pinch
+CRAB: Oh, it's open. That's the trouble. There's no door on it at ALL. Anything could wash in.
+
+SCENE: Use / Pick up: Mr. Pinch
+KID: I can carry him. I can't carry his house.
+
+SCENE: Give / Use: anything to Mr. Pinch
+CRAB: That's very kind. But I couldn't live in it.
+
+WORDS: Mr. Pinch
+name: Mr. Pinch
+order: When I've found somewhere smaller. It's no good asking. It came WITH the sea in it.
+hello: Oh! Hello! I'm so sorry about the state of the place. I moved in on Sunday. There turned out to be a sea in it.
+excuse: I only wanted a bit of room to stretch. Now I get lost on the way to bed.
+seenDoubt: The sea is inside a crab. The sea. Is inside. A crab. Give me a minute.
+seenShell: Oh, look at you! You're the best one YET. ...That house is much too big for you, isn't it?
+seenDeal: Somebody sold you a place that size, with a leak like that? Oh, you got ROBBED.
+trace: A seashell. It's the size of a BUS. There's water dripping out of it, and one very small light on.
+gossip: "ROOM WANTED. SMALL. ROUND DOOR. PRESENT PLACE TOO BIG AND TOO WET. ASK FOR PINCH, FAR END OF HARBOR."
+wants: somewhere small, with a nice round door
+done: I can reach both walls at once! Listen! *tap* *tap* Both of them!
+tale: SHELL! BIG SHELL! LITTLE LEGS! WALKED OFF WITH IT!
+end: Mr. Pinch had a housewarming. Everybody had to stand outside.
+
+
+== Whatever was under it ==
+
+SCENE: What is: what was under it, once that is settled
+UNDER: {under.done}
+
+SCENE: What is: what was under it, the first time
+UNDER: {under.hello}
+DOUBT: {under.seenDoubt}
+SHELL: {under.seenShell}
+DEAL: {under.seenDeal}
+
+SCENE: Give / Use: anything to what was under it, once that is settled
+KID: That's all settled. It feels nice. Let's leave it like that.
+
+SCENE: Give / Use: anything to what was under it
+KID: That isn't it. What's wanted is {under.wants}.
+
+
+== The Mayor Below ==
+
+SCENE: What is: the Mayor Below
+KID: There's an old town down here, with all its lamps lit, and its mayor. What they want is {under.wants}.
+
+SCENE: Read: the Mayor Below
+KID: There's a sash. "MAYOR OF SLACK HARBOR." The date on it is 1926.
+
+SCENE: Push / Pull: the Mayor Below
+KID: My hand went in up to the wrist. It was like a cold bath in there.
+
+SCENE: Open: the Mayor Below
+MAYOR: My door is always open. The hinges have rusted.
+
+SCENE: Use / Pick up: the Mayor Below
+MAYOR: I'm afraid I don't lift.
+
+SCENE: Give / Use: anything to the Mayor Below
+MAYOR: Most kind. It isn't an answer, though, is it?
+
+WORDS: The Mayor Below
+name: the Mayor Below
+hello: Good evening. Welcome to Slack Harbor. The first one. We've kept the lamps lit. Is there any news from up the hill?
+seenDoubt: There's a town. Under the town. With people in it. ...Nobody mentioned this at the ticket booth.
+seenShell: Oh, they left the lights on for you. No. YOU left the lights on for THEM.
+seenDeal: You've been waiting since 1926? And nobody sent so much as a POSTCARD?
+trace: "LIGHTS BELOW AGAIN. ALL IN A ROW, LIKE WINDOWS. DID NOT TELL PYM."
+gossip: "GREETINGS FROM MAIN STREET, 1926." It's the same street. There's a fish over the chowder house.
+wants: an answer, in writing, from somebody up the hill
+secret: In 1926 the water was coming up, and half of us moved up the hill. We meant to go back and tell the rest.
+done: We'd stopped expecting anybody. It's a funny thing. You put the lamps out, and it isn't dark at all.
+end: The old town turned its lamps out, and got some sleep.
+
+
+== The Purser ==
+
+SCENE: What is: the Purser
+KID: An old ferry, the "Hope," with everybody still standing in line to get off. What they need is {under.wants}.
+
+SCENE: Read: the Purser
+KID: There's a list. Every name on it is ticked "ARRIVED." They're all still standing here.
+
+SCENE: Push / Pull: the Purser
+SHIP: No pushing, please. There's a line.
+
+SCENE: Open: the Purser
+SHIP: The gate stays shut until somebody says so. Nobody's said so.
+
+SCENE: Use / Pick up: the Purser
+SHIP: I never leave the ship. That's rather the difficulty.
+
+SCENE: Give / Use: anything to the Purser
+SHIP: Thank you, but I can't let anybody off for that.
+
+WORDS: The Purser
+name: the Purser
+hello: Tickets ready, please! We'll be letting you all off in a moment. ...We've been saying that for some time.
+seenDoubt: They're in a line. They're all just standing in a line. They could WALK. Why don't they walk?
+seenShell: They're all so polite. They're waiting for somebody to say that it's all right.
+seenDeal: Sixty years in one line? I would have asked for the manager.
+trace: "A FERRY AT THE DOCK. THERE IS NO DOCK. EVERYBODY ON DECK, IN LINE. SAME PEOPLE AS LAST TIME."
+gossip: "THE FERRY HOPE. ALL ARRIVED SAFELY." Nobody in the picture has got off.
+wants: somebody to say that they can go
+secret: The "Hope" never came in. We wrote in the book that she did. It looked better in the book.
+done: Shore leave, for all hands. I may take my hat off. I may take off BOTH hats.
+end: The "Hope" came in, at last, and the book is right.
+
+
+== The Egg ==
+
+SCENE: What is: the egg
+KID: An egg, as big as a garage. It's warm, and it's rocking. It wants {under.wants}.
+
+SCENE: Read: the egg
+KID: Speckles. If you look at them for long enough, they're all looking back.
+
+SCENE: Push / Pull: the egg
+KID: It's heavier on the inside. I don't know how else to put it.
+
+SCENE: Open: the egg
+KID: No. That's not my decision. That's somebody else's birthday.
+
+SCENE: Use / Pick up: the egg
+EGG: *thump*
+KID: It thumped at me.
+
+SCENE: Give / Use: anything to the egg
+EGG: *thump* *thump*
+KID: That isn't very cozy, I suppose.
+
+WORDS: The egg
+name: the egg
+hello: *thump* *thump* ...*thump*
+seenDoubt: It's a rock. It's a smooth, warm rock with a heartbeat. ...It's an egg. Whose egg? WHOSE EGG?
+seenShell: It's a baby! It's cold, and it can't sleep. Somebody took its blanket off. The blanket was the SEA.
+seenDeal: Do you know what an omelet that size... No. Sorry. No. I heard it. Sorry, egg.
+trace: "SOMETHING THUMPING UNDER THE MUD. IT WAS SLOWER WHEN THERE WAS WATER ON TOP."
+gossip: "SEE EGG ROCK! SMOOTH, WARM AND SPECKLED! DO NOT SIT."
+wants: something to keep warm with
+secret: We always knew it was an egg. We built a whole town on top of it, because it was warm, and we never told anybody.
+done: *zzzzzz* ...*zzzzzz*
+end: Nobody has told the egg how big it is going to be.
+
+
+== Mr. Pym's rack ==
+
+SCENE: What is: rack, with something on it, Mr. Pym in the office
+KID: There's {gift.a} on Mr. Pym's rack. He's standing right in front of it. He's not going anywhere.
+
+SCENE: Pick up / Open / Pull / Use: rack, Mr. Pym in the office
+PYM: That rack is harbor property. So is the air in front of it.
+KID: We need him out of this office.
+
+SCENE: Pick up: the thing, holding it
+KID: I've got that already.
+
+SCENE: Mr. Pym leaves the office
+PYM: What was THAT? Nothing happened. I'll go and make sure that nothing happened.
+
+SCENE: What is: Mr. Pym, on the pier
+KID: Mr. Pym, out on the pier. So there's nobody in his office.
+
+SCENE: Robbing the rack
+KID: {gift.line}
+[we see the pier; Mr. Pym goes back to his office; back to the kids]
+PYM: What are you doing by my rack?
+KID: Being reassured.
+
+WORDS: Getting each thing from Mr. Pym's rack
+gateKey: The harbor key! It was on a hook marked "WHAT KEY?"
+boltCutters: Bolt cutters. The label says "NOT FOR THE GATE." Thanks for the idea.
+bigBulb: A light bulb, bigger than my head. He KNEW the lighthouse was dark.
+snowshoes: Snowshoes. The label says "FOR THE USUAL." What usual?
+hallPass: A hall pass. He took it off the hook marked "NOBODY."
+paidStamp: A stamp that says "PAID." The label says "ASK ME AFTER THE BILL COMES."
+
+
+== Mr. Pym's rack, by complaint ==
+
+SCENE: Read: complaint box
+KID: "COMPLAINTS. PULL CORD, AND SOMEBODY WILL COME AND EXPLAIN WHY IT ISN'T ONE."
+DOUBT: Somebody. In this town that can only be one person. And then he isn't in his office.
+SHELL: He'd come all the way out here? Just for a complaint? He must be lonely.
+DEAL: One complaint, one harbor master, delivered to the pier. And who'd be watching his office?
+
+SCENE: Push / Pull / Use: complaint box, once the rack is empty
+NARRATOR: *ding-a-ling*
+KID: Nobody's coming. I think he's hiding under the desk.
+
+SCENE: Push / Pull / Use: complaint box, Mr. Pym on the pier
+PYM: One complaint at a time, please.
+
+SCENE: Push / Pull / Use: complaint box
+NARRATOR: *ding-a-ling-a-ling*
+[we see the office; Mr. Pym leaves; a pause; back to the kids; Mr. Pym appears]
+PYM: Somebody has a COMPLAINT? Impossible. Stand there, and I will explain. The sea is in excellent health...
+DOUBT: He has charts. He's unfolding CHARTS. I'm stuck here. Somebody go and look at his office.
+SHELL: He seems so glad of the company. I'd better stay. You could go and look at his office, though.
+DEAL: This is going to cost me an hour. Somebody make it worth it. Go to his OFFICE!
+
+SCENE: Walk to: a way out, he has hold of this kid
+PYM: I haven't got to the graph yet.
+KID: I can't get away. Somebody else will have to do it.
+
+SCENE: Robbing the rack after the complaint
+PYM: ...and so you see, you have no complaint. You're welcome. I must get back to my desk.
+
+REACTION: chat, point
+[news: rackGuarded; if not gotRack; if pym is in office]
+DOUBT: There's {gift.a} on Mr. Pym's rack, and Mr. Pym in front of it. He'd leave if somebody complained. He can't stand it.
+SHELL: Mr. Pym won't leave his rack, and it's got {gift.a} on it. There's a box for complaints, on the pier.
+DEAL: That's {gift.a}, on Mr. Pym's rack! Somebody go and COMPLAIN about something. On the pier. Loudly.
+
+
+== Mr. Pym's rack, by flag ==
+
+SCENE: Read: flagpole
+KID: "IN CASE OF EMERGENCY, RAISE FLAG. MR. PYM WILL COME AND TAKE IT DOWN."
+DOUBT: So if there was a flag up, he'd be out here. And not in his office.
+SHELL: Poor Mr. Pym. All the way out here, for one little flag.
+DEAL: One flag, and he drops everything. That's a very good price for an empty office.
+
+SCENE: Push / Pull / Use: flagpole, once the rack is empty
+KID: We've got what we needed. Let the man sit down.
+
+SCENE: Push / Pull / Use: flagpole, Mr. Pym on the pier
+PYM: Hands off the rope! There's no emergency! That's why I'm RUNNING!
+
+SCENE: Push / Pull / Use: flagpole
+NARRATOR: *squeak* *squeak* *squeak* ...*flap*
+KID: It's a red flag. It says "WHERE IS THE SEA?" Somebody sewed that by hand.
+[we see the office; Mr. Pym leaves; a pause; back to the kids; Mr. Pym appears]
+PYM: Who put that UP? People can SEE it! Oh, it's stuck. It's stuck. Nobody look up.
+KID: That'll keep him out of his office.
+
+SCENE: What is: flagpole, flag up
+KID: "WHERE IS THE SEA?" It's the first straight question I've seen in this town.
+
+SCENE: Robbing the rack after the flag
+PYM: Got it! There. No flag, no question. Everybody go back to not looking.
+
+REACTION: chat, point
+[news: rackGuarded; if not gotRack; if pym is in office]
+DOUBT: There's {gift.a} on Mr. Pym's rack. He'd only leave for an emergency. There's a flag for that, on the pier.
+SHELL: Mr. Pym's guarding {gift.a}. I don't like to trick him. ...That flagpole does look bare, though.
+DEAL: There's {gift.a}, right behind Mr. Pym! What we need's an emergency. There's a flagpole on the pier.
+
+
+== Dot ==
+
+WORDS: Getting each thing from Dot
+bakingTrays: Take my big trays, love. No biscuits tonight. There, both of them.
+glowworms: Have my glowworms, love. They light the pantry. I know my way round it.
+bigCork: You have this cork, love. It came out of the big vinegar. I never liked that vinegar.
+waterBottle: Take my hot-water bottle. It is fresh from the kettle. My feet will manage.
+teapot: You take the good teapot, love. Nobody here has sat still for a cup of tea since Sunday.
+boltCutters: Here, love. Bolt cutters. They were for the lobsters. They were BIG lobsters.
+candles: Take these candles, love. Nobody here has felt like a birthday.
+wobblyStool: Take that stool, love. It has been tipping people into their soup for years.
+
+SCENE: What is: Dot, before the trade
+KID: Dot, stirring a pot of nothing much. There's {gift.a} on the shelf behind her.
+DOT: It's got no TASTE, love. It was always the sea that did it. I'd swap {gift.a} for anything that's been in the sea.
+
+SCENE: What is: Dot, once the trade
+KID: Dot's humming, and tasting, and humming. It doesn't seem right to interrupt.
+
+SCENE: Give: anything to Dot, before the trade
+DOT: Bless you, but that won't taste of the sea. I want something that's BEEN there. Or looks it.
+
+SCENE: Use / Give: the right thing with Dot
+NARRATOR: {flavor.kind}
+[a pause]
+DOT: {flavor.thanks}
+DOT: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thank you, Dot!
+
+REACTION: chat, point
+[news: dotWants; if not potDone]
+DOUBT: The chowder has no taste. Dot would swap {gift.a} for anything that tastes of the sea. I didn't ask how she'd know.
+SHELL: Poor Dot. The soup's forgotten what the sea tastes like. She'd give us {gift.a} if we reminded it.
+DEAL: Dot's got {gift.a}, and she'd trade it for something from the sea. ANYTHING from the sea. She's not being picky.
+
+
+== Wren ==
+
+WORDS: Getting each thing from Wren
+bigBulb: There was a spare bulb. I was sitting on it. *yawn* I thought it was an egg.
+yarn: Take my knitting. *yawn* It was going to be a sea. I ran out of night.
+gateKey: You want the harbor key? *yawn* It was in my slipper.
+woolHat: Have my hat. *yawn* I won't need it. I'll have a pillow.
+snowshoes: Take my snowshoes. *yawn* They were for if it ever snowed.
+jigsaw: You finish that puzzle. *yawn* I only ever did the moon.
+postcard: Here. *yawn* I was going to write to somebody. I never knew what to put.
+candles: Take the candles. *yawn* I'm not staying up.
+birdhouse: The birdhouse. *yawn* Gerald said that it was "BENEATH HIM."
+
+SCENE: What is: Wren, before the trade
+KID: Wren, who keeps the light, and hasn't slept since Sunday. There's {gift.a} next to the lamp.
+WREN: It's too QUIET. I can't sleep without waves. I'd give {gift.a} for the sound of one wave.
+
+SCENE: What is: Wren, once the trade
+KID: Fast asleep, standing up. Shh.
+
+SCENE: Give: anything to Wren, before the trade
+WREN: Does it go shhhh? ...No? Then no, thank you.
+
+SCENE: Use / Give: the right thing with Wren
+NARRATOR: {waves.kind}
+[a pause]
+WREN: {waves.thanks}
+WREN: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thank you, Wren. ...Wren? Good night, Wren.
+
+REACTION: chat, point
+[news: wrenWants; if not wrenSleeps]
+DOUBT: Wren hasn't slept since the waves stopped. It's a known thing. We'd get {gift.a}, for anything that sounds like a wave.
+SHELL: Wren can't sleep without the waves. If we could just find something that goes "shhh." There's {gift.a} in it.
+DEAL: Up at the light: Wren will trade {gift.a} for the sound of the sea. That's {gift.a}, for a NOISE.
+
+
+== Captain Lull ==
+
+WORDS: Getting each thing from Captain Lull
+gateKey: The harbor key. It's no use to me. I only ever go over the top.
+bathMat: Have the mat out of my cabin. The bath's gone all uphill anyway.
+ticketPunch: Take the ticket punch. There's nobody to punch.
+fishHook: Take my lucky hook. It's never caught a thing. That's how it's lucky.
+bigCork: You have this cork. Every ship ought to carry one. I was holding on to it, in case.
+coupon: Here's a coupon. It came with the ferry.
+hallPass: Have my old hall pass. I've been a captain for thirty years, and nobody's ever asked to see it.
+bakingTrays: Two of Dot's trays. We use them for sledding. I mean, for biscuits.
+
+SCENE: What is: Captain Lull, before the trade
+KID: Captain Lull's holding on to the ticket booth with both hands. There's {gift.a} on the shelf inside.
+CAPTAIN: The ground won't MOVE. Thirty years at sea, and I can't stand up on anything that stands still. I'd swap {gift.a} for a good wobble.
+
+SCENE: What is: Captain Lull, once the trade
+KID: Captain Lull, swaying from side to side, as happy as a clam.
+CAPTAIN: Rough night! LOVELY rough night!
+
+SCENE: Give: anything to Captain Lull, before the trade
+CAPTAIN: That just lies there. I need something that ROLLS. Or tips. Or both.
+
+SCENE: Use / Give: the right thing with Captain Lull
+NARRATOR: {wobble.kind}
+[a pause]
+CAPTAIN: {wobble.thanks}
+CAPTAIN: {gift.line}
+[and it changes hands]
+KID: {gift.Name}! Thank you, Captain. ...Captain? Mind the... Captain!
+
+REACTION: chat, point
+[news: captainWants; if not captainSways]
+DOUBT: The Captain can't stand on ground that doesn't move. It's called sea legs. We'd get {gift.a}, for anything that wobbles.
+SHELL: The Captain keeps falling over, because nothing's rocking. I'd like to find something nice and wobbly.
+DEAL: The Captain's got {gift.a}, and wants a wobble. I've seen people pay for worse.
+
+
+== The Diver ==
+
+WORDS: Getting each thing from the Diver
+rackets: TAKE THESE RACKETS. IT IS HARD TO GET A GAME DOWN HERE.
+bathMat: TAKE THIS MAT. I FOUND IT ON A WHALE.
+newspaper: HERE. A NEWSPAPER. I ONLY WANTED THE CROSSWORD.
+waterBottle: TAKE MY HOT-WATER BOTTLE. IT IS WARM ENOUGH OUT HERE NOW.
+teapot: TAKE THIS TEAPOT. I COULD NEVER GET IT IN UNDER THE GLASS.
+paidStamp: TAKE THIS STAMP. IT WAS IN A SUNKEN DESK. THERE ARE A LOT OF THOSE.
+jigsaw: TAKE THIS PUZZLE. TRY DOING ONE IN THESE GLOVES.
+snowshoes: TAKE THESE SNOWSHOES. I HAVE LEAD BOOTS. IT WAS NEVER GOING TO WORK.
+ticketPunch: TAKE THIS TICKET PUNCH. IT WAS LYING BY THE OLD FERRY.
+
+SCENE: What is: the Diver, before the trade
+KID: A deep-sea diver, with a flat hose and {gift.a} tucked in the belt.
+DIVER: MMF. NO AIR. THE PUMP LEFT ON THE BOAT. THE BOAT LEFT ON THE SEA. TRADE YOU {gift.a} FOR SOME AIR.
+
+SCENE: What is: the Diver, once the trade
+KID: The diver's breathing in, and out, and in. Some people know how to enjoy themselves.
+
+SCENE: Give: anything to the Diver, before the trade
+DIVER: MMF! NOT THAT! AIR! IN HERE! HUFF, PUFF, AIR!
+
+SCENE: Use / Give: the right thing with the Diver
+NARRATOR: {air.kind}
+[a pause]
+DIVER: {air.thanks}
+DIVER: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thank you! ...I said THANK YOU! ...Never mind.
+
+REACTION: chat, point
+[news: diverWants; if not diverBreathes]
+DOUBT: The diver's hose is flat. It needs air, and we'd get {gift.a} for it. I don't know why nobody just opens the helmet.
+SHELL: The diver's run out of puff. Something that blows would help. There's {gift.a} for us, but I'd do it anyway.
+DEAL: The diver will trade {gift.a} for AIR. Air! It's free! It's EVERYWHERE! This is the best town in the world.
+
+
+== The owl ==
+
+WORDS: Getting each thing from the owl
+coupon: ...A coupon. "GOOD FOR ONE SECOND OPINION."
+fishHook: ...A big fish hook. It was holding the owl together.
+gum: ...A pack of gum. That explains the voice.
+candles: ...Birthday candles. "FOR THE GREAT HOOT. MANY HAPPY RETURNS."
+balloon: ...A balloon. That was its lung, I think.
+jigsaw: ...A jigsaw puzzle. It said it knew ALL. It had nearly finished the edges.
+rackets: ...Two tennis rackets. That was what it flapped with.
+radio: ...A broken radio. So THAT'S where it gets its answers.
+birdhouse: ...A birdhouse. It had been living there. I feel a little bad.
+
+SCENE: What is: mechanical owl, before it gave up
+KID: "THE GREAT HOOT. KNOWS ALL." There's {gift.a} behind the glass, by its feet.
+NARRATOR: "ASK... ME... ANYTHING." *click* "STUMP... ME... AND... WIN."
+
+SCENE: Push / Pull / Use / Turn on: mechanical owl, once it gave up
+NARRATOR: *whirr* "I... AM... THINKING... ABOUT... IT."
+
+SCENE: Push / Pull / Use / Turn on: mechanical owl, as DOUBT
+DOUBT (only): Where did the sea go?
+NARRATOR: "OUT."
+DOUBT (only): Out where?
+NARRATOR: "AWAY."
+DOUBT (only): HOW? It's thirty billion tons. Where would you PUT it?
+[a pause]
+NARRATOR: *whirr* *whirr* ...*sproing* "I... DO... NOT... KNOW."
+[a hatch opens]
+DOUBT (only): There. That wasn't so hard. I wish somebody in this town would try it.
+KID: {gift.line}
+
+SCENE: Push / Pull / Use / Turn on: mechanical owl, DOUBT is gone
+NARRATOR: "ASK... ME... ANYTHING."
+KID: Where's {doubt}?
+[a pause]
+NARRATOR: *whirr* ......*whirr* "I... DO... NOT... KNOW." *clunk*
+[a hatch opens]
+KID: No. You were supposed to know that one.
+KID: {gift.line}
+
+SCENE: Push / Pull / Use / Turn on: mechanical owl, before it gave up
+NARRATOR: *whirr* "YES." *click* "NO." *click* "ASK... AGAIN... LATER."
+SHELL: I believe it. It's got such big eyes. {doubt} would have some questions.
+DEAL: It's dodging. I know dodging. What this needs is somebody like {doubt}, who never takes yes for an answer.
+DOUBT: That isn't an answer.
+
+REACTION: chat, point
+[news: owlSmug; if not owlDone]
+DOUBT: There's an owl in the arcade that says it knows everything. It's got {gift.a}. I've got questions.
+SHELL: The owl in the arcade gives you {gift.a} if you stump it. I asked it how it was. It said "FINE."
+DEAL: "Stump me and win." That owl's got {gift.a}, and {doubt} has never once been convinced of anything. You see where I'm going.
+
+
+== The nest ==
+
+WORDS: Getting each thing from the nest
+gateKey: The harbor key! He was sitting on it.
+fishHook: A big fish hook. He was using it to scratch.
+paidStamp: A stamp that says "PAID." He has stamped himself. Twice.
+ticketPunch: A ticket punch. There are little hearts all over the nest.
+yarn: A ball of yarn. He was saving it for an egg.
+woolHat: A wool hat. It was the comfy bit.
+coupon: A coupon. He had only eaten the corner.
+radio: A broken radio. It was tuned to gulls.
+
+SCENE: What is: nest, before it is empty
+KID: Gerald's nest. There's {gift.a} in it. Gerald's looking at me as if I'd said that out loud.
+
+SCENE: What is: nest, once it is empty
+KID: Gerald's nest. There's a gap in it, where {gift.a} was. He's filled it with a chip.
+
+SCENE: Open / Pick up / Push / Pull / Use: nest, once it is empty
+GULL: SHELL FRIEND CAN. NOT YOU.
+
+SCENE: Open / Pick up / Push / Pull / Use: nest, as SHELL
+SHELL (only): Skraw. Skraw, Gerald. ...Please?
+GULL: ...MANNERS! FINALLY! MANNERS! TAKE IT! TAKE IT AND GO!
+[he moves over]
+KID: {gift.line}
+SHELL (only): You only have to ask. Nobody ever ASKS him.
+
+SCENE: Open / Pick up / Push / Pull / Use: nest, SHELL is gone
+KID: Skraw? ...That's how {shell} said hello to you. I don't know if I'm doing it right.
+[a pause]
+GULL: ...no. ...not right.
+[he moves over]
+GULL: SKRAW. LIKE THAT. ...take it. for {shell}.
+KID: {gift.line}
+
+SCENE: Open / Pick up / Push / Pull / Use: nest, before it is empty
+GULL: MINE! MINE! MINE!
+DOUBT: You can't reason with it. I tried. {shell} might, though. {shell} says hello to barnacles.
+DEAL: I offered him double. He doesn't want double. He wants somebody nice. That's {shell}'s department.
+SHELL: Oh. I should ask first.
+
+REACTION: chat, point
+[news: nestGuarded; if not nestDone]
+DOUBT: That gull's got {gift.a} in its nest. It doesn't respond to logic. It might respond to {shell}.
+SHELL: Gerald's got {gift.a}. He'd share, if somebody asked him properly. People are so rude to gulls.
+DEAL: There's {gift.a} in that nest, and the owner doesn't take money. Send in {shell}.
+
+
+== The gift shop ==
+
+WORDS: Getting each thing from Mr. Tidewell
+rubberLobster: One rubber lobster, squeak included. It breaks my heart.
+conch: One seashell, with sea noises. I am ruined.
+whaleRecord: One record of whales. They will never forgive me.
+tankCastle: One castle. Moat not included. I am giving away PROPERTY.
+skateboard: One skateboard, three good wheels, one with ideas.
+postcard: One postcard. Take it. TAKE it. I will just starve.
+bellows: One pair of bellows. You have taken the wind right out of me.
+glowworms: One jar of glowworms. I was reading by those!
+pogoStick: One pogo stick. My profits went the same way. Down.
+birdhouse: One birdhouse. I may have to move into it myself.
+
+SCENE: What is / Push / Pull: Mr. Tidewell, before the deal
+TIDEWELL: {gift.Name}! Genuine! Ninety dollars!
+DOUBT: That's not a price. That's a cry for help. {deal} should talk to him.
+SHELL: I've got a button and half a biscuit. {deal} always knows what to say to people like this.
+DEAL: Ninety. Ha. NINETY. Say that again.
+
+SCENE: What is / Push / Pull: Mr. Tidewell, as DEAL
+TIDEWELL: {gift.Name}! Genuine! Ninety dollars!
+DEAL (only): I'll give you a nickel.
+TIDEWELL: Eighty!
+DEAL (only): Four cents.
+[a pause]
+TIDEWELL: ...You're going DOWN!
+DEAL (only): Three cents. It's a slow week. You haven't got a sea. Who else is coming in?
+[it changes hands]
+TIDEWELL: {gift.line}
+DEAL (only): And he threw in the bag. I'd have gone to six.
+
+SCENE: What is / Push / Pull: Mr. Tidewell, DEAL is gone
+KID: {deal} would've got you down to three cents. I've only got a button.
+TIDEWELL: The loud one? Nickel, please, four cents, please? ...Where is the loud one?
+[nobody says anything, and it changes hands]
+TIDEWELL: {gift.line}
+TIDEWELL: No. Keep the button.
+
+SCENE: What is / Push / Pull: Mr. Tidewell, once the deal is done
+TIDEWELL: No more bargains! I've got a family of sponges to feed!
+
+REACTION: chat, point
+[news: priceHigh; if not haggled]
+DOUBT: The gift shop wants ninety dollars for {gift.a}. It isn't a normal price. It needs {deal}.
+SHELL: Mr. Tidewell has {gift.a}, and I couldn't get him under ninety dollars. I said "please" and everything. {deal}?
+DEAL: Ninety dollars, for {gift.a}. Leave him to me. Leave him ALL to me.
+
+
+== Things with something in them ==
+
+WORDS: Getting each thing from the lobster pot
+oldBoot: An old boot. It put up a fight.
+rubberLobster: A lobster! A rubber one. That's how bad things are.
+fishHook: A big fish hook. In a lobster pot. Somebody was in the wrong meeting.
+bikePump: A bicycle pump. It was a very lost bicycle.
+tankCastle: A little castle. Somebody was king of this pot.
+skateboard: A skateboard. A lobster would only need four of the feet.
+conch: A big seashell. There's nobody home. I knocked.
+
+SCENE: What is: lobster pot, before it is empty
+KID: A lobster pot, on a rope. It's hanging a bit crooked. There's something in it.
+
+SCENE: Pull / Open: lobster pot, before it is empty
+KID: Heave. Heave. Whatever this is, it was a lot lighter underwater.
+[and out it comes]
+KID: {gift.line}
+
+WORDS: Getting each thing from the newspaper box
+newspaper: One newspaper. The last one. It says "TIDE EXPECTED."
+coupon: No papers, but somebody has left a coupon.
+balloon: A balloon. It was the good news section.
+postcard: A postcard. It was under the bad news.
+whaleRecord: A record. "FREE WITH SUNDAY'S PAPER." It was a strange Sunday.
+candles: Birthday candles. I suppose the paper is having one.
+
+SCENE: What is: newspaper box, before it is empty
+KID: A newspaper box. The door's stuck on something.
+
+SCENE: Open / Pull / Use: newspaper box, before it is empty
+NARRATOR: *thunk* *rattle*
+[and out it comes]
+KID: {gift.line}
+
+WORDS: Getting each thing from the raincoat
+gum: A pack of gum! Only a little bit damp.
+woolHat: A wool hat. It was in the sleeve. So was a crab. Hello.
+yarn: A ball of yarn. It kept coming. I thought it was the lining.
+hallPass: A hall pass. In a lighthouse. Who was checking?
+bellows: Bellows. In a POCKET. I want this coat.
+radio: A broken radio. It was whispering in there.
+oldBoot: An old boot. In a pocket. I have stopped asking.
+balloon: A balloon. That was the bulge.
+
+SCENE: What is: raincoat, before it is empty
+KID: A yellow raincoat, on a hook. One of the pockets is bulging.
+
+SCENE: Open / Pick up / Pull: raincoat, before it is empty
+KID: Pocket. Pocket. Pocket with a pocket in it...
+[and out it comes]
+KID: {gift.line}
+
+WORDS: Getting each thing from the gumball machine
+gum: A whole pack of gum! It has given up doing them one at a time.
+glowworms: A jar of glowworms. I am so glad that I did not just chew.
+rubberLobster: A rubber lobster. It says "FLAVOR: LOBSTER."
+balloon: A balloon. It blew it all by itself.
+coupon: A coupon. "SORRY ABOUT THE GUM."
+
+SCENE: What is: gumball machine, before it is empty
+KID: A gumball machine. There's something in there that isn't a gumball.
+
+SCENE: Push / Pull / Use: gumball machine, before it is empty
+NARRATOR: *clunk* *rattle* *rattle* ...*POP*
+[and out it comes]
+KID: {gift.line}
+
+WORDS: Getting each thing from the prize drawer
+pogoStick: A pogo stick. Top prize. It has dust on it from 1961.
+skateboard: A skateboard! With one odd wheel. That is probably why nobody won it.
+rackets: Two tennis rackets. No balls. That was the second prize.
+whaleRecord: A record of whales. They sound surprised to have been won.
+jigsaw: A jigsaw puzzle. "ALL HERE." We will see.
+tankCastle: A tiny castle. I have won PROPERTY.
+bikePump: A bicycle pump. The bicycle was fifty thousand tickets.
+bathMat: A rubber bath mat. It was stuck to the drawer. By every single cup.
+
+SCENE: What is: prize drawer, before it is empty
+KID: The prize drawer. "TEN THOUSAND TICKETS AND UP." It's open a crack. Nobody's counting.
+
+SCENE: Open / Pull: prize drawer, before it is empty
+KID: We've got no tickets. We've got a very good reason, though.
+[and out it comes]
+KID: {gift.line}

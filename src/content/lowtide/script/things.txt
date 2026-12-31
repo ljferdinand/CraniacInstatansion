@@ -1,0 +1,675 @@
+# Low Tide: what can be carried, and what the verbs are called.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# DOUBT has a normal explanation for everything, SHELL makes friends with anything in a shell and DEAL has never paid full price. They are parts:
+# every night casts three other kids in them. KID: is said by whichever of them is being played. When all three have a line in a row, only the one
+# being played says theirs. THIEF is whoever took the sea tonight, and UNDER is whatever was under it.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the verbs
+push: Push
+open: Open
+walk: Walk to
+unlock: Unlock
+turnon: Turn on
+pull: Pull
+close: Close
+whatis: What is
+use: Use
+turnoff: Turn off
+give: Give
+read: Read
+newkid: New kid
+pickup: Pick up
+fix: Fix
+
+WORDS: Names of things to carry
+gateKey: harbor key
+boltCutters: bolt cutters
+fishHook: big fish hook
+snowshoes: snowshoes
+rackets: tennis rackets
+bakingTrays: baking trays
+bigBulb: giant light bulb
+glowworms: glowworms
+candles: birthday candles
+bigCork: giant cork
+gum: pack of gum
+bathMat: bath mat
+paidStamp: PAID stamp
+coupon: coupon
+yarn: ball of yarn
+jigsaw: jigsaw
+teapot: teapot
+birdhouse: birdhouse
+postcard: postcard
+newspaper: newspaper
+hallPass: hall pass
+ticketPunch: ticket punch
+woolHat: wool hat
+waterBottle: water bottle
+rubberLobster: rubber lobster
+oldBoot: old boot
+tankCastle: aquarium castle
+conch: seashell
+whaleRecord: whale record
+radio: broken radio
+pogoStick: pogo stick
+skateboard: skateboard
+wobblyStool: wobbly stool
+bikePump: bicycle pump
+balloon: balloon
+bellows: bellows
+
+
+== Anything ==
+
+SCENE: Pick up: anything on this page
+DOUBT: Found it. I expect somebody just put it down.
+SHELL: Come along, you. You can meet the others.
+DEAL: Finders keepers. That's a contract.
+
+
+== Harbor key ==
+
+SCENE: What is: harbor key
+KID: A big iron key, green at the edges. The tag says "HARBOR."
+
+SCENE: Read: harbor key
+KID: "HARBOR. RETURN TO PYM. PYM WILL KNOW."
+
+WORDS: Harbor key
+a: the harbor key
+openDoubt: It fits, it turns, it opens. Finally, something in this town that works normally.
+openShell: There. Out you come, Priscilla. I'll put you somewhere damp.
+openDeal: That lock cost six dollars. Bought in a hurry, too.
+
+
+== Bolt cutters ==
+
+SCENE: What is: bolt cutters
+KID: Bolt cutters. They're as long as my arm, and a lot more certain.
+
+SCENE: Read: bolt cutters
+KID: "FOR EMERGENCIES. NOT THAT THERE ARE ANY."
+
+WORDS: Bolt cutters
+a: the bolt cutters
+openDoubt: *SNIP* There. An open gate, for a completely legal reason that I will think of later.
+openShell: *SNIP* Sorry! Sorry, lock. You were only doing your job.
+openDeal: *SNIP* Why pay for a key?
+
+
+== Big fish hook ==
+
+SCENE: What is: big fish hook
+KID: A big fish hook. You could pick a lock with that, or a fight with a tuna.
+
+SCENE: Push: big fish hook
+KID: I'm not putting my own thumb on it.
+
+WORDS: Big fish hook
+a: a big fish hook
+openDoubt: A lock is five pins and a spring. *tick* *tick* *click* Four pins. It was a cheap one.
+openShell: *tick* *tick* *click* It gave a little sigh. I think it was tired of being shut.
+openDeal: *click* Ha! A nickel hook beats a six-dollar lock.
+
+
+== Snowshoes ==
+
+SCENE: What is: snowshoes
+KID: Snowshoes. In a town with no snow. Everything here is ready for the wrong thing.
+
+SCENE: Pull: snowshoes
+KID: I'd need something soft to walk on. Like snow, or very bad ground.
+
+SCENE: Read: snowshoes
+KID: "SIZE: YES."
+
+WORDS: Snowshoes
+a: some snowshoes
+crossDoubt: Weight over area. It is only arithmetic. *glorp* ...Loud arithmetic.
+crossShell: Look, everybody down there! I'm a DUCK! *glorp* *glorp*
+crossDeal: One pair, three kids, one path. That is what I call value.
+
+
+== Tennis rackets ==
+
+SCENE: What is: tennis rackets
+KID: Two tennis rackets. They're flat, they're wide, and there's a pair of them.
+
+SCENE: Push: tennis rackets
+KID: Serve! ...Nobody returned it.
+
+WORDS: Tennis rackets
+a: two tennis rackets
+crossDoubt: Tie one to each foot. This is a perfectly normal way to cross a harbor. *glorp*
+crossShell: *glorp* *glorp* Love-fifteen! Love-thirty! Everybody in the mud is watching!
+crossDeal: *glorp* I'll sell them again after. 'As worn at sea.'
+
+
+== Baking trays ==
+
+SCENE: What is: baking trays
+KID: Two baking trays, as big as doormats. You could go tobogganing on them.
+
+SCENE: Read: baking trays
+KID: "CHOWDER HOUSE. BISCUITS ONLY." Well, it nearly says that. It's mostly burnt.
+
+WORDS: Baking trays
+a: two baking trays
+crossDoubt: Trays. Spread the load, and slide. I'm not skating, I'm conducting an experiment.
+crossShell: *shhhlip* *shhhlip* It's like skating! On soup!
+crossDeal: *shhhlip* Dot will never miss them. If Dot does, they were a rental.
+
+
+== Giant light bulb ==
+
+SCENE: What is: giant light bulb
+KID: A light bulb the size of my head. It must be for something enormous.
+
+SCENE: Read: giant light bulb
+KID: "LIGHTHOUSE BULB. 10,000 WATTS. LIGHT IT ONCE, WHERE IT COUNTS."
+
+SCENE: Turn on: giant light bulb
+KID: Not out here. It's only got the one good glow in it.
+
+WORDS: Giant light bulb
+a: the giant light bulb
+lightDoubt: It screws in. Righty tighty. See? A lamp with a bulb in it. No mystery.
+lightShell: Hold still, lamp. I know. It's been dark in there for days.
+lightDeal: Biggest bulb in the county, and we got it for NOTHING.
+thanks: I left a very large light bulb behind. I expect somebody will change it.
+
+
+== Jar of glowworms ==
+
+SCENE: What is: jar of glowworms
+KID: A jar of glowworms. Every one of them's wide awake. You could read by it.
+
+SCENE: Read: jar of glowworms
+KID: "DO NOT OPEN. THEY KNOW THE WAY OUT."
+
+SCENE: Open: jar of glowworms
+KID: They'd be gone in a second. I'll keep the lid on.
+
+WORDS: Jar of glowworms
+a: a jar of glowworms
+lightDoubt: They are only insects. Insects in a lens. It is optics. ...All right, it is lovely.
+lightShell: In you go. All of you. Shine as hard as you can! ...Oh, look at them. LOOK at them!
+lightDeal: They work nights, and all they want is leaves. Best deal in this whole town.
+thanks: I looked it up. A glowworm is really a beetle. It was a very normal night for the beetles.
+
+
+== Birthday candles ==
+
+SCENE: What is: birthday candles
+KID: Birthday candles. A whole box. They're the kind that won't blow out.
+
+SCENE: Read: birthday candles
+KID: "BURNS ONCE. BURNS WELL. MAKE A WISH."
+
+SCENE: Turn on: birthday candles
+KID: Not here. They'd be gone before anybody saw.
+
+WORDS: Birthday candles
+a: the birthday candles
+lightDoubt: Forty candles and a very big lens. Any small light will do. That is just how lenses work.
+lightShell: Happy birthday, dear lighthouse! ...It is somebody's. It must be.
+lightDeal: A nickel of wax, and you could see it from the MOON. I should be in business.
+thanks: We had forty candles, and nobody made a wish. I would like that noted. ...I made a small one.
+
+
+== Giant cork ==
+
+SCENE: What is: giant cork
+KID: A cork as big as a bucket. I don't want to meet the bottle.
+
+SCENE: Read: giant cork
+KID: "DO NOT REMOVE." Remove from WHAT?
+
+WORDS: Giant cork
+a: a giant cork
+fixDoubt: A cork floats. Put a floating thing in a sinking thing. That is just balance. *thup*
+fixShell: *thup* There you are, ferry. All better. Does it still hurt?
+fixDeal: *thup* Free cork, fixed ferry. I should charge the Captain for parking.
+
+
+== Pack of gum ==
+
+SCENE: What is: pack of gum
+KID: A pack of gum, twenty sticks. It's the kind that never comes off anything.
+
+SCENE: Read: pack of gum
+KID: "STICKS TO EVERYTHING. CHEW IT ONCE, AND IT'S CHEWED."
+
+SCENE: Open: pack of gum
+KID: I'd better save it. It's the sticky sort.
+
+WORDS: Pack of gum
+a: a whole pack of gum
+fixDoubt: We all chewed. It took ten minutes. It's a polymer. It's practically science. *splat*
+fixShell: Everybody chew! ...Now stick it on, gently. *splat* It smells of mint. She likes it.
+fixDeal: Twenty sticks of gum. *splat* That's cheaper than a boatyard, and it's MINTY.
+
+
+== Rubber bath mat ==
+
+SCENE: What is: rubber bath mat
+KID: A rubber bath mat, with about a hundred suction cups. It keeps trying to hold my hand.
+
+SCENE: Read: rubber bath mat
+KID: "STAYS PUT, EVEN WET."
+
+WORDS: Rubber bath mat
+a: a rubber bath mat
+fixDoubt: Rubber, with suction cups. It was built to be underwater. This is what it is FOR. *thwup*
+fixShell: *thwup* *thwup* *thwup* Every little cup is giving her a kiss.
+fixDeal: *thwup* One bath mat. Used once. Still worth a dollar.
+
+
+== PAID stamp ==
+
+SCENE: What is: PAID stamp
+KID: A rubber stamp. It says "PAID," backwards. There's ink on it for one good thump.
+
+SCENE: Read: PAID stamp
+KID: "PAID." And on the side: "ONE USE. THINK FIRST."
+
+SCENE: Push: PAID stamp
+KID: I haven't got a bill. ...I wonder who has.
+
+WORDS: PAID stamp
+a: the PAID stamp
+doDoubt: You want proof of payment? *THUMP* Proof.
+doShell: Here. It has been overdue so long. It must be so heavy. *THUMP* There.
+doDeal: Sixty years of water, and what we paid for it is one *THUMP*. That's the best deal of my LIFE.
+last: PAID. It says PAID. It is... It has been sixty years. I have never got to CLOSE one.
+after: Balance: zero. Oh, that is a beautiful number. It is so round. Take your sea, please. Sign nowhere.
+
+
+== Coupon ==
+
+SCENE: What is: coupon
+KID: A coupon. It smells of low tide and savings.
+
+SCENE: Read: coupon
+KID: "100% OFF ANY WATER BILL. NOBODY HAS EVER USED ONE OF THESE."
+
+WORDS: Coupon
+a: a coupon
+doDoubt: It says "one sea, free, with any sea." It is a valid coupon. I read the back.
+doShell: We have a coupon. I hope that is all right. It is a bit crumpled. It has been brave.
+doDeal: READ it and WEEP. No limit, no minimum, no expiry. I have waited my whole LIFE for this.
+last: One hundred percent off. It is... in order. It does not even say "one per household."
+after: In that case, the balance is nothing, and I have been out here for nothing. How nice. Take your sea.
+
+
+== Ball of yarn ==
+
+SCENE: What is: ball of yarn
+KID: A ball of yarn, as blue as a sea. You could keep a lot of hands busy with that.
+
+SCENE: Pull: ball of yarn
+KID: If I start pulling, I won't stop.
+
+SCENE: Push: ball of yarn
+NARRATOR: *roll* *roll* *roll*
+KID: Come BACK here.
+
+WORDS: Ball of yarn
+a: a ball of yarn
+doDoubt: Knitting. Eight arms. It is a simple matter of matching supply to demand.
+doShell: Would you like to make something? You have such a lot of hands to keep warm.
+doDeal: One ball of yarn for one sea. You will not find a better rate this side of the mud.
+last: Oh! Yarn! Oh, there is so much of it, and it is in such a STATE. Here. Hold this basket.
+after: Knit one, purl one, knit one, purl one, all at ONCE! Take the sea, dears. It was only going to get wrinkled.
+
+
+== Jigsaw puzzle ==
+
+SCENE: What is: jigsaw puzzle
+KID: A jigsaw puzzle. Five thousand pieces, and somebody's written "ALL HERE" on the lid. It rattles.
+
+SCENE: Read: jigsaw puzzle
+KID: "THE SEA, BY MOONLIGHT. 5,000 PIECES. 4,900 OF THEM ARE BLUE."
+
+SCENE: Open: jigsaw puzzle
+KID: Not here. Somebody would have to put it all back.
+
+WORDS: Jigsaw puzzle
+a: a jigsaw puzzle
+doDoubt: Five thousand pieces. If somebody likes putting things where they belong, this ought to take a while.
+doShell: It is a picture of the sea. You could tidy THIS one, and we could have the big one back?
+doDeal: Five thousand pieces, and I counted, and they're all there. You won't get THAT at a yard sale.
+last: A PUZZLE. Edges first. No, corners. No! Edges with four arms, corners with the other four!
+after: I shall be at this until spring. Do take the sea, dears. It is in the way of the table.
+
+
+== Teapot ==
+
+SCENE: What is: teapot
+KID: A china teapot, with a round lid and a view out of the spout. It looks cozy.
+
+SCENE: Open: teapot
+KID: Empty. It would be a nice size for somebody.
+
+WORDS: Teapot
+a: a teapot
+doDoubt: Consider it logically. Front door, back door, handle. It is a house. It is only a coincidence that it pours.
+doShell: I found you a new shell! It has a little hat. And a nose. You will be so handsome.
+doDeal: One owner. Lovely spout. Original lid. Make me an offer. Make me a SEA.
+last: Is that a round door? With a LID? May I? *scuttle* *clink* Oh. OH. It has a SPOUT.
+after: It is snug! It is so snug! Do take the old one. It was far too big, and it had a sea in it.
+
+
+== Birdhouse ==
+
+SCENE: What is: birdhouse
+KID: A little birdhouse, with a round door. Somebody has painted flowers on it.
+
+SCENE: Read: birdhouse
+KID: "TO LET. NO BIRDS." Somebody was very disappointed.
+
+WORDS: Birdhouse
+a: a birdhouse
+doDoubt: Nobody is using it. You need a house. The label says "bird." I am prepared to overlook that.
+doShell: I found you a new home! There is a perch, so I can come and visit.
+doDeal: Prime location. Wherever you put it. Round door, one room, no stairs. Going, going...
+last: A round DOOR. A round door, just my size. May I? *scuttle* *thunk* Ooh. It has a PORCH.
+after: I always wanted a porch! Leave the old one. Leave everything in it. It was mostly sea.
+
+
+== Postcard ==
+
+SCENE: What is: postcard
+KID: A blank postcard, with a picture of Main Street on it. Somebody ought to write to somebody.
+
+SCENE: Read: postcard
+KID: "DEAR" and then nothing. Somebody started this, and stopped.
+
+WORDS: Postcard
+a: a postcard
+doDoubt: You wanted something in writing. Here. It is short. We wrote it just now. It is still true.
+doShell: We brought you a letter. We all signed it. I drew a snail.
+doDeal: We'd have sent it, but have you SEEN what they want for a stamp?
+last: "Dear all. We are sorry. We should have told you. Come up whenever you like." ...Somebody WROTE.
+after: Sixty years of standing at the mailbox. Turn off the lamps, everybody! We have heard!
+
+
+== Newspaper ==
+
+SCENE: What is: newspaper
+KID: "The Slack Harbor Same." It's the only one with a page nine.
+
+SCENE: Read: newspaper
+KID: "TIDE STILL EXPECTED." And on page nine, very small: a correction, for the people below.
+
+SCENE: Open: newspaper
+KID: It's mostly weather. It just says "weather."
+
+WORDS: Newspaper
+a: a newspaper
+doDoubt: Page nine, at the bottom. A correction. In small print, but it is there. Facts are facts.
+doShell: Look, you are in the newspaper! They spelled everybody right.
+doDeal: It was free, so I read all of it. Page nine. You will want to sit down.
+last: "CORRECTION. In 1926 we said that everybody got out. We should have checked. We are sorry." ...Oh.
+after: It is in the PAPER. It is OFFICIAL. Turn off the lamps, everybody! We have been corrected!
+
+
+== Hall pass ==
+
+SCENE: What is: hall pass
+KID: A hall pass. It must be from a very strict school.
+
+SCENE: Read: hall pass
+KID: "THE BEARER MAY GO. NOBODY IS TO STOP THEM. NOT EVEN THEMSELVES."
+
+WORDS: Hall pass
+a: a hall pass
+doDoubt: It says the bearer may leave. It does not say leave WHAT. I think that is very clear.
+doShell: Here. It means that you are allowed. You were always allowed, I think. But now it says so.
+doDeal: One pass. Good for one trip, and it does not say how many people. I checked for that.
+last: "The bearer may go." ...May GO? All of us? Nobody has ever said that. Not in all these years.
+after: You heard! Mind the step, ladies and gentlemen! We have ARRIVED!
+
+
+== Ticket punch ==
+
+SCENE: What is: ticket punch
+KID: A ticket punch. Somebody somewhere is standing in a line, waiting for that.
+
+SCENE: Push: ticket punch
+NARRATOR: *click*
+KID: It makes a tiny hole in the shape of a heart.
+
+WORDS: Ticket punch
+a: a ticket punch
+doDoubt: You cannot get off until the tickets are punched. Well? *click* It is only procedure.
+doShell: May I do yours first? *click* It makes a little heart! They all get a little heart!
+doDeal: *click* *click* *click* No charge. Do not get used to it.
+last: *click* That is... That is the sound. That is the sound we have been waiting for.
+after: Tickets, please! *click* Mind the step! *click* We have ARRIVED! *click* We have ARRIVED!
+
+
+== Wool hat ==
+
+SCENE: What is: wool hat
+KID: A wool hat, with a pompom. It's enormous. Whose HEAD was this for?
+
+SCENE: Pull: wool hat
+KID: I pulled it on, and it came down to my knees. It was very warm in there, though.
+
+WORDS: Wool hat
+a: a wool hat
+doDoubt: Heat escapes from the top. That is a fact about heads. It is probably a fact about eggs.
+doShell: There you are. Pull it down over your... over all of you. Are you warm? You look warm.
+doDeal: One hat, one size. It fits perfectly, and it was FREE. Look at that. LOOK at it.
+last: *thump* ...*thump* ......*thump*
+after: *zzzzzz*
+
+
+== Hot-water bottle ==
+
+SCENE: What is: hot-water bottle
+KID: A hot-water bottle, and it's still hot. Somebody's going to have cold feet.
+
+SCENE: Open: hot-water bottle
+KID: No. It's the hot part that's the good part.
+
+WORDS: Hot-water bottle
+a: a hot-water bottle
+doDoubt: Thirty-seven degrees. That is the correct temperature for an egg. For most eggs.
+doShell: Snuggle up. There. It is nearly like having somebody. *pat* *pat*
+doDeal: It's hot, it's rubber, it's yours. All I'm asking for is a little peace and quiet.
+last: *thump* ...*thump* ......*thump*
+after: *zzzzzz*
+
+
+== Rubber lobster ==
+
+SCENE: What is: rubber lobster
+KID: A rubber lobster. It's the only lobster for miles. Its name is on the bottom: "MADE BY MACHINE."
+
+SCENE: Push: rubber lobster
+NARRATOR: *squeak*
+KID: It never gets old.
+
+WORDS: Rubber lobster
+a: a rubber lobster
+kind: *plop* ...*squeak*
+thanks: LOBSTER! Lobster, in MY pot! ...It squeaks. I do not care. It is the best I have had since Sunday.
+
+
+== Old boot ==
+
+SCENE: What is: old boot
+KID: An old boot. It's been at the bottom of the harbor so long that it tastes like it. I assume.
+
+SCENE: Pull: old boot
+KID: I pulled it on. Somebody was here first. There are toe prints.
+
+SCENE: Open: old boot
+KID: Sand, one pebble, and a smell like the whole ocean.
+
+WORDS: Old boot
+a: an old boot
+kind: *plop* ...*glug*
+thanks: A boot! Fresh out of the harbor! Oh, taste that. Salt, and tar, and somebody's foot. THAT is the sea.
+
+
+== Aquarium castle ==
+
+SCENE: What is: aquarium castle
+KID: A little castle out of a fish tank. It's green, and it smells like the bottom of the sea.
+
+SCENE: Open: aquarium castle
+KID: The drawbridge is painted on. I knocked anyway.
+
+WORDS: Aquarium castle
+a: an aquarium castle
+kind: *plop* ...*blub*
+thanks: A little castle! And it has got real seaweed on it! Ooh, you can taste the moat.
+
+
+== Big seashell ==
+
+SCENE: What is: big seashell
+KID: A big seashell. Hold it up to your ear, and there's the sea. So THAT's where it went.
+
+SCENE: Turn on: big seashell
+KID: *shhhhhhh* ...It was already on.
+
+WORDS: Big seashell
+a: a big seashell
+kind: *shhhhhhh* ...*shhhhhhh*
+thanks: That is... that is waves. That is my waves. *yawn* How did you get them in there?
+
+
+== Whale record ==
+
+SCENE: What is: whale record
+KID: A record. "SONGS OF THE WHALES, WITH WAVES." It's number one with whales.
+
+SCENE: Read: whale record
+KID: "SIDE A: OOOO. SIDE B: OOOO, CONTINUED. BOTH SIDES: WAVES."
+
+WORDS: Whale record
+a: a whale record
+kind: *crackle* "oooOOOooo..." *shhhh* "...oooOOOooo"
+thanks: Whales. And behind them... waves. *yawn* I know that one. That is a Tuesday whale.
+
+
+== Broken radio ==
+
+SCENE: What is: broken radio
+KID: A broken radio. It only gets one station, and that station is "shhhhhh."
+
+SCENE: Turn on: broken radio
+NARRATOR: *kssshhhhhh* ...*kssshhhhhh*
+KID: It goes in and out. It sounds like the beach.
+
+SCENE: Fix: broken radio
+KID: It'd be a worse radio if it worked.
+
+WORDS: Broken radio
+a: a broken radio
+kind: *kssshhhhhh* ...*kssshhhhhh*
+thanks: Is that... It sounds just like waves on stones. *yawn* Do not fix it. Never fix it.
+
+
+== Pogo stick ==
+
+SCENE: What is: pogo stick
+KID: A pogo stick. The ground goes up and down, and all you have to do is hang on.
+
+SCENE: Push: pogo stick
+NARRATOR: *boing* *boing* *crash*
+KID: The ground is much stiller than I am.
+
+WORDS: Pogo stick
+a: a pogo stick
+kind: *boing* *boing* *boing*
+thanks: WOAH! Ha! Up she goes! That is a heavy sea! That is a REAL sea! I can feel my KNEES again!
+
+
+== Skateboard ==
+
+SCENE: What is: skateboard
+KID: A skateboard. One of the wheels is odd, so it never quite stands still.
+
+SCENE: Push: skateboard
+NARRATOR: *rumble* *rumble* *thud*
+KID: It leans to the left. So do I, now.
+
+WORDS: Skateboard
+a: a skateboard
+kind: *rumble* *rumble*
+thanks: She ROLLS! She rolls to port! Now she rolls to starboard! Oh, I have missed falling over PROPERLY.
+
+
+== Wobbly stool ==
+
+SCENE: What is: wobbly stool
+KID: A stool with one short leg. It rocks whichever way you're not expecting.
+
+SCENE: Push: wobbly stool
+NARRATOR: *tk* *tk*
+KID: I feel a bit seasick.
+
+SCENE: Fix: wobbly stool
+KID: It would only be a stool, then.
+
+WORDS: Wobbly stool
+a: a wobbly stool
+kind: *tk* *tk* ...*tk* *tk*
+thanks: It rocks! Look at that! One short leg, and it is just like the bridge in a swell!
+
+
+== Bicycle pump ==
+
+SCENE: What is: bicycle pump
+KID: A bicycle pump. There's a lot of air in there, if you work for it.
+
+SCENE: Push: bicycle pump
+NARRATOR: *fsst* *fsst*
+KID: I pumped up the night a little.
+
+WORDS: Bicycle pump
+a: a bicycle pump
+kind: *fsst* *fsst* *fsst* *fsst*
+thanks: AIR! *gasp* FRESH AIR! IT TASTES OF BICYCLE! IT IS WONDERFUL!
+
+
+== Balloon ==
+
+SCENE: What is: balloon
+KID: A red balloon, full of somebody's breath.
+
+SCENE: Read: balloon
+KID: "SLACK HARBOR REGATTA. BRING YOUR OWN BOAT. BRING YOUR OWN WATER."
+
+WORDS: Balloon
+a: a balloon
+kind: *pffffffffffff*
+thanks: AIR! *gasp* A WHOLE BIRTHDAY OF AIR! ...WHY IS MY VOICE LIKE THIS?
+
+
+== Bellows ==
+
+SCENE: What is: bellows
+KID: Bellows, for a fireplace. They breathe in, they breathe out. Somebody ought to.
+
+SCENE: Push: bellows
+NARRATOR: *whoosh* ...*whoosh*
+KID: My hair moved.
+
+WORDS: Bellows
+a: the bellows
+kind: *whoosh* ...*whoosh* ...*whoosh*
+thanks: AIR! *gasp* IT TASTES OF FIREPLACE! OH, I HAVE MISSED A CHIMNEY!

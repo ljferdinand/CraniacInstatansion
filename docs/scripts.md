@@ -11,7 +11,7 @@ text editor, and you can't break a puzzle by doing it.
 | `trouble.txt` | Everything that can go wrong, and the bad endings |
 | `talk.txt` | Small talk, gossip, and what everybody notices |
 
-They are in `src/content/drivein/script` and `src/content/dredge/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
+They are in `src/content/drivein/script`, `src/content/dredge/script` and `src/content/lowtide/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
 
 ## Words are free, brackets are rules
 
@@ -70,10 +70,10 @@ things.txt, line 33: "enormous jar of pickles" is too long. There's room for 18 
 | Anybody else | A character, such as `CLERK:`, `PELL:` or `AUNT:` |
 
 The kids go by their part, since three different kids are cast every night. In the Drive-In, `ROXY` has seen the movie eleven times, `GUS` is hungry and `DEE`
-fixes cars. In the house, `BADGE` has a merit badge for everything, `TAPE` records everything and `DARE` never says no.
+fixes cars. In the house, `BADGE` has a merit badge for everything, `TAPE` records everything and `DARE` never says no. In the harbor, `DOUBT` has a normal explanation for everything, `SHELL` makes friends with anything in a shell and `DEAL` has never paid full price.
 
 Some characters are there twice, because they are drawn differently: `CRUMB` is in his booth and `CRUMB OUT` is out of it, `MUMMY` is in the parking lot and
-`FILM MUMMY` is back in the movie, `PAL IN` is the friend behind the door and `PAL` is the friend once out. `BOSS` is whoever gives the orders in the cellar tonight.
+`FILM MUMMY` is back in the movie, `PAL IN` is the friend behind the door and `PAL` is the friend once out. `BOSS` is whoever gives the orders in the cellar tonight. `THIEF` is whoever took the sea tonight, and `UNDER` is whatever was under it.
 
 ## Blanks
 
@@ -86,6 +86,7 @@ A word in curly brackets is filled in once the game knows it.
 | `{you}` | In a reaction: the kid who is being talked to. `{you.wearing}` works too |
 | `{them}` | The kid that a scene or a reaction is about, such as one who is gone |
 | `{pal}` | In the house: the friend they came for |
+| `{thief.name}`, `{under.wants}` and others like them | In the harbor: a word about whoever took the sea, or what was under it. Those lists are in `people.txt` |
 | `{gift.a}` | What somebody has for the kids tonight, such as "a jar of fireflies" |
 | `{food.kind}` and others like it | A word about whatever the night needs. Those words are in the lists in `things.txt` |
 
