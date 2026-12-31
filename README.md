@@ -12,7 +12,8 @@ There are three scenarios to choose from:
   last, somebody who has the sea, and whatever was under it.
 
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
-can ruin the night, where a kid could be lost, and which bad endings are waiting. It also casts three different kids from 16 heads, 5 skin
+can ruin the night, where a kid could be lost, and which bad endings are waiting. Nearly every night also has
+another way to win, and now and then something stranger. It also casts three different kids from 16 heads, 5 skin
 colors, 16 haircuts, 16 outfits and 16 names. A solver proves each night can be won before it starts, and
 that only the planted choices can ruin it. The game can tell you when you've ruined a night, and let you take it back.
 The browser player and the ScummVM export both read the same game file.

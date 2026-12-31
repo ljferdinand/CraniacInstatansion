@@ -1,0 +1,244 @@
+# The House on Dredge Hill: other ways to win, odd things that can happen, and what sort of night it is. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# BADGE has a merit badge for everything, TAPE records everything and DARE never says no. They are parts: every night casts three other kids in them.
+# KID: is said by whichever of them is being played. When all three have a line in a row, only the one being played says theirs.
+# {bonus.a} is the thing that makes another way to win work. docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the other good endings
+nobodyYouKnow: Nobody You Know
+meetingAdjourned: Meeting Adjourned
+theLowRoad: The Low Road
+mobileHome: Mobile Home
+
+
+== A stranger can leave ==
+
+SCENE: Read: doormat, when a stranger can leave
+NARRATOR: "NO." Under it, in tiny letters: "GUESTS STAY. STRANGERS MUST GO HOME AT ONCE."
+KID: So {pal} can't leave. But somebody Aunt Verity doesn't KNOW would have to.
+
+SCENE: Use / Give: the disguise with the friend, still in the cellar
+PAL: Not down here. It already knows what I taste like. Try that on me upstairs.
+
+SCENE: Nobody You Know
+KID: Hold still. Now you're {bonus.a}. ...Now you're nobody.
+PAL: Is it working? I can't tell if it's working.
+[Aunt Verity appears; a pause]
+AUNT: And who is THIS?
+KID: Nobody you know.
+AUNT: A STRANGER? In MY hall? At THIS hour? Out! Go HOME!
+PAL: Yes, ma'am.
+AUNT: And take your friends with you!
+NARRATOR: The front door opens by itself. It holds itself open, too.
+PAL: Four days. All I needed was {bonus.a}.
+[if that kid is gone; a pause]
+ENDING: THE END. She waved until the stranger was out of sight. {them} is still in there.
+[either way]
+ENDING: THE END. She waved until the stranger was out of sight.
+
+
+== A bell ends the meeting ==
+
+SCENE: Read: shelf of minutes, when a bell ends the meeting
+NARRATOR: "3:14 a.m. It wants the furnace dusted. 3:15. It wants the furnace left ALONE."
+NARRATOR: "June 9, 1961. An ice cream truck went by. It heard the bell down the tube, and thought the meeting was over. Everybody went home. Best day of my life."
+KID: One bell, down the tube. With {pal} out of that room and the phone fixed, that would do it.
+
+SCENE: Use / Give: the bell with speaking tube, too early
+KID: If I ring this now, the meeting's over and we're still in it. {pal} has to be out of that room first, and the phone has to work.
+
+SCENE: Meeting Adjourned
+KID: Here goes. Meeting adjourned.
+NARRATOR: {bonus.ring}
+NARRATOR: It goes down the tube, through the hall, and into the cellar.
+[we see the cellar; a pause]
+BOSS: {boss.adjourned}
+PAL: That means me. I'm a guest. Bye!
+
+SCENE: Everybody goes home
+NARRATOR: *click* ...*rrrring*
+PAL: Hello? It's me. I'm in the hall! There's a HALL!
+AUNT: Is it over? I have not put my coat on since 1961.
+[a pause]
+NARRATOR: Aunt Verity put her coat on. She stood at the gate for a while. Then she went THROUGH it.
+NARRATOR: Down in the cellar, somebody is still waiting for old business.
+[if that kid is gone; a pause]
+ENDING: THE END. The next meeting is never. {them} is still in there.
+[either way]
+ENDING: THE END. The next meeting is never.
+
+
+== Sly gives a ride ==
+
+SCENE: Read: washing
+NARRATOR: There's a note pinned to the vest. "SLY: YOU OWE ME A RIDE. BRING FRIENDS. JUST TUG. YOURS, WICK."
+KID: So if Sly's hidden and Wick's happy, somebody gets a ride.
+
+SCENE: Pull: Sly Hullabaloo, before the friend is free
+SLY: Not without the one in the cellar. I only make ONE trip. My back is very long.
+
+SCENE: The Low Road
+WICK: Everybody hold on to a ring! It's like a BUS!
+SLY: Nobody can see me. So nobody can see you. That's just science.
+[a pause]
+NARRATOR: *rrrrrrrumble*
+NARRATOR: At 3:15 a.m. a sandbox crossed the county line, doing forty.
+PAL: I only wanted to use the PHONE.
+WICK: Can we go past the dentist's? I want to put one back.
+[if that kid is gone; a pause]
+ENDING: THE END. Four witnesses saw nothing. {them} is still in there.
+[either way]
+ENDING: THE END. Four witnesses saw nothing.
+
+
+== The house has wheels ==
+
+SCENE: Read: house, on wheels
+NARRATOR: A brass plate by the steps: "DREDGE MOBILE HOMES, MODEL 1. PUSH TO START. SEE OWNER FOR BRAKES."
+KID: It's a MOBILE home?
+
+SCENE: Push: house, before the friend is free
+NARRATOR: *creeeeeak*
+KID: It ROLLED. An inch. I'm not pushing it down the hill with {pal} still in the cellar.
+
+SCENE: Mobile Home
+KID: Everybody PUSH!
+NARRATOR: *creeeak* ...*rumble* ...*RUMBLE*
+PAL: It's going! It's going down the HILL! Hang on to the porch!
+[a pause; Aunt Verity appears; a pause]
+AUNT: Why is the town getting BIGGER?
+NARRATOR: It ran two stop signs and a bake sale. It parked itself outside the bus station, next to a telephone.
+PAL: Hello? It's me. Look out of the window. ...Yes. That's the house.
+[if that kid is gone; a pause]
+ENDING: THE END. It got a ticket. {them} is still in there.
+[either way]
+ENDING: THE END. It got a ticket.
+
+
+== Somebody writes back ==
+
+SCENE: Read: blackboard, with an answer on it
+NARRATOR: "MONDAY: DUST. TUESDAY: A GUEST. WEDNESDAY: KEEP THE GUEST. THURSDAY: MORE."
+NARRATOR: "{boss.board}"
+KID: Something down there doesn't like {boss.fears}. And somebody wrote "HI" in the corner.
+
+SCENE: Push / Pull / Use: blackboard
+KID: I wrote "HI" back.
+NARRATOR: *scratch* *scratch* The chalk writes: "NICE KIDS. YOU TWO MAKE A GOOD TEAM."
+KID: ...It's not wrong.
+
+
+== Harold's birthday ==
+
+WORDS: Harold's birthday
+a: Harold's birthday
+end: Harold turned thirty. He got gravel. He seemed to expect it.
+
+SCENE: The opening, Harold's birthday
+NARRATOR: Tonight there are balloons on the mailbox. They say "HAROLD."
+
+SCENE: What is: table, on a birthday
+KID: Eight places, and a cake. It says "HAPPY 30TH, HAROLD." Harold's a fish.
+
+REACTION: small, point
+AUNT: It is Harold's birthday, dear. He does not like a fuss. You can tell by the eyebrows.
+UNCLE: "Item one: Harold is thirty. Item two: nobody is to mention it."
+WICK: I got Harold a doorbell! He hasn't got a door. I didn't think it through.
+LODGER: They sang at three o'clock. The fish did the harmony.
+PORTRAIT: Thirty! That fish has had more parties than I have.
+SLY: Is there cake? Leave it by the box. Nobody will eat it. I'm Nobody.
+
+REACTION: lastWord, point
+BADGE: We missed the cake. I don't think we wanted the cake.
+TAPE: I got them singing to a fish. That's the end of side two.
+DARE: Happy BIRTHDAY, HAROLD!
+
+
+== The inspection ==
+
+WORDS: The inspection
+a: the inspection
+end: The inspector came at nine, took one look, and wrote down "charming."
+
+SCENE: The opening, The inspection
+NARRATOR: Tonight there's a notice on the gate. "INSPECTION TOMORROW. HIDE EVERYTHING."
+
+SCENE: What is: house rules, before an inspection
+KID: The house rules, in a frame. Somebody's dusted it. Somebody's dusted the WALL.
+
+REACTION: small, point
+AUNT: The inspector is coming, dear. If anybody asks, you are a coat stand.
+UNCLE: "Hide the hum." How do you hide a HUM?
+WICK: I have to say all the doorbells are mine! I've been practicing my face!
+LODGER: They have asked me not to exist until Friday.
+PORTRAIT: They wish to turn me to the wall. For the inspector's SAKE.
+SLY: Let them inspect. They'll find sand. Very innocent sand.
+
+REACTION: lastWord, point
+BADGE: I left the inspector a note. It's nine pages. It has a chart.
+TAPE: I hope the inspector likes humming.
+DARE: That house would fail EVERYTHING! Ten out of TEN!
+
+
+== The storm ==
+
+WORDS: The storm
+a: the storm
+end: The storm got as far as the gate, read the sign, and went around.
+
+SCENE: The opening, The storm
+NARRATOR: *rrrrumble* Tonight there's a storm on its way. It's taking its time. It has heard about the house.
+
+SCENE: What is: moon, before a storm
+KID: The moon. It's leaving early. It's seen the weather.
+
+REACTION: small, point
+AUNT: There is a storm coming, dear. You can't walk home in that. What a shame. What a SHAME.
+UNCLE: "Thunder at four." It doesn't PREDICT the thunder. It orders it.
+WICK: Thunder! It's just the sky's doorbell! And nobody ever ANSWERS!
+LODGER: I like a storm. It's the only thing louder than the humming.
+PORTRAIT: If the roof leaks, I run. I am mostly watercolor.
+SLY: I hate rain. It makes me mud. People SEE mud.
+
+REACTION: lastWord, point
+BADGE: Nobody got wet. I'd packed for wet.
+TAPE: Listen. Thunder. Real thunder, not the cellar.
+DARE: Race you to the bottom before the LIGHTNING!
+
+
+== The last word ==
+
+REACTION: lastWord, point
+BADGE: That's everybody. Single file. Hold hands if you want to. I want to.
+BADGE: For the record, I had a plan. This was not it. It was better.
+BADGE: There's no badge for this. I'm going to have to sew one.
+TAPE: *click* That's the end of the tape. Good place for it.
+TAPE: Nobody say anything for a second. ...There. That's the best part.
+TAPE: I'm going to label this one "Wednesday." Nobody will ever ask.
+DARE: We WON! I didn't know you COULD!
+DARE: I dare us to tell our PARENTS! ...I take it back! I TAKE IT BACK!
+DARE: That was my idea! Wasn't it? It SOUNDS like one of mine!
+
+REACTION: partWays, bond
+[friends]
+BADGE: {you}, you're a good partner. I'm putting that in writing.
+TAPE: Good night, {you}. I kept the bits with you laughing.
+DARE: Best team EVER! Me and {you}! Same time TOMORROW?
+
+REACTION: partWays, bond
+[not speaking]
+BADGE: {you}, I'm still cross with you. I'll be cross with you on the way home. TOGETHER.
+TAPE: {you} pushed me. It's on the tape. So is me pushing back.
+DARE: I'm not TALKING to you, {you}! ...That didn't COUNT! Neither did THAT!
+
+REACTION: partWays, scare
+[if closeCall]
+BADGE: We turned the furnace off, didn't we? Somebody say we turned the furnace off.
+TAPE: My ears are still ringing from that furnace. I'm keeping it. It's a good note.
+DARE: We nearly BLEW UP! I'm never washing these EYEBROWS!

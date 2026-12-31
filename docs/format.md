@@ -91,7 +91,8 @@ that a player can't do without belongs in a rule, not in a piece.
 "the food is gone". The player can be told, or offered a way back. An ending or a doom can have a `sign`: the thing
 to read or look at that warns about it. A ruined game has to drift to a bad ending, which is what clocks are for.
 
-A `clock` runs while its conditions hold. After each command the player gives, its next beat runs.
+A `clock` runs while its conditions hold. After each command the player gives, its next beat runs. When its conditions stop holding it waits where it is, and carries
+on from there, unless the step `{ "rewind": "pilotClock" }` sets it back to the beginning.
 
 ```json
 { "id": "lights", "when": [{ "flag": "lateNow", "is": true }], "beats": [[], [{ "say": "narrator", "line": "..." }], [{ "end": "...", "as": "dark" }]] }
@@ -118,19 +119,20 @@ definition, and `src/content/dredge/catalog`, `src/content/drivein/catalog` and 
 | Piece | What it is |
 | --- | --- |
 | Need | Something the night takes, such as light, and how things that meet it are used. `goals` are the needs of every night |
-| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist` |
+| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist`. A kind with no needs at all, such as `occasion`, only changes what people talk about: `opening` is what's said about it at the start |
 | Item | Something to carry, the needs it serves, and words about it |
 | Giver | Somebody or something that hands over one item, and what they want first |
 | Ruin | A way to waste an item, with its doom and its sign |
 | Loss | A way to lose a kid, with its sign, its rules, and the doom for losing too many |
 | Ending | A bad ending, with the rooms, rules and clock it brings along |
+| Extra | Something a night can do without: another way to win, or something odd. An `alternate` lets the kids skip a goal (`instead`), often with one more item (`bonus`, `$bonus` in the rules); a night has one. A `lucky` one comes up whenever its `withGivers` are all there. A `wild` one is rare. Each has a `sign` |
 | Dialog | The talks and facts above, with the pieces from `script/talk.txt`. Givers can bring their own. Pieces about things that aren't in a run are left out |
 
 The generator deals backward from the goals: pick an item for each need, a giver for each item, then an item for whatever
 that giver wants. Rules leave blanks for what was dealt: `$gift` is the id of the thing a giver has, and `{gift.a}` is a word about it, such as "a jar of
 fireflies". Any giver's lines have to make sense with everything it can hold.
 
-To add a scenario, give it a folder with a catalog and the five scripts, and add it to `src/content/shows.ts`. The page, the demos, the tools and the
+To add a scenario, give it a folder with a catalog and the six scripts, and add it to `src/content/shows.ts`. The page, the demos, the tools and the
 general tests pick it up from there.
 
 A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
@@ -210,7 +212,7 @@ The scripts come first: `npm run check:scripts` lists what is wrong with them by
 The build stops if a picture is the wrong size or uses a color that doesn't exist, a rule names something that doesn't exist, a blank was never filled in, a talk
 could leave somebody with nothing to say, or text won't fit. A solver then tries every command from every situation. The build also stops if the
 game can't be won, if the player could get stuck in a way no doom describes, if a doom goes off while the game can still be won,
-if a ruined game doesn't reach a bad ending, or if it can't be won once a kid is lost. In the browser, a night gets a quicker proof as it is dealt: everything but the bad endings and lost kids.
+if a ruined game doesn't reach a bad ending, or if it can't be won once a kid is lost. In the browser, a night gets a quicker proof as it is dealt: everything but the bad endings, lost kids and extras.
 `npm run build:data -- dredge K7Q2M` does the full one.
 
 The solver treats situations as the same when kids could simply walk, trade items or shut a door to get

@@ -1,5 +1,6 @@
 /** What can happen at the Drive-In on any night, when nothing in catalog/ has a better idea. The first rule that fits wins, so exceptions come first. */
 import type { Rule, Step } from '../../format/types.ts';
+import { partingWords } from '../wins.ts';
 import { KIDS, type Kid, at, flag, lost, on, pair, state, talk, open, when } from './script.ts';
 
 const { cue } = open('story');
@@ -265,6 +266,7 @@ const inTomb = (settled: boolean) => (k: Kid): Rule => {
       { state: 'screen', to: 3 },
       { wait: 60 },
       talk('lookBack', others[1]),
+      ...partingWords,
       ...storms('lot', SCREEN_X + 184, SCREEN_X + 88, cue('Winding the film back', 4)),
       ...cue('Winding the film back', 5),
       ...KIDS.map((gone): Step => ({ if: [flag(lost(gone))], then: [

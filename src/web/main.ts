@@ -22,7 +22,10 @@ interface Night {
   handmade?: boolean;
 }
 interface Saved extends Night {
-  edition: number;
+  /** Older saves have a number. */
+  edition: string | number;
+  /** Which deal of the seed it was. */
+  attempt?: number;
   save: Save;
   /** The game before it was ruined, so that it can still be taken back. */
   before?: Save | null;
@@ -51,11 +54,15 @@ const write = (key: string, value: unknown): void => {
 /** How things look and sound, and what they're called, doesn't matter to a save. */
 const LOOKS = new Set(['image', 'images', 'costume', 'tune', 'tunes', 'finale', 'voice', 'line', 'aloud', 'talks', 'pieces', 'facts']);
 const NAMES = new Set(['name', 'title', 'end']);
+/** A short name for a long text (FNV-1a). Two texts of the same length get different ones. */
+const hash = (text: string): string => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(16);
+};
 /** Saves only fit a night with the same rules, things and people. How much is said, and what, can change halfway. */
-const editionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) || NAMES.has(key) ? undefined : Array.isArray(value) ? value.filter((v) => !v?.say) : value)).length;
-/** The same, for saves from when any change to the words counted. */
-const strictEditionOf = (game: Game): number => JSON.stringify(game, (key, value) => (LOOKS.has(key) ? undefined : value)).length;
-const fits = (game: Game, save: number): boolean => editionOf(game) === save || strictEditionOf(game) === save;
+const editionOf = (game: Game): string =>
+  hash(JSON.stringify(game, (key, value) => (LOOKS.has(key) || NAMES.has(key) ? undefined : Array.isArray(value) ? value.filter((v) => !v?.say) : value)));
 /** Saves from before nights were dealt. They belong to the Drive-In's handmade night, and the first two had the original kids. */
 const EARLIER = [435661, 76150, 76337];
 
@@ -69,7 +76,8 @@ let wanted = readSeed(asked.get('night') ?? asked.get('cast'));
 let warn: Warn | null = read<Warn>(WARN_KEY);
 
 let night: Night = { seed: null };
-let edition = 0;
+let edition = '';
+let attempt = 0;
 let world: World;
 let saved = true;
 /** Browsers keep a page silent until it's clicked, so the game waits for that before it starts. */
@@ -82,8 +90,9 @@ const castOf = (game: Game): string => {
   const who = game.actors.filter((a) => a.kid).map((a) => a.name);
   return `${who.slice(0, -1).join(', ')} and ${who.at(-1)}`;
 };
-function begin(next: Night, uncast: Game, save?: Save, before?: Save | null): void {
+function begin(next: Night, uncast: Game, save?: Save, before?: Save | null, dealt = 0): void {
   night = next;
+  attempt = dealt;
   const game = next.seed ? recast(uncast, next.seed) : fill(uncast, show.handmade!.originals);
   edition = editionOf(uncast);
   world = new World(game, save, warn ?? 'tell');
@@ -101,7 +110,8 @@ function deal(seed: string): void {
   requestAnimationFrame(() => setTimeout(() => {
     // Somebody may have picked another scenario in the meantime.
     if (show !== dealing) return;
-    begin({ seed }, generate(show.scenario, seed).game);
+    const run = generate(show.scenario, seed);
+    begin({ seed }, run.game, undefined, null, run.attempt);
     busy = false;
     curtain(started ? null : 'Click to start');
     draw();
@@ -117,10 +127,11 @@ function load(): void {
   if (last?.save) {
     try {
       const handmade = show.handmade?.night;
-      const old = !!handmade && EARLIER.includes(last.edition);
-      const uncast = old || last.handmade || !last.seed ? handmade : assembleNight(last.seed, last.edition);
-      if (uncast && (old || fits(uncast, last.edition))) {
-        begin({ seed: last.seed ?? null, handmade: uncast === handmade }, uncast, last.save, last.before);
+      // The handmade night still has all the things and flags it had.
+      const old = !!handmade && typeof last.edition === 'number' && (!!last.handmade || EARLIER.includes(last.edition));
+      const uncast = old || last.handmade || !last.seed ? handmade : assemble(show.scenario, plan(show.scenario, last.seed, last.attempt));
+      if (uncast && (old || editionOf(uncast) === last.edition)) {
+        begin({ seed: last.seed ?? null, handmade: uncast === handmade }, uncast, last.save, last.before, last.attempt);
         busy = false;
         // This is the night the link asked for, so the next one can be any other.
         if (wanted === last.seed) wanted = null;
@@ -132,16 +143,8 @@ function load(): void {
   }
   fresh();
 }
-/** The night a save belongs to. It was proven when it was dealt, so it only has to be put together again. */
-function assembleNight(seed: string, wantedEdition: number): Game | null {
-  for (let attempt = 0; attempt < 20; attempt++) {
-    const game = assemble(show.scenario, plan(show.scenario, seed, attempt));
-    if (fits(game, wantedEdition)) return game;
-  }
-  return null;
-}
 const store = (save: Save | null): void =>
-  write(saveKey(), save && { edition, ...night, save, before: world.before } satisfies Saved);
+  write(saveKey(), save && { edition, attempt, ...night, save, before: world.before } satisfies Saved);
 
 function draw(): void {
   render(world, buffer);
@@ -239,7 +242,7 @@ function refresh(): void {
   undo.hidden = !(world?.before && warn === 'undo');
   $('#again').hidden = !world?.state.ended;
   const seen = read<string[]>(albumKey()) ?? [];
-  const all = [...(show.scenario.base.endings ?? []), ...show.scenario.endings];
+  const all = [...(show.scenario.base.endings ?? []), ...(show.scenario.extras ?? []).flatMap(({ id, name }) => (name ? [{ id, name }] : [])), ...show.scenario.endings];
   $('#found').textContent = `Endings found: ${all.filter((e) => seen.includes(e.id)).length} of ${all.length}`;
   $('#album ol').replaceChildren(...all.map((e) => {
     const li = document.createElement('li');

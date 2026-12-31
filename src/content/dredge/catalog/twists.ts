@@ -1,4 +1,4 @@
-/** Who is behind it all. A run has one of these in the cellar, giving orders. */
+/** Who is behind it all, and what sort of night it is. A run has one of these in the cellar, giving orders, and one thing on the calendar. */
 import type { Twist } from '../../../generator/catalog.ts';
 import type { Rule, Step } from '../../../format/types.ts';
 import { ham, machine, chess } from '../sprites.ts';
@@ -6,6 +6,7 @@ import { voices } from '../voices.ts';
 import { BOSS, flag, on, pair, open, when } from '../script.ts';
 
 const { cue, words, word } = open('people');
+const extra = open('extras');
 
 const muted = flag('bossMuted');
 const at = { room: 'cellar', ...BOSS };
@@ -19,11 +20,16 @@ const common = (after: Step[], wrong: Step[]): Rule[] => [
   ...['give', 'use'].map((verb) => pair(verb, '*', '$boss', ...wrong, ...cue('Give / Use: anything to the boss'))),
 ];
 
+/** Something on the calendar. It changes what people talk about, and nothing that anybody needs. */
+const occasion = (id: string, title: string, ...rules: Rule[]): Twist => ({
+  id, kind: 'occasion', goals: [], rules, words: extra.words(title, ['a', 'end']), opening: extra.cue(`The opening, ${title}`), pieces: extra.reactions(title),
+});
+
 export const twists: Twist[] = [
   {
     id: 'ham', kind: 'boss', goals: ['muteHam'],
     actor: { id: 'ham', name: word('Names of whoever gives the orders', 'ham'), color: 9, voice: voices.ham, traits: ['person'], at, stand, costume: ham },
-    words: words('The Ham', ['name', 'order', 'always', 'hello', 'sit', 'seenBadge', 'seenTape', 'seenDare', 'tube', 'board', 'fears', 'quiet', 'gripe', 'end']),
+    words: words('The Ham', ['name', 'order', 'always', 'hello', 'sit', 'seenBadge', 'seenTape', 'seenDare', 'tube', 'adjourned', 'board', 'fears', 'quiet', 'gripe', 'end']),
     rules: [
       ...common(cue('The ham, once quiet, and handed the wrong thing'), cue('The ham, once quiet, and handed the wrong thing', 2)),
       on('whatis', 'ham', ...cue('What is: ham')),
@@ -36,7 +42,7 @@ export const twists: Twist[] = [
   {
     id: 'machine', kind: 'boss', goals: ['muteMachine'],
     actor: { id: 'machine', name: word('Names of whoever gives the orders', 'machine'), color: 11, voice: voices.machine, traits: ['person'], at, stand, costume: machine },
-    words: words('The Machine', ['name', 'order', 'always', 'hello', 'sit', 'seenBadge', 'seenTape', 'seenDare', 'tube', 'board', 'fears', 'quiet', 'gripe', 'end']),
+    words: words('The Machine', ['name', 'order', 'always', 'hello', 'sit', 'seenBadge', 'seenTape', 'seenDare', 'tube', 'adjourned', 'board', 'fears', 'quiet', 'gripe', 'end']),
     rules: [
       ...common(cue('The machine, once quiet, and handed the wrong thing'), cue('The machine, once quiet, and handed the wrong thing', 2)),
       on('whatis', 'machine', ...cue('What is: machine')),
@@ -49,7 +55,7 @@ export const twists: Twist[] = [
   {
     id: 'chess', kind: 'boss', goals: ['muteChess'],
     actor: { id: 'chess', name: word('Names of whoever gives the orders', 'chess'), color: 15, voice: voices.chess, traits: ['person'], at, stand, costume: chess },
-    words: words('The Chess Set', ['name', 'order', 'always', 'hello', 'sit', 'seenBadge', 'seenTape', 'seenDare', 'tube', 'board', 'fears', 'quiet', 'gripe', 'end']),
+    words: words('The Chess Set', ['name', 'order', 'always', 'hello', 'sit', 'seenBadge', 'seenTape', 'seenDare', 'tube', 'adjourned', 'board', 'fears', 'quiet', 'gripe', 'end']),
     rules: [
       ...common(cue('The chess set, once quiet, and handed the wrong thing'), cue('The chess set, once quiet, and handed the wrong thing', 2)),
       on('whatis', 'chess', ...cue('What is: chess')),
@@ -60,4 +66,7 @@ export const twists: Twist[] = [
       ...['turnon', 'turnoff'].map((verb) => on(verb, 'chess', ...cue('Turn on / Turn off: chess'))),
     ],
   },
+  occasion('birthday', "Harold's birthday", on('whatis', 'dinnerTable', ...extra.cue('What is: table, on a birthday'))),
+  occasion('inspection', 'The inspection', on('whatis', 'rulesPoster', ...extra.cue('What is: house rules, before an inspection'))),
+  occasion('storm', 'The storm', on('whatis', 'moon', ...extra.cue('What is: moon, before a storm'))),
 ];

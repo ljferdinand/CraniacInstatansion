@@ -458,7 +458,7 @@ const pilotLight: BadEnding = {
     on('read', 'furnace', ...cue('Read: furnace')),
     when([broke], on('turnoff', 'furnace', ...cue('Turn off: furnace, once the knob broke'))),
     when([lit], on('turnoff', 'furnace',
-      { set: 'furnaceLit', to: false }, { set: 'roaring', to: false }, { tune: null }, { state: 'furnaceFire', to: 0 }, { state: 'gauge', to: 1 },
+      { set: 'furnaceLit', to: false }, { set: 'roaring', to: false }, { tune: null }, { state: 'furnaceFire', to: 0 }, { state: 'gauge', to: 1 }, { rewind: 'pilotClock' }, { set: 'closeCall', to: true },
       ...cue('Turn off: furnace, once lit'))),
     when([lit], on('turnon', 'furnace', ...cue('Turn on: furnace, once lit'))),
     when([lit], on('open', 'furnace', ...cue('Open: furnace, once lit'))),

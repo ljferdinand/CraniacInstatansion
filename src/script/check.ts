@@ -1,7 +1,7 @@
 /** Everything that can be wrong with an edited script, before anybody plays with it. Says so in plain English, with the line it's on. */
 import { outfits } from '../cast/outfits.ts';
 import type { Piece } from '../format/types.ts';
-import type { Scenario } from '../generator/catalog.ts';
+import type { Item, Scenario } from '../generator/catalog.ts';
 import { type Mistake, type Script, parse } from './parse.ts';
 import { rehearse } from './use.ts';
 
@@ -13,10 +13,11 @@ const LOOKS = new Set(['wearing', 'garment']);
 function wordsAbout(scenario: Scenario, slot: string): Set<string> {
   const twists = (scenario.twists ?? []).filter((t) => t.kind === slot).map((t) => Object.keys(t.words));
   const spare = scenario.needs.filter((n) => n.id === slot && n.spare).map((n) => Object.keys(n.spare!.words));
-  const items = scenario.items.filter((i) => slot === 'item' || slot === 'gift' || i.serves.includes(slot))
-    .map((i) => [...Object.keys(i.words), ...(slot === 'gift' ? ['line'] : []), ...(spare.length ? [] : ['name', 'Name'])]);
-  const [first, ...rest] = [...twists, ...spare, ...items];
-  return new Set((first ?? []).filter((w) => rest.every((r) => r.includes(w))));
+  const wordsOf = (from: Item[]) => from.map((i) => [...Object.keys(i.words), ...(slot === 'gift' ? ['line'] : []), ...(spare.length ? [] : ['name', 'Name'])]);
+  const shared = ([first, ...rest]: string[][]) => (first ?? []).filter((w) => rest.every((r) => r.includes(w)));
+  // Each extra has its own kind of item, so what one scene can say about its item, another can't. The rules find out when a run is put together.
+  if (slot === 'bonus') return new Set((scenario.extras ?? []).flatMap((e) => (e.bonus ? shared(wordsOf(scenario.items.filter((i) => i.serves.includes(e.bonus!)))) : [])));
+  return new Set(shared([...twists, ...spare, ...wordsOf(scenario.items.filter((i) => slot === 'item' || slot === 'gift' || i.serves.includes(slot)))]));
 }
 
 /** The blanks written in each section, and the slots they're about, which are the ones that can be filled in there. */
@@ -35,7 +36,7 @@ function blanksIn({ scenes, reactions }: Script): Map<string, Set<string>> {
 
 /** What rules can ask about. */
 function known(scenario: Scenario) {
-  const { base, givers, twists = [], endings, dialog } = scenario;
+  const { base, givers, twists = [], endings, extras = [], dialog } = scenario;
   const flags = new Set<string>(base.flags);
   const walk = (value: unknown): void => {
     if (!value || typeof value !== 'object') return;
@@ -44,7 +45,7 @@ function known(scenario: Scenario) {
       else walk(v);
     }
   };
-  walk([base.rules, base.start, scenario.needs, scenario.items, givers, twists, scenario.ruins, scenario.losses, endings, dialog.facts]);
+  walk([base.rules, base.start, scenario.needs, scenario.items, givers, twists, scenario.ruins, scenario.losses, endings, extras, dialog.facts]);
   return {
     flags,
     facts: new Set([...dialog.facts, ...givers.flatMap((g) => g.facts ?? []), ...twists.flatMap((t) => t.facts ?? [])].map((f) => f.id)),

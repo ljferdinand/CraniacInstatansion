@@ -10,16 +10,16 @@ import { assemble, plan } from '../src/generator/generate.ts';
 import { act, night } from './night.ts';
 
 const { scenario, smallTalk } = showOf('dredge')!;
-/** The first night with a certain somebody giving the orders. */
-const ruledBy = (boss: string) => {
-  for (let i = 0; ; i++) if (plan(scenario, `B${i}`).twists!.includes(boss)) return `B${i}`;
+/** The first night with a certain twist. */
+const having = (twist: string) => {
+  for (let i = 0; ; i++) if (plan(scenario, `B${i}`).twists!.includes(twist)) return `B${i}`;
 };
 
-for (const { id } of scenario.twists!) {
-  test(`with ${id} in the cellar, a night can be won, and only planted choices can ruin it`, () => {
-    const { game, flaw, solution } = night(ruledBy(id), scenario);
+for (const { id, kind, actor } of scenario.twists!) {
+  test(`with ${id} as the ${kind}, a night can be won, and only planted choices can ruin it`, () => {
+    const { game, flaw, solution } = night(having(id), scenario);
     assert.equal(flaw, null);
-    assert.ok(game.actors.some((a) => a.id === id));
+    if (actor) assert.ok(game.actors.some((a) => a.id === id));
     const world = act(game, solution.moves!);
     assert.equal(world.state.ending, 'theEnd');
     assert.equal(world.state.flags.bossMuted, true);
@@ -39,6 +39,9 @@ test('the furnace can be shut off until the knob breaks', () => {
   assert.equal(world.tune, world.room.tune);
   for (let i = 0; i < 20; i++) play(world, { verb: 'whatis', a: 'furnace' });
   assert.equal(world.state.ended, null);
+  // The next time it takes just as long as the first.
+  for (const move of start.slice(lit - 1, lit + 7)) play(world, move);
+  assert.deepEqual([world.state.flags.furnaceLit, world.state.flags.knobBroke], [true, false]);
   const late = act(game, start);
   play(late, off);
   assert.equal(late.state.flags.furnaceLit, true);

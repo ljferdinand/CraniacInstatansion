@@ -18,6 +18,7 @@ export const handmade: Plan = {
   ruins: [],
   losses: [],
   endings: [],
+  extras: [],
   voice: 'handmade',
 };
 /** Nobody is cast yet. */

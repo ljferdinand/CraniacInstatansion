@@ -173,7 +173,9 @@ export function applyStep(ix: Index, s: State, step: Step, cmd?: Command): void 
   } else if ('handOver' in step) {
     s.held = s.held.map((h) => (h.object === cmd?.a && cmd.b ? { ...h, by: cmd.b } : h));
   } else if ('goto' in step) s.rooms[s.ego] = step.goto;
-  else if ('hide' in step) s.hidden.push(step.hide);
+  else if ('hide' in step) {
+    if (!s.hidden.includes(step.hide)) s.hidden.push(step.hide);
+  }
   else if ('place' in step) {
     s.rooms[step.place] = step.room;
     s.hidden = s.hidden.filter((id) => id !== step.place);
@@ -192,7 +194,8 @@ export function applyStep(ix: Index, s: State, step: Step, cmd?: Command): void 
     if (!s.hidden.includes(gone)) s.hidden.push(gone);
     s.held = s.held.map((h) => (h.by === gone ? { ...h, by: s.ego } : h));
   }
-  else if ('drop' in step) s.dropped.push(step.drop);
+  else if ('rewind' in step) s.clocks[step.rewind] = 0;
+  else if ('drop' in step && !s.dropped.includes(step.drop)) s.dropped.push(step.drop);
 }
 
 /** Whether the game is over and the player won. */

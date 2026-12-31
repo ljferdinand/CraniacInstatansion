@@ -1,12 +1,13 @@
-/** Who took the sea, and what was under it. A run has one of each. */
+/** Who took the sea, what was under it, and what sort of weekend it is. A run has one of each. */
 import type { Twist } from '../../../generator/catalog.ts';
-import type { Actor } from '../../../format/types.ts';
+import type { Actor, Rule } from '../../../format/types.ts';
 import { saying } from '../rules.ts';
 import { THIEF, UNDER, flag, on, open, pair, talk, when } from '../script.ts';
 import { clerk, crab, egg, mayor, octopus, ship } from '../sprites.ts';
 import { voices } from '../voices.ts';
 
 const { cue, words, word } = open('people');
+const extra = open('extras');
 const says = saying(cue);
 /** The lists in the script begin with a capital, as titles do. */
 const titled = (name: string) => `${name[0].toUpperCase()}${name.slice(1)}`;
@@ -39,6 +40,11 @@ const below = (id: string, name: string, goal: string, color: number, costume: A
   ],
 });
 
+/** Something that is on this weekend. It changes what people talk about, and nothing that anybody needs. */
+const occasion = (id: string, title: string, ...rules: Rule[]): Twist => ({
+  id, kind: 'occasion', goals: [], rules, words: extra.words(title, ['a', 'end']), opening: extra.cue(`The opening, ${title}`), pieces: extra.reactions(title),
+});
+
 export const twists: Twist[] = [
   thief('clerk', 'the clerk', 'payUp', 15, clerk, voices.clerk, 'read', 'push pull', 'open', 'use pickup'),
   thief('octopus', 'Miss Inkwell', 'keepBusy', 14, octopus, voices.octopus, 'read', 'push pull', 'open', 'use pickup'),
@@ -46,4 +52,7 @@ export const twists: Twist[] = [
   below('mayor', 'the Mayor Below', 'answer', 26, mayor, voices.mayor, 'read', 'push pull', 'open', 'use pickup'),
   below('ship', 'the Purser', 'letAshore', 28, ship, voices.ship, 'read', 'push pull', 'open', 'use pickup'),
   below('egg', 'the egg', 'keepWarm', 22, egg, voices.egg, 'read', 'push pull', 'open', 'use pickup'),
+  occasion('regatta', 'The regatta', on('whatis', 'flats', ...extra.cue('What is: where the sea was, on the day of the regatta'))),
+  occasion('fogBank', 'The fog bank', on('whatis', 'lighthouse', ...extra.cue('What is: lighthouse, in the fog'))),
+  occasion('reporter', 'The reporter', on('whatis', 'cardRack', ...extra.cue('What is: rack of cards, with a reporter in town'))),
 ];

@@ -479,7 +479,7 @@ const thePlug: BadEnding = {
     ...['push', 'close', 'fix'].flatMap((verb) => [
       when([snapped], on(verb, 'chain', ...cue('Push / Close / Fix: chain, once it snapped'))),
       when([pulled], on(verb, 'chain',
-        { set: 'plugPulled', to: false }, { set: 'gurgling', to: false }, { tune: null }, set('chain', 0),
+        { set: 'plugPulled', to: false }, { set: 'gurgling', to: false }, { tune: null }, set('chain', 0), { rewind: 'plugClock' }, { set: 'closeCall', to: true },
         ...cue('Push / Close / Fix: chain, once it is pulled'))),
     ]),
     ...['pull', 'use', 'open'].flatMap((verb) => [

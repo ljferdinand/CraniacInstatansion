@@ -1,4 +1,4 @@
-/** Every scenario keeps its words in the same five files, in the folder `script`. docs/scripts.md explains them to whoever writes one. */
+/** Every scenario keeps its words in the same six files, in the folder `script`. docs/scripts.md explains them to whoever writes one. */
 import { type Cast, type Reader, read } from '../script/use.ts';
 import { text } from './texts.ts';
 
@@ -7,6 +7,7 @@ export const FILES = {
   people: 'Whoever has something the kids need',
   things: 'What can be carried, and the verbs',
   trouble: 'What can go wrong, and the bad endings',
+  extras: 'Other ways to win, and what sort of night it is',
   talk: 'Small talk, gossip, and what everybody notices',
 };
 export type File = keyof typeof FILES;

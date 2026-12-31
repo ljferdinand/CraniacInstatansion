@@ -3,7 +3,7 @@ import { dice } from '../cast/cast.ts';
 import type { Cond, Fact, Game, Piece, Rule, RoomObject, Step, TalkCond } from '../format/types.ts';
 import { type Solution, solve } from '../core/solver.ts';
 import { factIn, isPlain } from '../core/talk.ts';
-import type { Dialog, Giver, Item, Plan, Scenario, Setup } from './catalog.ts';
+import type { Dialog, Extra, Giver, Item, Plan, Scenario, Setup } from './catalog.ts';
 
 const find = <T extends { id: string }>(list: T[], id: string, kind: string): T => {
   const found = list.find((x) => x.id === id);
@@ -19,7 +19,7 @@ class Misdeal extends Error {}
 /** One try at a plan, working backward from what the ending needs. */
 function deal(scenario: Scenario, roll: () => number): Plan {
   const { items, givers, needs, size } = scenario;
-  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], losses: [], endings: [], voice: '' };
+  const plan: Plan = { spared: [], meets: {}, has: {}, ruins: [], losses: [], endings: [], extras: [], voice: '' };
   const pick = <T>(from: T[]): T => {
     if (!from.length) throw new Misdeal();
     return from[Math.floor(roll() * from.length)];
@@ -55,7 +55,7 @@ function deal(scenario: Scenario, roll: () => number): Plan {
     const only = giver.only?.[item.id];
     if (only && plan.meets[`${giver.id}.${only.need}`] !== only.item) throw new Misdeal();
   };
-  const kinds = [...new Set((scenario.twists ?? []).map((t) => t.kind))];
+  const kinds = kindsOf(scenario).filter((k) => k.goals).map((k) => k.kind);
   const twists = kinds.map((kind) => pick(scenario.twists!.filter((t) => t.kind === kind)));
   if (twists.length) plan.twists = twists.map((t) => t.id);
   for (const goal of shuffled([...scenario.goals, ...twists.flatMap((t) => t.goals)])) meet(goal, goal);
@@ -85,6 +85,62 @@ function deal(scenario: Scenario, roll: () => number): Plan {
     ...fits.filter((e) => e.kind === 'dealt').slice(0, size.dealt),
   ].map((e) => e.id);
   return plan;
+}
+
+/** The kinds of twist there are, and whether any of that kind has goals. The others change nothing about what has to be found. */
+const kindsOf = ({ twists = [] }: Scenario) => [...new Set(twists.map((t) => t.kind))].map((kind) => ({ kind, goals: twists.some((t) => t.kind === kind && t.goals.length) }));
+
+/** How often a night has something wild in it. */
+const WILD = 0.15;
+
+/**
+ * Adds what a run can do without: what sort of night it is, another way to win, and now and then something wild. Each rolls dice of its own, after everything else,
+ * so the rest of a run is the same as it would have been.
+ */
+function addExtras(scenario: Scenario, plan: Plan, seed: string): Plan {
+  const { items, givers, twists = [], extras = [] } = scenario;
+  const mixed = <T>(from: T[], purpose: string): T[] => {
+    const roll = dice(seed, purpose);
+    const left = [...from];
+    return from.map(() => left.splice(Math.floor(roll() * left.length), 1)[0]);
+  };
+  const sorts = kindsOf(scenario).filter((k) => !k.goals).map(({ kind }) => mixed(twists.filter((t) => t.kind === kind), kind)[0].id);
+  const out: Plan = { ...plan, ...(sorts.length ? { twists: [...(plan.twists ?? []), ...sorts] } : {}), meets: { ...plan.meets }, has: { ...plan.has }, extras: [] };
+
+  const present = new Set(Object.values(plan.has));
+  const used = new Set(Object.values(plan.meets));
+  const busy = new Set([...present].map((id) => find(givers, id, 'giver')).map((g) => g.place ?? g.id));
+  /** Whoever something in this run can't do with. */
+  const unwelcome = [
+    ...plan.ruins.map((r) => find(scenario.ruins, r.id, 'ruin').withoutGiver), ...plan.losses.map((id) => find(scenario.losses, id, 'loss').withoutGiver),
+  ];
+  const fits = (e: Extra) => (e.withGivers ?? []).every((g) => present.has(g)) && !(e.instead && plan.spared.includes(e.instead));
+  const add = (e: Extra): boolean => {
+    if (e.bonus) {
+      const ways = items.filter((i) => i.serves.includes(e.bonus!) && !used.has(i.id) && !i.madeFrom).flatMap((item) => givers
+        .filter((g) => g.holds[item.id] !== undefined && !g.needs.length && !busy.has(g.place ?? g.id) && !g.only?.[item.id] && !unwelcome.includes(g.id))
+        .map((giver) => ({ item, giver })));
+      if (!ways.length) return false;
+      const [{ item, giver }] = mixed(ways, `bonus ${e.id}`);
+      out.meets[`${e.id}.${e.bonus}`] = item.id;
+      out.has[item.id] = giver.id;
+    }
+    out.extras.push(e.id);
+    return true;
+  };
+  const kind = (k: Extra['kind']) => extras.filter((e) => e.kind === k && fits(e));
+  mixed(kind('alternate'), 'alternate').some(add);
+  kind('lucky').forEach(add);
+  if (dice(seed, 'wild')() < WILD) mixed(kind('wild'), 'which wild').some(add);
+  return out;
+}
+
+/** A plan with only what it takes to win in the usual way. */
+function plain(plan: Plan): Plan {
+  const extra = Object.entries(plan.meets).filter(([key]) => plan.extras.includes(key.split('.')[0]));
+  const items = extra.map(([, item]) => item);
+  const without = <T>(from: Record<string, T>, gone: string[]) => Object.fromEntries(Object.entries(from).filter(([key]) => !gone.includes(key)));
+  return { ...plan, extras: [], meets: without(plan.meets, extra.map(([key]) => key)), has: without(plan.has, items) };
 }
 
 // ---- Putting a run together ----
@@ -150,12 +206,25 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   const givers = Object.entries(plan.has).map(([gift, id]) => ({ giver: find(scenario.givers, id, 'giver'), gift }));
   const endings = plan.endings.map((id) => find(scenario.endings, id, 'ending'));
   const losses = plan.losses.map((id) => find(scenario.losses, id, 'loss'));
+  const extras = plan.extras.map((id) => find(scenario.extras ?? [], id, 'extra'));
   const ruins = plan.ruins.map((r) => ({ ruin: find(scenario.ruins, r.id, 'ruin'), item: r.item }));
   const dealt = [...new Set(Object.values(plan.meets))].map(item);
   const met = Object.keys(plan.meets).map((key) => ({ key, need: find(scenario.needs, key.split('.').at(-1)!, 'need') }));
 
+  const sinks = ruins.map(({ ruin, item: id }) => fillIn({ id: `${ruin.id}Doom`, when: ruin.when, sign: ruin.sign }, { item: slot(id) }));
+  // Once a run is ruined the player may have been told so, and it has to stay true. So another way to win closes along with the usual one.
+  const open = [...sinks, ...endings.flatMap((e) => e.dooms ?? []), ...losses.flatMap((l) => l.dooms)].map(({ id, when }): Cond => {
+    const [c, ...more] = when;
+    if (more.length || !('flag' in c)) throw new Error(`${id} has to depend on one flag, for the other ways to win to close with it`);
+    return { flag: c.flag, is: !c.is };
+  });
+  const closing = [...new Map(open.map((c) => [JSON.stringify(c), c])).values()];
+  const extraRules = extras.flatMap((e) => fillIn(e.rules, e.bonus ? { ...shared, bonus: slot(plan.meets[`${e.id}.${e.bonus}`]) } : shared))
+    .map((r) => (wins(r.do) ? { ...r, when: [...(r.when ?? []), ...closing] } : r));
+
   // The first rule that fits wins, so the most particular pieces go first.
   const rules: Rule[] = [
+    ...extraRules,
     ...endings.flatMap((e) => fillIn(e.rules, shared)),
     ...losses.flatMap((l) => fillIn(l.rules, shared)),
     ...ruins.flatMap(({ ruin, item: id }) => fillIn(ruin.rules, { ...shared, item: slot(id) })),
@@ -194,8 +263,8 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   const rooms = [...base.rooms, ...new Map(endings.flatMap((e) => e.rooms ?? []).map((r) => [r.id, r])).values()].map((r) => ({
     ...r, objects: [...(extra.get(r.id) ?? []), ...r.objects].map((o) => (states[o.id] === undefined ? o : { ...o, state: states[o.id] })),
   }));
-  const start = fillIn({ ...base.start, do: [...flags.map((f): Step => ({ set: f, to: true })), ...base.start.do] }, shared);
-  const dooms = [...ruins.map(({ ruin, item: id }) => fillIn({ id: `${ruin.id}Doom`, when: ruin.when, sign: ruin.sign }, { item: slot(id) })), ...endings.flatMap((e) => e.dooms ?? []).map(({ id, when, sign }) => ({ id, when, ...(sign ? { sign } : {}) }))];
+  const start = fillIn({ ...base.start, do: [...flags.map((f): Step => ({ set: f, to: true })), ...base.start.do, ...twists.flatMap((t) => t.opening ?? [])] }, shared);
+  const dooms = [...sinks, ...endings.flatMap((e) => e.dooms ?? []).map(({ id, when, sign }) => ({ id, when, ...(sign ? { sign } : {}) }))];
   const alone = new Map(losses.flatMap((l) => l.dooms).map((d) => [d.id, d]));
   for (const { id, when, sign } of alone.values()) dooms.push({ id, when, ...(sign ? { sign } : {}) });
   const clocks = endings.flatMap((e) => (e.clock ? [fillIn(e.clock, shared)] : []));
@@ -213,9 +282,12 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
     rules: live,
     flags: [...flagsIn({ live, start, clocks, dooms })],
     ...(losses.length ? { losses: losses.map(({ id, sign }) => ({ id, ...(sign ? { sign } : {}) })) } : {}),
-    endings: [...(base.endings ?? []), ...endings.map(({ id, name, good, sign }) => ({ id, name, good, ...(sign ? { sign } : {}) }))],
+    endings: [...(base.endings ?? []), ...extras.flatMap(({ id, name, sign }) => (name ? [{ id, name, good: true, sign }] : [])), ...endings.map(({ id, name, good, sign }) => ({ id, name, good, ...(sign ? { sign } : {}) }))],
   };
 }
+
+/** Whether steps can end the game. */
+const wins = (steps: Step[]): boolean => steps.some((s) => 'end' in s || ('if' in s && (wins(s.then) || wins(s.else ?? []))));
 
 /** Flags that something could turn on. */
 function flagsSet(value: unknown): Set<string> {
@@ -231,15 +303,19 @@ function flagsSet(value: unknown): Set<string> {
   return out;
 }
 
+/** Whether something can't ever be true in a run, because of what isn't in it. */
+const never = (c: Cond, known: Set<string>, happens: Set<string>): boolean => ('flag' in c && c.is && !happens.has(c.flag)) || ('state' in c && !known.has(c.state)) ||
+  ('has' in c && c.is && !known.has(c.has)) || ('actor' in c && !known.has(c.actor));
+
 /** Leaves out rules about things that aren't in this run, and rules waiting for something that never happens. */
 function tidy(rules: Rule[], known: Set<string>, rest: unknown): Rule[] {
   const mentions = (p: string | undefined) => !p || p === '*' || p.startsWith('#') || known.has(p);
   let live = rules.filter((r) => mentions(r.a) && mentions(r.b));
   for (;;) {
     const happens = flagsSet([live.map((r) => r.do), rest]);
-    const never = (c: Cond) => ('flag' in c && c.is && !happens.has(c.flag)) || ('has' in c && !known.has(c.has) && c.is) || ('state' in c && !known.has(c.state));
-    const left = live.filter((r) => !r.when?.some(never));
-    if (left.length === live.length) return live;
+    const left = live.filter((r) => !r.when?.some((c) => never(c, known, happens)));
+    // Nobody can have something that isn't here, so there's no need to ask.
+    if (left.length === live.length) return live.map((r) => (r.when?.some((c) => 'has' in c && !known.has(c.has)) ? { ...r, when: r.when.filter((c) => !('has' in c) || known.has(c.has)) } : r));
     live = left;
   }
 }
@@ -247,8 +323,7 @@ function tidy(rules: Rule[], known: Set<string>, rest: unknown): Rule[] {
 /** The night's dialog: every piece that could come up, the most particular first. */
 function converse(dialog: Dialog, voice: string, known: Set<string>, rest: unknown): Pick<Game, 'talks' | 'facts' | 'pieces' | 'aside'> {
   const happens = flagsSet(rest);
-  const never = (c: Cond) => ('flag' in c && c.is && !happens.has(c.flag)) || ('state' in c && !known.has(c.state)) || ('has' in c && !known.has(c.has)) || ('actor' in c && !known.has(c.actor));
-  const facts: Fact[] = dialog.facts.filter((f) => !f.when.some(never));
+  const facts: Fact[] = dialog.facts.filter((f) => !f.when.some((c) => never(c, known, happens)));
   const heard = new Set(facts.map((f) => f.id));
   const kept = dialog.pieces.flatMap((p): Piece[] => {
     if (p.tells && !heard.has(p.tells)) return [];
@@ -259,9 +334,9 @@ function converse(dialog: Dialog, voice: string, known: Set<string>, rest: unkno
         if (heard.has(fact)) when.push(c);
         else if (!('is' in c) || c.is) return [];
       } else if (!isPlain(c)) when.push(c);
-      else if (never(c)) return [];
+      else if (never(c, known, happens)) return [];
       // Something that never happens doesn't need asking about.
-      else if (!('flag' in c) || happens.has(c.flag)) when.push(c);
+      else if ('flag' in c ? happens.has(c.flag) : !('has' in c) || known.has(c.has)) when.push(c);
     }
     const { when: _, ...piece } = p;
     return [when.length ? { ...piece, when } : piece];
@@ -281,6 +356,10 @@ export interface Run {
   plan: Plan;
   /** Not cast yet. */
   game: Game;
+  /**
+   * The quick proof, of this run without its bad endings, losses and extras. So it knows how to win in the usual way, but its other lists are short, and its moves can
+   * walk into a bad ending of the real game. `prove(game)` has everything.
+   */
   solution: Solution;
 }
 
@@ -301,7 +380,7 @@ export function plan(scenario: Scenario, seed: string, attempt = 0): Plan {
   const roll = dice(seed, attempt ? `night ${attempt}` : 'night');
   for (let hands = 0; hands < 5000; hands++) {
     try {
-      return { ...deal(scenario, roll), voice: seed };
+      return addExtras(scenario, { ...deal(scenario, roll), voice: seed }, attempt ? `${seed} ${attempt}` : seed);
     } catch (e) {
       if (!(e instanceof Misdeal)) throw e;
     }
@@ -312,12 +391,12 @@ export function plan(scenario: Scenario, seed: string, attempt = 0): Plan {
 /**
  * Deals runs until one can be proven winnable, with no dead ends but the planted ones. The same seed always gives the same run.
  *
- * To be quick enough to do while somebody waits, the proof leaves out the bad endings and losing kids. `prove` checks those too.
+ * To be quick enough to do while somebody waits, the proof leaves out the bad endings, losing kids, and the extras, which nothing depends on. `prove` checks those too.
  */
 export function generate(scenario: Scenario, seed: string): Run {
   for (let attempt = 0; attempt < 20; attempt++) {
     const p = plan(scenario, seed, attempt);
-    const solution = solve(assemble(scenario, { ...p, losses: [], endings: [] }));
+    const solution = solve(assemble(scenario, { ...plain(p), losses: [], endings: [] }));
     if (!flaw({ ...scenario.base, dooms: [], endings: [] }, solution)) return { seed, attempt, plan: p, game: assemble(scenario, p), solution };
   }
   throw new Error(`No good run for ${seed}`);

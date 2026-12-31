@@ -1,6 +1,6 @@
 # The scripts
 
-Everything that is said, read or picked from a menu in a scenario is in five text files, laid out like a screenplay. You can rewrite them in any
+Everything that is said, read or picked from a menu in a scenario is in six text files, laid out like a screenplay. You can rewrite them in any
 text editor, and you can't break a puzzle by doing it.
 
 | File | What it holds |
@@ -9,6 +9,7 @@ text editor, and you can't break a puzzle by doing it.
 | `people.txt` | Whoever has something the kids need, and what it takes to get it |
 | `things.txt` | What can be carried, and what the verbs are called |
 | `trouble.txt` | Everything that can go wrong, and the bad endings |
+| `extras.txt` | Other ways to win, odd things that can happen, and what sort of night it is |
 | `talk.txt` | Small talk, gossip, and what everybody notices |
 
 They are in `src/content/drivein/script`, `src/content/dredge/script` and `src/content/lowtide/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
@@ -88,6 +89,8 @@ A word in curly brackets is filled in once the game knows it.
 | `{pal}` | In the house: the friend they came for |
 | `{thief.name}`, `{under.wants}` and others like them | In the harbor: a word about whoever took the sea, or what was under it. Those lists are in `people.txt` |
 | `{gift.a}` | What somebody has for the kids tonight, such as "a jar of fireflies" |
+| `{occasion.end}` | What came of whatever is on tonight, such as a birthday or a fog. Those lists are in `extras.txt` |
+| `{bonus.a}` | In `extras.txt`: the thing that makes another way to win work |
 | `{food.kind}` and others like it | A word about whatever the night needs. Those words are in the lists in `things.txt` |
 
 You can leave a blank out, or use one again anywhere else in the same part of the file. If one can't be filled in where you put it, the check tells you which ones can.
