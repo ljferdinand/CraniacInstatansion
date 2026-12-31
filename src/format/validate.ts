@@ -144,6 +144,7 @@ export function validate(game: Game): string[] {
       else if ('take' in s && !objects.get(s.take)?.traits.includes('item')) err(`${where}: ${s.take} isn't an item`);
       else if ('lose' in s && !objects.has(s.lose)) err(`${where}: unknown object ${s.lose}`);
       else if ('goto' in s && !(rooms.has(s.goto) && kids.every((k) => inside(rooms.get(s.goto)!, arrival(ix, k.id, s.at))))) err(`${where}: bad destination ${s.goto}`);
+      else if ('rewind' in s && !game.clocks?.some((c) => c.id === s.rewind)) err(`${where}: unknown clock ${s.rewind}`);
       else if ('drop' in s && !verbs.has(s.drop)) err(`${where}: unknown verb ${s.drop}`);
       else if ('end' in s) {
         text(where, s.end);

@@ -238,7 +238,9 @@ export type Step =
    */
   | { lost: 'ego'; as: string }
   /** Take a verb off the screen for good. */
-  | { drop: string };
+  | { drop: string }
+  /** Set a clock back to its first beat, so that whatever it counted down to takes as long as it did the first time. */
+  | { rewind: string };
 
 /** The first rule that matches a command runs. "#trait" matches by trait, "*" matches anything. */
 export interface Rule {
@@ -274,7 +276,7 @@ export interface Doom {
 
 /**
  * Something that moves on by itself. After each of the player's commands, if `when` was true both before and after it, the
- * next beat runs. A clock that stops and starts again carries on where it was.
+ * next beat runs. A clock that stops and starts again carries on where it was, unless a step has `rewind` it.
  */
 export interface Clock {
   id: string;

@@ -387,7 +387,7 @@ const reelSeven: BadEnding = {
 
     when([running, flag('leverBroke')], on('turnoff', 'projector', ...cue('Turn off: projector, once reel seven runs, once the lever broke'))),
     when([running], on('turnoff', 'projector',
-      { set: 'sevenRunning', to: false }, { set: 'sevenHum', to: false }, { tune: null }, { state: 'sevenOn', to: 0 }, { state: 'gauge', to: 1 },
+      { set: 'sevenRunning', to: false }, { set: 'sevenHum', to: false }, { tune: null }, { state: 'sevenOn', to: 0 }, { state: 'gauge', to: 1 }, { rewind: 'sevenClock' }, { set: 'closeCall', to: true },
       ...cue('Turn off: projector, once reel seven runs'))),
     when([running], on('turnon', 'projector', ...cue('Turn on: projector, once reel seven runs'))),
     when([running], on('rewind', 'projector', ...cue('Rewind: projector, once reel seven runs'))),

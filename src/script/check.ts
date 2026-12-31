@@ -13,7 +13,7 @@ const LOOKS = new Set(['wearing', 'garment']);
 function wordsAbout(scenario: Scenario, slot: string): Set<string> {
   const twists = (scenario.twists ?? []).filter((t) => t.kind === slot).map((t) => Object.keys(t.words));
   const spare = scenario.needs.filter((n) => n.id === slot && n.spare).map((n) => Object.keys(n.spare!.words));
-  const items = scenario.items.filter((i) => slot === 'item' || slot === 'gift' || i.serves.includes(slot))
+  const items = scenario.items.filter((i) => slot === 'item' || slot === 'gift' || i.serves.includes(slot) || (slot === 'bonus' && (scenario.extras ?? []).some((e) => e.bonus && i.serves.includes(e.bonus))))
     .map((i) => [...Object.keys(i.words), ...(slot === 'gift' ? ['line'] : []), ...(spare.length ? [] : ['name', 'Name'])]);
   const [first, ...rest] = [...twists, ...spare, ...items];
   return new Set((first ?? []).filter((w) => rest.every((r) => r.includes(w))));
@@ -35,7 +35,7 @@ function blanksIn({ scenes, reactions }: Script): Map<string, Set<string>> {
 
 /** What rules can ask about. */
 function known(scenario: Scenario) {
-  const { base, givers, twists = [], endings, dialog } = scenario;
+  const { base, givers, twists = [], endings, extras = [], dialog } = scenario;
   const flags = new Set<string>(base.flags);
   const walk = (value: unknown): void => {
     if (!value || typeof value !== 'object') return;
@@ -44,7 +44,7 @@ function known(scenario: Scenario) {
       else walk(v);
     }
   };
-  walk([base.rules, base.start, scenario.needs, scenario.items, givers, twists, scenario.ruins, scenario.losses, endings, dialog.facts]);
+  walk([base.rules, base.start, scenario.needs, scenario.items, givers, twists, scenario.ruins, scenario.losses, endings, extras, dialog.facts]);
   return {
     flags,
     facts: new Set([...dialog.facts, ...givers.flatMap((g) => g.facts ?? []), ...twists.flatMap((t) => t.facts ?? [])].map((f) => f.id)),

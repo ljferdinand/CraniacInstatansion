@@ -260,6 +260,7 @@ ${talks.map(talkScript).join('\n')}` : '';
     if ('hush' in s) return ['hushed = 1;', 'forced = 0;'];
     if ('tune' in s) return [`forced = ${s.tune === null ? 0 : `t_${s.tune}_0`};`];
     if ('lost' in s) return ['loseKid();', 'while(isScriptRunning(loseKid)) breakScript();'];
+    if ('rewind' in s) return [`clock_${s.rewind} = 0;`];
     if ('drop' in s) return [`setCurrentVerb(${v(s.drop)});`, 'setVerbOff();', 'redrawVerb();'];
     if ('end' in s) return [`ended = ${endings.find((e) => e.id === s.as)?.good ?? true ? 1 : 2};`, 'while(1) {', ...say('narrator', s.end).map((l) => `    ${l}`), '}'];
     const n = depth++;

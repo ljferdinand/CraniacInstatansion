@@ -16,7 +16,7 @@ import {
 export type Move = Command | null;
 
 export interface Solution {
-  /** A list of commands that reaches an ending, or null if there is none. */
+  /** A list of commands that wins, or null if there is none. If the game names a good ending, it's the first one it names: the one every run has. */
   moves: Move[] | null;
   /** Commands leading to a situation the player can never win from, though no doom says so, or null if there is none. */
   deadEnd: Move[] | null;
@@ -28,7 +28,7 @@ export interface Solution {
   endings: Map<string, Move[]>;
   /** Commands that lose the first kid, for each way that can happen. */
   losses: Map<string, Move[]>;
-  /** Commands that still win after losing a kid, or null if nobody can be lost or nobody can win after. */
+  /** The same after losing a kid, or null if nobody can be lost or nobody can win after. */
   without: Move[] | null;
   /** Commands leading to a doom that isn't one, because the player could still win. Only looked for with `pastDoom`. */
   falseAlarm: Move[] | null;
@@ -336,6 +336,8 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
   const endedAt = new Map<string, number>();
   const lostAt = new Map<string, number>();
   let wonWithout = -1;
+  const main = game.endings?.find((e) => e.good)?.id;
+  const isMain = (s: State) => isWon(ix, s) && (!main || !s.ending || s.ending === main);
 
   const record = (i: number, reached: State, deed: Deed) => {
     const next = settle(reached);
@@ -357,8 +359,8 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     const [lost, ...more] = Object.values(s.lost);
     if (lost !== undefined && !more.length && !lostAt.has(lost)) lostAt.set(lost, i);
     if (s.ended) {
-      if (wonWithout < 0 && lost !== undefined && isWon(ix, s)) wonWithout = i;
-      if (won < 0 && isWon(ix, s)) won = i;
+      if (wonWithout < 0 && lost !== undefined && isMain(s)) wonWithout = i;
+      if (won < 0 && isMain(s)) won = i;
       if (s.ending && !endedAt.has(s.ending)) endedAt.set(s.ending, i);
       continue;
     }

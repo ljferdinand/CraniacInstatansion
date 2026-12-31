@@ -7,7 +7,7 @@
  *   `{gift.a}`         a word about it, from the item's `words`
  * `$gift` is what a giver hands over. Any other slot is named after a need, such as `light` or `food`.
  */
-import type { Actor, Clock, Doom, Ending, Fact, Game, Loss, Talk, Piece, Image, Room, RoomObject, Rule } from '../format/types.ts';
+import type { Actor, Clock, Doom, Ending, Fact, Game, Loss, Talk, Piece, Image, Room, RoomObject, Rule, Step } from '../format/types.ts';
 
 type Words = Record<string, string>;
 
@@ -87,7 +87,7 @@ export interface KidLoss extends Loss {
 }
 
 /**
- * Something about a run that isn't a thing to find, such as who is behind it all. A run has one twist of each `kind`, and any line can mention it:
+ * Something about a run that isn't a thing to find, such as who is behind it all, or what sort of night it is. A run has one twist of each `kind`, and any line can mention it:
  * for the kind `boss`, `{boss.name}` is one of its words and `$boss` is its id, which is also its character's.
  */
 export interface Twist {
@@ -101,6 +101,8 @@ export interface Twist {
   rules: Rule[];
   facts?: Fact[];
   pieces?: Piece[];
+  /** What happens at the end of the opening. */
+  opening?: Step[];
 }
 
 /** A bad ending, with everything it needs brought along. */
@@ -115,6 +117,30 @@ export interface BadEnding extends Ending {
   objects?: { room: string; object: RoomObject }[];
   clock?: Clock;
   dooms?: NamedDoom[];
+}
+
+/**
+ * Something that isn't in every run, dealt on top of a run that can already be won without it. Nothing it brings is ever needed, so it can't leave
+ * anybody stuck, and it can't be the reason that a run is ruined.
+ */
+export interface Extra {
+  id: string;
+  /**
+   * `alternate` is another way to win. A run has one of them. `lucky` comes up whenever the right givers are in the same run. `wild` is rare, and a run
+   * has one at most.
+   */
+  kind: 'alternate' | 'lucky' | 'wild';
+  /** Where a player can find out about it. */
+  sign: { verb: string; a: string };
+  /** What the good ending it leads to is called. Without one, it's only something odd that can happen. */
+  name?: string;
+  /** A need to be met by one more item, which the rules call `$bonus`. The item comes from a giver who asks for nothing, and none of the ruins waste it. */
+  bonus?: string;
+  /** The goal that nobody has to meet this way. If that one is no trouble tonight anyway, this isn't dealt. */
+  instead?: string;
+  withGivers?: string[];
+  /** Its rules. The ones that reach its ending stop working once a run is ruined. */
+  rules: Rule[];
 }
 
 /** Dialog for any night. Givers can add to it. Pieces about things that aren't in a run are left out of it. */
@@ -138,6 +164,7 @@ export interface Scenario {
   ruins: Ruin[];
   losses: KidLoss[];
   endings: BadEnding[];
+  extras?: Extra[];
   dialog: Dialog;
   /** How much there is in a run. */
   size: { givers: [least: number, most: number]; ruins: [least: number, most: number]; losses: number; dealt: number };
@@ -157,6 +184,8 @@ export interface Plan {
   ruins: { id: string; item: string }[];
   losses: string[];
   endings: string[];
+  /** What was dealt on top. The items of those are in `meets` as `extra.need`, and in `has`. */
+  extras: string[];
   /** Decides which of the lines that fit equally well come up first. */
   voice: string;
 }
