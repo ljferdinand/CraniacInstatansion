@@ -493,7 +493,7 @@ NARRATOR: *skritch* *skritch* "SPARKS." "GASKET." "AUGER." The squares go dark, 
 [a pause]
 NARRATOR: There are three short ones left, down in the corner. There's one for {clue}, and one for {record}, and one for {nana}.
 [a pause]
-KID: Drop the pencil. Drop the PENCIL. DROP THE...
+VOICE: "Drop the pencil," says one of you. "Drop the PENCIL. DROP THE..."
 [a pause]
 NARRATOR: *skritch* ...*skritch* ...*skritch*
 [a pause]

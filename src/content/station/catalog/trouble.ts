@@ -339,8 +339,6 @@ const twelveDown: BadEnding = {
       wait(60),
       ...cue('Twelve Down', 2),
       wait(60),
-      // Just above the picture, where they can be heard but not seen. ScummVM leaves out the lines of anybody who isn't in the room.
-      ...KIDS.map((id) => put(id, 'grid', 0, 0, 'S')),
       show('grid'),
       ...cue('Twelve Down', 3),
       { tune: 'dread' },

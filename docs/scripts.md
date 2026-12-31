@@ -12,7 +12,7 @@ text editor, and you can't break a puzzle by doing it.
 | `extras.txt` | Other ways to win, odd things that can happen, and what sort of night it is |
 | `talk.txt` | Small talk, gossip, and what everybody notices |
 
-They are in `src/content/drivein/script`, `src/content/dredge/script`, `src/content/lowtide/script` and `src/content/chiaroscuro/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
+They are in `src/content/drivein/script`, `src/content/dredge/script`, `src/content/lowtide/script`, `src/content/chiaroscuro/script` and `src/content/station/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
 
 ## Words are free, brackets are rules
 
