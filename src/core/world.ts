@@ -80,6 +80,11 @@ export class World {
   /** A cutscene or an action is running and the mouse is off. */
   locked = true;
   frame = 0;
+  /** The command being carried out, and every one that has been since this World began, oldest first. */
+  doing: Command | null = null;
+  readonly did: Command[] = [];
+  /** What a view without a classic screen is pointing at. Undefined means the mouse decides. */
+  private aimed: string | null | undefined;
 
   private script: Script | null;
   private cameraDest = 160;
@@ -175,6 +180,13 @@ export class World {
 
   moveMouse(x: number, y: number): void {
     this.mouse = { x, y };
+    this.aimed = undefined;
+    this.hover();
+  }
+
+  /** Point at something, or at nothing, wherever it would be on the classic screen. It lasts until the next `aim` or `moveMouse`. */
+  aim(id: string | null): void {
+    this.aimed = id;
     this.hover();
   }
 
@@ -189,14 +201,30 @@ export class World {
       return;
     }
     if (right) this.selectVerb('whatis');
-    // Interrupt whatever walk the last command started.
-    this.script = null;
-    this.hover();
     const target = this.thingAt(x, y);
     if (target) return this.pick(target);
-    if (y < ROOM_TOP || y >= ROOM_TOP + ROOM_H) return;
+    if (y < ROOM_TOP || y >= ROOM_TOP + ROOM_H) {
+      this.script = null;
+      this.hover();
+      return;
+    }
+    this.walk({ x: x + this.scroll, y: y - ROOM_TOP });
+  }
+
+  /** Walk to a point in the room. */
+  walk(to: Point): void {
+    if (this.locked) return;
+    // Interrupt whatever walk the last command started.
+    this.script = null;
     this.selectVerb('walk');
-    this.walkTo(this.ego, { x: x + this.scroll, y: y - ROOM_TOP });
+    this.walkTo(this.ego, to);
+  }
+
+  /** A whole command at once, as if its verb and things had been clicked one by one. */
+  order({ verb, a, b }: Command): void {
+    this.chooseVerb(verb);
+    this.pick(a);
+    if (b) this.pick(b);
   }
 
   chooseVerb(verb: string): void {
@@ -222,7 +250,10 @@ export class World {
     this.wantsSecond = false;
   }
 
-  private pick(target: string): void {
+  /** Click on something: the first or the second thing of a command, which starts once it's complete. */
+  pick(target: string): void {
+    if (this.locked) return;
+    this.script = null;
     if (this.wantsSecond) {
       if (target === this.first) return;
       this.second = target;
@@ -238,7 +269,7 @@ export class World {
 
   private hover(): void {
     if (this.script || this.locked) return;
-    const target = this.thingAt(this.mouse.x, this.mouse.y);
+    const target = this.aimed === undefined ? this.thingAt(this.mouse.x, this.mouse.y) : this.aimed && this.inReach(this.aimed) ? this.aimed : null;
     if (this.wantsSecond) this.second = target === this.first ? null : target;
     else this.first = target;
   }
@@ -265,6 +296,12 @@ export class World {
     if (x < INV_ARROW_X || x >= INV_ARROW_X + 8 || y < INV_Y) return null;
     const way = y < INV_Y + 8 ? -1 : 1;
     return this.canScroll(way) ? way : null;
+  }
+
+  /** Whether something is in the room on screen, or carried by the kid being played. */
+  inReach(id: string): boolean {
+    if (this.ix.actors.has(id)) return id !== this.state.ego && actorRoom(this.ix, this.state, id) === this.room.id;
+    return inventory(this.state, this.state.ego).includes(id) || (this.room.objects.some((o) => o.id === id && !o.scenery) && inPlace(this.ix, this.state, id));
   }
 
   thingAt(x: number, y: number): string | null {
@@ -308,6 +345,7 @@ export class World {
   }
 
   private *perform(cmd: Command): Script {
+    this.doing = cmd;
     const spot = this.approach(cmd);
     if (spot) {
       this.walkTo(this.ego, spot);
@@ -315,6 +353,7 @@ export class World {
       this.ego.face = spot.face;
     }
     this.locked = true;
+    this.did.push(cmd);
     const running = ticking(this.ix, this.state);
     // Once a clock is ticking, the choice to go back to is the one that started it.
     if (!this.doomed && !(running.length && this.last)) this.last = this.save();
@@ -332,6 +371,7 @@ export class World {
   }
 
   private unlock(): void {
+    this.doing = null;
     if (this.state.ended) return;
     this.locked = false;
     this.selectVerb('walk');

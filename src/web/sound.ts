@@ -45,6 +45,17 @@ export class Sound {
     });
   }
 
+  get unlocked(): boolean {
+    return !!this.context;
+  }
+
+  /** Takes over what the player wants to hear from the sound that played until now. */
+  match({ music, talking }: Sound): void {
+    this.music = music;
+    this.talking = talking;
+    this.balance();
+  }
+
   /** Call this from a click: browsers don't allow sound before one. */
   unlock(): void {
     if (this.context || typeof AudioContext === 'undefined') return;
