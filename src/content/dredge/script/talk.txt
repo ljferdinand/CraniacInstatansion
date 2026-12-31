@@ -685,94 +685,54 @@ DARE: We're coming BACK, {them}! You hear me? That's a DARE!
 == Grown-ups ==
 
 REACTION: notice, point
-AUNT (purplejacket): What a purple jacket, dear. We had a sofa that color. It left.
-AUNT (bowling): A bowling shirt. We had a ball once. It got out.
-AUNT (coveralls): Coveralls! The drains are that way, dear. Mind the one that talks.
-AUNT (letterman): A letter on your jacket? Whatever it is short for, dear, spell it out at the table.
-AUNT (tracksuit): We do not run in the house, dear. It only runs after you.
-AUNT (overalls): Overalls. Lovely. The garden has been asking for somebody.
 AUNT (plaid): Flannel! You will blend right in with the guest room curtains, dear.
-AUNT (raincoat): A raincoat, indoors. You have heard about the upstairs bathroom, then.
 AUNT (scout): A little sash! How nice. Is there a badge for finishing your soup?
-AUNT (marching): A marching uniform. We do ask that all marching be done by nine, dear.
-AUNT (prom): So nicely dressed for dinner! Take note, everybody. THAT is how one dresses for dinner.
-AUNT (hawaiian): My, what flowers. I shall fetch a vase.
 AUNT (skeleton): You are nothing but bones, dear! Sit. Eat.
-AUNT (mascot): No pets at the table, dear. No, not even large ones.
-AUNT (karate): White, dear? With MY gravy? You are very brave.
-AUNT (hotdog): Oh! You are early, dear. You are not until Thursday.
+AUNT (pajamas): Already in your pajamas! Then you ARE staying the night, dear. I did tell them.
+AUNT (cape): A cape at the table, dear? Do tuck it in. Things grab.
+AUNT (velvet): What a sweet velvet dress. The dolls upstairs will want to know who made it.
+AUNT (trenchcoat): Let me take your coat, dear. No? The last one said no, too. It is a lovely coat closet.
+AUNT (suit): A funeral suit! How thoughtful. Whose is it, dear? Nobody tells me anything.
 
 REACTION: notice, point
-UNCLE (purplejacket): "Item: one purple jacket." There. It likes to know what is coming up the drive.
-UNCLE (bowling): "Item: one bowler." I used to bowl. I used to have thumbs that did not cramp.
-UNCLE (coveralls): "Item: one mechanic." Can you fix a hand? This one has been writing since 1957.
-UNCLE (letterman): "Item: one letter, on a jacket." I shall file that under correspondence.
-UNCLE (tracksuit): "Item: one runner." Run, then. I would. I have a chair with wheels, and nowhere to roll it.
-UNCLE (overalls): "Item: overalls, one." Overall what? It never lets me finish a sentence.
 UNCLE (plaid): "Item: one grid, wearable." Oh, I like that. It is like a form.
-UNCLE (raincoat): "Item: one raincoat." Is it raining? I have not looked up since March.
 UNCLE (scout): "Item: one sash, with badges." I would give my pen arm for a badge in napping.
-UNCLE (marching): "Item: half a parade." Where is the other half? Never mind. I shall leave a space.
-UNCLE (prom): "Item: evening wear." Is it evening? It is always evening in here.
-UNCLE (hawaiian): "Item: one shirt, loud." It says to turn it down. I said it was a shirt.
 UNCLE (skeleton): "Item: bones." Good heavens. I thought that you were my reflection.
-UNCLE (mascot): "Item: one tail." It wants to know if it is housebroken. I have put "mostly."
-UNCLE (karate): "Item: one belt." If you could chop this desk in half, I could go to bed.
-UNCLE (hotdog): "Item: one sausage, walking." I need a nap. I need such a nap.
+UNCLE (pajamas): "Item: pajamas, striped." I had pajamas once. I had a bed to go with them.
+UNCLE (cape): "Item: one cape." It has underlined that twice. I think that it wants one.
+UNCLE (velvet): "Item: velvet, black." It wrote that very neatly. It is trying to impress you.
+UNCLE (trenchcoat): "Item: one coat. Contents: unknown." Please do not tell me. I would have to list them.
+UNCLE (suit): "Item: one mourner." Oh dear. Is it somebody I have an entry for?
 
 REACTION: notice, point
-WICK (purplejacket): Purple! I know a doorbell that color. Did. It knows ME now.
-WICK (bowling): Bowling! CRASH! That is the best one that is not a bell.
-WICK (coveralls): Coveralls! So many pockets! Do you know how many BELLS that is?
-WICK (letterman): A big letter! Is it for BELL? It is not for bell. That is all right.
-WICK (tracksuit): Can I borrow that? You would not believe how fast some people answer the door.
-WICK (overalls): Buckles! They jingle! Walk around a bit!
 WICK (plaid): You look like a cozy sofa. Do you squeak?
-WICK (raincoat): Rain on that hood must sound like tiny doorbells.
 WICK (scout): Do you go door to door? Can I come? I only want to do the DING part.
-WICK (marching): Are you with the CYMBALS? Please say cymbals.
-WICK (prom): Fancy! You should have a little bell on. Everybody should.
-WICK (hawaiian): That shirt is so loud, I heard you on the stairs.
 WICK (skeleton): You would make a wonderful xylophone.
-WICK (mascot): A tail! Put a bell on the tail! PLEASE put a bell on the tail!
-WICK (karate): Do you do the yell? I collect yells, too. Only small ones.
-WICK (hotdog): A hot dog! The cart that sold those had a BELL. I mean, it has a hook now.
+WICK (pajamas): Pajamas! Did I wake you? I wake everybody. DING! Sorry. DING!
+WICK (cape): If you had a bell on that cape, people would know when to gasp.
+WICK (velvet): That dress is so quiet! It does not jingle at ALL. I could fix that.
+WICK (trenchcoat): What is under the coat? Is it bells? You can tell me if it is bells.
+WICK (suit): Is it a funeral? They have the BIG bells at those. The slow ones. Bong. Bong.
 
 REACTION: notice, point
-PORTRAIT (purplejacket): Purple. In my day that took nine thousand snails, and they complained less.
-PORTRAIT (bowling): Is that your NAME on your chest? Do you forget it often?
-PORTRAIT (coveralls): At last, the tradesmen. The house is crooked. Begin.
-PORTRAIT (letterman): One letter. I suppose one must start somewhere.
-PORTRAIT (tracksuit): Stripes down the leg. Are you a sofa, or an admiral?
-PORTRAIT (overalls): Is there a barn? Then why are you dressed for one?
 PORTRAIT (plaid): I was nearly painted in plaid. The artist ran out of straight.
-PORTRAIT (raincoat): Do not drip on the frame. I am oils.
 PORTRAIT (scout): Badges! One of those had better be for straightening.
-PORTRAIT (marching): Half dressed for a war, and half for lunch.
-PORTRAIT (prom): Now THAT is a gown. The shoes we shall never speak of.
-PORTRAIT (hawaiian): I have been hung next to wallpaper less busy than that.
 PORTRAIT (skeleton): I sat for this portrait for nine weeks. I looked much like that by the end.
-PORTRAIT (mascot): I have seen a dinosaur. My brother had one stuffed. It had better posture.
-PORTRAIT (karate): You are wearing your bed linen. With a rope.
-PORTRAIT (hotdog): I do not know what you are, and I refuse to have it explained.
+PORTRAIT (pajamas): Stripes, and every one of them vertical. At last, somebody has made an effort.
+PORTRAIT (cape): I was painted in a cape. Mine did not have a price tag on it.
+PORTRAIT (velvet): Velvet! Finally, a guest who might be hung in a hallway.
+PORTRAIT (trenchcoat): That coat is wearing YOU. And the hem is crooked.
+PORTRAIT (suit): A proper dark suit. The tie is a clip. I can tell from here. I can always tell.
 
 REACTION: notice, point
-SLY (purplejacket): Purple. In the dark. Now THAT'S sneaking. ...I can still see you, though.
-SLY (bowling): There's a name on your shirt. That's how they GET you.
-SLY (coveralls): Coveralls cover all of you? ALL of you? Do they come in worm?
-SLY (letterman): What's the letter for? No, don't tell me. A secret letter. Nice.
-SLY (tracksuit): Swish, swish, swish. I heard you from under the ground.
-SLY (overalls): Straps. I tried straps once. You need shoulders.
 SLY (plaid): You'd vanish against a picnic. Remember that.
-SLY (raincoat): Is it going to rain? Sand and rain is just mud. I do not DO mud.
 SLY (scout): Is there a badge for hiding? Do I have it? Have you SEEN me not have it?
-SLY (marching): Gold buttons. Bold. The opposite of me.
-SLY (prom): Fancy. I've got nothing to wear. I mean that. I'm a worm.
-SLY (hawaiian): Flowers! Go and stand by the fence. See? Where did you GO?
 SLY (skeleton): Bones on the OUTSIDE? I don't even have them on the inside.
-SLY (mascot): Now THAT'S a disguise. I thought you were a real one. What is it a real one OF?
-SLY (karate): You look like the washing. Hang still, and nobody will ever know.
-SLY (hotdog): Cousin? ...Oh. No. Sorry. You look a lot like my cousin.
+SLY (pajamas): Pajamas. Clever. If they catch you, you're sleepwalking. I'm stealing that.
+SLY (cape): Swoosh. Do it again. Swoosh. Okay, but can you do it LYING DOWN?
+SLY (velvet): Black velvet. At night. I can only see your socks. Lose the socks.
+SLY (trenchcoat): Big coat, big collar. You look exactly like somebody who's hiding. Rookie.
+SLY (suit): Somebody die? Don't look at me. Nobody can.
 
 REACTION: notice, point
 [if furnaceLit]

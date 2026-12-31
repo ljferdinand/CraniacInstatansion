@@ -14,7 +14,7 @@ There are three scenarios to choose from:
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. Nearly every night also has
 another way to win, and now and then something stranger. It also casts three different kids from 16 heads, 5 skin
-colors, 16 haircuts, 16 outfits and 16 names. A solver proves each night can be won before it starts, and
+colors, 16 haircuts, 16 names and a wardrobe of outfits for each scenario. A solver proves each night can be won before it starts, and
 that only the planted choices can ruin it. The game can tell you when you've ruined a night, and let you take it back.
 The browser player and the ScummVM export both read the same game file.
 
@@ -93,7 +93,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `script/` for every word that is said or read, `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for what happens in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. `drivein/night.ts` is the first handmade night. Files next to them are shared by all scenarios |
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
-| `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `names.ts`, and `cast.ts`, which rolls and draws them |
+| `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
 | `src/web` | The browser page |
 | `src/scumm` | The ScummVM exporter |

@@ -161,6 +161,9 @@ Any name can land on any look, so lines shouldn't call a kid he or she. Any face
 can land on any skin color too, so look at a new part in all of them. Jokes are about clothes and silly choices, never about
 skin, bodies or natural hair, and nobody's accent is a joke.
 
+Every scenario has its own clothes, in `src/cast/wardrobe.ts`, under the scenario's id. The same seed gives the same names, faces
+and hair everywhere, and only the clothes change. A scenario without a wardrobe borrows the Drive-In's.
+
 To add a part, add an entry to a list in `src/cast`. Parts paint with ink letters on a 24 by 52 sheet; `painter.ts`
 explains them. Each outfit also picks a way of walking from `gaits.ts`, such as `march` or `waddle`: how far the arms
 swing, how bent the elbows are, how high the knees come up. `body.ts` draws the walk from those numbers. Adding a part changes which cast each old seed gives.

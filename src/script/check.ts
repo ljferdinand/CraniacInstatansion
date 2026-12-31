@@ -1,5 +1,5 @@
 /** Everything that can be wrong with an edited script, before anybody plays with it. Says so in plain English, with the line it's on. */
-import { outfits } from '../cast/outfits.ts';
+import { wardrobe } from '../cast/wardrobe.ts';
 import type { Piece } from '../format/types.ts';
 import type { Item, Scenario } from '../generator/catalog.ts';
 import { type Mistake, type Script, parse } from './parse.ts';
@@ -100,7 +100,7 @@ export function check(scenario: Scenario, file: string, source: string, original
     const slotsHere = slots.get(r.section);
     for (const c of r.cues) {
       text(c, slotsHere, new Set(['you', 'them']));
-      if (c.note && !outfits.some((o) => o.id === c.note)) wrong(c.at, `Nobody has an outfit called "${c.note}". There's ${outfits.map((o) => o.id).join(', ')}.`);
+      if (c.note && !wardrobe(scenario.base.id).some((o) => o.id === c.note)) wrong(c.at, `Nobody has an outfit called "${c.note}". There's ${wardrobe(scenario.base.id).map((o) => o.id).join(', ')}.`);
     }
     for (const { text: rule, at } of r.rules) {
       const word = rule.split(' ').at(-1)!;

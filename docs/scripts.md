@@ -123,7 +123,7 @@ DEE: We have reel three. It goes on the projector.
 The title says which talk it belongs to, and which part of it: an `opener` comes first, then a `point`, then sometimes a `kicker`. Any opener has to make sense before
 any point. When several reactions fit, the game takes the one that asks for the most, so there's always room for a special case.
 
-A name can have an outfit behind it, as in `CLERK (hotdog):`, for a line that's only said to a kid who wears that. `GUS, DEE:` is a line that either could say.
+A name can have an outfit behind it, as in `CLERK (hotdog):`, for a line that's only said to a kid who wears that. It has to be one that the scenario deals: they're listed in `src/cast/wardrobe.ts`. `GUS, DEE:` is a line that either could say.
 
 | Rule | The lines fit when |
 | --- | --- |

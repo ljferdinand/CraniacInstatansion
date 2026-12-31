@@ -47,6 +47,16 @@ export const GAITS = {
   rattle: { label: 'rattle', stride: 30, lift: 36, knee: 80, swing: 46, carry: 28, elbow: 50, pump: 25, sway: 1, wide: 40, out: 24 },
   lumber: { label: 'lumber', stride: 24, lift: 12, knee: 36, swing: 34, carry: 16, elbow: 14, pump: 6, lean: 4, sway: 2, wide: 32, out: 14, crouch: 14, beats: 12 },
   bounce: { label: 'bounce on their toes', stride: 28, lift: 20, knee: 60, swing: 42, elbow: 40, pump: 35, sway: 1, wide: 8, out: 30, hop: 2 },
+  tiptoe: { label: 'tiptoe', stride: 18, lift: 44, knee: 74, swing: 12, carry: 34, elbow: 84, pump: 10, lean: 1, sway: 1, wide: 22, out: 14, beats: 12 },
+  sweep: { label: 'sweep along', stride: 32, lift: 10, knee: 40, swing: 30, elbow: 26, pump: 20, lean: -1, sway: 1, wide: 24, out: 22 },
+  skulk: { label: 'skulk', stride: 26, lift: 14, knee: 40, swing: 16, carry: 14, elbow: 46, pump: 14, lean: 4, sway: 1, wide: 14, out: 14, crouch: 14, beats: 12 },
+  roll: { label: 'roll like they have sea legs', stride: 26, lift: 10, knee: 40, swing: 40, elbow: 20, pump: 24, sway: 3, wide: 28, out: 20, beats: 12 },
+  wade: { label: 'wade, even on land', stride: 24, lift: 34, knee: 48, swing: 26, elbow: 24, pump: 10, lean: -1, sway: 2, wide: 34, out: 14, beats: 12 },
+  scuttle: { label: 'scuttle', stride: 16, lift: 20, knee: 46, swing: 14, carry: 56, elbow: 62, pump: 14, sway: 2, wide: 42, out: 12, beats: 8 },
+  glide: { label: 'glide', stride: 15, lift: 4, knee: 20, swing: 5, carry: 26, elbow: 62, pump: 4, sway: 0, wide: 6, out: 6, beats: 12 },
+  toll: { label: 'swing along like bells', stride: 27, lift: 10, knee: 42, swing: 60, elbow: 6, pump: 10, sway: 2, wide: 10, out: 36, beats: 12 },
+  tread: { label: 'tread as if carrying glass', stride: 19, lift: 12, knee: 36, swing: 4, carry: 32, elbow: 56, pump: 4, lean: -1, sway: 0, wide: 16, out: 6, beats: 12 },
+  scurry: { label: 'scurry', stride: 22, lift: 18, knee: 58, swing: 22, carry: 14, elbow: 80, pump: 14, lean: 3, sway: 1, wide: 12, out: 22 },
   // Only for managers: big fast steps, chest first, fists pumping.
   storm: { label: 'storm', stride: 34, lift: 34, knee: 62, swing: 44, elbow: 68, pump: 22, lean: 3, sway: 1, wide: 24, out: 24, beats: 8 },
   // Only for the wrapped: stiff legs, and arms out in front.

@@ -9,6 +9,7 @@ import { hair, type Hair } from './hair.ts';
 import { heads, paintHead, type Head } from './heads.ts';
 import { names } from './names.ts';
 import { outfits, type Outfit } from './outfits.ts';
+import { wardrobe } from './wardrobe.ts';
 import { CLEAR, MARGIN, Painter, type View } from './painter.ts';
 
 /** Everything about a kid that can change between runs. What they can do and how they talk stays with the role. */
@@ -130,8 +131,8 @@ function deal<T>(seed: string, purpose: string, from: readonly T[], count: numbe
 }
 
 /** Different kids never share a name, head, skin, haircut or outfit. Each kind has its own dice, so adding a hat doesn't change the names. */
-export function roll(seed: string, count: number): Parts[] {
-  const [n, h, c, o] = [deal(seed, 'name', names, count), deal(seed, 'head', heads, count), deal(seed, 'hair', hair, count), deal(seed, 'outfit', outfits, count)];
+export function roll(seed: string, count: number, clothes: readonly Outfit[] = outfits): Parts[] {
+  const [n, h, c, o] = [deal(seed, 'name', names, count), deal(seed, 'head', heads, count), deal(seed, 'hair', hair, count), deal(seed, 'outfit', clothes, count)];
   const s = deal(seed, 'skin', skins, count);
   return n.map((name, i) => ({ name, head: h[i], skin: s[i], hair: c[i], outfit: o[i] }));
 }
@@ -186,9 +187,9 @@ function cropped({ S }: Actor['costume'], rows: number): Actor['costume'] {
   return { S: { stand: top(S.stand), walk: [top(S.stand)], talk: top(S.talk) } };
 }
 
-/** A game with a cast rolled from a seed: the kids first, then anybody else who is cast. */
+/** A game with a cast rolled from a seed and dressed for the scenario: the kids first, then anybody else who is cast. */
 export function recast(game: Game, seed: string): Game {
   const roles = [...new Set([...game.actors.filter((a) => a.kid).map((a) => a.id), ...game.actors.flatMap((a) => (a.castAs ? [a.castAs.role] : []))])];
-  const parts = roll(seed, roles.length);
+  const parts = roll(seed, roles.length, wardrobe(game.id));
   return fill(game, Object.fromEntries(roles.map((id, i) => [id, member(parts[i])])));
 }

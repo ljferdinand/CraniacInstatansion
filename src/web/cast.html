@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Craniac casting call</title>
-<meta name="claude:search" content="A character mixer for a retro point-and-click adventure game. Roll three pixel-art kids, or swap heads, haircuts, outfits and names by hand from a sheet of sixteen each, then make them turn, walk and talk in a drive-in parking lot at night. Looks like a Commodore 64 game; also a character creator or sprite sheet.">
+<meta name="claude:search" content="A character mixer for a retro point-and-click adventure game. Roll three pixel-art kids, or swap heads, haircuts, outfits and names by hand, dress them for a haunted mansion, a drive-in, a harbor town or a twilight abbey, then make them turn, walk and talk there. Looks like a Commodore 64 game; also a character creator or sprite sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
 :root { color-scheme: dark; --night: #0c0a22; --dusk: #201a4e; --edge: #6c5eb5; --ink: #f4f1ff; --soft: #c3bce6; --gold: #f0e2aa; }
@@ -36,6 +36,7 @@ button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); 
 .grid button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); }
 .grid canvas { width: 84px; }
 .grid.words button { min-height: 52px; align-content: center; font: 500 20px/1 'Pixelify Sans', monospace; }
+.grid button[hidden] { display: none; }
 /* On a phone the kids stay in view while you scroll through the parts. */
 @media (max-width: 899px) {
   .first, .top { display: contents; }
@@ -46,10 +47,11 @@ button[aria-pressed=true] { background: var(--gold); border-color: var(--gold); 
 </head>
 <body>
 <div class="band first"><div class="top">
-  <canvas id="stage" width="240" height="132" role="img" aria-label="Three kids in a drive-in parking lot at night"></canvas>
+  <canvas id="stage" width="240" height="132" role="img" aria-label="Three kids, dressed for the chosen scenario"></canvas>
   <div class="side">
     <h1>Casting call</h1>
-    <p>Every new game picks three kids from the parts below. Pick a kid, then tap any part to try it on.</p>
+    <p>Every new game picks three kids from the parts below, and dresses them for the scenario. Pick a place, pick a kid, then tap any part to try it on.</p>
+    <div class="row" id="places"></div>
     <output id="who"></output>
     <p id="gait"></p>
     <div class="row" id="kids"></div>
