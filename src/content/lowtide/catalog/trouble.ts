@@ -186,9 +186,8 @@ const freeLunch: BadEnding = {
       wait(60),
       ...cue('Catch of the Day', 2),
       wait(60),
-      { hide: k },
-      ...cue('Catch of the Day', 3),
       show('aloft'),
+      ...cue('Catch of the Day', 3),
       put(k, 'aloft', 162, 122, 'S'),
       { tune: 'nobody' },
       wait(120),
@@ -207,6 +206,9 @@ const freeLunch: BadEnding = {
 
 const stillHas = flag('seaFree', false);
 
+/** Puts somebody just above the top of the picture, where they can be heard but not seen. ScummVM leaves out the lines of anybody who isn't in the room. */
+const heardIn = (who: string, room: string): Step => ({ place: who, room, at: { x: 0, y: 0, face: 'S' } });
+
 const finalNotice: BadEnding = {
   id: 'finalNotice', name: called('finalNotice'), good: false, kind: 'dealt', withTwist: 'clerk',
   sign: { verb: 'read', a: 'clerk' },
@@ -220,6 +222,7 @@ const finalNotice: BadEnding = {
       wait(90),
       ...cue('Final Notice', 4),
       show('dark'),
+      heardIn('clerk', 'dark'),
       { tune: 'dread' },
       wait(90),
       ...cue('Final Notice', 5),
@@ -243,6 +246,7 @@ const putAway: BadEnding = {
       ...cue('Put Away', 3),
       wait(60),
       show('pantry'),
+      heardIn('octopus', 'pantry'),
       ...three('pantry', [64, 112], [160, 112], [256, 112]),
       { tune: 'stillFine' },
       wait(120),
@@ -297,6 +301,7 @@ const roomToLet: BadEnding = {
       ...cue('Room to Let', 3),
       wait(60),
       show('oldStreet'),
+      heardIn('mayor', 'oldStreet'),
       ...three('oldStreet', [140, 124], [176, 126], [212, 124]),
       { tune: 'drowned' },
       wait(120),
@@ -323,6 +328,7 @@ const inLine: BadEnding = {
       wait(60),
       ...cue('Boarding', 3),
       show('queue'),
+      heardIn('ship', 'queue'),
       ...three('queue', [190, 120], [222, 122], [254, 120]),
       { tune: 'nobody' },
       wait(120),
@@ -349,6 +355,7 @@ const hatched: BadEnding = {
       ...cue('Mama', 3),
       wait(60),
       show('dark'),
+      heardIn('egg', 'dark'),
       { tune: 'rumble' },
       wait(90),
       ...cue('Mama', 4),

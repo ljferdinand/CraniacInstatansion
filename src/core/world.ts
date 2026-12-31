@@ -70,8 +70,8 @@ export class World {
   syllable: { who: string; which: number } | null = null;
   /** What's left of the page being spoken. */
   private babble: { who: string; frame: number; sounds: (number | null)[] } | null = null;
-  /** Every page of speech so far. */
-  readonly transcript: { text: string; color: number }[] = [];
+  /** Everything said so far. ScummVM leaves out what isn't `present`: said by somebody who isn't in the room, or while whoever the camera follows is gone. */
+  readonly transcript: { text: string; color: number; present: boolean }[] = [];
   verb = 'walk';
   first: string | null = null;
   second: string | null = null;
@@ -280,9 +280,10 @@ export class World {
       const b = this.bodies.get(a.id)!;
       if (a.id === this.state.ego || actorRoom(this.ix, this.state, a.id) !== this.room.id) continue;
       const img = pose(this, b);
-      const left = actorLeft(b, img);
+      // ScummVM counts an actor's strips to a pixel past the picture, whichever way it faces.
+      const left = b.x - img[0].length / 2;
       const height = a.costume.S.stand.length;
-      if (strip >= left >> 3 && strip <= (left + img[0].length - 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
+      if (strip >= left >> 3 && strip <= (left + img[0].length + 1) >> 3 && ry >= b.y - height && ry <= b.y) return a.id;
     }
     const rx = x + this.scroll;
     const hit = this.room.objects.find(
@@ -418,12 +419,13 @@ export class World {
     const color = who === 'narrator' ? COLOR.narrator : this.ix.actor(who).color;
     const whole = typeof line === 'string' ? line : line[this.state.ego];
     const words = heard(who, whole, aloud);
+    const inRoom = (id: string) => actorRoom(this.ix, this.state, id) === this.room.id;
     for (const [i, text] of paginate(whole).entries()) {
       this.speech = { who, text, color, ticks: TALK_BASE + TALK_PER_CHAR * text.length };
       // Whoever plays the sound says how long it takes, and the words stay up until it's over.
       if (words[i] && this.speak) this.speech.ticks = Math.max(this.speech.ticks, this.speak(who, words[i]) + BREATH);
       this.babble = who !== 'narrator' && this.ix.actor(who).voice ? { who, frame: 0, sounds: babble(text) } : null;
-      this.transcript.push({ text, color });
+      this.transcript.push({ text, color, present: (this.cutaway || inRoom(this.state.ego)) && (who === 'narrator' || inRoom(who)) });
       while (this.speech) yield;
     }
   }

@@ -387,7 +387,7 @@ KID: Well, if nobody's having it...
 NARRATOR: *chomp* ...*twang*
 [a pause]
 KID: Mmf?
-[a pause; up]
+[a pause; we see the sky, and nobody in it yet]
 NARRATOR: *zzzzzzzzzzzzzzzzzip*
 [a long way up]
 NARRATOR: There's a very large boat up here. It isn't on anything. There's somebody very large in it. You can hear them breathing.
@@ -539,7 +539,7 @@ KID: Um.
 NARRATOR: The top of the egg goes up, like a hat. There's an eye under it. It's the size of a car.
 [a pause, and no music at all]
 EGG: ...MAMA?
-KID: Oh, no. No no no. ...Hello. ...Hello, sweetheart.
+VOICE: And a small voice in the dark says, "Oh, no. No no no. ...Hello. ...Hello, sweetheart."
 [a pause]
 NARRATOR: {them} has been feeding it for eleven years now. It eats a barn on weekdays and two on Sundays. It's learning to fetch.
 [a pause]
@@ -583,7 +583,7 @@ NARRATOR: There are three kids on the deck, going home. One's in {doubt.wearing}
 [a pause]
 NARRATOR: They look back at the pier, at whoever's still standing there. They wave.
 [further off]
-KID: That's US. They're US. ...Then who are WE?
+VOICE: And somebody on the pier says, "That's US. They're US. ...Then who are WE?"
 [further off, and gone]
 NARRATOR: Nobody at home will notice. They're very, very good at it.
 [a pause]

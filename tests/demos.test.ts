@@ -26,6 +26,8 @@ for (const { scenario, demos } of shows) test(`every demo of ${scenario.base.tit
       if (kind === 'ruin') assert.equal(doomOf(world.ix, world.state), undefined, `${id}, move ${i}. ${stale}`);
       for (const _ of playing(world, move, true)) world.tick();
     }
+    // ScummVM would leave these lines out. The narrator can quote somebody who is not there.
+    assert.deepEqual(world.transcript.filter((t) => !t.present).map((t) => t.text), [], `${id}, night ${seed}`);
     if (kind === 'ruin') {
       assert.equal(doomOf(world.ix, world.state)?.id, id, stale);
       assert.equal(world.transcript.at(-1)?.text, DOOMED);
