@@ -63,6 +63,11 @@ export const spelled: Lexicon = {
   "shan't": 'SH AE1 N T', shhhh: 'SH SH SH SH', shhhhhh: 'SH SH SH SH SH', skraw: 'S K R AO1', slops: 'S L AA1 P S', snorkels: 'S N AO1 R K AH0 L Z', somebodies: 'S AH1 M B AA2 D IY0 Z',
   speckles: 'S P EH1 K AH0 L Z', swishy: 'S W IH1 SH IY0', "thing'll": 'TH IH1 NG AH0 L', tidewell: 'T AY1 D W EH2 L', tidying: 'T AY1 D IY0 IH0 NG', tighty: 'T AY1 T IY0',
   tobogganing: 'T AH0 B AA1 G AH0 N IH0 NG', unposted: 'AH0 N P OW1 S T IH0 D', wheee: 'W IY1 IY1', woah: 'W OW1', wobbles: 'W AA1 B AH0 L Z',
+  // The Abbey of Seven Panes.
+  beeswax: 'B IY1 Z W AE2 K S', beveled: 'B EH1 V AH0 L D', camphor: 'K AE1 M F ER0', eyespots: 'AY1 S P AA2 T S', fa: 'F AA1', flinches: 'F L IH1 N CH IH0 Z', inked: 'IH1 NG K T',
+  mends: 'M EH1 N D Z', milepost: 'M AY1 L P OW2 S T', quenched: 'K W EH1 N CH T', reliquary: 'R EH1 L AH0 K W EH2 R IY0', scriptorium: 'S K R IH0 P T AO1 R IY0 AH0 M', spooled: 'S P UW1 L D',
+  teardrop: 'T IH1 R D R AA2 P', trembles: 'T R EH1 M B AH0 L Z', unclouded: 'AH0 N K L AW1 D IH0 D', unpick: 'AH0 N P IH1 K', unstrung: 'AH0 N S T R AH1 NG', vellum: 'V EH1 L AH0 M',
+  weft: 'W EH1 F T', whorled: 'W ER1 L D',
   // The trailer, played backward.
   ylno: 'IH0 L N OW1', hserf: 'HH S ER1 F', gnipparw: 'N IH1 P AH0 R AW2', nac: 'N AE1 K', dnes: 'D N EH1 Z', mih: 'M IH1', kcab: 'K AE1 B',
   // Spelled one way and said two. This is the one we use more.

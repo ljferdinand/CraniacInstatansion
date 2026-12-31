@@ -1,0 +1,191 @@
+# Chiaroscuro: The Living Light — whispers, observations, and apprentice chatter.
+
+== The first minute ==
+
+REACTION: firstLook, point
+VEIL: The shadows hang very still tonight. Not even the moss moves.
+VEIL: Indigo stone, silver air, and not one star drifting.
+
+REACTION: whereFrom, point
+CHORD: Listen beneath the courtyard. One long D humming straight up through the stone.
+CHORD: Under the wind-harp, a broken chord waits down in the sanctum.
+
+REACTION: thePlan, point
+PRISM: Seal, flame, note, and thread. Four pieces to weave the Living Light whole.
+PRISM: Read every stone warning first. The Abbey remembers carelessness.
+
+
+== Kids and each other ==
+
+REACTION: sizeUp, point
+[talking to prism]
+CHORD, VEIL: {prism}, in {prism.wearing}. Sees seams inside plain moonlight.
+
+REACTION: sizeUp, point
+[talking to chord]
+PRISM, VEIL: {chord}, in {chord.wearing}. Listens until the walls answer back.
+
+REACTION: sizeUp, point
+[talking to veil]
+PRISM, CHORD: {veil}, in {veil.wearing}. Never flinches when a candle leans low.
+
+REACTION: sizeUp, point
+PRISM: Still keeping the light clear, {you}?
+CHORD: Your footsteps ring true tonight, {you}.
+VEIL: Quiet steps, {you}.
+
+REACTION: sizeUp, point
+PRISM: The candlelight likes that face.
+CHORD: Every one of us hums a little. That one hums in tune.
+VEIL: A good shadow. It keeps close, and asks for nothing.
+
+REACTION: chat, opener
+PRISM: Look closely.
+CHORD: Listen a moment.
+VEIL: Keep your lantern low.
+
+REACTION: chat, point
+PRISM: Every prism splits one beam into seven stories.
+CHORD: Stone remembers every bell struck inside it.
+VEIL: Shadow only hides what asks to rest.
+
+REACTION: jab, point
+PRISM: Steady your beam, {you}!
+CHORD: You are ringing flat, {you}!
+VEIL: You stepped straight on my shadow, {you}!
+
+REACTION: jab, point
+PRISM: You are standing in my light.
+CHORD: Out of tune, and out of my way.
+VEIL: Softly. Or do not, and see what wakes.
+
+REACTION: comeback, point
+PRISM: I only tilt the glass as far as truth bends.
+CHORD: Then listen closer next time.
+VEIL: Shadows forgive slowly.
+
+
+== Moving through the Abbey ==
+
+REACTION: arrive, point
+PRISM: Cool glass and steady shadow here.
+CHORD: This chamber holds a quiet fifth.
+VEIL: Nothing stirs here unless called.
+
+REACTION: greet, point
+PRISM: Walk gently.
+CHORD: Hear that echo?
+VEIL: Good — you are still close.
+
+REACTION: aside, point
+PRISM: Even from here, that bent the light.
+CHORD: I heard that ripple clear across the nave.
+VEIL: Careful what you wake tonight.
+
+
+== Guild notes ==
+
+REACTION: notice, point
+KEEPER (candlekeeper): You wear the robe. Then you know the first rule. Never blow. Only ask.
+KEEPER (bellringer): A ringer, down among the candles? Tread softly. They flinch at bells.
+KEEPER (nightgarden): There is moss on your hem. The nave has missed the smell of it.
+KEEPER (starcloak): Somebody has sewn you a sky. Ours stopped moving. Does yours?
+KEEPER (glassmaker): A glassmaker. The rose window has been waiting to be looked at properly.
+KEEPER (weaver): That shawl is the color the east window used to turn, just before morning.
+KEEPER (scribe): Ink to the elbows. Good. Somebody ought to write down how dark it was.
+KEEPER (pilgrim): You have walked far, to come on the one night that will not end. Sit, if you like.
+
+REACTION: notice, point
+GARDENER (candlekeeper): Wax on your sleeve. Mind the moths, child. They will think you are the way home.
+GARDENER (bellringer): When you ring, my lilies open. Have they told you that, up there?
+GARDENER (nightgarden): One of mine! Then you know not to step on the blue ones.
+GARDENER (starcloak): Do not lean over the pool in that. The fish will try to learn the constellations.
+GARDENER (glassmaker): Glass is only sand that saw a great light once. Be kind to it.
+GARDENER (weaver): I grew the dye in that shawl. It took nine summers to agree to be that color.
+GARDENER (scribe): You have written on your own hands. So does the ivy, on everything.
+GARDENER (pilgrim): There are seeds in the hem of that cloak. Shake it out here. Let us see where you have been.
+
+REACTION: notice, point
+WEAVER (candlekeeper): That robe has been mended by six different hands. One of them was mine.
+WEAVER (bellringer): A ringer's tunic. I leave the shoulders loose, so that the arms can remember the rope.
+WEAVER (nightgarden): You have pulled a thread on a thorn. Leave it. The garden likes to keep something.
+WEAVER (starcloak): I sewed those stars in the order they came out. The last one is still in my needle.
+WEAVER (glassmaker): So many burns in one apron. Every one of them is a window somewhere.
+WEAVER (weaver): You wear the shawl. Then your fingers are already counting. So are mine.
+WEAVER (scribe): Ink will never leave that cloth. Cloth is a very loyal sort of page.
+WEAVER (pilgrim): Good plain wool, and rained on by strangers. I could not weave that if I tried.
+
+REACTION: notice, point
+ARCHIVIST (candlekeeper): Keep that wax away from the charts. The last drip became an island.
+ARCHIVIST (bellringer): I have every hour that you ever rang, written down. The page for tonight is still wet.
+ARCHIVIST (nightgarden): I have a pressed fern from your garden. It is still a little indignant.
+ARCHIVIST (starcloak): Third star from the hem. It is a little too far to the left. Forgive me. I notice.
+ARCHIVIST (glassmaker): You make the windows. I only write down what comes through them.
+ARCHIVIST (weaver): A shawl is a book that keeps you warm. I have often been jealous.
+ARCHIVIST (scribe): A scribe! Is your hand sore? Mine has been sore since the second age.
+ARCHIVIST (pilgrim): Every road on my maps ends at this door. I have always wanted to ask somebody if it is so.
+
+REACTION: notice, point
+RINGER (candlekeeper): From up here, your candles look like a town. I ring for it sometimes.
+RINGER (bellringer): You have the tunic. Have you the ears? What did you say? Yes. You have the ears.
+RINGER (nightgarden): I can smell the garden on you. It does not climb this high by itself.
+RINGER (starcloak): Hold still. I thought for a moment that they were moving again.
+RINGER (glassmaker): One wrong note, and all your work is on the floor. I think about that at every rope.
+RINGER (weaver): Warp, weft. Pull, let go. We have the same trade, you and I. Yours is quieter.
+RINGER (scribe): How do you spell the sound of a bell? I have always wanted somebody to ask.
+RINGER (pilgrim): Did you hear us from the road? Good. That is what the big one is for.
+
+REACTION: notice, point
+KEEPER: Walk gently beneath the rose window.
+GARDENER: Do not drop bright metal into the still pool.
+WEAVER: Every thread remembers who pulled it.
+ARCHIVIST: Speak low among the charts.
+RINGER: Leave the cracked bell asleep.
+
+REACTION: small, point
+KEEPER: Twilight lasts longer than it used to.
+GARDENER: The reeds glow brighter before dawn.
+WEAVER: Warp and weft hold steady through the dark.
+ARCHIVIST: One true note mends a fractured choir.
+RINGER: The silver sea waits past the parapet.
+
+
+== Gentle refusals ==
+
+REACTION: noPickup, point
+PRISM: That belongs to the stone, not my hand.
+CHORD: It is too heavy to carry away.
+VEIL: Leave it where the Abbey placed it.
+
+REACTION: noUse, point
+PRISM: Nothing answers between those two.
+CHORD: No note rises from pairing them.
+VEIL: They pass each other in silence.
+
+REACTION: noOpen, point
+PRISM: Nothing hinges open there.
+CHORD: Sealed flat to the stone.
+VEIL: It keeps no lid.
+
+REACTION: noGive, point
+PRISM: They do not seek that offering.
+CHORD: That is not the harmony they ask for.
+VEIL: Keep it with you.
+
+REACTION: noPush, point
+PRISM: It rests unmoved.
+CHORD: Heavy as an unstrung bell.
+VEIL: It stays where it stands.
+
+REACTION: noFix, point
+PRISM: Nothing there bends to tuning.
+CHORD: It holds no string to mend.
+VEIL: Wait for what is truly fractured.
+
+
+== Looking back ==
+
+REACTION: lookBack, point
+PRISM: Every hue came back where it belonged.
+CHORD: Listen. Morning rings in D major.
+VEIL: Even the shadows look rested now.
