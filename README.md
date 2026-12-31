@@ -3,11 +3,13 @@
 A point-and-click adventure in the style of the Commodore 64's Maniac Mansion. The goal is a
 game that builds a new, solvable story each time you play, in the browser or in ScummVM.
 
-There are two scenarios to choose from:
+There are three scenarios to choose from:
 
 - **The House on Dredge Hill**: a friend went up to the old house to use the phone, and is still there. Ten rooms, a
   family with alarming house rules, and something in the cellar that gives the orders.
 - **Drive-In of the Damned**: nine places and one unraveling mummy, who has climbed out of his movie.
+- **Low Tide**: the sea left Slack Harbor on Sunday, and the town says it's fine. Nine places, a harbor bell that must be rung
+  last, somebody who has the sea, and whatever was under it.
 
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. It also casts three different kids from 16 heads, 5 skin
@@ -44,8 +46,8 @@ catalog, run `npm run build:demos` to work the demos out again, or `npm run buil
 
 ## Rewrite what they say
 
-Every line in both scenarios is in plain text files, laid out like a screenplay. Press **Edit the script** under the game to change them and carry on
-playing with your own words, or edit `src/content/drivein/script` and `src/content/dredge/script` for good. Rewording a line can't break a puzzle, and a mistake is
+Every line in every scenario is in plain text files, laid out like a screenplay. Press **Edit the script** under the game to change them and carry on
+playing with your own words, or edit the `script` folder of a scenario in `src/content` for good. Rewording a line can't break a puzzle, and a mistake is
 pointed out by file and line. [docs/scripts.md](docs/scripts.md) explains how the files work.
 
 ## Export it to ScummVM

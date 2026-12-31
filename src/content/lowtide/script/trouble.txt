@@ -129,11 +129,11 @@ DEAL: A boat with nobody in it is a free boat. That's the law of the sea.
 [a moment later]
 NARRATOR: *creak* ...*plash* ...*creak* ...*plash*
 [a pause]
-NARRATOR: The rope lies on the mud, untied. The boat's already a long way off.
+NARRATOR: The rowboat's still there, on the dry mud, tied up tight. The seat's wet.
 [a pause]
-NARRATOR: There's no water under it. It goes up and down all the same, as though it was on some other sea.
+NARRATOR: A long way out there's another one just like it. It goes up and down, as though it was on some other sea.
 [a pause]
-NARRATOR: {them} is waving. It might mean "look at me." It's getting too far off to tell.
+NARRATOR: {them} is in it, waving. It might mean "look at me." It's getting too far off to tell.
 
 
 == Feeding it to Gerald ==
@@ -364,8 +364,9 @@ KID: How do I look?
 CAPTAIN: Like a CAPTAIN! Oh, thank goodness! Thirty years! It's YOURS!
 [Captain Lull goes, at a run]
 KID: Wait! I only wanted to see if it FIT!
-[a pause; Dot appears; Mr. Tidewell appears]
+[a pause; Dot turns up at the ticket window]
 DOT: Is that the new captain? Evening, Captain! The soup's cold and the roof leaks!
+[and then Mr. Tidewell]
 TIDEWELL: Captain! About that sea you owe us!
 [a pause]
 KID: It won't come OFF.
@@ -389,7 +390,7 @@ KID: Mmf?
 [a pause; up]
 NARRATOR: *zzzzzzzzzzzzzzzzzip*
 [a long way up]
-NARRATOR: There's a very large boat up here. It isn't on anything. There's a very large face over the side of it.
+NARRATOR: There's a very large boat up here. It isn't on anything. There's somebody very large in it. You can hear them breathing.
 [a pause]
 NARRATOR: Somebody holds up a ruler.
 [a pause]
@@ -596,7 +597,7 @@ KID: There isn't any TIME!
 NARRATOR: *glug* ...*glug* ...*glug*
 
 SCENE: Read: tag
-KID: "DO NOT PULL. THIS IS THE PLUG."
+KID: "NO. DO NOT PULL. THIS IS THE PLUG."
 KID: "THE REST OF THE OCEAN IS ON TOP OF IT. SOMETHING ELSE IS UNDERNEATH. IF PULLED, PUSH IT BACK AT ONCE."
 KID: So nobody touch that. EVER.
 

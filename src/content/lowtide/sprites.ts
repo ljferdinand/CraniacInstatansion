@@ -159,13 +159,13 @@ const apron = (): string[] => body().map((r, y) => (y > 2 && y < 24 ? `${r.slice
 /** A sweater for somebody much bigger, with a stripe. */
 const sweater = (): string[] => body().map((r, y) => (y < 20 && y > 0 ? `${'.SSSSSSSSSS.'.split('').map((c, x) => (y > 12 && y < 17 && (x < 2 || x > 9) && c === 'S' ? 's' : [5, 6, 11, 12].includes(y) && c === 'S' ? 'y' : c)).join('')}` : r));
 
-const [light, tan, warm, deep]: Materials[] = [{ s: [10, 28, 28] }, { s: [20, 34, 34] }, { s: [19, 20, 10] }, { s: [29, 9, 30] }];
+const [light, tan, warm]: Materials[] = [{ s: [10, 28, 28] }, { s: [20, 34, 34] }, { s: [19, 20, 10] }];
 /** Behind a window, a desk or a counter, as far down as there is to see. */
 const upTo = (n: number, below: string[]) => below.slice(0, n);
 
 export const captain = sitter(rows(captainHead), upTo(14, buttons()), { ...warm, h: [15, 31, 1], c: [31, 1, 1], r: [8, 21, 7], S: [16, 17, 6] });
 export const pym = sitter(rows(pymHead), tie(), { ...light, h: [27, 11, 12], w: [15, 31, 1], r: 2, S: [27, 11, 12], p: 27 });
-export const dot = sitter(rows(dotHead), upTo(16, apron()), { ...deep, h: [0, 27, 11], c: [15, 31, 1], r: 32, w: [15, 31, 1], S: [19, 20, 10] });
+export const dot = sitter(rows(dotHead), upTo(16, apron()), { ...light, h: [12, 31, 1], c: [15, 31, 1], r: 32, w: [15, 31, 1], S: [19, 20, 10] });
 export const tidewell = sitter(rows(tidewellHead), upTo(16, tie()), { ...tan, h: [12, 31, 1], g: [23, 24, 5], w: [15, 31, 1], r: 32, S: [23, 24, 22] });
 export const fern = sitter(rows(fernHead), sweater(), { ...tan, h: [19, 32, 21], y: [15, 31, 1], S: [17, 25, 3], p: 29 });
 /** From the street under the water, where the lamps still work. A little green around the edges, and a little wet. */

@@ -582,7 +582,7 @@ SCENE: What is: sign in the gift shop
 KID: A sign. It's got more arrows on it than it's got sense.
 
 SCENE: Read: sign in the gift shop
-KID: "LOW TIDE SALE! EVERYTHING MUST GO! LIKE THE SEA!"
+KID: "ALL SALES FINAL. LOW TIDE SALE! EVERYTHING MUST GO! LIKE THE SEA!"
 
 SCENE: What is: cash register
 KID: A cash register. The drawer is full of sand.
@@ -638,10 +638,10 @@ SCENE: What is: rack, Mr. Pym in the office
 KID: Mr. Pym's rack. He's standing right in front of it.
 
 SCENE: What is: rack
-KID: Mr. Pym's rack. Every hook has a label, and every label says "NOT YOURS."
+KID: Mr. Pym's rack. Every hook has a label, and every label says "NOT FOR YOU."
 
 SCENE: Read: rack
-KID: "NOT YOURS. NOT YOURS. NOT YOURS. PYM."
+KID: "NOT FOR YOU. NOT FOR YOU. NOT FOR YOU. PYM."
 
 SCENE: Pick up: rack
 KID: It's screwed to the wall. He's counted the screws, too. They've got numbers.
@@ -906,7 +906,7 @@ SCENE: Open / Use: chain
 KID: No, thank you. That's somebody else's chain.
 
 SCENE: What is / Read: tag
-KID: "DO NOT."
+KID: "NO. DO NOT."
 
 SCENE: Pick up / Pull: tag
 KID: It's better if everybody can read it.
