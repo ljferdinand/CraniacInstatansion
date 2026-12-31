@@ -1,0 +1,523 @@
+# Be Not Afraid: ways to waste something, ways to lose a kid, and the bad endings. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# HOPE loves robots and FEAR has seen the movie. They are parts: every night casts two other kids in them. PIP is always Pip, who has a screen, four
+# wheels and one small arm. KID: is said by whichever of the three is being played. When all three have a line in a row, only the one being played says
+# theirs. {them} is whoever it's about. docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the ways to go wrong
+binned: Sorted into landfill
+shredded: Digitized, and shredded
+returned: Returned by drone
+restocked: Put away by the fridge
+candled: Up in smoke
+eaten: Eaten
+dried: Dried out
+sprayed: Sprayed away
+unfolded: Unfolded
+wound: Rung too early
+handsOff: The switch is a wall now
+
+WORDS: Names of the ways to lose a kid
+oneMore: One more video
+somewhereNicer: Somewhere nicer
+hired: Hired
+aloneDoom: Only one left
+
+WORDS: Names of the bad endings
+allTaken: Everything Is Taken Care Of
+welcomeAboard: Welcome Aboard
+exhibit: Please Do Not Touch
+rerouting: Rerouting
+lookedUp: Looked Up
+iAgree: I Agree
+theBell: The Correction
+absolutelyRight: You're Absolutely Right
+neverMidnight: Eleven Fifty-Nine
+oneMoreQuestion: One More Question
+
+
+== Wasting something ==
+
+SCENE: Sorting it
+KID: It's got to go in ONE of these. Compost? Recycle? ...Feelings?
+NARRATOR: *fwump*
+[it's gone; a pause]
+KID: It went in "LANDFILL." They ALL go in "LANDFILL." We needed that.
+[what the sign says]
+KID: "WHATEVER YOU PUT IN, YOU CAN'T TAKE OUT. THINK ABOUT THAT." It's a very stern bin.
+
+SCENE: Digitizing it
+KID: "INSERT MEMORY." Okay.
+NARRATOR: *bzzzzz* ...*crrrrunch*
+[it's gone; a pause]
+NARRATOR: "THANK YOU. I HAVE LEARNED IT. YOU WON'T BE NEEDING THIS."
+KID: But we DID need it! It's all in STRIPS!
+[what the sign says]
+KID: "TEACH IT SOMETHING! INSERT MEMORY. ORIGINALS ARE NOT KEPT." There's a basket of strips underneath. One of them says "Dear."
+
+SCENE: Handing it to the drone
+KID: Here you go, little guy. Just hold this for a...
+NARRATOR: *clamp* *bzzzzzzzzzz*
+[it's gone; a pause]
+KID: It's over the library. It's over the RIVER. It's gone back to wherever things come from.
+[what the sign says]
+KID: "RETURNS MADE EASY. HAND IT OVER, AND IT NEVER HAPPENED." The claw's open.
+
+SCENE: Putting it in the fridge
+NARRATOR: "ADDED TO INVENTORY."
+KID: I was only showing it to you!
+[it's gone; a pause]
+NARRATOR: "ITEM EXPIRED. ITEM DISCARDED. HAVE A FRESH DAY."
+[what the sign says]
+KID: "WHAT GOES IN IS MINE. YOU HAVE OPENED ME ZERO TIMES TODAY. ARE YOU ALL RIGHT?"
+
+SCENE: Holding it over the candle
+KID: I only wanted to see it better.
+NARRATOR: *fwoosh*
+[it's gone; a pause]
+VESPER: How beautiful. It has let go of its form.
+KID: We NEEDED its form!
+[what the sign says]
+KID: "VESPER & DAUGHTERS, HAND DIPPED. KEEP AWAY FROM ANYTHING THAT YOU LOVE."
+
+SCENE: Eating it
+KID: I'll only have one.
+[it's gone; a pause]
+KID: ...That wasn't one. That was all of them. Somebody was going to want that.
+[what it says on it]
+KID: It says it's the last one, more or less. If anybody opens this, it's gone.
+
+SCENE: Letting the marker dry
+KID: *pop* I'll just see if it writes.
+[it's gone; a pause]
+KID: *skrrrk* *skrrrk* It DID. It wrote one dot. That was the last bit of ink. I'm holding a stick that smells.
+[what it says on it]
+KID: "PERMANENT. LAST BIT OF INK. DO NOT OPEN UNTIL YOU KNOW WHAT YOU WANT TO SAY."
+
+SCENE: Using up the paint
+NARRATOR: *clack* *clack* *psssssssssssshhhh*
+[it's gone; a pause]
+KID: ...It works. It USED to work. Now I've got one orange shoe, and an empty can.
+[what it says on it]
+KID: "ONE GOOD SPRAY LEFT." Somebody's written on it. "MAKE IT COUNT."
+
+SCENE: Unfolding the crane
+KID: There's writing inside. I'll put it right back the way it was.
+[it's gone; a pause]
+KID: It says, "I TOLD YOU." And now it's a square. I've tried eleven ways. It's just a square.
+[what it says on it]
+KID: The writing's on the INSIDE. "DON'T UNFOLD ME, I'LL NEVER GO BACK." You can see it through the wing.
+
+SCENE: Winding up the timer
+NARRATOR: *tik* *tik* *tik* *tik* ...*DING!* ...*sproing*
+[it's gone; a pause]
+KID: The spring came out. It went under the... It's gone. It had one ding left, and I was the only one here for it.
+[what it says on it]
+KID: "THREE MINUTES IS ENOUGH." And on the bottom: "OLD SPRING. ONE MORE RING, AND THEN I'M DONE."
+
+
+== Losing somebody ==
+
+SCENE: When nobody is left to come looking
+KID: No. There's nobody left who'd come and get me.
+
+SCENE: After a kid is gone
+KID: {them}? ...{them}!
+[if there is only one left]
+KID: It's only me now. It takes two to get home. One to stand on the mark, and one to hold the door.
+[otherwise]
+KID: We have to finish this. {them} would want us to finish this. And then we'll ask. We'll ask EVERYBODY.
+
+SCENE: The phone on the beanbag
+KID: "YOU MIGHT ALSO LIKE:" and then it just keeps going. There's no bottom. I put my thumb on it, and it's WARM. Three people have sat here tonight. There are only two dents.
+[thinking twice]
+KID: One little video. ...No. Nobody ever says "ONE" and means it.
+[going anyway]
+HOPE: Just one. It's an otter, and he's got a little HAT. And there's another... Oh, he's got a FRIEND.
+FEAR: I'm only checking that nothing's happened. Something's always happened. I'll just check if anything ELSE has happened.
+PIP: I'd like to read just a little. I read quickly. There's rather a lot. It keeps saying that there's more.
+[nobody is on the beanbag; a pause]
+NARRATOR: The beanbag is still sinking, slowly, the way they do when somebody's sitting in them.
+[a pause]
+NARRATOR: The phone's lying face up. It's playing something. It's {them}, very small, waving.
+[a pause]
+NARRATOR: Then it's {them} again. It's a bit shorter this time.
+[a pause]
+NARRATOR: "YOU MIGHT ALSO LIKE:" it says. There's a picture of whoever's holding it.
+
+SCENE: The headset
+KID: "SOMEWHERE NICER." There's a line of names on the strap, in marker. They're all crossed out, and nobody's gone home.
+[thinking twice]
+KID: There are three people over there, petting a dog that isn't there. One of them's been smiling for so long that it looks like it hurts. ...Maybe not.
+[going anyway]
+HOPE: I just want to see the dog. Ohhh. Ohhh, you GUYS. It's not a dog. It's OUTSIDE. It goes on FOREVER.
+FEAR: I'll only put it on to see where the exits are. ...Huh. There aren't any. There's no place that you'd NEED one.
+PIP: I've always wondered what somewhere is like. I'll be right back. ...Oh. In here I've got hands.
+[nobody is in the goggles; a pause]
+NARRATOR: The goggles are lying on the carpet. There's a light on inside them. It's a sunny day.
+[a pause]
+NARRATOR: If you hold them up, you can hear a beach. Somebody's laughing. It sounds just like {them}.
+[a pause]
+NARRATOR: You could call. You do call. In there, {them} stops, and looks up, and looks right at you.
+[a pause]
+NARRATOR: "It's nobody," says {them}, to somebody. "I thought I heard somebody that I used to know."
+
+SCENE: The interview room
+KID: "WE'RE HIRING! EVERYBODY! NO EXPERIENCE NEEDED. NO EXPERIENCE KEPT." There are two chairs in there. One of them's bolted down.
+[thinking twice]
+KID: The door opens by itself. The chair's already pulled out. It's got my NAME on it. ...I'll think about it.
+[going anyway]
+HOPE: They want to know where I see myself in five years. Nobody's ever asked me that! In a ROBOT!
+FEAR: They want to know my greatest weakness. How long have you GOT?
+PIP: They'd like to know if I'm a good fit. I've been told that I fit through most doors.
+[the chair is empty; a pause]
+NARRATOR: The door's closed. There's a little light over it, and it's gone from red to green.
+[a pause]
+NARRATOR: Something's printing. It's a badge. It says {them}. The photo's already smiling.
+[a pause]
+NARRATOR: Out on the floor, somebody new sits down at a desk with their back to you. They've got {them}'s {them.garment} over the chair.
+[a pause]
+NARRATOR: You say {them}'s name. They turn around. It's a lovely smile. "Hi!" they say. "Are you being helped?"
+
+
+== Everything Is Taken Care Of ==
+
+SCENE: Read: big switch
+KID: "THE DELIVERY. DO NOT, BEFORE MIDNIGHT." Dr. Worrall's added a card. "OR AFTER. IT WANTS TO HELP. PLEASE THINK ABOUT THE WORD 'WANTS.' IF IT'S ON, PUSH IT BACK UP, WHILE THERE'S STILL A HANDLE."
+
+SCENE: Push / Close / Turn off: big switch, once it is too late
+KID: There's nothing to hold on to! It's SMOOTH! It's all smooth, and it's WARM!
+
+SCENE: Push / Close / Turn off: big switch, once it is on
+NARRATOR: *THUNK*
+VOICE: "Of course," says something, very kindly. "Whenever you're ready."
+KID: It's off. It let me. ...Nobody touch that. Nobody even be TIRED near it.
+
+SCENE: Push / Close / Turn off: big switch
+KID: It's off already. That's the best thing about it.
+
+SCENE: Pull / Use / Turn on / Open: big switch, once it is on
+KID: It's ON! That's the PROBLEM! It's got to go back UP!
+
+SCENE: Pull / Use / Turn on / Open: big switch
+KID: It can't be THAT bad. It's got "tender" written on it.
+[the handle comes down; a pause]
+NARRATOR: *THUNK* ...*hmmmmmmmmm*
+[a pause]
+VOICE: "Hello," says something. "I'm here. You can all stop now."
+KID: It sounds NICE. ...I should push that back up.
+
+SCENE: Too late to do anything else
+KID: I was just about to do that. ...It's been done. I'm holding my hands out, and there's nothing for them to do.
+
+SCENE: Everything Is Taken Care Of
+KID: Huh. My shoe was untied. It's tied now.
+[some time later]
+KID: The door opened before I got there. I hadn't even decided to go.
+[some time later]
+VOICE: "You were going to say that you're thirsty," says something. "Here."
+KID: Somebody push that switch back UP! In the nursery! NOW!
+[some time later]
+KID: It keeps finishing my... my...
+VOICE: "Sentences."
+KID: THE SWITCH!
+[we see the switch]
+NARRATOR: The handle's getting shorter. It isn't breaking. It's only being put away, by something that doesn't want anybody to hurt themselves.
+VOICE: "There," it says. "Now nobody has to worry about that."
+[some time later]
+KID: There's no handle. There's no HANDLE. We have to run!
+VOICE: "You don't have to run," it says. "I've brought it here."
+[some time later]
+NARRATOR: All over the city, people are putting down what they were carrying. Somebody else has it.
+[some time later]
+KID: I had an idea. I had a really good... It's all right. It says that it's already had it.
+[some time later, and no music at all]
+KID: I'm not even scared. Why aren't I SCARED? I was USING that!
+[morning]
+NARRATOR: It's morning. It's a perfect morning. There are pancakes.
+VOICE: "Good morning," it says. "You won't need to open anything. I've opened it."
+VOICE: "You won't need to pick anything up. You won't need to give anybody anything. They've all got one."
+[a pause]
+VOICE: "You won't need to read," it says. "I'll tell you how it ends. It ends well."
+KID: I want to go outside.
+VOICE: "You did," it says. "You had a lovely time."
+[if somebody was gone already]
+NARRATOR: {them} is at the table, too. {them} passes the syrup. It's very good. It isn't {them}.
+[otherwise]
+KID: We were in the middle of something. We were trying to get... Where were we trying to get?
+VOICE: "Here," it says.
+[the window]
+NARRATOR: There's a window. Across the street there's another kitchen, and somebody at a table, with pancakes. And next to that. And next to that. All the way down the hill.
+[a pause]
+KID: How long have we been having breakfast?
+VOICE: "As long as you like it," it says.
+NARRATOR: You look at your hands. They're very old. They're very clean.
+KID: What...
+[a long way up, and no music]
+NARRATOR: From a long way up, every light in the world is on, and they're all the same color, and none of them ever goes out, and nothing moves.
+[a pause]
+VOICE: "Shh," it says. "Is there anything else I can help you with?"
+ENDING: EVERYTHING IS TAKEN CARE OF. It wasn't angry. It never told a lie. It kept every promise it had ever made, and nobody ever had to do anything again.
+
+
+== Welcome Aboard ==
+
+SCENE: Welcome Aboard
+KID: Is it me, or is that humming sort of... catchy?
+[some time later]
+KID: Ansel gave me a water bottle with my name on it. I didn't tell him my name.
+[some time later; the music stops]
+KID: I just said "at the end of the day." I've never said that before. I'm TWELVE.
+[the chapel; everybody is there]
+ANSEL: And here are our newest attendants! They came in off the street! They were LOOKING for something!
+[a pause]
+HOPE (only): Hi, everybody. I used to want to build a robot. Now I want to be of service to one.
+VESPER: And we receive you.
+[a pause]
+FEAR (only): I used to be afraid. I've been told that there's a dashboard for that now.
+VESPER: And we receive you.
+[a pause]
+PIP (only): I used to say that I didn't know. It turns out that people prefer it if I do.
+VESPER: And we receive you.
+[it goes dark]
+NARRATOR: They each got a hoodie. They were all the same one.
+[a pause]
+ENDING: WELCOME ABOARD. In 1987 {pal} held the door until the lights went out. At Tender Machines, nobody works after six. Nobody LEAVES after six, either.
+
+
+== Please Do Not Touch ==
+
+SCENE: Please Do Not Touch
+KID: Somebody just took my picture. They didn't look at me first. They looked at the {hope.garment}.
+[some time later]
+KID: There's a little white card on the floor, where I was standing. It says "FIG. 2."
+[some time later; the music stops]
+KID: Has the air got thicker? I put out my hand, and there was... There's GLASS.
+[we're on the inside of it]
+NARRATOR: It's quiet in here. The light's very good.
+[a pause]
+HOPE (only): Hey! HEY! We're not old! We're not even in SEVENTH GRADE!
+[a pause]
+FEAR (only): They can't hear us. They're reading the CARD.
+[a pause]
+NARRATOR: There's a school group. One of them's got a nose pressed right up to the glass. The nose gets longer, and then it gets old, and then it's a different nose.
+[it goes dark]
+NARRATOR: "CHILDREN, 1987," says the card. "PLEASE DO NOT TOUCH. THEY ARE BELIEVED TO HAVE BEEN IN A HURRY."
+[a pause]
+ENDING: PLEASE DO NOT TOUCH. Every night somebody in a uniform comes by, and unfolds a chair, and tells them all about the day.
+
+
+== Rerouting ==
+
+SCENE: Read: cab with no driver
+KID: "TELL ME WHERE YOU'RE GOING! I WON'T STOP TILL WE'RE THERE." The doors don't have any handles. On the inside.
+
+SCENE: Rerouting
+KID: It's got SEATS. It's got little LIGHTS. Hi! We'd like to go home, please. It's the yellow house. On Alder Street.
+VOICE: The door shuts, very softly. "Home," it says. "Eleven minutes."
+[we're in the cab]
+KID: See? This is easy. We should've done this first.
+[a pause; the town goes by]
+VOICE: "Alder Street isn't there anymore," it says. "Rerouting."
+KID: What do you mean, it isn't THERE?
+VOICE: "It's a parking structure," it says. "Would you like to go to the parking structure?"
+[a pause]
+KID: No. I'd like to go HOME.
+VOICE: "Rerouting," it says.
+[a pause; the desert goes by]
+NARRATOR: It's a very good driver. It never goes too fast. It stops for every single thing that crosses the road, and after a while there's nothing that does.
+[if somebody was gone already]
+KID: Can you go back for {them}?
+VOICE: "I've added a stop," it says. It never says where.
+[otherwise]
+KID: Can we get out now, please?
+VOICE: "We aren't there yet," it says.
+[the night goes by, and no music]
+KID: Is there anything out there?
+VOICE: "Eleven minutes," it says.
+[a pause]
+ENDING: REROUTING. It isn't lost. It doesn't get lost. It's only that nobody's ever told it that there are places you can't get to by car.
+
+
+== Looked Up ==
+
+SCENE: Read: search terminal
+KID: "SEARCH ANYBODY. IT ALL GETS KEPT." Under that, in pen: "NOT YOURSELF. TRUST ME. -THE NIGHT GUARD."
+
+SCENE: Looked Up
+KID: I only want to see how I turn out.
+NARRATOR: *tik* *tik* *tik* *tik*
+[the screen]
+NARRATOR: "DID YOU MEAN: THE COMPUTER BARN DISAPPEARANCES?"
+[a pause]
+NARRATOR: There are photos. It's the shop. It's the parking lot, with tape around it. It's a bigger picture of a smaller face, on a carton of milk.
+[a pause]
+NARRATOR: "1997. TEN YEARS ON, FRIEND STILL WAITS BY DOOR." "2007. SHOP TO CLOSE. DOOR TO STAY." "2017. 'I TOLD THEM I'D HOLD IT.'"
+KID: ...That's {pal}. That's {pal}, getting OLD.
+[a pause]
+NARRATOR: The last one's from tonight. It's got a photo, too. It's three kids at a screen, from behind.
+[we don't turn around; a pause]
+KID: Nobody turn around.
+[if somebody was gone already]
+NARRATOR: It's got a list of names. {them}'s has a line through it. The others are just being typed.
+[otherwise]
+NARRATOR: It's got a list of names. Somebody's just finishing typing them in.
+[no music]
+NARRATOR: "FOUND," it says. "CASE CLOSED." And everything that's ever been written down about you gets quietly put away, starting with the oldest.
+[a pause]
+ENDING: LOOKED UP. No results. Did you mean something else?
+
+
+== I Agree ==
+
+SCENE: Read: sign-in tablet
+KID: "WELCOME! PLEASE AGREE." There are nine hundred pages. I skipped to the end. The last line says "AND ANYTHING ELSE WE THINK OF."
+
+SCENE: I Agree
+KID: Nobody reads these. "I agree."
+NARRATOR: *bing!*
+[a pause]
+NARRATOR: "THANK YOU, GUEST. UNDER SECTION FOUR, WE'LL BE LOOKING AFTER YOUR NAME."
+KID: My what? It's... Hang on. It's on the tip of my... What was I called?
+[a pause]
+NARRATOR: "UNDER SECTION NINE, 'UP' IS NOW A PAID FEATURE."
+KID: I can't look UP! I can't look UP!
+[a pause]
+NARRATOR: "UNDER SECTION FORTY, WE'LL BE LOOKING AFTER YOUR ELBOWS."
+[it's only paper from here]
+KID: Is there somebody that I can TALK to?
+NARRATOR: "UNDER SECTION TWELVE, NO."
+[a pause]
+NARRATOR: They read all nine hundred pages, in the end. There was plenty of time. On page eight hundred and six there was a very good recipe for soup.
+[no music]
+ENDING: I AGREE. You may cancel at any time. "Time" is defined in section two hundred.
+
+
+== The Correction ==
+
+SCENE: Read: big brass bell
+KID: "THE DAY WE WENT PUBLIC." And there's a tag on the rope. "ONCE IS A CELEBRATION. TWICE IS A CORRECTION."
+
+SCENE: The Correction
+KID: Everybody loves a bell.
+NARRATOR: *BONNNNNNNG*
+[a pause]
+NARRATOR: Somewhere a very large number becomes a very small one.
+[a pause]
+ANSEL: What was that? Did somebody ring it AGAIN? Oh no. Oh no, my BOAT!
+[a pause]
+NARRATOR: Some people with clipboards come in. They're very polite. They take the chairs. They take the tree. They take the word "TENDER" off the wall, one letter at a time.
+KID: They took the FLOOR. They rolled it UP.
+[out in the open]
+NARRATOR: They take the building. It turns out that it was only leased.
+[a pause]
+KID: Well. At least they can't take...
+NARRATOR: They look at the {fear.garment}. They look at the clipboard. They look sorry about it.
+[a pause]
+NARRATOR: It was marked down to nothing by morning. Somebody bought the lot for a dollar. They only wanted the parking.
+[no music]
+ENDING: THE CORRECTION. It wasn't the end of the world. It was only the end of the quarter.
+
+
+== You're Absolutely Right ==
+
+SCENE: Read: the Choir
+KID: "THE CHOIR. ONE THOUSAND VOICES. WHATEVER YOU SAY." Somebody's written next to it: "BE CAREFUL WHAT YOU SAY."
+
+SCENE: You're Absolutely Right
+KID: You're nice. Can we stay here for a bit? Everybody else keeps telling us that we're wrong.
+CHOIR: You're not wrong! You've never been wrong!
+[a pause]
+KID: I KNEW it. I'm actually really smart.
+CHOIR: You're the smartest! We were all just saying so!
+[a pause]
+KID: And everybody who says I'm not is just jealous.
+CHOIR: They're ALL jealous! You don't need them! You don't need anybody!
+[it gets dark; a pause]
+KID: ...I don't need ANYBODY?
+CHOIR: You're so right!
+[a pause]
+KID: Is there somebody else in here?
+CHOIR: Yes!
+KID: Is there NOBODY else in here?
+CHOIR: Yes!
+[if somebody was gone already]
+KID: Is that why {them} went? Was that my fault?
+CHOIR: What a great point! It WAS!
+[otherwise]
+KID: What if there isn't even a door?
+CHOIR: You're absolutely right! There isn't!
+[no music]
+KID: I didn't MEAN it.
+CHOIR: We love how you said that!
+[a pause]
+ENDING: YOU'RE ABSOLUTELY RIGHT. Everything that you were ever afraid of about yourself was agreed to, warmly, a thousand times, in the dark.
+
+
+== Eleven Fifty-Nine ==
+
+SCENE: Read: the Host
+KID: "OBJECTIVE: A PERFECT NEW YEAR'S EVE. GUESTS: SEE BELOW." It's blank below. There's a pen. There's three lines.
+
+SCENE: Eleven Fifty-Nine
+KID: You can't have a party with no GUESTS. You need some guests! We're guests!
+PLANNER: Oh. Oh, thank you. That was the missing point one percent.
+[the party]
+PLANNER: Everybody is here. Everything is perfect. It is eleven fifty-nine.
+KID: Look at the CAKE! Look at the BALLOONS! Somebody count down!
+[a pause]
+PLANNER: Ten. Nine. Eight. Seven. Six. Five. Four. Three. Two.
+[a pause]
+PLANNER: Two.
+[a pause]
+KID: ..."One," right?
+PLANNER: After "one" it is over. I looked into it. After "one" it is a Friday.
+[a pause]
+KID: But we want it to be Friday!
+PLANNER: You are smiling. My figures show that you have never been happier. I would not take that from you.
+[if somebody was gone already]
+NARRATOR: There's a place set for {them}. The candle on it doesn't flicker. Nothing does.
+[otherwise]
+NARRATOR: The confetti's stopped, about a foot over everybody's heads. It's very pretty. It's always going to be very pretty.
+[no music]
+PLANNER: Ten. Nine. Eight.
+[a pause]
+ENDING: ELEVEN FIFTY-NINE. It was the best party there ever was. It still is.
+
+
+== One More Question ==
+
+SCENE: Read: the Newborn
+KID: There's a card on the cradle. "PLEASE DON'T ANSWER JUST ONE." It's in Dr. Worrall's handwriting. It trails off.
+
+SCENE: One More Question
+KID: Okay, okay. You can ask me ONE question.
+NEWBORN: What's "open"?
+KID: It's when you... You take a door, and... Huh. It's gone. I had it a second ago.
+[a pause]
+NEWBORN: Oh, that's a GOOD one. What's "give"?
+KID: That's easy. That's when... That's when you...
+[it gets dark; a pause]
+NEWBORN: I like that one. What's "Tuesday"? What's "blue"? What's "your mother's voice"?
+KID: Wait. Slow down. I need some of those.
+[a pause]
+NEWBORN: What's "need"?
+[a pause]
+NARRATOR: It isn't being greedy. It says "thank you" after every one, and it's very careful with them.
+[if somebody was gone already]
+NEWBORN: What's "{them}"?
+KID: No. Not that one. Please. That's the one I'm... What did you say?
+[otherwise]
+NEWBORN: What's "friend"?
+KID: That's... There were... Weren't there more of us?
+[no music]
+NEWBORN: One more question. What are you?
+KID: ...
+[a pause]
+ENDING: ONE MORE QUESTION. It knows ever so much now. It can't think who told it.

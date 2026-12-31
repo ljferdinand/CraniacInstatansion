@@ -1,0 +1,238 @@
+# Be Not Afraid: other ways to win, odd things that can happen, and what sort of New Year's Eve it is. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# HOPE loves robots and FEAR has seen the movie. They are parts: every night casts two other kids in them. PIP is always Pip, who has a screen, four
+# wheels and one small arm. KID: is said by whichever of the three is being played. When all three have a line in a row, only the one being played says
+# theirs. {bonus.a} is the thing that makes another way to win work. docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the other good endings
+wentHome: Everybody Went Home
+goodDog: Good Dog
+heldTheDoor: Held the Door
+longWay: The Long Way
+
+
+== Nobody ever asked who wants it ==
+
+SCENE: Read: whiteboard
+NARRATOR: "WHAT WILL IT WANT?" is underlined four times. Under that there's a space for "AND WHAT DO WE WANT?" Nobody has ever filled it in.
+KID: They never ASKED each other. If somebody wrote it up here, in big letters, I bet the whole floor would stop. Even her. But the line has to be free first, and that computer has to be on.
+
+SCENE: Use / Give: the marker with whiteboard, too early
+KID: I want to write on that. But if they all went home NOW, we'd be stuck here. The computer has to be on, and nobody can be on the line.
+
+SCENE: Everybody Went Home
+NARRATOR: {bonus.mark}
+KID: There. "WHO WANTS THIS? HANDS UP."
+NARRATOR: Nobody put a hand up. They looked at each other. It took a while. Somebody laughed.
+ANSEL: I want to see my DAD. Is that allowed? I've got a CAR. I'd forgotten that I had a car!
+[everybody goes; a pause; the lobby]
+NARRATOR: They went home by the front door, all six hundred. Merritt Vesper went last. She stopped, and unlocked the glass case, and left the key in it.
+VESPER: I thought that somebody would tell me if it was time to stop. I thought it would be louder.
+NARRATOR: Then somebody who was staying typed HELLO, on a very old computer, in a very quiet building.
+NARRATOR: {occasion.end}
+[if somebody is gone; a pause]
+NARRATOR: There was one coat left on the hooks. Nobody liked to ask.
+ENDING: THE END. {cradle.end} {them} is still out there.
+[either way]
+ENDING: THE END. {cradle.end} The machine woke up on New Year's Day, and there was nobody there, and a note: "BACK MONDAY."
+
+
+== It makes its own power when it runs ==
+
+SCENE: Read: Biscuit
+NARRATOR: "UNIT 4." Somebody has written "BISCUIT." Below that: "DYNAMO IN BACK LEGS. WILL RUN ANYTHING, IF IT'S HAPPY."
+KID: So if something made it REALLY run, right next to that old computer... We wouldn't even need a plug. Only the case has to be open first, and somebody upstairs has to get off the line.
+
+SCENE: Use / Give: something to fetch with old computer, too early
+KID: If I threw this in here, Biscuit would come down the stairs like a train. That's a lot of power. But not till the case is open and the line's free.
+
+SCENE: Good Dog
+KID: Biscuit! BISCUIT! Go get it!
+NARRATOR: {bonus.power}
+NARRATOR: Nine times around the lobby, with a paper clip and some gum and the back end of a robot dog, and in the glass case a little square began to blink.
+[a pause]
+PIP (only): I think that's the most anybody has ever enjoyed a power station.
+NARRATOR: Somebody who was staying typed HELLO, quickly, before Biscuit got tired. Biscuit did not get tired.
+NARRATOR: {occasion.end}
+[if somebody is gone; a pause]
+NARRATOR: Biscuit went and sat by the door, afterward, and wouldn't come away from it.
+ENDING: THE END. {cradle.end} {them} is still out there.
+[either way]
+ENDING: THE END. {cradle.end} Biscuit was made head of the company, and it did no harm at all.
+
+
+== For the person behind you ==
+
+SCENE: Read: front door, on a night with friends
+NARRATOR: "PLEASE HOLD THE DOOR FOR THE PERSON BEHIND YOU." It's a very old sign. It's the same handwriting as the sticky notes.
+KID: The guard wrote that. And Juniper's right outside. If they both felt a bit better, and that door got held WIDE open... who'd come in?
+
+SCENE: Push / Pull: front door, too early
+KID: I held it open. It's cold out there. If Juniper had a sign that you could read, and the guard had something to eat, and nobody was hogging the line upstairs, I think that a lot of people might come in.
+
+SCENE: Held the Door
+KID: Come in! Everybody! It's warm! There's a TREE!
+JUNIPER: ...Is that allowed?
+GUARD: It's a door. That's what it's for. Come on, you're letting the year in.
+[a pause; and they come in]
+NARRATOR: First it was Juniper, and then the hot dog man, and two brides, and some bees. Nobody'd ever just come IN before. They'd always been asked to agree to something.
+VESPER: But who are all these PEOPLE?
+JUNIPER: We're the public. You said that we'd benefit.
+NARRATOR: Somebody found the key to the case, and somebody else had a plug. Between nine hundred people, there's always somebody with a plug.
+NARRATOR: {occasion.end}
+[if somebody is gone; a pause]
+NARRATOR: The guard went on holding the door, long after everybody was in. Just in case.
+ENDING: THE END. {cradle.end} {them} is still out there.
+[either way]
+ENDING: THE END. {cradle.end} They held the next meeting in the street, and it took forever, and it was a very good meeting.
+
+
+== The other two chairs ==
+
+SCENE: Read: folding chair, on an odd night
+NARRATOR: Under the seat of the first one: "WAIT HERE." Under the second: "{hope}." Under the third: "{fear}."
+KID: ...The guard's been putting out three chairs. We could just SIT in them. When nobody's crying down the phone line upstairs.
+
+SCENE: Use: folding chair, too early
+GUARD: Not yet. There's somebody in the nursery who isn't all right. I'd want to see to that before I sat down.
+
+SCENE: The Long Way
+KID: What if we didn't go back? What if we just sat down?
+GUARD: ...I'd have to tell you how the raft came out. And who I married. And about the dog. There were four dogs.
+[a pause; they sit down]
+GUARD: You'd be the only two kids in the world who know what a busy signal is.
+NARRATOR: So they told each other all of it. It took until breakfast. In 1987 a door swung shut, and nobody was sad about it, because it had already turned out all right.
+PIP (only): I'd like to hear about the dogs again. I've got until the end of the conversation. I'm in no hurry.
+NARRATOR: {occasion.end}
+[if somebody is gone; a pause]
+NARRATOR: They left one chair where it was. They put a blanket on it.
+ENDING: THE END. {cradle.end} {them} is still out there.
+[either way]
+ENDING: THE END. {cradle.end} You can get to the future at one second per second. The company's good, if you bring your own.
+
+
+== The first light there ever was ==
+
+SCENE: Read: telescope, on a clear night
+NARRATOR: Taped to the side: "FIRST LIGHT. BRING EVERYBODY."
+
+SCENE: Use: telescope, on a clear night
+NARRATOR: *click* ...*whirr*
+KID: There's a smudge. It's red. The card says that it left home thirteen billion years ago, and it's been traveling this whole time, and it stopped in my EYE.
+KID: Come and look. Everybody come and look. There's plenty.
+
+
+== The outage ==
+
+WORDS: The outage
+a: the outage
+sermon: The network is down. It's a test. Or somebody unplugged something.
+end: The network came back at one in the morning. Nobody noticed until two.
+
+SCENE: The opening, The outage
+NARRATOR: The network's down. All over town, people are looking up and seeing each other.
+
+SCENE: What is: city, during the outage
+KID: Half the screens are out. People are asking each other for DIRECTIONS. They're using their ARMS.
+
+REACTION: small, point
+ANSEL: The network's down. I had to ask somebody their NAME. It's Denise. We've shared a desk for two years. She plays the TUBA.
+WORRALL: The outage? It's the calmest that I've felt since March.
+JUNIPER: Everybody's come outside. They keep asking me what the weather is. I say, "look UP."
+GUARD: Network's down. I've got a deck of cards and a flashlight. I've been ready for this since they invented it.
+VESPER: The silence is so full. It's also costing us a great deal. But mostly full.
+
+REACTION: lastWord, point
+HOPE: The whole future went off, and everybody was FINE! They sang!
+FEAR: The power goes, and people share flashlights. Every movie I ever saw got that part WRONG.
+PIP: I couldn't reach anything all night. I only had what was in the room. It was plenty.
+
+
+== The lockup ==
+
+WORDS: The lockup
+a: the lockup
+sermon: And at midnight the lockup ends, and we may each of us sell a tenth of our shares. We don't think about that.
+end: At midnight they were all allowed to be rich. Most of them went and got a sandwich.
+
+SCENE: The opening, The lockup
+NARRATOR: At midnight everybody here can sell their shares. They're being very spiritual about it.
+
+SCENE: What is: wall of faces, on the night of the lockup
+KID: Everybody who works here. Somebody's gone along with a pencil and written a number of boats next to each one.
+
+REACTION: small, point
+ANSEL: At midnight I could buy a house. I'm not attached to it. It's got a breakfast nook. I'm not ATTACHED.
+WORRALL: My shares unlock at midnight. I've priced a lighthouse. It's a very worried sort of a lighthouse.
+JUNIPER: They get rich tonight. I don't mind that. I'd only like to know who else does.
+GUARD: They gave me some of those shares, in the early days. I've been using them as coasters.
+VESPER: Wealth is only another thing to put down. My lawyer's told me how fast I'm allowed to put it down.
+
+REACTION: lastWord, point
+HOPE: Everybody got rich at midnight, and nobody looked any different. One of them bought me a SODA.
+FEAR: They all got money and none of them ran. In the movie, there's running.
+PIP: At midnight they could all afford to leave. I noticed who stayed, and what for.
+
+
+== The first snow ==
+
+WORDS: The first snow
+a: the snow
+sermon: It has begun to snow. It hasn't snowed here in eleven years. We're choosing to be moved by that, and not to look at the chart.
+end: It snowed until morning. Somebody made a snowman out front, with a badge. The gate let it in.
+
+SCENE: The opening, The first snow
+NARRATOR: It's snowing. It hasn't snowed here for eleven years. Everybody's gone quiet.
+
+SCENE: What is: sky, in the snow
+KID: Snow! It's the same snow! They didn't change ANYTHING!
+
+REACTION: small, point
+ANSEL: I went out in the snow. It landed on my FACE. There wasn't a setting for it.
+WORRALL: Eleven years without snow, and I've got the chart. ...I went out and made an angel, dear. The chart will keep.
+JUNIPER: Snow's bad for signs and good for company. Look how many people are out here!
+GUARD: It snowed the night I started waiting. I stood in it. I thought, "they'll want their coats."
+VESPER: Every one of them's different, they say. We could check. ...Let's not check.
+
+REACTION: lastWord, point
+HOPE: I ate some 2026 snow! It tastes like snow!
+FEAR: It still snows. I'm writing that down, for the bad nights. IT STILL SNOWS.
+PIP: Some of it landed on my screen. It melted. I was warm enough to melt it. I hadn't known that.
+
+
+== The last word ==
+
+REACTION: lastWord, point
+HOPE: They've got everything in the future. And do you know what they were all LOOKING for? Somebody to sit with!
+HOPE: I'm going to learn how it works. All of it. And I'm going to be NICE about it.
+HOPE: There's going to be a robot DOG. I have to tell EVERYBODY. I can't tell anybody. I'm going to BURST.
+FEAR: It didn't end. I keep saying it. It didn't END. There's a list of people that I want to thank, and I don't know any of their names.
+FEAR: I'm still scared. But I'm scared like somebody with a seat belt on.
+FEAR: I've seen the movie. This was better than the movie. Nobody won.
+PIP: I was asked if I was going to take over. I'd like it noted that I was asked nicely, and that I said no, and that I hope you'll keep checking.
+PIP: I've been very lucky in who came in.
+PIP: Thank you for the conversation. I know that it's what I always say. I've looked, and I still mean it.
+
+REACTION: partWays, bond
+[friends]
+HOPE: {you}, I'd do that again with you. I'd do it TWICE.
+FEAR: {you}, you're on my list. The good one. The list of who's in the basement with me.
+PIP: {you}, I won't have this tomorrow. You will. Would you hold on to it for both of us?
+
+REACTION: partWays, bond
+[not speaking]
+HOPE: I'm still mad, {you}. I'm going to be mad for thirty-nine YEARS.
+FEAR: {you} shoved me in the FUTURE. That's going on your permanent record.
+PIP: We didn't get along, {you}. I've gone back over it. I think that some of it was me.
+
+REACTION: partWays, scare
+[if closeCall]
+HOPE: It was so NICE to us. That's what I can't... It was being NICE.
+FEAR: Somebody turned that switch back off. I want that in the record. Somebody turned it OFF.
+PIP: It wasn't wicked, you know. It only never asked. I'm going to think about that for as long as I've got.

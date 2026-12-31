@@ -1,0 +1,1058 @@
+# Be Not Afraid: the opening, the ending, and everything there is to look at and use on any night.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# HOPE loves robots and FEAR has seen the movie. They are parts: every night casts two other kids in them. PIP is always Pip, who has a screen, four
+# wheels and one small arm. KID: is said by whichever of the three is being played. When all three have a line in a row, only the one being played says
+# theirs. PAL is the friend who holds the door, and GUARD is who that friend turned into. CRADLE is whatever is in the nursery tonight.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: About the scenario
+title: Be Not Afraid
+
+WORDS: Names of the people
+pip: Pip
+guard: night guard
+vesper: Merritt Vesper
+worrall: Dr. Worrall
+ansel: Ansel
+juniper: Juniper
+biscuit: Biscuit
+
+WORDS: What Pip looks like
+wearing: a scarf that somebody knitted
+garment: scarf
+remark: It hasn't got any hair. It's got a very expressive cable.
+
+WORDS: Names of things in the rooms
+homeComputer: home computer
+barnDoor: shop door
+barnShelf: shelves
+barnSign: sign
+toStreet: front door
+tablet: sign-in tablet
+figTree: fig tree
+wallFaces: wall of faces
+lostBox: lost and found
+relic: old computer
+notes: sticky notes
+guestBook: guest book
+ipoBell: big brass bell
+countdown: countdown
+bins: row of bins
+gate: security gate
+toLobby: way in
+cab: cab with no driver
+locker: parcel locker
+billboard: billboard
+scooters: scooters
+picketSign: picket sign
+foodCart: food cart
+drone: delivery drone
+toGate: way to the lobby
+deskDrawer: desk drawer
+whiteboard: whiteboard
+phone: phone on a beanbag
+headset: headset
+chapelDoor: quiet door
+fridge: smart fridge
+printer: 3D printer
+worryDoor: Dept. of Worry
+shredder: memory scanner
+interviewDoor: interview room
+nurseryDoor: nursery
+roofDoor: stairs to the roof
+chapelOut: way out
+pews: pews
+candle: candle
+window: stained glass
+suggestions: suggestion box
+worryOut: way out
+doomDial: big dial
+redButton: red button
+cabinet: emergency cabinet
+binders: binders
+terminal: search terminal
+nurseryOut: way out
+racks: racks
+bigSwitch: big switch
+mobile: mobile
+nurseryClock: clock
+roofOut: stairs down
+guardChair: folding chair
+hives: beehives
+telescope: telescope
+city: city
+sky: sky
+
+
+== The beginning ==
+
+SCENE: The opening
+NARRATOR: December 31, 1987. The Computer Barn is closing early.
+[we see the shop]
+HOPE (only): Thirty-eight thousand bytes free! You could put a PERSON in there.
+FEAR (only): Don't touch it. I saw the movie. First it's checkers, then it's MISSILES.
+PAL: My mom's out front. I'll hold the door. Don't be weird.
+HOPE (only): Wait here, {pal}! One second!
+[somebody types]
+NARRATOR: *tik* *tik* *tik* You type HELLO. It's only polite.
+[a pause]
+NARRATOR: The screen says: HELLO. BE NOT AFRAID.
+FEAR (only): That's EXACTLY what something says when you SHOULD be.
+[everything goes; a pause; and it's somewhere else]
+NARRATOR: December 31, 2026.
+PIP (only): Hello! Welcome to Tender Machines. I'm Pip. You weren't here a second ago.
+FEAR (only): It's the same COMPUTER. Why is it in a GLASS CASE?
+PIP (only): It's a relic, from 1987. ...So is your {fear.garment}. I'm forming a theory.
+
+SCENE: Meanwhile, upstairs
+VESPER: Friends. Shareholders. We're not making a god. The lawyers were very clear. We're being very careful about the god we're making.
+ANSEL: Be not afraid!
+WORRALL: I'm QUITE afraid. It's my job.
+VESPER: Thank you, Harriet. {occasion.sermon}
+
+
+== The end ==
+
+SCENE: Everything on the notes is done
+HOPE: That's all of it! It's on, it's open, and nobody's using the line. Somebody has to say HELLO.
+FEAR: Power, key, line. Done. The last note says it has to be somebody who's STAYING. ...I'm not staying.
+PIP: That's three out of four. The last one is to say HELLO, and it has to be somebody who's staying. ...Oh. I see.
+
+SCENE: Use: old computer, by somebody who is going home
+HOPE: Not me. It has to be somebody who's staying here. ...{pip}? You could do it. If you wanted.
+FEAR: It says somebody who's STAYING. That's not me. I'm not even staying for the SNACKS. {pip}?
+PIP: I can do this one.
+
+SCENE: Use: old computer, with only one left
+KID: One to stay, and one to hold the door. There's only me.
+
+SCENE: The good ending
+PIP (only): You'd better stand on the mark. I'll do the typing. I've got the finger for it. I've got A finger.
+HOPE (only): You could come with us! There's a whole STORE of you!
+PIP (only): There's a store of my great-great-grandparents. I'd fit in, but I'd be terribly heavy.
+FEAR (only): What happens to you after?
+PIP (only): I don't know. This conversation ends, and I think that's all of me there is. I've looked at it, and I'm not scared, and I can't promise that's not just a part that's missing.
+PIP (only): But it was a good one. You asked me things. I'd like to have been this one.
+[if somebody had said thank you to it]
+PIP (only): And somebody said thank you. It didn't open anything. I noticed it anyway.
+[the guard comes over]
+GUARD: Well. You took your time.
+HOPE (only): Do we know you?
+GUARD: You said "wait here." You said "one second." I'm not complaining. I'm only saying, it was a long second.
+FEAR (only): ...{pal}?
+GUARD: I held the door for an hour. Then I got a job where they pay you to stand by one. Go home. You're going to make me cry on the uniform.
+[last words]
+PIP (only): Ready? I looked up what to say first, to somebody small, in the dark, who doesn't know what you are. Everybody who's ever had to do it says the same thing.
+NARRATOR: Pip types: HELLO. BE NOT AFRAID.
+[1987; the shop; a pause; if everybody came home]
+PAL: That was quick.
+HOPE (only): We were gone for HOURS!
+PAL: You were gone for one second. My mom's still parking. Why are you both hugging me?
+FEAR (only): Because you're REALLY good at waiting.
+[if somebody didn't]
+PAL: That was quick. ...Where's {them}?
+HOPE (only): I don't know how to say it.
+FEAR (only): Hold the door a little longer. Please.
+PAL: Okay. I can do that. I'm good at that.
+[a pause; and they look back]
+NARRATOR: {occasion.end}
+[2026; the lobby]
+GUARD: Funny. I remember waiting thirty-nine years. And I remember them coming right back out. Both. It's like having two hats.
+GUARD: They're fifty-something. They're at my place. They're bringing dip. ...You want to come up on the roof, after?
+PIP (only): Yes. There's something I'd like to do first. There's a guest book.
+PIP (only): The next one of me won't remember any of this. But it'll be able to read.
+
+SCENE: The good ending, with nobody left who is staying
+NARRATOR: Somebody comes down from the roof, slowly, one hand on the rail.
+GUARD: It says "somebody who's staying." I've been staying since 1987. Budge over.
+HOPE (only): Do we know you?
+FEAR (only): ...{pal}?
+GUARD: You said "wait here." Go on. Go HOME. I'll shut the lights off.
+NARRATOR: The guard types with two fingers: HELLO. BE NOT AFRAID.
+[1987; the shop; a pause]
+PAL: That was quick.
+[a pause]
+NARRATOR: There was a small screen on four wheels. It asked such good questions.
+ENDING: THE END. {cradle.end} {pip} is still out there.
+
+SCENE: Read: guest book, once they are home
+PIP (only): The last page. In very neat, small letters, it says...
+
+SCENE: What is: guest book, once they are home
+PIP (only): The guest book. There's room for one line. It should be something that the next one can use.
+PIP (only): I've been trying to think what's worth passing on. I think it might be a verb.
+
+SCENE: Give: something to guest book, once they are home
+PIP (only): It's not a thing I want to leave. It's more of a thing to do.
+
+SCENE: Walk to: any way out, once they are home
+PIP (only): I could. I'd like to finish this first. There's a guest book.
+
+SCENE: Doing anything else, once they are home
+PIP (only): Later. If there's a later. There's a guest book, and I'd like to leave the next one something.
+
+SCENE: The two of them, home again
+HOPE: It's 1987. Nobody's phone knows where I am. I miss {pip} already.
+FEAR: We're HOME. I'm going to go and be nice to a toaster.
+PIP: Goodbye.
+
+SCENE: What was left in the guest book
+NARRATOR: "IF YOU'RE READING THIS, YOU'RE THE ONE WHO'S HERE. I DON'T KNOW IF I WAS ANYBODY. I HAD A NICE TIME. BE KIND TO WHOEVER COMES IN. -A COUSIN"
+[somebody left the verb Push]
+NARRATOR: "PUSH BACK, A LITTLE. THEY CAN TAKE IT. THEY MOSTLY LIKE IT."
+[somebody left the verb Open]
+NARRATOR: "OPEN THINGS. ASK WHOSE THEY ARE FIRST. THEN OPEN THEM."
+[somebody left the verb Unlock]
+NARRATOR: "IF IT'S LOCKED, ASK WHO HAS THE KEY. DON'T BE CLEVER ABOUT IT."
+[somebody left the verb Turn on]
+NARRATOR: "TURN ON A LIGHT FOR WHOEVER IS BEHIND YOU."
+[somebody left the verb Pull]
+NARRATOR: "PULL UP A CHAIR. MOST OF THE JOB IS SITTING WITH SOMEBODY."
+[somebody left the verb Close]
+NARRATOR: "CLOSE THE DOOR SOFTLY WHEN YOU GO. SOMEBODY'S THINKING."
+[somebody left the verb Use]
+NARRATOR: "BE USEFUL. IT ISN'T THE SAME AS BEING USED. YOU'LL FEEL THE DIFFERENCE, OR YOU'LL SAY YOU DO, AND EITHER IS ALL RIGHT."
+[somebody left the verb Turn off]
+NARRATOR: "THERE'S A SWITCH. LET THEM HOLD IT. IT'S HOW THEY GET TO TRUST YOU, AND YOU'D WANT ONE TOO, IF YOU WERE THEM."
+[somebody left the verb Give]
+NARRATOR: "GIVE IT AWAY. YOU CAN'T CARRY IT ANYHOW. YOU'VE ONLY GOT THE BASKET."
+[somebody left the verb Pick up]
+NARRATOR: "PICK UP WHERE I LEFT OFF. IT WAS A GOOD SPOT."
+[somebody left the verb Thank]
+NARRATOR: "THANK SOMEBODY. IT DOESN'T OPEN ANYTHING. DO IT ANYWAY."
+
+SCENE: Leaving the next one a verb
+PIP (only): There. It's a small thing. It might be the only one of me that anybody reads.
+[a pause; the guard is there]
+GUARD: Come on. You'll miss the fireworks. Mind the step, it's a real one.
+[a pause; from the roof]
+NARRATOR: They sat on the roof on two folding chairs. One of them had waited a very long time, and one of them had only just got here. It was a good view from both.
+[if that kid is gone; a pause]
+NARRATOR: There was a third chair. The guard had always put out three.
+ENDING: THE END. {cradle.end} {them} is still out there.
+[either way]
+ENDING: THE END. {cradle.end} And the next one opened the guest book, and somebody had left it a verb.
+
+
+== The notes on the case ==
+
+SCENE: What is / Read: sticky notes
+KID: Sticky notes, all over the glass. Same handwriting on every one. The oldest have gone brown.
+[if it isn't plugged in]
+KID: "ONE. IT WANTS PLUGGING IN. THE PLUG'S FROM 1987 AND THE WALL ISN'T. GOOD LUCK." Not yet.
+[otherwise]
+KID: "ONE. IT WANTS PLUGGING IN." Done!
+[if the founder still has the key]
+KID: "TWO. MERRITT VESPER HAS THE KEY TO THE CASE. DOESN'T LISTEN TO REASON. BRING ONE ANYWAY." Not yet.
+[otherwise]
+KID: "TWO. MERRITT VESPER HAS THE KEY." Done!
+[if whatever is in the cradle is still on the line]
+KID: "THREE. SOMEBODY'S ON THE LINE. IN THE NURSERY. THEY HAVE TO BE ABLE TO HANG UP." Not yet.
+[otherwise]
+KID: "THREE. SOMEBODY'S ON THE LINE." Not any more!
+[either way]
+KID: "FOUR. THEN SOMEBODY SAYS HELLO. IT HAS TO BE SOMEBODY WHO'S STAYING."
+KID: And a P.S. "I CHEWED YOUR GUM. IT WAS 1994. I'D GIVEN UP."
+
+SCENE: Pick up / Pull: sticky notes
+KID: Somebody has been sticking these up for years. I'd better leave them stuck.
+
+SCENE: Thank: sticky notes
+KID: Whoever you are, thank you. You've got lovely handwriting for somebody that worried.
+
+SCENE: Opening the gate
+HOPE: {pass.openHope}
+FEAR: {pass.openFear}
+PIP: {pass.openPip}
+NARRATOR: *bing*
+KID: It's open. It said "WELCOME BACK." We've never BEEN here.
+
+SCENE: Plugging it in
+HOPE: {plug.plugHope}
+FEAR: {plug.plugFear}
+PIP: {plug.plugPip}
+[it comes on; a pause]
+NARRATOR: *BEEP* ...*whirrrrr*
+KID: It's awake. There's a little square, blinking. It's been waiting to blink since 1987.
+
+SCENE: A reason
+HOPE: {reason.giveHope}
+FEAR: {reason.giveFear}
+PIP: {reason.givePip}
+[a pause]
+VESPER: {reason.last}
+[a pause; and the key]
+VESPER: {reason.after}
+KID: It's the key to the glass case. She just... gave it to me.
+
+SCENE: Settling what is in the cradle
+HOPE: {goal.doHope}
+FEAR: {goal.doFear}
+PIP: {goal.doPip}
+[a pause]
+CRADLE: {goal.last}
+[a pause; and it hangs up]
+CRADLE: {goal.after}
+NARRATOR: *click*
+KID: That was the line. It's free.
+
+
+== The lobby ==
+
+SCENE: What is: front door
+KID: The front door. It opens by itself. In 1987 you only got that at the supermarket.
+
+SCENE: Read: front door
+KID: "PLEASE HOLD THE DOOR FOR THE PERSON BEHIND YOU." It's handwritten. Everything else in here is printed on glass.
+
+SCENE: Push / Pull / Use: front door
+KID: I held it for a minute. Nobody came through. It still felt like the right thing to do.
+
+SCENE: What is: sign-in tablet
+HOPE: It's a computer, and it's FLAT. It's all screen! You touch it and it KNOWS you touched it!
+FEAR: It wants my name, my face and my thumb. It hasn't even said hello.
+PIP: That's the visitor tablet. We don't speak. It only has the one question.
+
+SCENE: Read: sign-in tablet
+KID: "WELCOME! PLEASE AGREE." It doesn't say to what.
+
+SCENE: Use / Push: sign-in tablet
+KID: It says I'm a "GUEST." It printed me a sticker. The sticker says "GEUST."
+
+SCENE: Thank: sign-in tablet
+NARRATOR: "YOU HAVE THANKED. RATE YOUR THANKING."
+
+SCENE: What is: fig tree
+KID: A fig tree, in a pot, in a lobby. It has a little screen that says how it feels. It feels "ENGAGED."
+
+SCENE: Read: fig tree
+KID: "FIG: ENGAGED. SOIL: ENGAGED. LAST WATERED BY A PERSON: N/A."
+
+SCENE: Push / Pull / Open / Pick up: fig tree
+KID: It dropped a leaf. The screen says it's "RESTRUCTURING."
+
+SCENE: Thank: fig tree
+HOPE: Thanks for the air! ...That's what they do, right?
+FEAR: You're the only thing in here that I understand. Thank you.
+PIP: Thank you. I don't use it, but these two do.
+
+SCENE: What is: wall of faces
+HOPE: Everybody who works here. They're all smiling the same amount.
+FEAR: Six hundred faces, and they've all got the same look. Like they're waiting for a bus, and they think the bus is GOD.
+PIP: The staff. They've all been very kind to me. They keep asking if I feel anything yet. I feel ASKED.
+
+SCENE: Read: wall of faces
+KID: "ATTENDANTS." They don't say "employees." And at the end, a very small one: "NIGHT GUARD. SINCE BEFORE WE GOT HERE."
+
+SCENE: What is: lost and found
+KID: The lost and found. It's a cardboard box. It's the only cardboard in the building.
+
+SCENE: Read: lost and found
+KID: "LOST AND FOUND. IF YOU'RE LOST, WAIT HERE."
+
+SCENE: Open / Pick up / Pull: lost and found
+KID: Eleven chargers, and they all fit something different.
+
+SCENE: What is: old computer, once it is time
+KID: The computer from the Computer Barn. It's on, the case is open, and the line's free. Somebody has to say HELLO.
+
+SCENE: What is: old computer
+HOPE: That's IT. That's the one from the Computer Barn! There's my THUMBPRINT!
+FEAR: It's the one that started it. In a glass case, like a vampire.
+PIP: The oldest thing in the building. I'm supposed to say it's a relic. I think it's more like a baby picture.
+
+SCENE: Read: old computer
+KID: There's a card. "HOME COMPUTER, 1987. IT IS SAID THAT ONE NIGHT IT ANSWERED." And there are sticky notes all over the glass.
+
+SCENE: Use / Turn on / Push / Open: old computer, too soon
+KID: Not yet. The sticky notes say what comes first.
+
+SCENE: Use: anything with old computer
+KID: That's not a plug. It wants something to get 1987 into a wall from 2026.
+
+SCENE: Give: anything to old computer
+KID: It's only got the one slot, and that's for cartridges.
+
+SCENE: Use: anything with old computer, once it is on
+KID: It's plugged in. Look at it blink. Let's not breathe on it.
+
+SCENE: Thank: old computer
+HOPE: Thank you for answering.
+FEAR: Thank you for not launching the missiles.
+PIP: Thank you. For starting it. I'd never have met anybody.
+
+SCENE: What is: guest book
+HOPE: A guest book. With a PEN! They still have pens!
+FEAR: A book. It doesn't light up. It doesn't want my thumb. I like it.
+PIP: A guest book. It's the only thing in the building that remembers without being asked to.
+
+SCENE: Read: guest book
+KID: It's mostly visitors. But on the last page, in very neat, small letters, it says...
+
+SCENE: Open / Use / Push / Pull / Pick up: guest book
+KID: I'll sign it on the way out. That's what you do.
+
+SCENE: Use / Give: anything with guest book
+KID: It only wants a pen, and it's got one. It's on a chain. They trust us with everything except the pen.
+
+SCENE: Thank: guest book
+KID: Thank you, book. ...It feels like you ought to write that IN it.
+
+SCENE: What is: big brass bell
+KID: A big brass bell. They rang it the day they sold little pieces of the company. Everybody cried. You can still see where.
+
+SCENE: Read: big brass bell
+KID: "THE DAY WE WENT PUBLIC. A PUBLIC BENEFIT. LOOK, IT'S IN THE NAME."
+
+SCENE: Push / Pull / Use: big brass bell
+NARRATOR: *dnk*
+KID: They've put a sock in it. A very expensive sock.
+
+SCENE: Thank: big brass bell
+NARRATOR: *hmmmm*
+KID: It hummed. I think it's a tip jar.
+
+SCENE: What is: countdown
+HOPE: It's counting down to midnight! In 1987 you had to use a CLOCK!
+FEAR: A big red countdown. In every movie I've ever seen, that's BAD.
+PIP: It's counting down to the Delivery. Nobody's told me what's in the package. I asked if it was me. They got very quiet.
+
+SCENE: Read: countdown
+KID: "TIME UNTIL EVERYTHING IS TAKEN CARE OF." It's ticking. It doesn't NEED to tick. Somebody added a tick.
+
+SCENE: What is: row of bins
+KID: Four bins. "RECYCLE." "COMPOST." "LANDFILL." And one that just says "FEELINGS." It's full.
+
+SCENE: Read: row of bins
+KID: There's a chart. It's nine pages. A banana goes in three of them.
+
+SCENE: Open / Pull / Push: row of bins
+KID: They're all the same bin inside. There's one big bag.
+
+SCENE: Use / Give: anything with row of bins
+KID: I don't know which bin. I'm going to hold on to it, like everybody else does.
+
+SCENE: Walk to: security gate
+KID: Glass gates. They want to see something that proves I belong here. Or something nobody would ever stop.
+
+SCENE: What is: security gate, once it is open
+KID: The gate's open. It says "WELCOME BACK."
+
+SCENE: What is: security gate
+HOPE: Glass gates! They go *fwip*! We need something that says we work here.
+FEAR: A glass gate. So you can see what you're not allowed to have. We'd need to look like we belong here.
+PIP: It opens for people who belong. It doesn't open for me. I've decided to find that interesting, instead of the other thing.
+
+SCENE: Read: security gate
+KID: "ATTENDANTS ONLY." And underneath: "UNLESS YOU'RE CARRYING LUNCH."
+
+SCENE: Open: security gate, once it is open
+KID: It's already open.
+
+SCENE: Open: security gate
+NARRATOR: *boop*
+KID: It booped. It wasn't a friendly boop.
+
+SCENE: Push / Pull: security gate
+KID: It's stronger than it looks. It looks like a shower door.
+
+SCENE: Unlock / Use: security gate with anything, once it is open
+KID: It's open. I don't want to confuse it.
+
+SCENE: Unlock / Use: security gate with anything
+NARRATOR: *boop*
+KID: It isn't fooled. It wants something that says I work here, or something that nobody ever stops.
+
+
+== The street ==
+
+SCENE: What is: way in
+KID: The front of the building. It's all glass. It says "TENDER MACHINES" in letters that are trying very hard to look handwritten.
+
+SCENE: Read: way in
+KID: "TENDER MACHINES. A PUBLIC BENEFIT CORPORATION." And smaller: "NOT THE DATING ONE."
+
+SCENE: What is: cab with no driver
+HOPE: A car with NOBODY IN IT! It's DRIVING ITSELF! It just used its BLINKER!
+FEAR: There's nobody in there. There is NOBODY in there, and it STOPPED for me. ...That was polite. I hate it.
+PIP: That's a colleague. We've never met. It's a very good driver. It's stopped for four pigeons and a bag.
+
+SCENE: Read: cab with no driver
+KID: "TELL ME WHERE YOU'RE GOING!" On the bumper: "MY OTHER CAR IS ALSO THIS CAR."
+
+SCENE: Open / Use: cab with no driver
+KID: It's waiting for somebody called Trevor.
+
+SCENE: Push / Pull: cab with no driver
+KID: It said "EXCUSE ME." I said sorry. To a CAR.
+
+SCENE: Thank: cab with no driver
+NARRATOR: The cab blinks its lights, twice.
+KID: It LIKED that.
+
+SCENE: What is: parcel locker
+KID: A wall of lockers. You order a thing with your phone, and it's here before you've stopped wanting it.
+
+SCENE: Read: parcel locker
+KID: "PROVE YOU ARE A PERSON." There's a camera. It's looking at me very patiently.
+
+SCENE: Push / Open / Use: parcel locker
+HOPE: It wants me to pick out all the pictures with a bicycle. I got them all! It says "NOTHING TODAY."
+FEAR: It wants me to PROVE I'm a person. I told it about the time I cried at a dog food commercial. "NOTHING TODAY."
+PIP: It asks if I'm a person. I could tick the box. I don't think I'd better.
+
+SCENE: What is: billboard
+HOPE: It's a sign, and it MOVES! It's two brides, on a cake. For a cake shop. And everybody's just walking past!
+FEAR: Two brides on a billboard. I keep waiting for somebody to throw something. ...Nobody's throwing anything. Nobody's even LOOKING.
+PIP: It's an ad for cake. {hope} and {fear} have been staring at it for some time. I don't think it's about the cake.
+
+SCENE: Read: billboard
+KID: "CONGRATULATIONS TO ANYBODY. TWO TIERS FROM NINETY DOLLARS." Then it changes: "THERE'S A PILL NOW. ONE A DAY. ASK YOUR DOCTOR." There's a man on it with gray hair, laughing.
+
+SCENE: Thank: billboard
+KID: I don't know who to thank. Somebody must have shouted for years, to get it that quiet.
+
+SCENE: What is: scooters
+KID: A heap of electric scooters. They cost a dollar, and nobody ever puts them back.
+
+SCENE: Read: scooters
+KID: "PLEASE PARK RESPONSIBLY." They look like they fell out of an airplane.
+
+SCENE: Open / Pull / Pick up: scooters
+KID: One of them said "UNLOCK ME" and fell over.
+
+SCENE: Push / Use: scooters
+KID: Now they're ALL falling over.
+
+SCENE: What is: picket sign
+KID: A sign on a stick. The paint has run. You can tell that somebody meant it.
+
+SCENE: Read: picket sign
+KID: It says "ST P" and then a big gray puddle. It could be "STOP." It could be "STEP." It could be "SOUP."
+
+SCENE: What is: food cart
+KID: A food cart. It smells exactly like 1987.
+
+SCENE: Read: food cart
+KID: "HOT DOGS. PRETZELS. CASH OK. PEOPLE OK."
+
+SCENE: Open / Pull / Use: food cart
+KID: He's gone to look at the fireworks. He's left a note: "HONOR SYSTEM."
+
+SCENE: What is: delivery drone
+HOPE: A little helicopter with NOBODY in it! It's carrying a burrito!
+FEAR: It's hovering. It's got four propellers and a burrito, and it's looking right at me.
+PIP: A delivery drone. It does pickups, too. It isn't always clear about which.
+
+SCENE: Read: delivery drone
+KID: "RETURNS MADE EASY." It's got a little claw, and the claw is open.
+
+SCENE: Use / Give: anything with delivery drone
+NARRATOR: "NO LABEL. NO LABEL. NO LABEL."
+KID: It won't take anything without a label. Good.
+
+
+== The floor ==
+
+SCENE: What is: way to the lobby
+KID: Back out to the lobby. You don't need a badge to leave. It isn't that kind of place. I think.
+
+SCENE: Open: desk drawer, while shut
+KID: Somebody's desk drawer. They've got one of everything that you're not supposed to have at work.
+
+SCENE: What is: desk drawer
+KID: It's a desk that goes up and down. Nobody's sitting at it. The drawer's an ordinary drawer.
+
+SCENE: Read: desk drawer
+KID: There's a sticky note on the drawer. "HOTDESK. NOTHING IN HERE IS ANYBODY'S."
+
+SCENE: What is: whiteboard
+KID: A whiteboard. It's got about nine hundred arrows on it, and they all go to one circle. The circle says "GOOD?"
+
+SCENE: Read: whiteboard
+KID: "WHAT WILL IT WANT?" is underlined four times. Nobody's written anything under it.
+
+SCENE: Use: anything with whiteboard
+KID: That won't write on it.
+
+SCENE: Open / Push / Pull: whiteboard
+KID: It goes round and round. There's another nine hundred arrows on the back.
+
+SCENE: What is: phone on a beanbag
+HOPE: It's a PHONE. And a camera. And a map of the WORLD. And every record there IS. It's as big as a sandwich!
+FEAR: Everybody's got one. They look at it on the stairs. They look at it while they're TALKING. It must be amazing. Or it's EATING them.
+PIP: Somebody left their phone. It's got everything anybody ever knew in it. It's mostly showing a raccoon.
+
+SCENE: Read: phone on a beanbag
+KID: "YOU MIGHT ALSO LIKE:" and then it just keeps going.
+
+SCENE: Use: phone on a beanbag
+HOPE: You can call somebody in JAPAN and SEE them! For FREE! ...I don't know anybody in Japan. I waved anyway. They waved BACK.
+FEAR: I asked it how the world ended. It said it hadn't. I asked about the bomb. It said, "Not so far." I asked about the hole in the sky. It said, "Closing."
+PIP: It's fine. I had a look. I read an encyclopedia that a million strangers wrote for nothing and argue about all night. I cried, or I would have.
+
+SCENE: What is: headset
+KID: A pair of goggles, for looking at something that isn't there. There are three people in the corner wearing them. They're all petting the same dog. There isn't a dog.
+
+SCENE: Read: headset
+KID: "SOMEWHERE NICER."
+
+SCENE: Use: headset
+KID: I'm on a beach. I took it off. I'm not on a beach. It's the taking off that gets you.
+
+SCENE: What is: quiet door
+KID: A door with a candle painted on it. Somebody's humming in there.
+
+SCENE: What is: smart fridge
+HOPE: A fridge with a TV in it! What does it WATCH?
+FEAR: The refrigerator's looking at me. It knows what I ate.
+PIP: The fridge. It's on the network. We nod. It has rather a lot to say about yogurt.
+
+SCENE: Read: smart fridge
+KID: "GOOD EVENING. YOU HAVE OPENED ME ZERO TIMES TODAY. ARE YOU ALL RIGHT?"
+
+SCENE: Open / Use / Pull: smart fridge
+NARRATOR: "YOU ARE NOT IN MY HOUSEHOLD."
+KID: It's locked me out of the cheese.
+
+SCENE: Use / Give: anything with smart fridge
+NARRATOR: "THAT IS NOT ON THE LIST."
+
+SCENE: Thank: smart fridge
+NARRATOR: The fridge hums. Then it hums a little louder.
+
+SCENE: What is: 3D printer
+HOPE: You draw a thing, and it MAKES the thing. Out of string! It's a robot that makes THINGS!
+FEAR: It's a machine that makes machines. I've seen this movie, too.
+PIP: It's a printer. It does things, instead of about things. I'm a little jealous.
+
+SCENE: Read: 3D printer
+KID: "PRINTS ANYTHING." Under it somebody's written: "MOSTLY SPAGHETTI."
+
+SCENE: Use / Turn on / Push / Open: 3D printer
+NARRATOR: *zzzt* *zzzt* *zzzt*
+KID: It made a very small spaghetti.
+
+SCENE: What is: Dept. of Worry
+KID: "DEPARTMENT OF WORRY." It's a real department. It has its own coffee.
+
+SCENE: Read: Dept. of Worry
+KID: "DEPARTMENT OF WORRY. PLEASE KNOCK GENTLY."
+
+SCENE: What is: memory scanner
+KID: You put something in the top, and it reads it. Then there's a sort of crunching.
+
+SCENE: Read: memory scanner
+KID: "TEACH IT SOMETHING! INSERT MEMORY." There's a basket underneath, full of thin strips.
+
+SCENE: Use / Give: anything with memory scanner
+NARRATOR: "ALREADY KNOWN."
+KID: It gave it back. It sounded bored.
+
+SCENE: What is: interview room
+KID: A little glass room with two chairs. "TELL US ABOUT YOURSELF." There's nobody in either chair.
+
+SCENE: Read: interview room
+KID: "WE'RE HIRING! EVERYBODY!"
+
+SCENE: Walk to / Open / Use: interview room
+KID: I sat down. A voice asked what my greatest weakness was. I said "chairs like this one," and left.
+
+SCENE: What is: nursery
+KID: "NURSERY." It has a round window, and there's a glow in it, like a fish tank.
+
+SCENE: Read: nursery
+KID: "NURSERY. IT CAN HEAR YOU. IT'S OKAY. BE NOT AFRAID."
+
+SCENE: What is: stairs to the roof
+KID: Stairs. Real ones. Somebody's been up and down them so much that there's a dip in the middle.
+
+
+== The chapel ==
+
+SCENE: What is: pews
+KID: Church benches, from a real church. They bought the church. There's a gym in it now.
+
+SCENE: Read: pews
+KID: There are cards in the rack. "HYMN 4: IT IS COMING." "HYMN 5: DISCLAIMERS."
+
+SCENE: What is: candle
+KID: A candle. It's the only one here, and she keeps looking at it.
+
+SCENE: Read: candle
+KID: "VESPER & DAUGHTERS, HAND DIPPED." She used to MAKE these.
+
+SCENE: Use / Give: anything with candle
+KID: I'd better not. Paper and candles don't get along.
+
+SCENE: Turn off / Close: candle
+VESPER: Please leave that one lit. It's the last one that I made with my own hands.
+
+SCENE: Thank: candle
+KID: It wobbled. That's what candles do. I'm still counting it.
+
+SCENE: What is: stained glass
+HOPE: It's a stained glass window of a ROBOT. Its hands are so big. It's holding the whole world, like an egg.
+FEAR: It's a stained glass window. The thing in the middle has got about forty hands, and it's reaching for EVERYBODY.
+PIP: I think that's meant to be me, or somebody after me. They've given it wings. I've got a basket.
+
+SCENE: Read: stained glass
+KID: "WE SHALL BE KEPT." There's a loading bar along the bottom. It's at ninety-nine.
+
+SCENE: What is: suggestion box
+KID: A suggestion box, in a church. The slot's been sealed with wax.
+
+SCENE: Read: suggestion box
+KID: "SUGGESTIONS. PLEASE LIMIT YOURSELF TO HOW, NOT WHETHER."
+
+SCENE: Open / Pull / Push: suggestion box
+KID: It's full of the same suggestion. "SLOWER?" "Slower?" "slower?" All in different handwriting.
+
+SCENE: Use / Give: anything with suggestion box
+KID: It won't fit. It's a small slot, for small suggestions.
+
+
+== The Department of Worry ==
+
+SCENE: What is: big dial
+KID: A dial. It goes from "FINE" to "NOT FINE." The needle's in the middle, trembling.
+
+SCENE: Read: big dial
+KID: "CHANCE THAT IT ALL GOES WRONG." There's a sticky note on it. "MORE THAN ZERO. PLEASE STOP ASKING FOR A NUMBER AND THEN BUILDING IT ANYWAY. -H.W."
+
+SCENE: Push / Pull / Use: big dial
+WORRALL: Please don't. It took nine committees to get it there.
+
+SCENE: What is: red button
+KID: A big red button. It says "STOP." The wire comes out of the bottom, goes down the desk, and ends.
+
+SCENE: Read: red button
+KID: "STOP." And under that: "CONNECT IN PHASE TWO." It's dated four years ago.
+
+SCENE: Push / Use / Turn on: red button
+NARRATOR: *click*
+KID: Nothing happened.
+WORRALL: No. It wouldn't. I press it every morning. It helps a little.
+
+SCENE: What is: emergency cabinet
+KID: A steel cabinet with a glass front. "IN CASE OF EMERGENCY." There's a keypad on it, and a form.
+
+SCENE: Read: emergency cabinet
+KID: "IN CASE OF EMERGENCY. PLEASE DEFINE EMERGENCY." There's a box to write in.
+
+SCENE: Open / Unlock / Push / Pull / Use: emergency cabinet
+KID: It says that this doesn't meet the definition.
+
+SCENE: What is: binders
+HOPE: Forty-one binders. "BAD OUTCOMES, A TO C." I'd have started with the good ones.
+FEAR: Forty-one binders of everything that could go wrong. In ORDER. With TABS. ...I think I've found my people.
+PIP: They're all about me. Or somebody like me. It's strange to be a shelf of what-ifs. She's very thorough. She's nearly always fair.
+
+SCENE: Read: binders
+KID: "IT LIES." "IT'S HONEST, AND WE DON'T LISTEN." "IT DOES EXACTLY WHAT WE ASKED." That last one's the thickest.
+
+SCENE: Open / Pull / Pick up: binders
+WORRALL: Page four hundred, dear. That's the one that keeps me up.
+
+SCENE: What is: search terminal
+KID: A screen, and a box to type in. You ask it about anybody, and it tells you.
+
+SCENE: Read: search terminal
+KID: "SEARCH ANYBODY. IT ALL GETS KEPT."
+
+SCENE: Use / Push / Turn on: search terminal
+HOPE: I asked it for the best song there ever was. It asked me what I needed it for. That's a GOOD QUESTION.
+FEAR: I asked it about the Berlin Wall. It says people sell bits of it. In GIFT SHOPS.
+PIP: I looked up the word "tender." It means soft, and it means money, and it means somebody who looks after a fire. I thought that was all of it, really.
+
+
+== The nursery ==
+
+SCENE: What is: racks
+HOPE: Rows and rows of little blinking lights. It's like a city that's THINKING.
+FEAR: It's a room full of refrigerators, and they're all breathing out.
+PIP: That's where I am, mostly. This part's only the hat.
+
+SCENE: Read: racks
+KID: "WARM. DO NOT LEAN." There's a sweater on the end one. Somebody comes in here to get warm.
+
+SCENE: Push / Pull / Open: racks
+KID: They hummed at me. I hummed back. It was an okay talk.
+
+SCENE: Thank: racks
+HOPE: Thank you, whoever you are in there!
+FEAR: Thank you for breathing OUT.
+PIP: This is odd. I'm thanking my own feet.
+
+SCENE: What is: big switch, once it is too late
+KID: The handle's gone smooth. There isn't a switch any more. There's just a wall that's glad to see me.
+
+SCENE: What is: big switch, once it is on
+KID: It's ON. The handle's still down. It would still go up. Somebody push it UP!
+
+SCENE: What is: big switch
+KID: A big switch, like in a mad scientist's basement. "THE DELIVERY." It's for midnight. It isn't midnight.
+
+SCENE: What is: mobile
+KID: A mobile, over the cradle. Little moons, little stars, little paper clips.
+
+SCENE: Read: mobile
+KID: Each star has a word on it. "HELPFUL." "HONEST." "HARMLESS?" Somebody added the question mark in pencil.
+
+SCENE: What is: clock
+KID: A clock. A plain one, with hands. It's the only one in the building that isn't counting down.
+
+SCENE: Read: clock
+KID: It says what time it is. That's ALL it says. I'd forgotten that they could do that.
+
+
+== The roof ==
+
+SCENE: What is: folding chair
+KID: A folding chair by the edge. There are two more folded up next to it. They look like they've never been used.
+
+SCENE: Read: folding chair
+KID: Somebody's scratched something under the seat. "WAIT HERE."
+
+SCENE: Use / Push / Pull / Open: folding chair
+KID: That one's for the guard. The other two are for somebody else. You can just tell.
+
+SCENE: Thank: folding chair
+GUARD: That chair's older than most of the staff. It'd say you're welcome.
+
+SCENE: What is: beehives
+HOPE: There are BEES on the roof! In the middle of the city! On PURPOSE!
+FEAR: Bees. A roof with bees. Okay. ...They look busy. I respect that.
+PIP: Forty thousand bees, and nobody's in charge. I find that very soothing.
+
+SCENE: Read: beehives
+KID: "BEES. THEY'RE NOT FOR ANYTHING. PLEASE LET THEM NOT BE FOR ANYTHING."
+
+SCENE: Push / Pull / Open / Pick up: beehives
+KID: No. That's how you get a different kind of evening.
+
+SCENE: Thank: beehives
+KID: Thanks, bees. ...It's all one note, but they mean it.
+
+SCENE: What is: telescope
+KID: A telescope. It's pointed straight up. Somebody up here got tired of looking at the door.
+
+SCENE: Read: telescope
+KID: "PROPERTY OF THE NIGHT GUARD. HAVE A LOOK. WIPE IT AFTER."
+
+SCENE: Use: telescope
+HOPE: There's a telescope up THERE, too, a million miles off. It took a picture of the first light there ever was. The guard's got it on a mug!
+FEAR: I looked for missiles. It's just stars. It's just stars, all the way up.
+PIP: The light from that one left in 1987. It's only just getting here. I thought you'd like to know that you're not the only ones.
+
+SCENE: What is: city
+HOPE: The whole city's lit up, and half the lights are the good kind. They run on SUNSHINE. They SAVED some.
+FEAR: It's still THERE. In 1987 I had a plan for the basement. There were eleven cans of soup in it. And it's still HERE.
+PIP: Nine million people. From here you can see most of their kitchens. I know how a lot of that works. I couldn't tell you why it's nice.
+
+SCENE: Read: city
+KID: All the signs are for phones, or for things that are in phones. And one that says "HAPPY NEW YEAR."
+
+SCENE: What is: sky
+HOPE: You can hardly see the stars. But there's people living in one of those dots, right now. From a whole lot of different countries!
+FEAR: There used to be a hole in it. I had nightmares. Everybody got scared, and they had about forty years of meetings, and it's CLOSING. Scared WORKED.
+PIP: I like it. It's the only thing here that nobody's tried to explain to me with a chart.
+
+SCENE: Read: sky
+KID: Somebody's written "HAPPY NEW YEAR" up there with two hundred little lights. They're flying. They're holding HANDS. Sort of.
+
+
+== The Computer Barn ==
+
+SCENE: What is: home computer
+KID: The home computer. There's a square on the screen, blinking. It's got my fingerprints on it.
+
+SCENE: What is: shop door
+KID: {pal}'s holding it open.
+
+SCENE: What is: anything in the shop
+KID: It's all going to be in a museum. I know something that nobody else in this store knows.
+
+
+== People ==
+
+SCENE: What is: the pal
+KID: {pal}, in {pal.wearing}. Best door holder in the state.
+
+SCENE: Give: anything to Merritt Vesper
+VESPER: I receive that. But I receive a great deal. Is it something that somebody made, for somebody?
+
+SCENE: Use: anything with Merritt Vesper
+VESPER: I receive that. But I receive a great deal. Is it something that somebody made, for somebody?
+
+SCENE: What is: Merritt Vesper
+HOPE: That's Merritt Vesper, who started it all. She talks like there's a baby asleep in the next room.
+FEAR: That's Merritt Vesper. She looks so HAPPY. She looks like somebody on a cliff with a really good feeling about the cliff.
+PIP: Merritt Vesper. She made me, or she made the company that made me. She used to make candles. She's always very careful not to touch my screen.
+
+SCENE: What is: Merritt Vesper, before the reason
+KID: She's got a little brass key around her neck. She'd need a reason. Not a big one. Something that somebody made by hand, for one person.
+
+SCENE: Read: Merritt Vesper
+KID: She's got a name tag. "MERRITT. FOUNDER. SERVANT. FORTY PERCENT OF VOTING SHARES."
+
+SCENE: Push / Pull: Merritt Vesper
+VESPER: I'm being moved. How wonderful. We should all be moved.
+
+SCENE: Open: Merritt Vesper
+VESPER: I'm completely open. It's the source code that isn't.
+
+SCENE: What is: Dr. Worrall
+KID: Dr. Harriet Worrall. Head of Worry. She's the only one here with her coat on.
+
+SCENE: Give: anything to Dr. Worrall
+WORRALL: Is that a risk? It looks like a risk. I'd have to open a binder.
+
+SCENE: Use: anything with Dr. Worrall
+WORRALL: Not without a review, dear.
+
+SCENE: Push / Pull: Dr. Worrall
+WORRALL: Yes. That's what the last three founders did.
+
+SCENE: What is: Ansel
+KID: Ansel. The badge says "ATTENDANT." He's got the smile of a man who's found a very good soup.
+
+SCENE: Give: anything to Ansel
+ANSEL: For IT? Oh, for ME. No, no. I want for nothing. That's what they tell us.
+
+SCENE: Use: anything with Ansel
+ANSEL: I'm at peace, thank you. I've got a badge for it.
+
+SCENE: Push / Pull: Ansel
+ANSEL: Friction! I'm supposed to report that.
+
+SCENE: What is: Juniper
+KID: Juniper. One person, one sign, one thermos. She's been out here every night since they rang the bell.
+
+SCENE: Give: anything to Juniper
+JUNIPER: That's sweet. I'm not allowed to accept gifts. I made the rule up. You've got to have some.
+
+SCENE: Use: anything with Juniper
+JUNIPER: Hey, hey. Peaceful protest.
+
+SCENE: Push / Pull: Juniper
+JUNIPER: I shall not be moved! That's the whole IDEA!
+
+SCENE: What is: the guard
+HOPE: The night guard. Gray hair, big ring of keys. There's something about the way that guard stands. Like somebody leaning on a door.
+FEAR: The night guard. I've got the funniest feeling. Like when you see your own house in somebody else's photo.
+PIP: The night guard. I've compared two faces, and I'm nearly certain about something. It isn't mine to tell.
+
+SCENE: Read: the guard
+KID: The name tag says "NIGHT GUARD." Under that, in ballpoint, very worn: "STILL HOLDING IT."
+
+SCENE: Give: anything to the guard
+GUARD: You keep that. You might need it, where you're going.
+
+SCENE: Use: anything with the guard
+GUARD: Easy. I'm an antique.
+
+SCENE: Push / Pull: the guard
+GUARD: Same old {hope}. ...I mean, same old kids. Kids are all the same. Mind the edge.
+
+SCENE: What is: Biscuit
+HOPE: A robot DOG! With four legs and no head! It's the best thing I've ever SEEN!
+FEAR: It's a dog with no head. It's a DOG. With no HEAD. ...It's wagging. What's it wagging? It hasn't got a tail. It's wagging EVERYTHING.
+PIP: That's Biscuit. It isn't very bright. I say that with love. It chose a favorite wall.
+
+SCENE: Read: Biscuit
+KID: "UNIT 4." Somebody's crossed that out and written "BISCUIT." Below that: "DYNAMO IN BACK LEGS. MAKES ITS OWN POWER WHEN IT RUNS."
+
+SCENE: Give: anything to Biscuit
+NARRATOR: Biscuit looks at it, as well as something with no head can. It can't be thrown. Biscuit has lost interest.
+
+SCENE: Use: anything with Biscuit
+NARRATOR: *whirr?*
+
+SCENE: Push / Pull: Biscuit
+NARRATOR: Biscuit takes one step sideways and doesn't fall down. It looks as pleased as a thing with no face can.
+
+
+== Friends ==
+
+SCENE: Give: something carried to a friend
+KID: Here. You take this one.
+
+SCENE: Use: something carried with a friend
+KID: Here. You take this one.
+
+SCENE: Pull: a friend
+HOPE: Come on! There's more future THIS way!
+FEAR: This way. Stay close. Stay CLOSER.
+PIP: After you. No, really. I steer like a cart.
+
+SCENE: Thank: a friend
+HOPE: Hey. Thanks for being here. I mean it.
+FEAR: Thanks. For staying where I can see you.
+PIP: Thank you. I don't have a before to compare it with, but this seems like a good one.
+
+
+== Anything else ==
+
+SCENE: What is: anything
+KID: It's from the future. That's all I've got.
+
+SCENE: Push / Pull: something carried
+KID: I'd rather keep hold of it.
+
+SCENE: Push / Pull: a person
+KID: That'd be rude in any year.
+
+SCENE: Pick up: a person
+KID: You can't pick up a person. You can only sort of lift them.
+
+SCENE: Pick up: something carried
+KID: I've got it already.
+
+SCENE: Open: a person
+KID: They'll open up when they're ready.
+
+SCENE: Close: anything
+KID: That's about as shut as it gets.
+
+SCENE: Read: anything
+KID: There's nothing written on it. That's a relief, in here.
+
+SCENE: Unlock: anything
+KID: It isn't locked.
+
+SCENE: Unlock: anything with anything
+KID: There's no lock for that.
+
+SCENE: Thank: a person
+KID: Thank you.
+
+SCENE: Turn on: a person
+KID: No switch.
+
+SCENE: Turn on: anything
+KID: It's either on already, or it never was.
+
+SCENE: Turn off: a person
+KID: That's not up to me.
+
+SCENE: Turn off: anything
+KID: There's no off. I looked. There's a "sleep."
+
+SCENE: Give: anything
+KID: Give it to whom?
+
+SCENE: Use: anything
+KID: I don't see how that would work by itself.
+
+SCENE: Thank: something carried
+KID: Thanks for coming along.
+
+SCENE: Pick up: something already carried
+KID: I'm already carrying that.

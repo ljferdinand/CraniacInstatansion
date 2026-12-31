@@ -96,8 +96,11 @@ export interface Actor {
   /**
    * Somebody other than a kid who is cast like one. Characters with the same role are the same person, and lines can mention them by it.
    * With `rows`, only that much of them shows, from the top down, for somebody behind a counter. Only matters until the game is cast.
+   * With `later`, it's that same person many years on: gray, and in the uniform with that id. They keep the name they go by now, and lines still know them by the role.
    */
-  castAs?: { role: string; rows?: number };
+  castAs?: { role: string; rows?: number; later?: string };
+  /** A kid who is always played by themselves, and what lines can say about how they look. Only matters until the game is cast. */
+  asIs?: { wearing: string; garment: string; remark: string };
 }
 
 export interface RoomObject {

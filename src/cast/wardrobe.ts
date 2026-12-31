@@ -270,7 +270,20 @@ const chiaroscuro: Outfit[] = [
 ];
 
 /** By the id of the scenario. The Drive-In has the sixteen that were made for it. */
-export const wardrobes: Record<string, readonly Outfit[]> = { drivein: eighties, dredge, lowtide, chiaroscuro };
+export const wardrobes: Record<string, readonly Outfit[]> = { drivein: eighties, dredge, lowtide, chiaroscuro, /* Straight out of 1987. */ afraid: eighties };
+
+/** For somebody who turns up again years later, in what they have to wear to work. Nobody is dealt these. */
+export const uniforms: Outfit[] = [
+  {
+    id: 'nightguard', label: "a night guard's uniform", garment: 'uniform', inks: { a: 'ink', b: 'cyan', c: 'black', d: 'gold' }, gait: 'amble', hem: 19,
+    cloth: (a) => (a.region === 'shoe' ? 'c' : a.region === 'leg' ? 'A' : a.region === 'torso' && a.v === 14 ? 'c' : 'a'),
+    trim: (p, view) => {
+      if (view === 'front') p.both(7, row, 9, row + 2, 'b').box(11, row + 1, 12, row + 9, 'c').box(7, row + 5, 9, row + 7, 'd').box(14, row + 5, 17, row + 6, 'w').box(11, row + 14, 12, row + 14, 'd').box(17, row + 15, 17, row + 20, 'g').box(16, row + 18, 18, row + 21, 'd').dot(17, row + 20, 'c');
+      if (view === 'back') p.box(7, row + 4, 16, row + 6, 'd').box(8, row + 5, 15, row + 5, 'A');
+      if (view === 'side') p.box(8, row, 14, row + 1, 'b').box(10, row + 15, 11, row + 20, 'd');
+    },
+  },
+];
 /** What a scenario's kids can be dealt. One that has no clothes of its own yet borrows the Drive-In's. */
 export const wardrobe = (scenario: string): readonly Outfit[] => wardrobes[scenario] ?? eighties;
 /** Every outfit there is, once. */
