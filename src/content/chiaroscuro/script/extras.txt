@@ -1,0 +1,227 @@
+# Chiaroscuro: The Living Light — other ways to bring back the morning, odd things that can happen, and what sort of evening it is. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# PRISM sees what hides in white light, CHORD hears the hum in stone and glass, and VEIL reaches calmly into shadow. They are parts: every night casts
+# three other kids in them. KID: is said by whichever of them is being played. {bonus.a} is the thing that makes another way to win work.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the other good endings
+carriedUp: Carried Up the Stair
+returningNote: The Returning Note
+dawnByHand: Dawn by Hand
+lastOneAwake: Last One Awake
+
+
+== What cannot be mended ==
+
+SCENE: Read: pedestal
+KID: "WHAT CANNOT BE MENDED MAY STILL BE CARRIED."
+KID: Carried in what, though? Something hollow, and patient.
+
+SCENE: Use / Offer: a vessel with Living Light, too early
+KID: It leans toward {bonus.a}, and shies away again. It has to be in tune before it will travel, and nothing down here may be watching.
+
+SCENE: Gathering up the light
+KID: You need not be whole. You only need to come along.
+NARRATOR: {bonus.kind}
+NARRATOR: Both halves of the beam climb in, and settle against each other like cats.
+
+SCENE: Carried Up the Stair
+NARRATOR: They carry it up between them, out through the nave, one step at a time. In the courtyard they lift the lid.
+[morning]
+NARRATOR: It goes up in two pieces, and the sky closes around them. You would have to know where to look for the seam.
+NARRATOR: {aspect.end} {occasion.end}
+[if one apprentice was lost]
+ENDING: Morning has a crack in it now, and it is lovelier for it. Only {them} is still in there, beneath the glass.
+[otherwise]
+ENDING: Morning has a crack in it now, and it is lovelier for it.
+
+
+== Every sound returns ==
+
+SCENE: Read: well of echoes
+KID: "EVERY SOUND RETURNS, SOONER OR LATER."
+KID: Then the note that broke the Light is still down there, on its way back. It may only need somebody to call it.
+
+SCENE: Use / Offer: an echo with well of echoes, too early
+KID: The water listens to {bonus.a}, and waits. The beam should be bound before that note comes back, and the mirror should be at peace.
+
+SCENE: Waking the well
+KID: Here is a small sound. Would you trade it for an old one?
+NARRATOR: {bonus.kind}
+NARRATOR: The well thinks about it. Rings run inward across the water, and meet.
+
+SCENE: The Returning Note
+NARRATOR: Something rises past them, up the stair and through the stone. In the courtyard they hear it arrive.
+[morning]
+NARRATOR: One note, a hundred years late, and exactly on time. The Living Light sings it straight up into the sky.
+NARRATOR: {aspect.end} {occasion.end}
+[if one apprentice was lost]
+ENDING: The Abbey hums that note each morning. Only {them} is still in there, beneath the glass.
+[otherwise]
+ENDING: The Abbey hums that note each morning, and nobody remembers who began it.
+
+
+== A master at the loom ==
+
+SCENE: Read: standing loom
+KID: "ALL UNBOUND HANDS END AT THE LECTERN."
+KID: Unbound hands. But a weaver with her heart in it, and an archivist who still has the pattern for morning... they could, together.
+
+SCENE: Touch / Pull: standing loom, too early
+WEAVER: Not yet, child. I would need to be in good heart, and so would the Archivist, who keeps the pattern. And nothing in the mirror may be awake to unpick it.
+
+SCENE: Dawn by Hand
+WEAVER: You want me to weave a morning. From memory.
+ARCHIVIST: From notes. I kept the last one. Gold over rose, and a thread of birdsong at the edge.
+WEAVER: I always drop a stitch at the birdsong.
+NARRATOR: The shuttle goes over, and under, and over. Nobody speaks. The cloth begins to be warm.
+[morning]
+NARRATOR: They hang it from the pillars, and step back to see if it is straight. A bird flies out of the hem.
+NARRATOR: {aspect.end} {occasion.end}
+[if one apprentice was lost]
+ENDING: It is a little crooked, for a morning. Only {them} is still in there, beneath the glass.
+[otherwise]
+ENDING: It is a little crooked, for a morning. Nobody has ever minded.
+
+
+== The last one awake ==
+
+SCENE: Read: stone lantern
+KID: "LAST ONE AWAKE, PUT OUT THE MOON."
+KID: ...I had always thought that somebody did.
+
+SCENE: Quench: moon, too early
+NARRATOR: The moon dims, and thinks better of it.
+KID: It nearly went. But something beneath the nave is still awake, and the moon will not leave it alone in the dark.
+
+SCENE: Last One Awake
+KID: Everything else is asleep now. You may go, too.
+NARRATOR: One breath, a long way off. The moon goes out like any candle, with a curl of silver smoke.
+[morning]
+NARRATOR: And behind it, where it had been standing all this time, was the morning, waiting to be let past.
+NARRATOR: {aspect.end} {occasion.end}
+[if one apprentice was lost]
+ENDING: The evening is over. It only needed somebody to say good night. Only {them} is still in there, beneath the glass.
+[otherwise]
+ENDING: The evening is over. It only needed somebody to say good night.
+
+
+== The third part ==
+
+SCENE: Read: pale reeds
+KID: Notches on the tallest stalk, like a scale. "HUM, AND BE HUMMED TO."
+
+SCENE: Use / Touch: pale reeds, when they are listening
+KID: I hum one low note, and feel a little foolish.
+NARRATOR: The reeds take it up a third. From two other rooms, two other voices finish the chord.
+KID: ...They heard. We were in tune, all three of us, and nobody was even trying.
+
+
+== The long vigil ==
+
+WORDS: The long vigil
+a: the long vigil
+end: The vigil candles were let go out, one by one, by people who had forgotten they could.
+
+SCENE: The opening, The long vigil
+NARRATOR: It is the night of the LONG VIGIL, when nobody sleeps until morning. That was nine days ago.
+
+SCENE: What is: nave brazier, on the night of the vigil
+KID: Violet flame, and a ring of stubs where nine nights of candles stood. Somebody has started on the good ones.
+
+REACTION: small, point
+KEEPER: I have kept vigil for nine days. My feet have begun to keep one of their own.
+GARDENER: The night flowers ask if they may close now. I tell them, soon.
+WEAVER: I have woven nine blankets for this vigil. Nobody is allowed to lie down.
+ARCHIVIST: The vigil hymn has forty verses. We are on the fortieth. Again.
+RINGER: I am to ring when the vigil ends. I have not put down the rope.
+
+REACTION: lastWord, point
+PRISM: So that is what the vigil was for. I had begun to wonder.
+CHORD: Verse forty-one. It turns out there was one.
+VEIL: The vigil is over. Let everybody sleep in.
+
+
+== The first snow ==
+
+WORDS: The first snow
+a: the first snow
+end: The first snow was gone by noon, and had never been so well looked at.
+
+SCENE: The opening, The first snow
+NARRATOR: The FIRST SNOW is due tonight. It hangs above the Abbey, quite still, and cannot decide whether to fall.
+
+SCENE: What is: stone lantern, in the snow
+KID: One snowflake hangs above the lantern, turning. It has been turning there since yesterday.
+
+REACTION: small, point
+KEEPER: I have swept the step for the snow. It is good manners.
+GARDENER: The snow is late, and so I have not covered the roses. We are all a little nervous.
+WEAVER: Snow is the only cloth I never learned. It will not hold a knot.
+ARCHIVIST: No two are alike. I have the drawings. I have asked for more shelves.
+RINGER: From up here I can see it waiting. It looks shy.
+
+REACTION: lastWord, point
+PRISM: Look. Every flake has the whole sunrise in it.
+CHORD: Snow does make a sound when it lands. It says "there."
+VEIL: It was only waiting to be able to see where it would land.
+
+
+== The day of silence ==
+
+WORDS: The day of silence
+a: the day of silence
+end: The day of silence ended with one bell, and then everybody talking at once.
+
+SCENE: The opening, The day of silence
+NARRATOR: Today is the DAY OF SILENCE. It has gone on so long that people have begun to whisper about it.
+
+SCENE: What is: bell post, on the day of silence
+KID: Two bronze chimes. Somebody has knitted each of them a small wool cap.
+
+REACTION: small, point
+KEEPER: We do not speak on the day of silence. I have been explaining that to everybody.
+GARDENER: Hush. Even the frogs have agreed to it. One of them is finding it very hard.
+WEAVER: I am not speaking. My shuttle is. I cannot answer for my shuttle.
+ARCHIVIST: Shh. ...Thank you. It has been a very good week for reading.
+RINGER: A silent day, for a bell-ringer. I have polished it eleven times.
+
+REACTION: lastWord, point
+PRISM: You can say it aloud now. Good morning!
+CHORD: Silence is a note, too. We held it for as long as we could.
+VEIL: I rather liked the quiet. I will keep a little of it.
+
+
+== The last word ==
+
+REACTION: lastWord, point
+PRISM: White light, all seven colors of it, and every one of them awake.
+PRISM: I looked straight at the morning. I would do it again.
+CHORD: There. Do you hear it? Nothing is waiting anymore.
+CHORD: The last note was the easy one. It wanted to be sung.
+VEIL: The shadows have gone long, and gold at the edges. It suits them.
+VEIL: Leave a little dark under the stair. Something may want it.
+
+REACTION: partWays, bond
+[friends]
+PRISM: {you}, whichever way I turned the glass tonight, you were in it.
+CHORD: {you}, you are the third above me. I am flat without you.
+VEIL: You may walk in my shadow whenever you like, {you}.
+
+REACTION: partWays, bond
+[not speaking]
+PRISM: I can see quite clearly who pushed me, {you}.
+CHORD: There is still one wrong note in the room, {you}. I will wait for you to hear it.
+VEIL: Shadows forgive slowly, {you}. Ask me again at noon.
+
+REACTION: partWays, scare
+[if closeCall]
+PRISM: For a moment the bowl had every color in it. I never want to see them all leave again.
+CHORD: That latch was a breath from breaking. I can still hear it thinking about it.
+VEIL: Next time a bowl asks not to be lit, we might take its word.
