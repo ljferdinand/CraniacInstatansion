@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import type { World } from '../../core/world.ts';
 import { inPlace } from '../../core/logic.ts';
+import { PALETTE, colorOf } from '../../format/screen.ts';
 import type { Room } from '../../format/types.ts';
 import { Kit, dice, eye, glow, lettering, paint, painted, poster, steel } from './kit.ts';
 import { thing } from './things.ts';
@@ -32,6 +33,10 @@ export class Place extends Kit {
   spots: [x: number, y: number, z: number][] = [];
   /** The camera under the ceiling: where it is, and what it looks at. Without one, it's worked out. */
   cctv: { from: [number, number, number]; to: [number, number, number] } | null = null;
+  /** Glass that shows what's in front of it: which sheet, and what it looks at. Without a `to`, whoever is standing there. */
+  mirror: { glass: THREE.Mesh; from: [number, number, number]; to?: [number, number, number]; fov: number } | null = null;
+  /** People who are here without the rules saying so, such as in the back of a car. */
+  extras: ((world: World) => { id: string; at: [number, number, number]; turn: number }[]) | null = null;
   private readonly seats = new Map<string, [z: number, up?: number, scale?: number]>();
   private readonly watchers: { id: string; act: (state: number) => void; was: number | null }[] = [];
   private readonly beats: ((time: number, world: World) => void)[] = [];
@@ -242,6 +247,8 @@ function speakerPost(k: Kit, torn = false): Kit {
   k.box(0.24, 0.42, 0.16, paint(0x7fa8a4, { rough: 0.5, metal: 0.3 }), 0, 1.16, 0.06);
   for (let i = 0; i < 6; i++) if (!torn) k.box(0.17, 0.018, 0.01, paint(0x10171a), 0, 1.04 + i * 0.045, 0.145);
   k.tube(0.02, 0.03, paint(0x222222), 0, 0.985, 0.15, 'z');
+  // A thin thing to point at, so there's a bit more of it than there looks.
+  k.solid(new THREE.BoxGeometry(0.44, 0.7, 0.3), UNSEEN, 0, 1.12, 0.06);
   return k;
 }
 
@@ -251,7 +258,6 @@ function lot(room: Room): Place {
   const p = new Place(room, 'LOT');
   p.night(gravel());
   p.fog = [0x0b0d1c, 0.022];
-  const { group } = p;
   // The snack bar, with the projection booth on its roof.
   const red = paint(0x8c2f26, { pattern: 'siding', u: 5, v: 1.4 });
   const mid = p.x(130);
@@ -385,8 +391,7 @@ function lot(room: Room): Place {
   }
   p.trees(22, 26, 80, 11);
   p.spots = [[-9.4, 2.85, -1.2], [11, 0, 12.2], [-5.5, 0, 6.6], [4.4, 0, 6.2]];
-  p.cctv = { from: [0, 5.4, 9], to: [0, 0.7, -1] };
-  group.userData.long = true;
+  p.cctv = { from: [0, 2.0, 6.5], to: [0, 2.6, -8] };
   return p;
 }
 
@@ -402,7 +407,6 @@ function picture(room: Room, id: string): THREE.Texture[] {
     return t;
   });
 }
-import { PALETTE, colorOf } from '../../format/screen.ts';
 function dots(c: CanvasRenderingContext2D, img: string[]): void {
   const data = c.createImageData(img[0].length, img.length);
   img.forEach((row, y) => [...row].forEach((code, x) => { if (code !== '.') data.data.set([...PALETTE[colorOf(code)], 255], (y * img[0].length + x) * 4); }));
@@ -434,7 +438,7 @@ function gate(room: Room): Place {
   phone.box(0.07, 0.045, 0.02, paint(0x000000, { pattern: 'plain' }), 0.1, 1.05, -0.148);
   p.hot('phone', phone.group);
   p.zone('phone', -0.5, 0.2);
-  const slot = p.zone('coinReturn', -0.5, 0.25);
+  const slot = p.zone('coinReturn', -0.5, 0.25, 0.14);
   if (slot) { slot.scale.set(0.5, 0.8, 1); slot.position.set(p.x(104) + 0.1, 1.05, -0.5); }
   p.lamp(0x4f8fff, 2.4, 5, p.x(104), 2.0, 0.5);
   // The marquee.
@@ -567,9 +571,8 @@ function restroom(room: Room): Place {
   p.sky = [0xb8d8c8, 0x26302a, 0.3];
   p.walls(2.7, 5.4, paint(0x9fb3a4, { pattern: 'tile', u: 8, v: 3, rough: 0.35 }), paint(0x7f8a84, { pattern: 'tile', u: 8, v: 6, rough: 0.25 }), paint(0x6d726c, { pattern: 'grime', u: 3, v: 2 }));
   exit(p, 'restroomOut', 'OUT', 0.02, 0x5f9a9c);
-  // The mirror is a hole with somebody in it. See `mirror` in index.ts.
   const glass = p.kit(p.x(84), 1.55, 0.03);
-  glass.sheet(0.86, 1.0, new THREE.MeshStandardMaterial({ color: 0x0f1f22, roughness: 0.05, metalness: 0.6 }), 0, 0, 0);
+  p.mirror = { glass: glass.sheet(0.86, 1.0, new THREE.MeshBasicMaterial({ color: 0xa8c4be }), 0, 0, 0), from: [p.x(84), 1.5, 0.1], fov: 40 };
   for (const y of [-0.52, 0.52]) glass.box(0.96, 0.05, 0.05, steel(), 0, y, 0);
   for (const x of [-0.46, 0.46]) glass.box(0.05, 1.0, 0.05, steel(), x, 0, 0);
   p.hot('mirror', glass.group);
@@ -1037,7 +1040,7 @@ function kitchen(room: Room): Place {
   return p;
 }
 
-/** The ride home. Who's in the mirror is up to `riders` in index.ts. */
+/** The ride home. `extras` says who's in the mirror. */
 function ride(room: Room): Place {
   const p = new Place(room, 'REAR VIEW');
   p.night(asphalt());
@@ -1052,7 +1055,16 @@ function ride(room: Room): Place {
   p.box(5, 0.14, 0.6, paint(0x1a1010), 0, 2.45, 2.1);
   const lines = Array.from({ length: 9 }, () => p.sheet(0.16, 1.7, paint(0xd0a83e, { glow: 0.3 }), 0.9, 0.03, 0));
   p.always((t) => lines.forEach((l, i) => { l.rotation.x = -Math.PI / 2; l.position.z = -36 + ((i * 4 + t * 14) % 36); }));
-  p.box(1.72, 0.62, 0.05, paint(0x0a0a0c, { rough: 0.3 }), 0.2, 2.02, 1.72);
+  p.box(1.62, 0.58, 0.05, paint(0x0a0a0c, { rough: 0.3 }), 0.2, 2.02, 1.72);
+  // The mirror, and whoever is in it: a back seat a little way behind the camera.
+  p.mirror = { glass: p.sheet(1.5, 0.47, new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.2, 2.02, 1.752), from: [0.2, 1.35, 9], to: [0.2, 1.22, 12], fov: 27 };
+  p.box(4, 1.35, 0.4, paint(0x5a2620, { pattern: 'cloth', u: 3 }), 0.2, 0.68, 12.7);
+  p.lamp(0xffb890, 6, 6, 0.2, 2.2, 10);
+  p.extras = (w) => {
+    const s = w.state.objects.mirrorGlass ?? 0;
+    const kids = w.ix.game.actors.filter((a) => a.kid && !(a.id in w.state.lost)).map((a) => a.id);
+    return [...kids, ...(s === 2 || (s === 1 && w.state.flags.lostOne) ? ['mummy'] : [])].map((id, i) => ({ id, at: [0.2 + (1.5 - i) * 0.62 - 0.1, 0, 12.2], turn: Math.PI }));
+  };
   p.put(new THREE.SpotLight(0xfff0c8, 60, 26, 0.5, 0.7, 1.2), 0, 1, 0).target.position.set(0, 0, -12);
   p.lamp(0xffb070, 0.7, 3, 0.3, 1.3, 2.3);
   p.cctv = { from: [0.15, 1.72, 3.7], to: [0.1, 1.62, 0] };
@@ -1083,16 +1095,20 @@ function title(room: Room): Place {
 
 const SETS: Record<string, (room: Room) => Place> = { lot, gate, snackBar, restroom, booth, playground, behind, tomb, dark: nowhere, white: everywhere, eyes, highway, bedroom, kitchen, ride, title };
 
+/** Whether somebody has built a set for a room. */
+export const staged = (id: string): boolean => id in SETS || /^glare\d$/.test(id);
+
 /** Rooms with a camera on the monitor, laid out like the map on it: x and y in percent. */
 export const CAMERAS: [id: string, x: number, y: number][] = [
-  ['gate', 12, 62], ['booth', 34, 26], ['snackBar', 34, 50], ['restroom', 34, 74], ['lot', 56, 62], ['playground', 82, 50], ['behind', 82, 24], ['tomb', 58, 24],
+  ['gate', 12, 62], ['booth', 34, 26], ['snackBar', 34, 50], ['restroom', 34, 80], ['lot', 57, 64], ['playground', 82, 50], ['behind', 82, 24], ['tomb', 58, 24],
 ];
 
 /** Builds the set for a room. One nobody has built yet, from a mod say, hangs its flat picture in the dark. */
-export function build(room: Room): Place {
+export function build(room: Room, find: (id: string) => Room): Place {
   const glare = /^glare(\d)$/.exec(room.id);
   if (glare) {
-    const p = lot(room);
+    // The lot again, with more and more light in it.
+    const p = lot({ ...find('lot'), id: room.id });
     p.bleach = [0.7, 1.4, 2.4, 3.6][Number(glare[1]) - 1];
     p.cctv = { from: [p.x(752), 1.5, 4.5], to: [p.x(752), 3.6, -15] };
     return p;

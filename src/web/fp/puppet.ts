@@ -115,8 +115,8 @@ function wrap(front: Image, side: Image | null): THREE.BufferGeometry {
   const quad = (a: number, b: number, c: number, d: number, flip: boolean) => {
     const q = [a, b, c, d].map((i) => index[i]);
     if (q.some((i) => i < 0)) return;
-    if (flip) faces.push(q[0], q[1], q[2], q[0], q[2], q[3]);
-    else faces.push(q[0], q[2], q[1], q[0], q[3], q[2]);
+    if (flip) faces.push(q[0], q[2], q[1], q[0], q[3], q[2]);
+    else faces.push(q[0], q[1], q[2], q[0], q[2], q[3]);
   };
   const [sx, sy, sz] = [1, nx, nx * ny];
   for (let z = 1; z < nz - 1; z++) for (let y = 1; y < ny - 1; y++) for (let x = 1; x < nx - 1; x++) {
@@ -193,6 +193,8 @@ function eyes(front: Image): [number, number][] {
 /** What a puppet is up to this frame. */
 export interface Mood { walking: boolean; talking: boolean; time: number }
 
+const LID = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+
 export class Puppet {
   /** Stands at its feet, facing the kids' side of the room. */
   readonly group = new THREE.Group();
@@ -200,6 +202,7 @@ export class Puppet {
   private readonly mesh: THREE.Mesh;
   private readonly shut: THREE.Texture;
   private readonly open: THREE.Texture;
+  private readonly lids: THREE.Mesh[] = [];
   private readonly bounce = Math.random() * 6;
 
   constructor(costume: Actor['costume']) {
@@ -220,13 +223,23 @@ export class Puppet {
     this.group.add(this.body);
     // The eyes stick out as far as the face does there.
     const p = g.getAttribute('position');
+    // Eyelids in whatever color there's most of around the nose, leaving out lines and teeth.
+    const count = new Map<string, number>();
+    for (const c of front.slice(7, 14).map((r) => r.slice(W / 2 - 4, W / 2 + 4)).join('')) if (!'.01'.includes(c)) count.set(c, (count.get(c) ?? 0) + 1);
+    const face = [...count].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '1';
     for (const [x, y] of eyes(front)) {
       const [px, py] = [x + 0.5 - 12, tall - y - 0.5];
       let out = 0;
       for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - px) < 1 && Math.abs(p.getY(i) - py) < 1) out = Math.max(out, p.getZ(i));
-      const ball = eye(1.75);
-      ball.position.set(px, py, out - 0.75);
+      const ball = eye(1.45);
+      ball.position.set(px, py, out - 0.7);
       this.body.add(ball);
+      const [r, gr, b] = PALETTE[colorOf(face)];
+      const lid = new THREE.Mesh(LID, new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(r / 255, gr / 255, b / 255, THREE.SRGBColorSpace), roughness: 0.6 }));
+      lid.position.copy(ball.position);
+      lid.scale.setScalar(1.62);
+      this.body.add(lid);
+      this.lids.push(lid);
     }
   }
 
@@ -236,6 +249,9 @@ export class Puppet {
     this.body.position.y = walking ? Math.abs(Math.cos(beat)) * 0.045 : 0;
     this.body.rotation.z = walking ? Math.sin(beat) * 0.07 : Math.sin(time * 0.9 + this.bounce) * 0.012;
     this.body.rotation.x = talking ? Math.sin(time * 17) * 0.025 : 0;
+    // Lids at half mast, and a blink now and then.
+    const blink = Math.sin(time * 0.83 + this.bounce * 7) > 0.992;
+    for (const lid of this.lids) lid.rotation.x = blink ? 1.25 : -0.32;
     const gab = talking && Math.floor(time * 8) % 2 === 0;
     const m = this.mesh.material as THREE.MeshStandardMaterial;
     const map = gab ? this.open : this.shut;
