@@ -32,7 +32,7 @@ for (const [i, who] of CREW.entries()) {
     // The last move says who, and what to do about it.
     assert.deepEqual(solution.moves!.at(-1), { verb: NICE.includes(nature) ? 'pull' : 'push', a: who });
     const lined = solution.moves!.slice(0, -1);
-    const wrong: Move[] = CREW.flatMap((a) => [{ verb: 'push', a }, { verb: 'pull', a }]).filter((m) => m.a !== who || m.verb !== solution.moves!.at(-1)!.verb);
+    const wrong = CREW.flatMap((a) => [{ verb: 'push', a }, { verb: 'pull', a }]).filter((m) => m.a !== who || m.verb !== solution.moves!.at(-1)!.verb);
     for (const move of wrong) {
       const other = act(game, [...lined, move]);
       const right = move.a === who;

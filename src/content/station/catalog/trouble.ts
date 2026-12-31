@@ -224,6 +224,8 @@ const spares: BadEnding = {
     ...notNow('open pull use', 'freezer'),
     ...any('open pull use', 'freezer', ...cue('Spares'), ...scene('close',
       ...CREW.map((id, i) => put(id, 'inFreezer', ROOM_FOR[i], 112, 'S')),
+      // With their backs to us, looking.
+      ...KIDS.map((id, i) => put(id, 'inFreezer', [112, 160, 208][i], 130, 'N')),
       set('frost', 1),
       show('inFreezer'),
       wait(90),
@@ -337,6 +339,8 @@ const twelveDown: BadEnding = {
       wait(60),
       ...cue('Twelve Down', 2),
       wait(60),
+      // Just above the picture, where they can be heard but not seen. ScummVM leaves out the lines of anybody who isn't in the room.
+      ...KIDS.map((id) => put(id, 'grid', 0, 0, 'S')),
       show('grid'),
       ...cue('Twelve Down', 3),
       { tune: 'dread' },
