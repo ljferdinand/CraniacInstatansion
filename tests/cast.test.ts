@@ -6,7 +6,10 @@ import { hair } from '../src/cast/hair.ts';
 import { heads } from '../src/cast/heads.ts';
 import { names } from '../src/cast/names.ts';
 import { outfits } from '../src/cast/outfits.ts';
+import { everyOutfit, wardrobe, wardrobes } from '../src/cast/wardrobe.ts';
+import { shows } from '../src/content/shows.ts';
 import { validate } from '../src/format/validate.ts';
+import { assemble, plan } from '../src/generator/generate.ts';
 import { World } from '../src/core/world.ts';
 import { play, settle } from '../src/core/autoplay.ts';
 import { drivein, night, originals } from '../src/content/drivein/night.ts';
@@ -18,6 +21,24 @@ test('there are 16 of everything, all different', () => {
   for (const list of [heads, hair, outfits].map((l) => l.map((p) => p.id)).concat([[...names]])) {
     assert.equal(list.length, 16);
     assert.equal(new Set(list).size, 16);
+  }
+});
+
+test('every scenario has clothes of its own, enough for everybody in it', () => {
+  for (const { scenario: { base } } of shows) {
+    assert.ok(wardrobes[base.id], base.id);
+    assert.ok(wardrobe(base.id).length >= 8, base.id);
+  }
+  assert.equal(new Set(everyOutfit.map((o) => o.id)).size, everyOutfit.length);
+});
+
+test('kids look the same everywhere, and only change their clothes', () => {
+  for (const seed of seeds.slice(0, 50)) {
+    const bare = (id: string) => roll(seed, 4, wardrobe(id)).map(({ outfit, ...rest }) => {
+      assert.ok(wardrobe(id).includes(outfit));
+      return rest;
+    });
+    for (const id of Object.keys(wardrobes)) assert.deepEqual(bare(id), bare('drivein'));
   }
 });
 
@@ -41,7 +62,7 @@ test('every head goes with every haircut and every outfit, in few enough colors'
   for (const [i, head] of heads.entries()) {
     const skin = skins[i % skins.length];
     for (const cut of hair) assert.ok(colors({ head, skin, hair: cut, outfit: outfits[0] }) <= 31);
-    for (const outfit of outfits) assert.ok(colors({ head, skin, hair: hair[0], outfit }) <= 31);
+    for (const outfit of everyOutfit) assert.ok(colors({ head, skin, hair: hair[0], outfit }) <= 31);
   }
 });
 
@@ -54,8 +75,8 @@ test('haircuts leave the eyes and mouth showing from the front', () => {
 });
 
 test('every outfit walks its own way, inside its pictures and with a foot on the ground', () => {
-  assert.equal(new Set(outfits.map((o) => o.gait)).size, outfits.length);
-  const cycles = outfits.map((outfit) => {
+  for (const clothes of Object.values(wardrobes)) assert.equal(new Set(clothes.map((o) => o.gait)).size, clothes.length);
+  const cycles = everyOutfit.map((outfit) => {
     const look = costume({ head: heads[0], skin: 'tan', hair: hair[0], outfit });
     for (const [side, set] of Object.entries(look)) {
       assert.ok(set.walk.length >= 8);
@@ -68,7 +89,7 @@ test('every outfit walks its own way, inside its pictures and with a foot on the
     }
     return JSON.stringify(look.E!.walk);
   });
-  assert.equal(new Set(cycles).size, outfits.length);
+  assert.equal(new Set(cycles).size, everyOutfit.length);
 });
 
 test('the characters who were here first walk like everybody else', () => {
@@ -96,6 +117,19 @@ test('every name and look fits in every line', () => {
       return [id, member({ name: names[at], head: heads[at], skin: skins[at % skins.length], hair: hair[at], outfit: outfits[at] })];
     }));
     assert.deepEqual(validate(fill(night, cast)), []);
+  }
+});
+
+test('every outfit fits in every line of its own scenario', () => {
+  for (const { scenario } of shows) {
+    const { base } = scenario;
+    const roles = [...new Set(base.actors.flatMap((a) => (a.kid ? [a.id] : a.castAs ? [a.castAs.role] : [])))];
+    const clothes = wardrobe(base.id);
+    const game = assemble(scenario, plan(scenario, 'K7Q2M', 0));
+    clothes.forEach((_, i) => {
+      const cast = Object.fromEntries(roles.map((id, k) => [id, member({ name: names[k], head: heads[k], skin: skins[k], hair: hair[k], outfit: clothes[(i + k) % clothes.length] })]));
+      assert.deepEqual(validate(fill(game, cast)), []);
+    });
   }
 });
 

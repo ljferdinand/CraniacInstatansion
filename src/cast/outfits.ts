@@ -1,4 +1,4 @@
-/** Sixteen outfits. Each is a pattern for the one body in body.ts, and a way of walking. */
+/** The Drive-In's sixteen outfits. The other scenarios' are in wardrobe.ts. Each is a pattern for the one body in body.ts, and a way of walking. */
 import type { ColorName } from './colors.ts';
 import type { GaitName } from './gaits.ts';
 import { NECK, type Painter, type View } from './painter.ts';
@@ -24,6 +24,10 @@ export interface Outfit {
   gait: GaitName;
   /** Skirts, coats and long shirts hang over the legs down to this row below the neck. */
   hem?: number;
+  /** How thick the sleeves are, if they're wider than usual. */
+  sleeve?: number;
+  /** The ink of whatever is on the hands. Bare if left out. */
+  glove?: string;
   /** Which ink goes on each dot. Edges are lit afterwards. */
   cloth: (at: At) => string;
   /** Collars, logos and other details drawn on top. They move with the chest, so nothing here should reach far down the legs. */
