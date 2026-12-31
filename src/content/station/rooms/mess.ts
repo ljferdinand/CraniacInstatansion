@@ -7,7 +7,7 @@ hatchway(c, 4, [BLUE, PALE], 'HALL');
 // The walk-in freezer. Somebody has put a chair against it, and then thought better of it.
 c.rect(28, 16, 24, 88, BLACK).ramp(28.5, 17, 23, 86, [WHITE, SILVER, LIGHT]).bevel(28.5, 17, 23, 86).rect(31, 24, 18, 72, BLACK).ramp(31.5, 25, 17, 70, [SILVER, PALE, LIGHT]).bevel(31.5, 25, 17, 70);
 c.rect(45, 54, 4, 14, BLACK).rect(45.5, 55, 3, 12, MID).rect(45.5, 55, 3, 2, WHITE);
-card(c, 33, 32, 12, 13).text(35, 33, 'KE', RED).text(35, 39, 'EP', RED);
+card(c, 31.5, 32, 17, 16).text(32.5, 34, 'KEEP', RED).text(32.5, 41, 'SHUT', RED);
 for (let x = 31; x < 49; x += 2) c.rect(x, 95, 1, 2 + (x % 3), WHITE);
 c.shade(28, 104, 24, 3, -1);
 // Beans, over the stove.

@@ -1,6 +1,6 @@
 /** The long hall: 480 by 136. Too many doors, one penguin, and something humming in the pipes. */
 import { AMBER, BLACK, BLUE, BRICK, CREAM, DARK, DUSK, INK, LIGHT, MAROON, MID, MIDNIGHT, NAVY, PALE, PURPLE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW } from '../../palette.ts';
-import { bulb, card, hatchway, hut, open } from './base.ts';
+import { bulb, hatchway, hut, open } from './base.ts';
 
 const c = hut(240, [NAVY, BLUE, MIDNIGHT], [INK, DARK, INK], [MID, DARK]);
 hatchway(c, 8, [MAROON, RED], 'MESS');

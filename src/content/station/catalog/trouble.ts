@@ -49,8 +49,6 @@ const set = (id: string, to: number): Step => ({ state: id, to });
 const whole = (id: string, images: ReturnType<typeof art.pictures>) => prop(id, [0, 0, 320, 136], images);
 const called = (id: string) => word('Names of the bad endings', id);
 const three = (room: string, ...at: [x: number, y: number][]): Step[] => KIDS.map((k, i) => put(k, room, at[i][0], at[i][1], 'S'));
-/** Puts somebody just above the top of the picture, where they can be heard but not seen. ScummVM leaves out the lines of anybody who isn't in the room. */
-const heardIn = (who: string, room: string): Step => put(who, room, 0, 0, 'S');
 
 const gathered = flag('gathered');
 /** Nobody gets to do anything else once they're all standing in a line. */
@@ -61,7 +59,7 @@ const notNow = (verbsFor: string, thing: string): Rule[] => any(verbsFor, thing,
 /** What the outside door looks like from the inside. */
 const theDoor: Step[] = [{ cut: 'boots', x: 256 }, wait(60)];
 /** Everybody at breakfast, looking at a plate. */
-const table = stage('breakfast', 'The mess hall, in the morning', art.breakfast, [prop('chairs', [0, 0, 320, 136], art.pictures(art.lightsOff, art.onePlate))]);
+const table = stage('breakfast', 'The mess hall, in the morning', art.breakfast, [prop('chairs', [0, 0, 320, 136], art.pictures(art.onePlate))]);
 const ROOM_FOR = [40, 88, 136, 184, 232, 280];
 /** Everybody but whoever is `gone`, in the room with the table. */
 const seated = (...gone: string[]): Step[] => [
@@ -404,11 +402,11 @@ const showOfHands: BadEnding = {
   },
 };
 
-const blackout = (n: number): Step[] => [set('chairs', 1), wait(n)];
+const blackout = (n: number): Step[] => [show('dark'), wait(n)];
 /** Every time the lights come back on, there are fewer of them. */
 const lightsOut: BadEnding = {
   id: 'lightsOut', name: called('lightsOut'), good: false, kind: 'drift',
-  rooms: [table],
+  rooms: [table, dark],
   rules: [],
   clock: {
     id: 'flickering', when: [flag('ruined')],
@@ -431,24 +429,25 @@ const lightsOut: BadEnding = {
         ...blackout(60),
         ...cue('Lights Out', 6),
         ...['auger', 'cookie', 'gasket'].map((id): Step => ({ hide: id })),
-        set('chairs', 0),
+        show('breakfast'),
         wait(60),
         ...cue('Lights Out', 7),
         ...blackout(60),
         ...cue('Lights Out', 8),
         ...['bly', 'sparks'].map((id): Step => ({ hide: id })),
-        set('chairs', 0),
+        show('breakfast'),
         ...cue('Lights Out', 9),
         ...blackout(90),
         ...cue('Lights Out', 10),
         { hide: 'vesper' },
-        set('chairs', 0),
+        show('breakfast'),
         wait(60),
         ...cue('Lights Out', 11),
         ...blackout(150),
         ...cue('Lights Out', 12),
         ...KIDS.map((id): Step => ({ hide: id })),
-        set('chairs', 2),
+        set('chairs', 1),
+        show('breakfast'),
         { tune: 'stillSupper' },
         wait(120),
         ...cue('Lights Out', 13),

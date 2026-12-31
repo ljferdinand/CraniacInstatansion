@@ -241,7 +241,7 @@ openNana: Nana locks herself out every Sunday. *tick* *tick* *click* You get qui
 SCENE: What is: can opener
 KID: A can opener. When you think about it, a locker's a very tall can.
 
-SCENE: Use: can opener
+SCENE: Push: can opener
 KID: It needs something made of tin.
 
 WORDS: Can opener

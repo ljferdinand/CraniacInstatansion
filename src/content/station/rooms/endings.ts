@@ -2,10 +2,11 @@
 import type { Image } from '../../../format/types.ts';
 import { Canvas } from '../../canvas.ts';
 import { AMBER, BLACK, BLUE, BRICK, BROWN, CREAM, CYAN, DUSK, INK, MAROON, MID, MIDNIGHT, MOSS, NAVY, ORANGE, PALE, PINE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW } from '../../palette.ts';
-import { frozen } from '../sprites.ts';
 import { base, bulb, hut, ice, night, snow, thePole } from './base.ts';
 
 const copy = (c: Canvas) => c.cut(0, 0, c.w, c.h);
+/** One picture for each state of whatever fills the screen. */
+export const pictures = (...images: Image[]): Image[] => images;
 export const dark = new Canvas(160, 136, BLACK).toImage();
 
 // ---- Breakfast ----
@@ -31,10 +32,15 @@ export const onePlate = laid(1);
 const cold = new Canvas(160, 136, BLACK);
 ice(cold, 0, 0, 160, 104).ramp(0, 104, 160, 32, [BLUE, PALE, WHITE]).rect(0, 103, 160, 2, BLACK).rect(0, 12, 160, 3, BLACK).rect(0, 13, 160, 1, SILVER);
 for (let x = 0; x < 160; x += 7) cold.rect(x, 15, 1.5, 4 + ((x * 3) % 9), WHITE);
-frozen.forEach((who, i) => cold.stamp(who, 16 + i * 29, 44).rect(15 + i * 29 + 4, 15, 0.5, 30, SILVER));
-// Three hooks, with nothing on them yet.
-for (const x of [4, 146, 153]) cold.rect(x, 15, 0.5, 14, SILVER).rect(x, 28, 2, 1, SILVER).rect(x + 1.5, 26, 0.5, 2, SILVER);
+/** Hooks, all the way along. Six of them are taken, and those have labels. */
+const hook = (c: Canvas, x: number) => c.rect(x, 15, 0.5, 14, SILVER).rect(x, 28, 2, 1, SILVER).rect(x + 1.5, 26, 0.5, 2, SILVER);
+for (const x of [20, 44, 68, 92, 116, 140]) cold.rect(x - 7, 18, 14, 8, BLACK).rect(x - 6.5, 19, 13, 6, CREAM).rect(x - 5, 21, 9, 1, NAVY).rect(x - 5, 23, 6, 1, MID).rect(x, 26, 0.5, 26, SILVER);
+for (const x of [4, 150, 155]) hook(cold, x);
 export const inFreezer = cold.toImage();
+// Their breath isn't on it. Nobody's is.
+const rime = copy(cold);
+for (let i = 0; i < 90; i++) { const [x, y] = [(i * 47) % 160, i % 3 ? 104 + ((i * 13) % 30) : (i * 11) % 104]; rime.rect(x - 1, y, 2.5, 1, WHITE).speck(x, y - 1, WHITE).speck(x, y + 1, PALE); }
+export const frosted = rime.toImage();
 
 // ---- From the air ----
 
@@ -65,7 +71,7 @@ const sinking = (down: number): Image => {
   // Nothing of it shows below the water.
   for (let y = 0; y < 136; y++) if (y < 108) c.stamp(top.cut(0, y, 160, 1).toImage(), 0, y);
   for (let i = 0; i < 18; i++) c.rect((i * 47) % 104 + 28, 109 + ((i * 7) % 13), 4 + (i % 5), 1, i % 2 ? WHITE : PALE);
-  for (const [x, h] of [[50, 30], [76, 44], [104, 34]]) for (let k = 0; k < h; k++) c.pool(x + 3 * Math.sin(k / 5), 98 - k, 3 + k / 12, 4, 1);
+  for (const [x, h] of [[50, 30], [76, 44], [104, 34]]) for (let k = 0; k < h; k += 5) c.pool(x + 3 * Math.sin(k / 5), 98 - k, 3 + k / 9, 5, 1);
   if (down > 1) c.rect(78, 92, 1, 16, UMBER).oval(78, 90, 9, 3, RED).rect(74, 88, 3, 4, YELLOW).rect(81, 88, 3, 4, YELLOW);
   return c.toImage();
 };
@@ -91,7 +97,7 @@ export const worlds = [space(24, 80, 62, 6), space(13, 112, 40, 3), space(6, 44,
 
 // ---- Twelve down ----
 
-const NAMES: [string, number, number][] = [['COOKIE', 3, 1], ['BLY', 0, 3], ['VESPER', 5, 3], ['SPARKS', 1, 5], ['GASKET', 7, 5], ['AUGER', 3, 7]];
+const NAMES: [string, number, number][] = [['COOKIE', 3, 1], ['BLY', 0, 3], ['VESPER', 5, 3], ['SPARKS', 0, 5], ['GASKET', 3, 6], ['AUGER', 1, 8]];
 const puzzle = (words: number, out: boolean): Image => {
   const c = new Canvas(160, 136, UMBER);
   c.grain(0, 0, 160, 136, 5).rect(20, 4, 122, 128, BLACK).rect(21, 5, 120, 126, CREAM).grain(21, 5, 120, 126, 31);
@@ -103,7 +109,7 @@ const puzzle = (words: number, out: boolean): Image => {
   };
   NAMES.forEach(([word, col, r], i) => [...word].forEach((l, k) => cell(col + k, r, l, i < words, out || i < words - 2)));
   // Three short ones, in the corner.
-  for (const [i, [col, r]] of ([[10, 7], [10, 8], [10, 9]] as const).entries()) for (let k = 0; k < 3; k++) cell(col + k, r, '?', false, out && i < 3);
+  for (const [i, [col, r]] of ([[10, 6], [10, 7], [10, 8]] as const).entries()) for (let k = 0; k < 3; k++) cell(col + k, r, '?', false, out && i < 3);
   // The pencil. It isn't anybody's hand that's doing it.
   if (!out) { const [x, y] = [66 + words * 9, 34 + words * 12]; c.line(x, y, x + 14, y - 26, BLACK, 3).line(x + 1, y - 2, x + 14, y - 25, YELLOW, 1.5).rect(x, y, 1, 2, BLACK).rect(x + 13, y - 29, 3, 4, RED); }
   return c.toImage();
@@ -120,33 +126,40 @@ const HORIZON = 48;
 const theIce = (at: number): Image => {
   const c = new Canvas(160, 136, BLACK);
   if (at < 4) night(c, HORIZON);
-  else c.ramp(0, 0, 160, HORIZON, [[BLACK, NAVY, DUSK, MAROON], [NAVY, DUSK, MAROON, BRICK], [DUSK, MAROON, BRICK, ORANGE], [MAROON, BRICK, ORANGE, AMBER], [BRICK, ORANGE, AMBER, YELLOW]][at - 4]);
+  else c.ramp(0, 0, 160, HORIZON, [[BLACK, NAVY, DUSK, MAROON], [NAVY, DUSK, MAROON, BRICK], [DUSK, MAROON, BRICK, ORANGE], [MAROON, BRICK, ORANGE, AMBER], [BRICK, ORANGE, AMBER, CREAM]][at - 4]);
   if (at >= 4) {
     // Clouds, lit from the wrong side, with three shadows on them.
-    for (let i = 0; i < 9; i++) c.oval((i * 41) % 160, 8 + ((i * 13) % 30), 15 + (i % 3) * 4, 4, at < 6 ? MAROON : BRICK).rect(((i * 41) % 160) - 12, 12 + ((i * 13) % 30), 24, 1, at < 6 ? ORANGE : YELLOW);
+    for (let i = 0; i < 9; i++) c.oval((i * 41) % 160, 8 + ((i * 13) % 30), 15 + (i % 3) * 4, 4, at < 6 ? MAROON : BRICK).rect(((i * 41) % 160) - 12, 12 + ((i * 13) % 30), 24, 1, at < 6 ? ORANGE : AMBER);
     for (const x of [56, 80, 104]) c.oval(x, 14, 3.5, 6, INK).rect(x - 4, 20, 9, HORIZON - 20, INK).rect(x - 6.5, 22, 2.5, 18, INK).rect(x + 5, 22, 2.5, 18, INK);
   }
   c.ramp(0, HORIZON, 160, 136 - HORIZON, at < 5 ? [NAVY, MIDNIGHT, BLUE, DUSK, BLUE] : [INK, NAVY, DUSK, MIDNIGHT]).rect(0, HORIZON, 160, 1, at < 4 ? BLUE : ORANGE).grain(0, HORIZON, 160, 80, 17);
   if (at < 7) { base(c, 80, 94, 0.5); thePole(c, 104, 82, 94, 1.5); }
-  for (const [x0, y0, lean, when] of CRACKS) {
-    if (at < when) continue;
-    for (const dir of [-1, 1]) {
-      let x = x0;
-      for (let y = y0; y > HORIZON && y < 122; y += dir) {
-        const near = (y - HORIZON) / 80;
-        x += lean * near * -dir * 0.9 + 1.6 * near * Math.sin(y * 1.7 + x0);
-        const w = Math.max(0.5, near * (at - when + 1) * (at > 4 ? 1.8 : 1.1));
-        if (at >= 3) c.pool(x, y, w * 2.5 + 2, 4, 1);
-        c.rect(x - w / 2, y, w, 1, at < 2 ? BLACK : at < 3 ? AMBER : at < 5 ? YELLOW : (y + x0) % 3 ? YELLOW : CREAM);
+  // Every crack three times: the glow along it, then the gold, then the brightest part.
+  for (const pass of [0, 1, 2]) {
+    for (const [x0, y0, lean, when] of CRACKS) {
+      if (at < when) continue;
+      for (const dir of [-1, 1]) {
+        let [x, veer] = [x0, 0];
+        for (let y = y0; y > HORIZON && y < 124; y += dir) {
+          const near = (y - HORIZON) / 80;
+          // It changes its mind every few steps, the way ice does.
+          if ((y + x0) % 5 === 0) veer = (((y * 37 + x0 * 13) % 11) - 5) * 0.55;
+          x += (lean * 0.6 * -dir + veer) * (0.25 + near);
+          const w = Math.max(0.5, near * (at - when + 1) * (at > 4 ? 1.5 : 0.9));
+          if (pass === 0 && at >= 2) c.rect(x - w / 2 - 1 - near, y, w + 2 + near * 2, 1, at < 4 ? UMBER : BRICK);
+          if (pass === 1) c.rect(x - w / 2, y, w, 1, at < 2 ? BLACK : at < 3 ? ORANGE : AMBER);
+          if (pass === 2 && at >= 3 && w > 1.5) c.rect(x - w / 5, y, w / 2.5, 1, CREAM);
+        }
       }
     }
   }
   if (at >= 5) {
     // It comes up through the middle, and takes its time.
     const [r, y] = [[24, 104], [36, 98], [50, 90], [64, 82]][at - 5];
-    c.pool(80, y, r * 1.5, r * 1.3, 1);
     const top = c.cut(0, 0, 160, 136);
-    top.oval(80, y, r, r, ORANGE).oval(80, y, r - 2, r - 3, AMBER).oval(80, y, r * 0.8, Math.round(r * 0.8), YELLOW).oval(80, y, r * 0.5, Math.round(r * 0.5), CREAM);
+    top.oval(80, y, r + 3, r + 4, BRICK).oval(80, y, r, r, ORANGE);
+    for (let k = 1; k < 8; k++) top.oval(80, y, r * (1 - k * 0.09), Math.round(r * (1 - k * 0.09)), k % 2 ? AMBER : ORANGE);
+    top.oval(80, y, r * 0.66, Math.round(r * 0.66), AMBER).oval(80, y, r * 0.42, Math.round(r * 0.42), CREAM);
     c.stamp(top.toImage(), 0, 0);
     // What's left of the ice, in front of it.
     for (let i = 0; i < 16; i++) {
@@ -156,7 +169,7 @@ const theIce = (at: number): Image => {
     }
   }
   // Where the three of them are standing.
-  for (let x = 0; x < 160; x += 0.5) { const y = 121 + Math.round(2 * Math.sin(x / 13) + Math.sin(x / 4)); c.rect(x, y, 0.5, 136 - y, at < 5 ? BLUE : INK).rect(x, y, 0.5, 1, at < 3 ? PALE : at < 5 ? AMBER : YELLOW); }
+  for (let x = 0; x < 160; x += 0.5) { const y = 121 + Math.round(2 * Math.sin(x / 13) + Math.sin(x / 4)); c.rect(x, y, 0.5, 136 - y, at < 5 ? BLUE : INK).rect(x, y, 0.5, 1, at < 3 ? PALE : AMBER); }
   return c.toImage();
 };
 export const allTheIce = theIce(0);

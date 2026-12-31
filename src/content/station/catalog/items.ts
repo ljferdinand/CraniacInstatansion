@@ -44,7 +44,7 @@ export const items: Item[] = [
   // What opens a locker that belongs to nobody.
   item('lockerKey', 'locker key', 'pick', 'read'),
   item('hairpin', 'hairpin', 'pick', 'read'),
-  item('canOpener', 'can opener', 'pick', 'use'),
+  item('canOpener', 'can opener', 'pick', 'push'),
   // What anything would come out of a wall for.
   item('cake', 'slice of cake', 'treat', 'read'),
   item('marshmallows', 'marshmallows', 'treat', 'read'),

@@ -81,7 +81,7 @@ COOKIE: Not until there's something to dance to! And not until I know what SORT 
 
 SCENE: Clean Plates
 KID: Turn it up, Cookie! All the way up!
-NARRATOR: *FWOOMP* {spice.kind} {tune.kind}
+NARRATOR: *FWOOMP* The stew says "HA!" So does everybody who tries it. Sparks turns the radio all the way up.
 COOKIE: DINNER! It's got ZING in it! Everybody SIT!
 [they all come in, and they eat]
 NARRATOR: They have seconds. They have thirds. They dance on the bench. Somebody puts down a fork, and bursts into tears.

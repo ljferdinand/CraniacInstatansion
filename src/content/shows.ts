@@ -17,6 +17,9 @@ import { playthrough, smallTalk as driveinTalk } from './drivein/playthrough.ts'
 import { scenario as lowtide } from './lowtide/catalog/index.ts';
 import lowtideDemos from './lowtide/demos.json' with { type: 'json' };
 import { smallTalk as lowtideTalk } from './lowtide/smalltalk.ts';
+import { scenario as station } from './station/catalog/index.ts';
+import stationDemos from './station/demos.json' with { type: 'json' };
+import { smallTalk as stationTalk } from './station/smalltalk.ts';
 
 export interface Show {
   scenario: Scenario;
@@ -52,6 +55,11 @@ export const shows: Show[] = [
     scenario: chiaroscuro, smallTalk: chiaroscuroTalk, demos: chiaroscuroDemos as Demo[],
     blurb: 'Twilight has forgotten how to end above the Abbey of Seven Panes. Weave the Living Light back into dawn.',
     curtain: 'Tuning the glass...',
+  },
+  {
+    scenario: station, smallTalk: stationTalk, demos: stationDemos as Demo[],
+    blurb: 'Eleven people work at the bottom of the world. Tonight there are twelve plates. Find out who, and whether they are nice.',
+    curtain: 'Counting the plates...',
   },
 ];
 

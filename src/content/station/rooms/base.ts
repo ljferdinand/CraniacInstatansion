@@ -55,7 +55,7 @@ export const scribble = (c: Canvas, x: number, y: number, w: number, n: number, 
 /** The polar night: stars, and curtains of light that somebody keeps opening and shutting. */
 export function night(c: Canvas, ground: number): Canvas {
   c.ramp(0, 0, c.w, ground, [BLACK, BLACK, NAVY, NAVY, MIDNIGHT, BLUE]);
-  for (let i = 0; i < c.w / 2; i++) c.speck(((i * 97) % (c.w * 2)) / 2, (i * 37) % (ground - 6), i % 4 ? (i % 3 ? MID : PALE) : WHITE);
+  for (let i = 0; i < c.w / 2; i++) c.speck(((i * 97) % (c.w * 2)) / 2, (i * i * 7 + i * 31) % (ground - 6), i % 4 ? (i % 3 ? MID : PALE) : WHITE);
   for (const [amp, base, len, hue, phase] of [[7, ground * 0.42, 22, [GREEN, TEAL, PINE], 0], [5, ground * 0.62, 16, [PURPLE, DUSK, MIDNIGHT], 2]] as const) {
     for (let x = 0; x < c.w; x += 0.5) {
       const foot = Math.round(base + amp * Math.sin(x / 19 + phase) + 3 * Math.sin(x / 7.3));

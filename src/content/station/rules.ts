@@ -128,7 +128,7 @@ const doors: Rule[] = [
   on('walk', 'bunkDoor', ...cue('Walk to: bunk room, with no power')),
   door('bunksOut', 'corridor', 356, 'S', 110),
   door('bootDoor', 'boots', 60, 'E'),
-  door('bootsOut', 'corridor', 436, 'S', 110),
+  door('bootsOut', 'corridor', 424, 'S', 110),
   door('airlock', 'outside', 56, 'E'),
   door('toBoots', 'boots', 288, 'W', 116),
   when([flag('tunnelOpen')], door('iceDoor', 'tunnel', 56, 'E')),

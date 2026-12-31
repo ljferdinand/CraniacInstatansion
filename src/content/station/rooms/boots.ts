@@ -1,5 +1,5 @@
 /** The boot room: 320 by 136. The last warm place, and only just. */
-import { AMBER, BLACK, BLUE, BRICK, CREAM, DARK, GREEN, INK, LIGHT, MID, MIDNIGHT, NAVY, ORANGE, PALE, RED, SILVER, TAN, TEAL, UMBER, WHITE, WOOD, YELLOW } from '../../palette.ts';
+import { AMBER, BLACK, BLUE, BRICK, CREAM, DARK, GREEN, INK, LIGHT, MID, MIDNIGHT, NAVY, ORANGE, PALE, RED, SILVER, TAN, TEAL, WHITE, WOOD, YELLOW } from '../../palette.ts';
 import { bulb, card, hatchway, hut } from './base.ts';
 
 const c = hut(160, [TEAL, PALE, TEAL], [DARK, INK], [LIGHT, MID]);

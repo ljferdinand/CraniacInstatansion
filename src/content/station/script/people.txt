@@ -392,11 +392,11 @@ SCENE: Open / Push / Pull / Use: locked cabinet, once it is open
 KID: It's empty. All that's left is a note. "WELL DONE."
 
 SCENE: Open / Push / Pull / Use: locked cabinet, as CLUE
-CLUE: Six letters. The A, the I and the T are worn. There's a snowflake painted on the door. And everybody's been doing it since May.
+KID: Six letters. The A, the I and the T are worn. There's a snowflake painted on the door. And everybody's been doing it since May.
 [a pause]
-CLUE: "WAITED." *click* Case closed. ...Cabinet open.
+KID: "WAITED." *click* Case closed. ...Cabinet open.
 [and it changes hands]
-CLUE: {gift.line}
+KID: {gift.line}
 
 SCENE: Open / Push / Pull / Use: locked cabinet, CLUE is gone
 KID: What would {clue} do? {clue} would look at which letters are worn. The A, the I, the T... and somebody's underlined "SINCE MAY."
@@ -436,11 +436,11 @@ SCENE: Pick up / Pull / Push / Use: top of the Pole, once it is empty
 KID: There's only the gold ball left. It ought to stay. It's sort of the point.
 
 SCENE: Pick up / Pull / Push / Use: top of the Pole, as RECORD
-RECORD: STAND BACK! World record for climbing the WORLD! Three! Two! ONE!
+KID: STAND BACK! World record for climbing the WORLD! Three! Two! ONE!
 [a pause]
-RECORD: Four seconds! And nobody else has EVER done it, so nobody can tell me it's SLOW!
+KID: Four seconds! And nobody else has EVER done it, so nobody can tell me it's SLOW!
 [and it changes hands]
-RECORD: {gift.line}
+KID: {gift.line}
 
 SCENE: Pick up / Pull / Push / Use: top of the Pole, RECORD is gone
 KID: "Don't look down, and don't stop yelling." That's what {record} always said. ...Aaaaaaaaaa!
@@ -484,10 +484,11 @@ ADMIRAL: HONK.
 KID: That's all he had. He's turned out his pockets. He hasn't got pockets.
 
 SCENE: Push / Pull / Pick up: the Admiral, as NANA
-NANA: Good evening, sir. My nana says a gentleman always gives up his seat. Would you be a dear?
+KID: Good evening, sir. My nana says a gentleman always gives up his seat. Would you be a dear?
+[a pause]
 ADMIRAL: ...Honk.
 [he steps off it]
-NANA: {gift.line}
+KID: {gift.line}
 
 SCENE: Push / Pull / Pick up: the Admiral, NANA is gone
 KID: {nana} would just have ASKED him. ...Excuse me, sir. {nana}'s nana says that a gentleman gives up his seat.
