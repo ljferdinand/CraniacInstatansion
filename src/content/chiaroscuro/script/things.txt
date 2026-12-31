@@ -1,0 +1,301 @@
+# Chiaroscuro: The Living Light — relics, names, and verbs.
+# PRISM sees what hides in white light, CHORD hears the hum in stone and glass, and VEIL reaches calmly into shadow.
+
+== Names ==
+
+WORDS: Names of the verbs
+push: Touch
+open: Open
+walk: Walk to
+unlock: Unseal
+turnon: Kindle
+pull: Pull
+close: Close
+whatis: Behold
+use: Use
+turnoff: Quench
+give: Offer
+read: Read
+newkid: New one
+pickup: Take
+fix: Attune
+
+WORDS: Names of things to carry
+starKey: star key
+waxSignet: wax signet
+sunCandle: sun candle
+emberLamp: ember lamp
+chimeBell: chime bell
+reedFlute: reed flute
+goldThread: gold thread
+moonSilk: moon silk
+camphor: camphor box
+lanternSilk: lantern silk
+tuningFork: tuning fork
+waxSeal: mute wax
+sunShard: sun shard
+silverMirror: true mirror
+amberDrop: amber drop
+incense: cedar incense
+petal: moon petal
+songLeaf: hymn leaf
+glassDrop: glass drop
+dewJar: dew jar
+foldLantern: paper lantern
+whorlShell: whorled shell
+musicBox: music box
+
+
+== Anything ==
+
+SCENE: Take: anything on this page
+PRISM: It bends the candlelight as I lift it.
+CHORD: It hums softly against my palm.
+VEIL: I tuck it safely inside the folds of my cloak.
+
+
+== Star key ==
+
+SCENE: What is: star key
+KID: A slender brass key pierced like a midnight constellation.
+
+SCENE: Read: star key
+KID: "FOR THE GATE BELOW THE ROSE."
+
+
+== Wax signet ==
+
+SCENE: What is: wax signet
+KID: Warm crimson wax stamped with seven shining panes.
+
+SCENE: Read: wax signet
+KID: "WHO BEARS THE SEAL PASSES UNCHALLENGED."
+
+
+== Sun candle ==
+
+SCENE: What is: sun candle
+KID: Beeswax steeped in summer noon. It smells of dry grass and gold.
+
+SCENE: Kindle: sun candle
+KID: Not here. Save its flame for the dark beneath the nave.
+
+
+== Ember lamp ==
+
+SCENE: What is: ember lamp
+KID: A caged brass lamp holding one patient coal.
+
+SCENE: Kindle: ember lamp
+KID: Wait for the Sanctum. The wind here would waste it.
+
+
+== Chime bell ==
+
+SCENE: What is: chime bell
+KID: A little silver bell that rings in a quiet fifth.
+
+SCENE: Use: chime bell
+KID: Save its note for the Living Light.
+
+
+== Reed flute ==
+
+SCENE: What is: reed flute
+KID: A pale marsh reed notched by hand for a single true chord.
+
+SCENE: Use: reed flute
+KID: One breath here and the whole Abbey would listen. Wait for the Sanctum.
+
+
+== Gold thread ==
+
+SCENE: What is: gold thread
+KID: Fine woven gold, warm to the touch, light as spider silk.
+
+
+== Moon silk ==
+
+SCENE: What is: moon silk
+KID: Cool indigo silk spooled from the shadow of a willow leaf.
+
+
+== Camphor box ==
+
+WORDS: Camphor box
+a: a camphor box
+after: The velvet wings fold slowly in the sharp, clean scent of camphor.
+
+SCENE: What is: camphor box
+KID: A carved cedar box filled with pale bitter camphor.
+
+
+== Lantern silk ==
+
+WORDS: Lantern silk
+a: a fold of lantern silk
+after: The moth settles beneath the cool silk shroud, quiet at last.
+
+SCENE: What is: lantern silk
+KID: A heavy weave meant to dim a hungry flame to sleep.
+
+
+== Tuning fork ==
+
+WORDS: Tuning fork
+a: a tuning fork
+after: One silver stroke answers their discord, and the masks fall still.
+
+SCENE: What is: tuning fork
+KID: Cold steel tuned to the Abbey's true dawn-note.
+
+
+== Mute wax ==
+
+WORDS: Mute wax
+a: a plug of mute wax
+after: The hollow voices soften into hush, then silence.
+
+SCENE: What is: mute wax
+KID: Soft gray beeswax used by the choir to rest between vigils.
+
+
+== Sun shard ==
+
+WORDS: Sun shard
+a: a sun shard
+after: Dawn glass cuts the dark disc wide open, and reflection returns.
+
+SCENE: What is: sun shard
+KID: A sliver of morning amber that refuses to mirror shadow.
+
+
+== True mirror ==
+
+WORDS: True mirror
+a: a true mirror
+after: Shown its own face, the eclipse folds back into plain silver glass.
+
+SCENE: What is: true mirror
+KID: Unclouded silver glass that shows only what stands before it.
+
+
+== Amber drop ==
+
+SCENE: What is: amber drop
+KID: Golden tree-tear resin, glowing faintly from within.
+
+
+== Cedar incense ==
+
+SCENE: What is: cedar incense
+KID: A cone of pressed cedar and dry moss, ready for a quiet trade.
+
+
+== Moon petal ==
+
+SCENE: What is: moon petal
+KID: A pale glass-thin blossom that opens only after dusk.
+
+
+== Hymn leaf ==
+
+SCENE: What is: hymn leaf
+KID: A torn vellum page inked with four notes in indigo.
+
+SCENE: Read: hymn leaf
+KID: "RE, FA, LA, RE. DO NOT SOUND THE BROKEN NOTE."
+
+
+== Glass drop ==
+
+SCENE: What is: glass drop
+KID: A clear teardrop chime that sighs when the air moves.
+
+
+== Dew jar ==
+
+WORDS: Dew jar
+a: a dew jar
+kind: The dew in the jar takes the light and holds it, drop by drop.
+
+SCENE: What is: dew jar
+KID: A round glass jar with one morning's dew at the bottom. It is very old dew.
+
+
+== Paper lantern ==
+
+WORDS: Paper lantern
+a: a paper lantern
+kind: The paper ribs unfold like a waking moth, and glow.
+
+SCENE: What is: paper lantern
+KID: A lantern folded flat, with no candle in it. It seems to be waiting for something kinder.
+
+
+== Whorled shell ==
+
+WORDS: Whorled shell
+a: a whorled shell
+kind: The shell gives up one long note it has been keeping since the sea was young.
+
+SCENE: What is: whorled shell
+KID: A pale spiral shell. There is a sound in it, and it is not the sea.
+
+SCENE: Use: whorled shell
+KID: It hums against my ear. It wants somewhere deeper to say it.
+
+
+== Music box ==
+
+WORDS: Music box
+a: a small music box
+kind: The music box plays four notes, and stops, as if it had just remembered something.
+
+SCENE: What is: music box
+KID: A walnut box no bigger than a plum, with a silver comb inside.
+
+SCENE: Open: music box
+KID: Four small notes. A room this wide only swallows them. It wants water and stone.
+
+
+== Word lists ==
+
+WORDS: Star key
+a: a star key
+
+WORDS: Wax signet
+a: a wax signet
+
+WORDS: Sun candle
+a: a sun candle
+
+WORDS: Ember lamp
+a: an ember lamp
+
+WORDS: Chime bell
+a: a chime bell
+
+WORDS: Reed flute
+a: a reed flute
+
+WORDS: Gold thread
+a: a spool of gold thread
+
+WORDS: Moon silk
+a: a spool of moon silk
+
+WORDS: Amber drop
+a: an amber drop
+
+WORDS: Cedar incense
+a: a cone of cedar incense
+
+WORDS: Moon petal
+a: a moon petal
+
+WORDS: Hymn leaf
+a: a hymn leaf
+
+WORDS: Glass drop
+a: a glass drop

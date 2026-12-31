@@ -1,0 +1,294 @@
+# Chiaroscuro: The Living Light — ruins, lost apprentices, and bad endings.
+
+== Names ==
+
+WORDS: Names of the ways to go wrong
+snuffed: Snuffed in the draft
+drowned: Sunk in the still pool
+burned: Offered to the brazier
+shattered: Broken on slate
+crushed: Crushed on the sundial
+unraveled: Unraveled the thread
+echoLost: Lost in the dry fountain
+givenBack: Returned to the Keeper
+ashDoom: The latch gave way
+
+WORDS: Names of the ways to lose a kid
+stillWater: Taken by the still pool
+highChord: Over the high parapet
+beyondGlass: Beyond the glass door
+aloneDoom: Only one voice left
+
+WORDS: Names of the bad endings
+paleAsh: Pale Ash
+longTwilight: Long Twilight
+silentChoir: Silent Choir
+glassReflected: Inside the Glass
+belfryToll: Across the Silver Sea
+keeperOath: At the Lectern
+mothFeast: Dust and Velvet
+choirVerse: The Fourth Note
+eclipseWait: The Dark Pane
+
+
+== Ruins ==
+
+SCENE: Ruin: snuffed
+KID: I hold {item.a} near the lancet draft.
+[wasted]
+NARRATOR: The flame snaps out in a ribbon of silver smoke.
+
+SCENE: Read: drafty window
+KID: "OPEN FLAMES DIE QUICK IN THIS DRAFT."
+
+SCENE: Ruin: drowned
+KID: I lean {item.a} above the dark reflection.
+[wasted]
+NARRATOR: It slips quietly beneath the stars and is gone.
+
+SCENE: Read: reflective pool
+KID: "HEAVY METAL AND GLASS SINK DEEP. LEAN NO CLOSER."
+
+SCENE: Ruin: burned
+KID: I lay {item.a} on the rim of the violet brazier.
+[wasted]
+NARRATOR: One bright flare, and only fragrant ash remains.
+
+SCENE: Read: nave brazier
+KID: "SILK, LEAF, AND THREAD TURN TO ASH HERE."
+
+SCENE: Ruin: shattered
+KID: I tap {item.a} against the cracked slate bench.
+[wasted]
+NARRATOR: A thin bright ring, then dust upon the wind.
+
+SCENE: Read: slate bench
+KID: "STRIKE GLASS OR SHARD HERE AND LOSE IT TO DUST."
+
+SCENE: Ruin: crushed
+KID: I press {item.a} beneath the bronze dial needle.
+[wasted]
+NARRATOR: The stone edge parts it cleanly beyond mending.
+
+SCENE: Read: sundial
+KID: "PRESS NOTHING SOFT UPON THE DIAL. SHADOW CUTS CLEAN."
+
+SCENE: Ruin: unraveled
+KID: I tug the loose silver end of {item.a}.
+[wasted]
+NARRATOR: The whole strand whispers apart into faint light.
+
+SCENE: Ruin: echoLost
+KID: I drop {item.a} into the dry fountain basin.
+[wasted]
+NARRATOR: It sinks into the dark hollow without a sound.
+
+SCENE: Read: dry fountain
+KID: "WHAT FALLS INTO THE BASIN NEVER CLIMBS BACK."
+
+SCENE: Ruin: givenBack
+KID: I place {item.a} back before the Keeper.
+[wasted]
+KEEPER: Safely sealed away again, child. As it must remain.
+
+SCENE: Read: lectern
+KID: "RETURN NO RELIC TO THE KEEPER UNLESS YOU MEAN TO PART WITH IT."
+
+
+== Losing an Apprentice ==
+
+SCENE: When nobody is left to come looking
+KID: No one remains to answer my voice. I dare not step further.
+
+SCENE: After a kid is gone
+NARRATOR: The Abbey grows one shade quieter without {them}.
+[if alone]
+KID: Only one voice left now. The Living Light asks for two.
+[otherwise]
+KID: We carry on for {them}.
+
+SCENE: Warning: reflective pool
+KID: "HEAVY METAL AND GLASS SINK DEEP. LEAN NO CLOSER."
+
+SCENE: Warning: reflective pool, think twice
+KID: My reflection looks deeper than the sky. Step away... or lean closer?
+
+SCENE: Lost in the pool
+KID: I lean closer to the bright water.
+[cut]
+NARRATOR: One silver ripple widens across the pool.
+[pause]
+NARRATOR: Then stillness returns.
+
+SCENE: Warning: balustrade
+KID: "DO NOT STEP BEYOND THE STONE."
+
+SCENE: Warning: balustrade, think twice
+KID: The sea wind tugs gently at my hem. Wait... or step up?
+
+SCENE: Lost over the parapet
+KID: Just a breath closer to the horizon.
+[cut]
+NARRATOR: A single chime sounds above the silver water.
+[pause]
+NARRATOR: Only the wind-harp answers.
+
+SCENE: Warning: glass door
+KID: "NO ONE RETURNS FROM THE OTHER SIDE OF GLASS."
+
+SCENE: Warning: glass door, think twice
+KID: My reflection reaches toward the latch. Shut it... or open wide?
+
+SCENE: Lost through the glass
+KID: I pull the mirror door inward.
+[cut]
+NARRATOR: Glass closes softly, leaving no seam behind.
+[pause]
+NARRATOR: Candles flicker once, then steady.
+
+
+== Bad Endings ==
+
+SCENE: Read: rose window
+KID: "DO NOT GAZE THROUGH THE CENTER PANE."
+
+SCENE: Ending: glassReflected
+KID: I step straight into the bright white pane.
+[scene]
+NARRATOR: Seven colors fold neatly around you like painted vellum.
+[end]
+ENDING: Inside the Glass.
+
+SCENE: Read: great bell
+KID: "DO NOT WAKE THE CRACKED BELL."
+
+SCENE: Ending: belfryToll
+KID: I draw the heavy clapper back and let it strike.
+[scene]
+NARRATOR: One long low note lifts the Abbey off its stone and out over the silver sea.
+[end]
+ENDING: Across the Silver Sea.
+
+SCENE: Read: star charts
+KID: "NEVER WEAVE AT THE STANDING LOOM WITHOUT A MASTER."
+
+SCENE: Ending: keeperOath
+KID: I pass one thread through the standing loom.
+[scene]
+NARRATOR: Indigo drapes softly across your shoulders. The lectern awaits your watch.
+[end]
+ENDING: At the Lectern.
+
+SCENE: Read: moth
+KID: "DO NOT TOUCH THE VELVET WINGS WHILE IT THIRSTS."
+
+SCENE: Ending: mothFeast
+KID: I reach toward its dusty amber eyespots.
+[scene]
+NARRATOR: Velvet silence settles over every lantern in the Abbey.
+[end]
+ENDING: Dust and Velvet.
+
+SCENE: Read: choir
+KID: "DO NOT OFFER A FOURTH VOICE."
+
+SCENE: Ending: choirVerse
+KID: I hum along to fill the missing note.
+[scene]
+NARRATOR: A pale glass mask cools smoothly over your reflection.
+[end]
+ENDING: The Fourth Note.
+
+SCENE: Read: eclipse
+KID: "DO NOT WAIT INSIDE THE DARK GLASS."
+
+SCENE: Ending: eclipseWait
+KID: I hold my breath inside the cold silver ring.
+[scene]
+NARRATOR: Reflections pause, then slip away into quiet dark.
+[end]
+ENDING: The Dark Pane.
+
+SCENE: Ending: longTwilight
+NARRATOR: The stars grow faint. The sky forgets the shape of morning.
+[later]
+NARRATOR: Each lantern sinks to a quiet amber ember.
+[end]
+NARRATOR: Long indigo twilight settles over every stone.
+[done]
+ENDING: Long Twilight.
+
+SCENE: Ending: silentChoir
+NARRATOR: The Abbey hums a chord no apprentice remembers learning.
+[later]
+NARRATOR: Your footsteps turn brittle as frosted glass.
+[end]
+NARRATOR: Three more silent panes join the rose window.
+[done]
+ENDING: Silent Choir.
+
+
+== Pale Ash (The Forbidden Cinder Bowl) ==
+
+SCENE: Too late for the Living Light
+KID: The pale glare has passed the latch. Nothing else answers now.
+
+SCENE: Read: cinder bowl
+KID: "DO NOT KINDLE. ONCE THE LATCH BREAKS, EVERY COLOR BURNS TO ASH."
+
+SCENE: Quench: cinder bowl, latch broken
+KID: The iron latch has sheared clean off.
+
+SCENE: Quench: cinder bowl, saved
+KID: I fold the lid down swiftly. Cool shadow breathes back in.
+
+SCENE: Kindle: cinder bowl, already lit
+KID: It already burns pale white.
+
+SCENE: Open: cinder bowl, already lit
+KID: Too bright to touch bare-handed.
+
+SCENE: What is: cinder bowl, latch broken
+KID: White heat climbs past the silver rim without slowing.
+
+SCENE: What is: cinder bowl, lit
+KID: A low singing ember rises steadily inside.
+
+SCENE: Kindle: cinder bowl
+NARRATOR: A single clear flame leaps up inside the silver bowl.
+[pause]
+KID: It burns colder than moonlight... and far brighter.
+
+SCENE: Gauge: warm
+KID: The glass tube glows pale yellow.
+
+SCENE: Gauge: bright
+KID: Warm amber floods the gauge. It can still be quenched.
+
+SCENE: Gauge: breaking
+KID: Hairline fractures spider across the glass.
+
+SCENE: Gauge: ash
+KID: The glass has gone gray, all the way to the top.
+
+SCENE: Read: cinder gauge
+KID: "COLD. WARM. BRIGHT. BROKEN."
+
+SCENE: Pale Ash
+NARRATOR: From somewhere near the scriptorium, a soft chime trembles.
+[beat 2]
+NARRATOR: The cinder gauge warms to bright amber.
+[beat 3]
+NARRATOR: A low bell hum creeps beneath the vaulted stones.
+[beat 4]
+NARRATOR: The silver latch snaps clean in two.
+[beat 5]
+NARRATOR: The humming climbs toward a ringing chord.
+[beat 6]
+NARRATOR: The color runs out from under the scriptorium arch. What it leaves is gray.
+[beat 7]
+NARRATOR: The windows forget red first. Then gold.
+[overlook]
+NARRATOR: From the ridge, the Abbey fades to gray. Then the gray comes down, as softly as snow.
+[end]
+ENDING: Pale Ash.

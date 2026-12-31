@@ -3,13 +3,15 @@
 A point-and-click adventure in the style of the Commodore 64's Maniac Mansion. The goal is a
 game that builds a new, solvable story each time you play, in the browser or in ScummVM.
 
-There are three scenarios to choose from:
+There are four scenarios to choose from:
 
 - **The House on Dredge Hill**: a friend went up to the old house to use the phone, and is still there. Ten rooms, a
   family with alarming house rules, and something in the cellar that gives the orders.
 - **Drive-In of the Damned**: nine places and one unraveling mummy, who has climbed out of his movie.
 - **Low Tide**: the sea left Slack Harbor on Sunday, and the town says it's fine. Nine places, a harbor bell that must be rung
   last, somebody who has the sea, and whatever was under it.
+- **Chiaroscuro: The Living Light**: twilight has forgotten how to end above the Abbey of Seven Panes. Six places, a broken
+  light to mend, and something tall and quiet in the mirror beside it. Gentler than the others, in the spirit of Loom.
 
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. Nearly every night also has

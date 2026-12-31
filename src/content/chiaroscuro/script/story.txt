@@ -1,0 +1,524 @@
+# Chiaroscuro: The Living Light — the opening, the dawn, and the Abbey itself.
+
+== Names ==
+
+WORDS: About the scenario
+title: Chiaroscuro: The Living Light
+
+WORDS: Names of the people
+keeper: The Keeper
+gardener: The Gardener
+weaver: The Weaver
+archivist: The Archivist
+ringer: The Bell-Ringer
+
+WORDS: Names of things in the rooms
+wayHome: road beyond
+moon: pale moon
+daybreak: morning
+sundial: sundial
+bellPost: bell post
+fountain: dry fountain
+naveDoor: nave door
+gardenGate: glass garden
+belfryStair: belfry stair
+cloisterOut: cloister
+brazier: nave brazier
+lectern: lectern
+roseWindow: rose window
+glassDoor: glass door
+scriptoriumDoor: scriptorium
+sanctumGate: sanctum grate
+alcove: archive niche
+gardenOut: cloister
+gardenLantern: stone lantern
+pool: still pool
+reeds: pale reeds
+willow: weeping willow
+belfryOut: cloister
+slateBench: slate bench
+chest: reliquary chest
+greatBell: great bell
+balustrade: stone parapet
+windHarp: wind-harp
+scriptoriumOut: nave
+cinderGauge: glass gauge
+cinderFire: pale fire
+cinderBowl: cinder bowl
+draftWindow: drafty window
+starBooks: star charts
+loom: standing loom
+cabinet: prism cabinet
+sanctumOut: nave
+pedestalFire: sanctuary flame
+pedestal: stone pedestal
+livingMended: radiant core
+livingLight: Living Light
+echoWell: echo well
+gloom: sanctum shadow
+
+WORDS: When the sanctum is already lit
+thanks: The sanctuary flame burns steady tonight.
+
+
+== Opening and Ending ==
+
+SCENE: The opening
+NARRATOR: Above the Abbey of Seven Panes, twilight has forgotten how to end.
+NARRATOR: The Living Light has slipped beneath the nave, fractured and dim.
+
+SCENE: Meanwhile, beneath the nave
+NARRATOR: In the mirrored vault below, {aspect.name} keeps watch over the broken beam.
+
+SCENE: The good ending
+NARRATOR: The thread holds. The chord rings true. The mirror remembers gold.
+NARRATOR: Dawn spills upward through every stained pane of the Abbey. {occasion.end}
+[if one apprentice was lost]
+ENDING: The dawn returns, bright and warm. Only {them} is still in there, beneath the glass.
+[otherwise]
+ENDING: Morning walks the cloister again. The Living Light is whole.
+
+SCENE: One part of the mending waits
+KID: One thread of the beam brightens. The rest still waits.
+
+
+== Sanctum Goals ==
+
+SCENE: Unsealing the sanctum
+NARRATOR: {seal.a} turns inside the iron star. The grate sighs open.
+[if dark]
+KID: Only cold indigo below. We will need a light first.
+
+SCENE: Kindling the sanctum
+NARRATOR: {flame.a} wakes upon the pedestal. Mirrors drink the gold.
+[aspect revealed]
+NARRATOR: Something tall and quiet waits beside the fractured beam: {aspect.name}.
+
+SCENE: Tuning the Living Light
+NARRATOR: {note.a} rings once across the glass. The Living Light answers on the same note.
+
+SCENE: Binding the Living Light
+NARRATOR: {thread.a} stitches the bright halves together. Warmth floods the vault.
+
+SCENE: Calming the Aspect alone
+KID: Alone, my hands tremble. This asks for more than one voice.
+
+SCENE: Calming the Aspect
+NARRATOR: You offer {goal.a} to {aspect.name}.
+[pause]
+NARRATOR: {goal.after}
+
+SCENE: Mending the Living Light alone
+KID: Not alone. The beam slips through a single pair of hands.
+
+
+== Ways and Gates ==
+
+SCENE: Walk to: sanctum gate, once open, in the dark
+KID: Darkness thick as velvet waits down there. Bring a light.
+
+SCENE: Walk to: sanctum gate
+KID: Sealed tight by an iron star.
+
+SCENE: Walk to: way home
+KID: We cannot leave the twilight stuck like this.
+
+SCENE: What is: way home
+KID: The lane back to town, pale under a sky that will not turn.
+
+SCENE: Read: way home
+KID: A carved milepost: "ABBEY OF SEVEN PANES."
+
+SCENE: What is: sanctum gate, open
+KID: The iron grate stands open toward the mirrored vault.
+
+SCENE: What is: sanctum gate
+KID: Iron bars bound with a seven-pointed star seal.
+
+SCENE: Open: sanctum gate, open
+KID: It already hangs wide.
+
+SCENE: Open: sanctum gate
+KID: Locked from the inside by light and iron.
+
+SCENE: Read: sanctum gate
+KID: "BRING SEAL, BRING FLAME, BRING NOTE, BRING THREAD."
+
+SCENE: Unlock: sanctum gate, open
+KID: No seal needed now.
+
+SCENE: Unlock: sanctum gate with anything
+KID: That does not fit the iron star.
+
+SCENE: Use: anything with sanctum gate
+KID: The grate stays silent.
+
+SCENE: What is: any way out
+KID: An arch leading further through the Abbey.
+
+SCENE: Read: any way out
+KID: No inscription there.
+
+SCENE: Open: any way out
+KID: It stands open already.
+
+
+== The Cloister ==
+
+SCENE: What is: sundial
+KID: Pale limestone carved with twelve silent hours.
+
+SCENE: Read: sundial
+KID: "PRESS NOTHING SOFT UPON THE DIAL. SHADOW CUTS CLEAN."
+
+SCENE: Push: sundial
+KID: It rests heavy in the moss.
+
+SCENE: Use: sundial
+KID: The pointer hums faintly, waiting for the right eye.
+
+SCENE: What is: bell post
+KID: Two small bronze chimes hung beside the courtyard walk.
+
+SCENE: Read: bell post
+KID: "FOR EVENING PRAYER, RING ONCE."
+
+SCENE: Ring: bell post
+KID: A clear silver note drifts across the courtyard and fades.
+
+SCENE: What is: dry fountain
+KID: A carved basin ringed with pale moss and echoes.
+
+SCENE: Read: dry fountain
+KID: "WHAT FALLS INTO THE BASIN NEVER CLIMBS BACK."
+
+SCENE: Open: dry fountain
+KID: Nothing hides beneath the rim.
+
+SCENE: Use: dry fountain
+KID: My whisper comes back thinner than it left.
+
+
+SCENE: What is: moon
+KID: Full, and patient. It has been about to set for days.
+
+
+== The Nave ==
+
+SCENE: What is: nave brazier
+KID: A bronze dish filled with steady violet flame.
+
+SCENE: Read: nave brazier
+KID: "SILK, LEAF, AND THREAD TURN TO ASH HERE."
+
+SCENE: Quench: nave brazier
+KID: The flame ignores my breath.
+
+SCENE: What is: lectern, Keeper present
+KID: The Keeper watches over whatever rests upon the brass edge.
+
+SCENE: What is: lectern
+KID: An empty lectern warmed by candle wax.
+
+SCENE: Read: lectern
+KID: "RETURN NO RELIC TO THE KEEPER UNLESS YOU MEAN TO PART WITH IT."
+
+SCENE: What is: rose window
+KID: Seven colors of glass turned inward like a wheel of sky.
+
+SCENE: Read: rose window
+KID: "DO NOT GAZE THROUGH THE CENTER PANE."
+
+SCENE: Use: rose window
+KID: Too high and far too bright.
+
+SCENE: What is: glass door
+KID: A narrow arched door inlaid with silver mirror panes.
+
+SCENE: Read: glass door
+KID: "NO ONE RETURNS FROM THE OTHER SIDE OF GLASS."
+
+SCENE: Open: glass door
+KID: I hesitate. My reflection blinks a breath late.
+
+SCENE: What is: alcove
+KID: Narrow shelves crammed with rolled star charts.
+
+SCENE: Read: alcove
+KID: Quiet ink labels faded to silver.
+
+SCENE: What is: Keeper
+KID: The Abbey's tall guardian, eyes soft with candlelight.
+
+SCENE: Offer: anything to Keeper
+KEEPER: Keep what you carry, child. My vows hold no claim on it.
+
+SCENE: What is: Archivist
+KID: A bowed figure whispering notes to folded sheets of vellum.
+
+SCENE: Offer: anything to Archivist
+ARCHIVIST: That carries no song I know.
+
+
+== The Glass Garden ==
+
+SCENE: What is: stone lantern
+KID: Warm amber glows through thin panes of frost glass.
+
+SCENE: Quench: stone lantern
+KID: The glass is sealed shut.
+
+SCENE: What is: reflective pool
+KID: Water so still the stars forget they are above it.
+
+SCENE: Read: reflective pool
+KID: "HEAVY METAL AND GLASS SINK DEEP. LEAN NO CLOSER."
+
+SCENE: Stir: reflective pool
+KID: Pale rings drift wide and vanish into shadow.
+
+SCENE: What is: glowing reeds
+KID: Slender marsh reeds tipped with cool yellow light.
+
+SCENE: Take: glowing reeds
+KID: They root straight into the stone floor.
+
+SCENE: What is: weeping willow
+KID: Long silver fronds swaying without a wind.
+
+SCENE: Read: weeping willow
+KID: "ONLY ONE WHO WALKS IN SHADOW PARTING MAY REACH WITHIN."
+
+SCENE: Open: weeping willow
+KID: The branches curl tighter against my sleeves.
+
+SCENE: Pull: weeping willow
+KID: They sigh softly and drift back together.
+
+SCENE: Use: weeping willow
+KID: Something glimmers behind the veil of leaves.
+
+SCENE: What is: Gardener
+KID: Cloak wet with dew, hands stained green from night blossoms.
+
+SCENE: Offer: anything to Gardener
+GARDENER: That is no offering the garden asks for.
+
+
+== The Belfry ==
+
+SCENE: What is: slate bench
+KID: A slab of cracked slate polished by sea wind.
+
+SCENE: Read: slate bench
+KID: "STRIKE GLASS OR SHARD HERE AND LOSE IT TO DUST."
+
+SCENE: Open: chest, shut
+KID: The iron clasp clicks softly, and the cedar lid lifts.
+
+SCENE: What is: chest
+KID: A carved reliquary chest beside the stone bench.
+
+SCENE: Read: chest
+KID: "KEPT FOR THOSE WHO CLIMB HIGH."
+
+SCENE: What is: great bell
+KID: A bronze giant split down its flank by an old winter storm.
+
+SCENE: Read: great bell
+KID: "DO NOT WAKE THE CRACKED BELL."
+
+SCENE: Ring: great bell
+KID: It shivers without ringing.
+
+SCENE: What is: balustrade
+KID: Cold wet parapet overlooking the bright silver sea.
+
+SCENE: Read: balustrade
+KID: "DO NOT STEP BEYOND THE STONE."
+
+SCENE: Use: balustrade
+KID: The wind smells of salt and open sky.
+
+SCENE: What is: wind-harp
+KID: Fine pale strings stretched tall between dark oak posts.
+
+SCENE: Read: wind-harp
+KID: "ONLY A LISTENER'S HAND DRAWS THE TRUE NOTE."
+
+SCENE: Play: wind-harp
+KID: The strings hum flat beneath my fingers.
+
+SCENE: What is: Bell-Ringer
+KID: Calm gaze fixed on the horizon where sea meets dusk.
+
+SCENE: Offer: anything to Bell-Ringer
+RINGER: Not the hymn my bell waits to hear.
+
+
+== The Scriptorium ==
+
+SCENE: What is: cinder bowl
+KID: A silver bowl marked with a painted red warning.
+
+SCENE: Read: cinder bowl
+KID: "DO NOT KINDLE. ONCE THE LATCH BREAKS, EVERY COLOR BURNS TO ASH."
+
+SCENE: What is: cinder gauge
+KID: A thin glass tube tracking the bowl's heat.
+
+SCENE: Read: cinder gauge
+KID: "COLD. WARM. BRIGHT. BROKEN."
+
+SCENE: What is: drafty window
+KID: A tall lancet window pouring cold night air across the floor.
+
+SCENE: Read: drafty window
+KID: "OPEN FLAMES DIE QUICK IN THIS DRAFT."
+
+SCENE: Open: drafty window
+KID: It stands cracked already, humming with wind.
+
+SCENE: What is: star charts
+KID: Blue-inked heavens sewn together with copper thread.
+
+SCENE: Read: star charts
+KID: "NEVER WEAVE AT THE STANDING LOOM WITHOUT A MASTER."
+
+SCENE: What is: standing loom
+KID: Warp threads shimmer softly between indigo and cream.
+
+SCENE: Read: standing loom
+KID: "ALL UNBOUND HANDS END AT THE LECTERN."
+
+SCENE: Use: standing loom
+KID: The threads hum politely and ignore me.
+
+SCENE: Open: prism cabinet, shut
+KID: The glass doors swing inward with a faint chime.
+
+SCENE: What is: prism cabinet
+KID: Tall walnut doors lined with beveled mirror glass.
+
+SCENE: Read: prism cabinet
+KID: "VESSELS FOR THE QUIET HAND."
+
+SCENE: What is: Weaver
+KID: Silver shawl draped over quiet shoulders, fingers tracing air.
+
+SCENE: Offer: anything to Weaver
+WEAVER: The pattern does not ask for that.
+
+
+== The Sanctum ==
+
+SCENE: What is: sanctum gloom, dark
+KID: Pure black mirror air. Nothing moves until flame touches it.
+
+SCENE: What is: sanctum gloom
+KID: Silver light pools wide along the floor.
+
+SCENE: Walk to: sanctum gloom, dark
+KID: Too dark to walk blind.
+
+SCENE: Kindle: sanctum gloom, dark
+KID: We need an actual flame to wake the pedestal.
+
+SCENE: Use: anything with sanctum gloom, dark
+KID: That sheds no light here.
+
+SCENE: What is: pedestal, lit
+KID: Warm gold rises steadily from its bowl.
+
+SCENE: What is: pedestal
+KID: Carved stone waiting for a flame.
+
+SCENE: Use: anything with pedestal
+KID: Nothing answers the stone.
+
+SCENE: What is: Living Light, bound
+KID: Bright threads hold its fractured halves steady.
+
+SCENE: What is: Living Light, tuned
+KID: It rings clear and warm, awaiting only thread.
+
+SCENE: What is: Living Light
+KID: Fractured dawn drifting slowly above the mirrored wall.
+
+SCENE: Use: anything with Living Light
+KID: That belongs to a different thread.
+
+SCENE: Offer: anything to Living Light
+KID: The beam drifts past it untouched.
+
+SCENE: Attune: Living Light with anything
+KID: Not the note this light remembers.
+
+SCENE: What is: well of echoes
+KID: Dark shallow water catching every distant chime.
+
+SCENE: Read: well of echoes
+KID: "EVERY SOUND RETURNS, SOONER OR LATER."
+
+
+== Apprentices and Fallbacks ==
+
+SCENE: Offer: something carried to a friend
+KID: Take this. Keep it close.
+
+SCENE: Pull: a friend
+KID: Easy now. Keep your lantern steady.
+
+SCENE: What is: anything
+KID: Just quiet stone and twilight shadow.
+
+SCENE: Push / Pull: something carried
+KID: No need to tug at what I already hold.
+
+SCENE: Push / Pull: a person
+KID: They hold still like a candle flame in calm air.
+
+SCENE: Take: a person
+KID: People are not relics for a pocket.
+
+SCENE: Take: something already carried
+KID: I already carry it.
+
+SCENE: Take: something carried
+KID: I already carry it.
+
+SCENE: Open: a person
+KID: No latches there.
+
+SCENE: Close: anything
+KID: Nothing to shut.
+
+SCENE: Read: anything
+KID: No words are woven there.
+
+SCENE: Unseal: anything
+KID: No seal binds it.
+
+SCENE: Unseal: anything with anything
+KID: Those do not meet.
+
+SCENE: Attune: a person
+KID: They already keep their own quiet pitch.
+
+SCENE: Attune: anything with anything
+KID: No harmony rises between them.
+
+SCENE: Kindle: a person
+KID: They glow enough already.
+
+SCENE: Kindle: anything
+KID: Nothing catches light there.
+
+SCENE: Quench: anything
+KID: Nothing burns there.
+
+SCENE: Offer: anything
+KID: Nobody waits to receive it.
+
+SCENE: Use: anything
+KID: Only silence answers.

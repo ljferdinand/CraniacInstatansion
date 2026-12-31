@@ -1,0 +1,141 @@
+# Chiaroscuro: The Living Light — whispers, observations, and apprentice chatter.
+
+== The first minute ==
+
+REACTION: firstLook, point
+VEIL: The shadows hang very still tonight. Not even the moss moves.
+VEIL: Indigo stone, silver air, and not one star drifting.
+
+REACTION: whereFrom, point
+CHORD: Listen beneath the courtyard. One long D humming straight up through the stone.
+CHORD: Under the wind-harp, a broken chord waits down in the sanctum.
+
+REACTION: thePlan, point
+PRISM: Seal, flame, note, and thread. Four pieces to weave the Living Light whole.
+PRISM: Read every stone warning first. The Abbey remembers carelessness.
+
+
+== Kids and each other ==
+
+REACTION: sizeUp, point
+[talking to prism]
+CHORD, VEIL: {prism}, in {prism.wearing}. Sees seams inside plain moonlight.
+
+REACTION: sizeUp, point
+[talking to chord]
+PRISM, VEIL: {chord}, in {chord.wearing}. Listens until the walls answer back.
+
+REACTION: sizeUp, point
+[talking to veil]
+PRISM, CHORD: {veil}, in {veil.wearing}. Never flinches when a candle leans low.
+
+REACTION: sizeUp, point
+PRISM: Still keeping the light clear, {you}?
+CHORD: Your footsteps ring true tonight, {you}.
+VEIL: Quiet steps, {you}.
+
+REACTION: sizeUp, point
+PRISM: The candlelight likes that face.
+CHORD: Every one of us hums a little. That one hums in tune.
+VEIL: A good shadow. It keeps close, and asks for nothing.
+
+REACTION: chat, opener
+PRISM: Look closely.
+CHORD: Listen a moment.
+VEIL: Keep your lantern low.
+
+REACTION: chat, point
+PRISM: Every prism splits one beam into seven stories.
+CHORD: Stone remembers every bell struck inside it.
+VEIL: Shadow only hides what asks to rest.
+
+REACTION: jab, point
+PRISM: Steady your beam, {you}!
+CHORD: You are ringing flat, {you}!
+VEIL: You stepped straight on my shadow, {you}!
+
+REACTION: jab, point
+PRISM: You are standing in my light.
+CHORD: Out of tune, and out of my way.
+VEIL: Softly. Or do not, and see what wakes.
+
+REACTION: comeback, point
+PRISM: I only tilt the glass as far as truth bends.
+CHORD: Then listen closer next time.
+VEIL: Shadows forgive slowly.
+
+
+== Moving through the Abbey ==
+
+REACTION: arrive, point
+PRISM: Cool glass and steady shadow here.
+CHORD: This chamber holds a quiet fifth.
+VEIL: Nothing stirs here unless called.
+
+REACTION: greet, point
+PRISM: Walk gently.
+CHORD: Hear that echo?
+VEIL: Good — you are still close.
+
+REACTION: aside, point
+PRISM: Even from here, that bent the light.
+CHORD: I heard that ripple clear across the nave.
+VEIL: Careful what you wake tonight.
+
+
+== Guild notes ==
+
+REACTION: notice, point
+KEEPER: Walk gently beneath the rose window.
+GARDENER: Do not drop bright metal into the still pool.
+WEAVER: Every thread remembers who pulled it.
+ARCHIVIST: Speak low among the charts.
+RINGER: Leave the cracked bell asleep.
+
+REACTION: small, point
+KEEPER: Twilight lasts longer than it used to.
+GARDENER: The reeds glow brighter before dawn.
+WEAVER: Warp and weft hold steady through the dark.
+ARCHIVIST: One true note mends a fractured choir.
+RINGER: The silver sea waits past the parapet.
+
+
+== Gentle refusals ==
+
+REACTION: noPickup, point
+PRISM: That belongs to the stone, not my hand.
+CHORD: It is too heavy to carry away.
+VEIL: Leave it where the Abbey placed it.
+
+REACTION: noUse, point
+PRISM: Nothing answers between those two.
+CHORD: No note rises from pairing them.
+VEIL: They pass each other in silence.
+
+REACTION: noOpen, point
+PRISM: Nothing hinges open there.
+CHORD: Sealed flat to the stone.
+VEIL: It keeps no lid.
+
+REACTION: noGive, point
+PRISM: They do not seek that offering.
+CHORD: That is not the harmony they ask for.
+VEIL: Keep it with you.
+
+REACTION: noPush, point
+PRISM: It rests unmoved.
+CHORD: Heavy as an unstrung bell.
+VEIL: It stays where it stands.
+
+REACTION: noFix, point
+PRISM: Nothing there bends to tuning.
+CHORD: It holds no string to mend.
+VEIL: Wait for what is truly fractured.
+
+
+== Looking back ==
+
+REACTION: lookBack, point
+PRISM: Every hue came back where it belonged.
+CHORD: Listen. Morning rings in D major.
+VEIL: Even the shadows look rested now.

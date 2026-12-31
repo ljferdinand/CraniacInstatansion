@@ -4,6 +4,9 @@ import type { Cast } from '../cast/cast.ts';
 import type { Game } from '../format/types.ts';
 import type { Scenario } from '../generator/catalog.ts';
 import type { Demo } from './demos.ts';
+import { scenario as chiaroscuro } from './chiaroscuro/catalog/index.ts';
+import chiaroscuroDemos from './chiaroscuro/demos.json' with { type: 'json' };
+import { smallTalk as chiaroscuroTalk } from './chiaroscuro/smalltalk.ts';
 import { scenario as dredge } from './dredge/catalog/index.ts';
 import dredgeDemos from './dredge/demos.json' with { type: 'json' };
 import { smallTalk as dredgeTalk } from './dredge/smalltalk.ts';
@@ -44,6 +47,11 @@ export const shows: Show[] = [
     scenario: lowtide, smallTalk: lowtideTalk, demos: lowtideDemos as Demo[],
     blurb: "The sea left on Sunday. The town says it's fine. The last ferry needs it back.",
     curtain: 'Waiting for the tide...',
+  },
+  {
+    scenario: chiaroscuro, smallTalk: chiaroscuroTalk, demos: chiaroscuroDemos as Demo[],
+    blurb: 'Twilight has forgotten how to end above the Abbey of Seven Panes. Weave the Living Light back into dawn.',
+    curtain: 'Tuning the glass...',
   },
 ];
 
