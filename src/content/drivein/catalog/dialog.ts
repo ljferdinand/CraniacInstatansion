@@ -28,6 +28,8 @@ const talks: Talk[] = [
   always('noPickup'), always('noUse'), always('noOpen'), always('noGive'), always('boo'),
   // The last word.
   always('lookBack'),
+  // Whoever won it, and then a friend: how they get along by now, and how close it came.
+  always('lastWord'), once('partWays', 'bond', 'scare'),
 ];
 
 const caught = (k: Kid) => `caught${k[0].toUpperCase()}${k.slice(1)}`;
@@ -61,5 +63,5 @@ const facts: Fact[] = [
 
 export const dialog: Dialog = {
   talks, facts, aside: 'aside',
-  pieces: reactions(),
+  pieces: [...open('extras').reactions('The last word'), ...reactions()],
 };

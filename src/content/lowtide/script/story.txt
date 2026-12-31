@@ -139,6 +139,7 @@ CAPTAIN: There. That was all it was. We could have said it years ago.
 [over by the gate]
 NARRATOR: The "Perseverance" lifts off the mud, and shakes herself, and floats.
 GULL: WET! WET! WET!
+NARRATOR: {occasion.end}
 [back to the kids; DOUBT says something from the "lookBack" reactions; DEAL says something from the "lookBack" reactions; if that kid is gone; a pause]
 NARRATOR: The ferry has a rule about leaving anybody behind. It waits for one more, a long time.
 NARRATOR: Then the tide turns, and it can't.

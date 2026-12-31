@@ -4,6 +4,7 @@
  */
 import type { Cond, Rule, Step } from '../../format/types.ts';
 import type { Reader } from '../../script/use.ts';
+import { partingWords } from '../wins.ts';
 import { KIDS, PYM, any, at, flag, has, lost, on, open, pair, state, talk, when } from './script.ts';
 
 const { cue } = open('story');
@@ -50,6 +51,7 @@ const goHome: Step[] = [
   { cut: 'pier', x: 160 },
   talk('lookBack', 'doubt'),
   talk('lookBack', 'deal'),
+  ...partingWords,
   ...KIDS.map((gone): Step => ({ if: [flag(lost(gone))], then: [
     { wait: 60 },
     ...cue('The good ending', 6, { as: 'theEnd', blanks: { them: gone } }),

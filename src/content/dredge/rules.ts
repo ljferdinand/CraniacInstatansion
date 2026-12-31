@@ -3,6 +3,7 @@
  * come first.
  */
 import type { Rule, Step } from '../../format/types.ts';
+import { partingWords } from '../wins.ts';
 import { AUNT, KIDS, at, flag, has, lost, on, pair, state, talk, open, when } from './script.ts';
 
 const { cue } = open('story');
@@ -25,6 +26,7 @@ export const callHome: Step[] = [
   ...cue('The good ending', 2),
   talk('lookBack', 'badge'),
   talk('lookBack', 'dare'),
+  ...partingWords,
   ...KIDS.map((gone): Step => ({ if: [flag(lost(gone))], then: [
     { wait: 60 },
     ...cue('The good ending', 3, { as: 'theEnd', blanks: { them: gone } }),

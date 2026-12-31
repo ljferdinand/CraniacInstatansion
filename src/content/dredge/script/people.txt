@@ -62,6 +62,7 @@ seenBadge: It's a ham. A TALKING ham. There is no badge for this.
 seenTape: The voice of the whole house is a HAM. I need a bigger tape.
 seenDare: A HAM? We were scared of a HAM? ...I am a LITTLE scared of the ham.
 tube: Is somebody THERE? Have you been FED?
+adjourned: Is it OVER? But nobody had SECONDS! ...Oh, go on, then.
 board: NO CONDIMENTS IN THE CELLAR. NO FRUIT. IT GETS UPSET.
 fears: mustard, or apples
 quiet: It's only a ham. ...I bought it in 1957. It was on sale.
@@ -103,6 +104,7 @@ seenBadge: It's a snack machine. It should not know my name.
 seenTape: I know that hum! That is the hum! The house has been humming SNACKS!
 seenDare: It's a SNACK machine! Does anybody have a quarter?
 tube: YOU ARE NUMBER... NINE. YOUR CALL IS IMPORTANT.
+adjourned: CLOSING TIME DETECTED. THANK YOU FOR SHOPPING. PLEASE TAKE ALL GUESTS WITH YOU.
 board: NEVER GIVE IT BAD MONEY. NEVER HANG A SIGN ON IT. IT BELIEVES SIGNS.
 fears: fake money, or a sign with bad news on it
 quiet: It has stopped. ...It came with the house. We thought it was the landlord.
@@ -147,6 +149,7 @@ seenBadge: It's a chess set. I have a chess badge. I am giving it back.
 seenTape: *tick* *tick* *tick* That ticking. It was somebody THINKING.
 seenDare: We have been pushed around by a BOARD GAME?
 tube: Pawn to the hall. Pawn to the hall. PAWN TO THE HALL.
+adjourned: Time? Already? ...Very well. We adjourn. I was about to do something brilliant.
 board: ONLY CHESS IN THE CELLAR. ANY OTHER GAME MAKES IT LOSE ITS PLACE.
 fears: any other game
 quiet: Whose move is it? ...Nobody's. Well. Isn't that nice.

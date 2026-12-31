@@ -134,6 +134,7 @@ PAL: I'm on my way. I brought some friends. Or they brought me.
 [Aunt Verity appears; a pause]
 AUNT: {boss.quiet}
 AUNT: Nobody has said what happens next. I believe I'll sit down. The last time was 1957.
+NARRATOR: {occasion.end}
 [BADGE says something from the "lookBack" reactions; DARE says something from the "lookBack" reactions; if that kid is gone; a pause]
 NARRATOR: Three walk back down the hill. That is as many as came up it.
 NARRATOR: It isn't the same three.
