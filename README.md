@@ -108,7 +108,6 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
 | `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is Drive-In Remastered: `rooms/`, `people/` and `sound/` |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
-| `src/web` | The browser page |
 | `src/scumm` | The ScummVM exporter |
 
 ## Credits
