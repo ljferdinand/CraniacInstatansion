@@ -412,9 +412,9 @@ SHELL: Poor Dot. The soup's forgotten what the sea tastes like. She'd give us {g
 DEAL: Dot's got {gift.a}, and she'd trade it for something from the sea. ANYTHING from the sea. She's not being picky.
 
 
-== Fern ==
+== Wren ==
 
-WORDS: Getting each thing from Fern
+WORDS: Getting each thing from Wren
 bigBulb: There was a spare bulb. I was sitting on it. *yawn* I thought it was an egg.
 yarn: Take my knitting. *yawn* It was going to be a sea. I ran out of night.
 gateKey: You want the harbor key? *yawn* It was in my slipper.
@@ -425,29 +425,29 @@ postcard: Here. *yawn* I was going to write to somebody. I never knew what to pu
 candles: Take the candles. *yawn* I'm not staying up.
 birdhouse: The birdhouse. *yawn* Gerald said that it was "BENEATH HIM."
 
-SCENE: What is: Fern, before the trade
-KID: Fern, who keeps the light, and hasn't slept since Sunday. There's {gift.a} next to the lamp.
-FERN: It's too QUIET. I can't sleep without waves. I'd give {gift.a} for the sound of one wave.
+SCENE: What is: Wren, before the trade
+KID: Wren, who keeps the light, and hasn't slept since Sunday. There's {gift.a} next to the lamp.
+WREN: It's too QUIET. I can't sleep without waves. I'd give {gift.a} for the sound of one wave.
 
-SCENE: What is: Fern, once the trade
+SCENE: What is: Wren, once the trade
 KID: Fast asleep, standing up. Shh.
 
-SCENE: Give: anything to Fern, before the trade
-FERN: Does it go shhhh? ...No? Then no, thank you.
+SCENE: Give: anything to Wren, before the trade
+WREN: Does it go shhhh? ...No? Then no, thank you.
 
-SCENE: Use / Give: the right thing with Fern
+SCENE: Use / Give: the right thing with Wren
 NARRATOR: {waves.kind}
 [a pause]
-FERN: {waves.thanks}
-FERN: {gift.line}
+WREN: {waves.thanks}
+WREN: {gift.line}
 [and it changes hands]
-KID: {gift.Name}. Thank you, Fern. ...Fern? Good night, Fern.
+KID: {gift.Name}. Thank you, Wren. ...Wren? Good night, Wren.
 
 REACTION: chat, point
-[news: fernWants; if not fernSleeps]
-DOUBT: Fern hasn't slept since the waves stopped. It's a known thing. We'd get {gift.a}, for anything that sounds like a wave.
-SHELL: Fern can't sleep without the waves. If we could just find something that goes "shhh." There's {gift.a} in it.
-DEAL: Up at the light: Fern will trade {gift.a} for the sound of the sea. That's {gift.a}, for a NOISE.
+[news: wrenWants; if not wrenSleeps]
+DOUBT: Wren hasn't slept since the waves stopped. It's a known thing. We'd get {gift.a}, for anything that sounds like a wave.
+SHELL: Wren can't sleep without the waves. If we could just find something that goes "shhh." There's {gift.a} in it.
+DEAL: Up at the light: Wren will trade {gift.a} for the sound of the sea. That's {gift.a}, for a NOISE.
 
 
 == Captain Lull ==

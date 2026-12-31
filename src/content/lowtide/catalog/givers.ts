@@ -122,8 +122,8 @@ const neighbor = (id: string, name: string, need: string, paid: string, room: st
 
 const dot = neighbor('dot', 'Dot', 'flavor', 'potDone', 'chowder',
   words('Getting each thing from Dot', ['bakingTrays', 'glowworms', 'bigCork', 'waterBottle', 'teapot', 'boltCutters', 'candles', 'wobblyStool']), ['dot', 'pot'], { wait: 60 });
-const fern = neighbor('fern', 'Fern', 'waves', 'fernSleeps', 'lightRoom',
-  words('Getting each thing from Fern', ['bigBulb', 'yarn', 'gateKey', 'woolHat', 'snowshoes', 'jigsaw', 'postcard', 'candles', 'birdhouse']), ['fern'], { wait: 60 });
+const wren = neighbor('wren', 'Wren', 'waves', 'wrenSleeps', 'lightRoom',
+  words('Getting each thing from Wren', ['bigBulb', 'yarn', 'gateKey', 'woolHat', 'snowshoes', 'jigsaw', 'postcard', 'candles', 'birdhouse']), ['wren'], { wait: 60 });
 const captain = neighbor('captain', 'Captain Lull', 'wobble', 'captainSways', 'pier',
   words('Getting each thing from Captain Lull', ['gateKey', 'bathMat', 'ticketPunch', 'fishHook', 'bigCork', 'coupon', 'hallPass', 'bakingTrays']), ['captain', 'booth'], { wait: 60 });
 const diver = neighbor('diver', 'the Diver', 'air', 'diverBreathes', 'harborFloor',
@@ -217,4 +217,4 @@ const chest: Giver = {
   shows: { room: 'harborFloor', box: [320, 72, 24, 16], stand: { x: 336, y: 110, face: 'N' }, within: 'seaChest', pictures: pictures.inChest }, rules: [],
 };
 
-export const givers: Giver[] = [pymByComplaint, pymByFlag, dot, fern, captain, diver, owl, nest, haggle, potLine, news, pocket, gumballs, prizes, ice, chest];
+export const givers: Giver[] = [pymByComplaint, pymByFlag, dot, wren, captain, diver, owl, nest, haggle, potLine, news, pocket, gumballs, prizes, ice, chest];

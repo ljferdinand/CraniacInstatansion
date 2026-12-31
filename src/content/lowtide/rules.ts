@@ -203,8 +203,8 @@ const upTheLight: Rule[] = [
   ...says('telescope', 'telescope', 'whatis', 'use'),
   ...says('townView', 'view of the town', 'whatis'),
   ...says('dryView', 'view of the harbor', 'whatis'),
-  ...any('whatis', 'fern', ...cue('What is: Fern'), talk('notice', 'fern'), talk('small', 'fern')),
-  ...refuses('fern', 'Fern'),
+  ...any('whatis', 'wren', ...cue('What is: Wren'), talk('notice', 'wren'), talk('small', 'wren')),
+  ...refuses('wren', 'Wren'),
 ];
 
 // ---- Where the sea was ----

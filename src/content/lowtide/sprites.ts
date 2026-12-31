@@ -79,7 +79,7 @@ gggggggggggg
 ..ssssssss..
 ...ssssss...
 ...rrkkrr...`;
-const fernHead = `
+const wrenHead = `
 ...hhhhhh...
 .hhhhhhhhhh.
 hhhhhhhhhhhh
@@ -167,7 +167,7 @@ export const captain = sitter(rows(captainHead), upTo(14, buttons()), { ...warm,
 export const pym = sitter(rows(pymHead), tie(), { ...light, h: [27, 11, 12], w: [15, 31, 1], r: 2, S: [27, 11, 12], p: 27 });
 export const dot = sitter(rows(dotHead), upTo(16, apron()), { ...light, h: [12, 31, 1], c: [15, 31, 1], r: 32, w: [15, 31, 1], S: [19, 20, 10] });
 export const tidewell = sitter(rows(tidewellHead), upTo(16, tie()), { ...tan, h: [12, 31, 1], g: [23, 24, 5], w: [15, 31, 1], r: 32, S: [23, 24, 22] });
-export const fern = sitter(rows(fernHead), sweater(), { ...tan, h: [19, 32, 21], y: [15, 31, 1], S: [17, 25, 3], p: 29 });
+export const wren = sitter(rows(wrenHead), sweater(), { ...tan, h: [19, 32, 21], y: [15, 31, 1], S: [17, 25, 3], p: 29 });
 /** From the street under the water, where the lamps still work. A little green around the edges, and a little wet. */
 const drowned: Materials = { s: [25, 26, 1] };
 const eddy = finish([...rows(eddyHead), ...upTo(12, buttons())], { ...drowned, h: [25, 26, 1], c: [16, 18, 4], r: 21, w: [25, 26, 1], S: [16, 18, 4] });
@@ -294,5 +294,5 @@ export const egg = cutOut(20, 60, (c, talking) => {
 
 /** Other passengers of the Hope, whole, in what they had on. They have the same faces as people upstairs, which runs in families. */
 export const passengers: Image[] = ([
-  [dotHead, 18, [16, 17, 6]], [tidewellHead, 24, [27, 11, 12]], [fernHead, 29, [23, 24, 5]], [captainHead, 17, [19, 2, 20]], [pymHead, 11, [17, 25, 3]],
+  [dotHead, 18, [16, 17, 6]], [tidewellHead, 24, [27, 11, 12]], [wrenHead, 29, [23, 24, 5]], [captainHead, 17, [19, 2, 20]], [pymHead, 11, [17, 25, 3]],
 ] as const).map(([head, c, coat]) => finish([...rows(head), ...body()], { ...drowned, h: [25, 26, 1], c, g: c, r: 21, w: [25, 26, 1], y: [25, 26, 1], S: [...coat], p: c }));

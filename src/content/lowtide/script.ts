@@ -11,7 +11,7 @@ export type Kid = (typeof KIDS)[number];
 
 /** The scripts, which hold every word that is said or read. */
 export const open = library('lowtide', {
-  kids: KIDS, others: ['captain', 'pym', 'dot', 'tidewell', 'fern', 'gull', 'diver', '$thief', 'clerk', 'octopus', 'crab', '$under', 'mayor', 'ship', 'egg'],
+  kids: KIDS, others: ['captain', 'pym', 'dot', 'tidewell', 'wren', 'gull', 'diver', '$thief', 'clerk', 'octopus', 'crab', '$under', 'mayor', 'ship', 'egg'],
 });
 
 export const kid = (id: Kid, is = true): Cond => ({ kid: id, is });

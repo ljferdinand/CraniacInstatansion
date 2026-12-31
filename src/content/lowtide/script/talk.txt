@@ -133,10 +133,10 @@ SHELL: Dot cried in the soup. That's probably where the salt came from.
 DEAL: Dot's soup's GOOD now! We should be getting a cut!
 
 REACTION: chat, point
-[news: fernDown]
-DOUBT: Fern's asleep. Eight hours are recommended. I think Fern's owed about forty.
-SHELL: Fern's sleeping! I tucked the raincoat round.
-DEAL: Fern's out like a light. Not THE light. That's a different job.
+[news: wrenDown]
+DOUBT: Wren's asleep. Eight hours are recommended. I think Wren's owed about forty.
+SHELL: Wren's sleeping! I tucked the raincoat round.
+DEAL: Wren's out like a light. Not THE light. That's a different job.
 
 REACTION: chat, point
 [news: captainHappy]
@@ -421,7 +421,7 @@ REACTION: arrive, point
 DOUBT: Two hundred and twelve steps. I counted. Somebody ought to check me.
 DOUBT: You can see everything from up here. There's less of it than there should be.
 SHELL: It's like the inside of a really tall shell.
-SHELL: Fern looks so tired. I walked on my toes, all the way up.
+SHELL: Wren looks so tired. I walked on my toes, all the way up.
 DEAL: Would you look at that view. You could charge a quarter. Fifty cents with a sea in it.
 DEAL: All those stairs, and no gift shop at the top. Amateurs.
 
@@ -578,9 +578,9 @@ SHELL: Look at her FACE!
 DEAL: Can I have a bowl? Can I have a FREE bowl?
 
 REACTION: aside, point
-[just saw fernDown]
+[just saw wrenDown]
 DOUBT: Asleep. Upright. I'd like to study that.
-SHELL: Night night, Fern.
+SHELL: Night night, Wren.
 DEAL: Out cold. That's quality merchandise.
 
 REACTION: aside, point
@@ -658,7 +658,7 @@ CAPTAIN: Weren't there three of you on the way over? I count heads. It's the one
 GULL: THREE! THEN TWO! GERALD SAW! ...gerald saw.
 DOT: I've put out {them}'s bowl, love. For when... Well. I've put it out.
 PYM: {them}? I have {them} down as a resident. Since a few minutes ago. Everything's in order.
-FERN: I saw a light go out across the mud. I thought that I'd dreamed it. Was that {them}?
+WREN: I saw a light go out across the mud. I thought that I'd dreamed it. Was that {them}?
 DIVER: ONE OF YOU WENT PAST. THAT WAY. I WAVED. {them} DID NOT WAVE BACK.
 
 REACTION: lookBack, point
@@ -743,22 +743,22 @@ PYM (karate): No kicking in the harbor office. I've had it only just straightene
 PYM (hotdog): You're dressed as a hot dog. I've decided that's normal. I've decided that about a lot of things.
 
 REACTION: notice, point
-FERN (purplejacket): *yawn* That's the color it goes out there, just after the sun's down. Used to go.
-FERN (bowling): *yawn* Is that a name on your shirt? I read it twice. I've forgotten it twice.
-FERN (coveralls): *yawn* Did you come to oil the lamp? It isn't the oil. It's the sea.
-FERN (letterman): *yawn* I had a jacket with a letter on it. Z, I think. Z, Z, Z...
-FERN (tracksuit): *yawn* You ran up all those stairs? I'd have to lie down for a week.
-FERN (overalls): *yawn* You look like somebody who gets up early. I used to know what early was.
-FERN (plaid): *yawn* It's like a blanket with buttons. Can I just lean on it? No? No.
-FERN (raincoat): *yawn* That's my coat. No. Mine's on the hook. There's two coats. There's two of YOU.
-FERN (scout): *yawn* I'd have a badge in staying awake. I'd swap it for a badge in not.
-FERN (marching): *yawn* No drums. Please. Nobody's got a drum, have they?
-FERN (prom): *yawn* You look like a dream. No, I mean it. I had this one on Monday.
-FERN (hawaiian): *yawn* It's a very loud shirt. It's all right. It's the only loud thing up here.
-FERN (skeleton): *yawn* I can see right through you. That's not good. I ought to lie down.
-FERN (mascot): *yawn* There's a big furry animal in my lighthouse. That's it. That's the tiredness.
-FERN (karate): *yawn* Is that pajamas? You came in your PAJAMAS? I'm so jealous.
-FERN (hotdog): *yawn* I've been awake since Sunday, and I've just seen a hot dog. Is that a lot of days?
+WREN (purplejacket): *yawn* That's the color it goes out there, just after the sun's down. Used to go.
+WREN (bowling): *yawn* Is that a name on your shirt? I read it twice. I've forgotten it twice.
+WREN (coveralls): *yawn* Did you come to oil the lamp? It isn't the oil. It's the sea.
+WREN (letterman): *yawn* I had a jacket with a letter on it. Z, I think. Z, Z, Z...
+WREN (tracksuit): *yawn* You ran up all those stairs? I'd have to lie down for a week.
+WREN (overalls): *yawn* You look like somebody who gets up early. I used to know what early was.
+WREN (plaid): *yawn* It's like a blanket with buttons. Can I just lean on it? No? No.
+WREN (raincoat): *yawn* That's my coat. No. Mine's on the hook. There's two coats. There's two of YOU.
+WREN (scout): *yawn* I'd have a badge in staying awake. I'd swap it for a badge in not.
+WREN (marching): *yawn* No drums. Please. Nobody's got a drum, have they?
+WREN (prom): *yawn* You look like a dream. No, I mean it. I had this one on Monday.
+WREN (hawaiian): *yawn* It's a very loud shirt. It's all right. It's the only loud thing up here.
+WREN (skeleton): *yawn* I can see right through you. That's not good. I ought to lie down.
+WREN (mascot): *yawn* There's a big furry animal in my lighthouse. That's it. That's the tiredness.
+WREN (karate): *yawn* Is that pajamas? You came in your PAJAMAS? I'm so jealous.
+WREN (hotdog): *yawn* I've been awake since Sunday, and I've just seen a hot dog. Is that a lot of days?
 
 REACTION: notice, point
 DIVER (purplejacket): PURPLE. I SAW A FISH THAT COLOR. IT WAS VERY FULL OF ITSELF.
@@ -844,15 +844,15 @@ PYM: There's a bare hook on my rack. That's perfectly all right. That's the hook
 
 REACTION: notice, point
 [if gurgling]
-FERN: It's all going the wrong way. I've kept this light for twenty years, and I've never seen it go DOWN.
+WREN: It's all going the wrong way. I've kept this light for twenty years, and I've never seen it go DOWN.
 
 REACTION: notice, point
 [if ruined]
-FERN: I dreamed that you'd always lived here. *yawn* You had a little house. You seemed fine.
+WREN: I dreamed that you'd always lived here. *yawn* You had a little house. You seemed fine.
 
 REACTION: notice, point
 [if seaFree]
-FERN: Did you hear that? *yawn* Way out. It turned over in its sleep.
+WREN: Did you hear that? *yawn* Way out. It turned over in its sleep.
 
 REACTION: notice, point
 [if gurgling]
@@ -919,15 +919,15 @@ REACTION: small, point
 TIDEWELL: It's coming BACK? But I've just put the prices UP!
 
 REACTION: small, point
-FERN: I only shut my eyes for a minute. It was there when I shut them. *yawn* Don't tell Pym.
-FERN: There are lights down there, some nights. *yawn* I write it all down. Nobody reads it.
-FERN: If the lamp was lit, it might see its way back. *yawn* I haven't got a thing to put in it.
-FERN: I count waves, to get to sleep. *yawn* None. None. None. None.
+WREN: I only shut my eyes for a minute. It was there when I shut them. *yawn* Don't tell Pym.
+WREN: There are lights down there, some nights. *yawn* I write it all down. Nobody reads it.
+WREN: If the lamp was lit, it might see its way back. *yawn* I haven't got a thing to put in it.
+WREN: I count waves, to get to sleep. *yawn* None. None. None. None.
 
 REACTION: small, point
-[if fernSleeps]
-FERN: *zzz* ...port... *zzz* ...starboard... *zzz*
-FERN: *zzz* ...mind the rocks... *zzz*
+[if wrenSleeps]
+WREN: *zzz* ...port... *zzz* ...starboard... *zzz*
+WREN: *zzz* ...mind the rocks... *zzz*
 
 REACTION: small, point
 DIVER: I WAS LOOKING FOR A WRECK. THEN IT GOT VERY EASY.
@@ -1070,10 +1070,10 @@ SHELL: Mr. Pym waved goodbye with his pointer.
 DEAL: And I sat through all those GRAPHS. I ought to get a discount on the ferry.
 
 REACTION: lookBack, point
-[knows fernDown]
-DOUBT: Fern slept through the whole tide. I find that very reassuring.
-SHELL: Shh. Quiet past the lighthouse. Fern's asleep.
-DEAL: Fern missed it! The biggest show in town, and FREE!
+[knows wrenDown]
+DOUBT: Wren slept through the whole tide. I find that very reassuring.
+SHELL: Shh. Quiet past the lighthouse. Wren's asleep.
+DEAL: Wren missed it! The biggest show in town, and FREE!
 
 REACTION: lookBack, point
 [knows diverHappy]

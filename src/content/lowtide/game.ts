@@ -12,7 +12,7 @@ import * as street from './rooms/street.ts';
 import * as title from './rooms/title.ts';
 import { rules } from './rules.ts';
 import { KIDS, PYM, open, talk } from './script.ts';
-import { captain, diver, dot, fern, gull, pym, tidewell } from './sprites.ts';
+import { captain, diver, dot, wren, gull, pym, tidewell } from './sprites.ts';
 import { tunes } from './tunes.ts';
 import { verbs } from './verbs.ts';
 import { voices } from './voices.ts';
@@ -169,7 +169,7 @@ export const night: Game = {
     { id: 'pym', name: word('Names of the people', 'pym'), color: 15, voice: voices.pym, traits: ['person'], at: { room: 'deep', ...spot(224, 118, 'S') }, stand: spot(200, 114, 'E'), costume: pym },
     { id: 'dot', name: word('Names of the people', 'dot'), color: 28, voice: voices.dot, traits: ['person'], at: { room: 'chowder', ...spot(156, 67, 'S') }, stand: spot(156, 110, 'N'), costume: dot },
     { id: 'tidewell', name: word('Names of the people', 'tidewell'), color: 5, voice: voices.tidewell, traits: ['person'], at: { room: 'shop', ...spot(200, 67, 'S') }, stand: spot(200, 110, 'N'), costume: tidewell },
-    { id: 'fern', name: word('Names of the people', 'fern'), color: 26, voice: voices.fern, traits: ['person'], at: { room: 'lightRoom', ...spot(220, 112, 'S') }, stand: spot(188, 116, 'E'), costume: fern },
+    { id: 'wren', name: word('Names of the people', 'wren'), color: 26, voice: voices.wren, traits: ['person'], at: { room: 'lightRoom', ...spot(220, 112, 'S') }, stand: spot(188, 116, 'E'), costume: wren },
     { id: 'gull', name: word('Names of the people', 'gull'), color: 34, voice: voices.gull, traits: ['person'], at: { room: 'pier', ...spot(356, 62, 'S') }, stand: spot(332, 112, 'E'), costume: gull },
     { id: 'diver', name: word('Names of the people', 'diver'), color: 21, voice: voices.diver, traits: ['person'], at: { room: 'harborFloor', ...spot(456, 114, 'S') }, stand: spot(484, 118, 'W'), costume: diver },
   ],

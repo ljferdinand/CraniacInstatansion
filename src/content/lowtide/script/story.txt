@@ -19,7 +19,7 @@ captain: Captain Lull
 pym: Mr. Pym
 dot: Dot
 tidewell: Mr. Tidewell
-fern: Fern
+wren: Wren
 gull: Gerald
 diver: diver
 
@@ -785,14 +785,14 @@ KID: That's the whole town. It's got its back to the harbor. All of it.
 SCENE: What is: view of the harbor
 KID: You can see right out past the mud from here. Something out there is standing up like a wall.
 
-SCENE: What is: Fern
-KID: Fern, who keeps the light. When there is one.
+SCENE: What is: Wren
+KID: Wren, who keeps the light. When there is one.
 
-SCENE: Give: anything to Fern
-FERN: Hm? Oh. No. I'd only fall over it.
+SCENE: Give: anything to Wren
+WREN: Hm? Oh. No. I'd only fall over it.
 
-SCENE: Use: anything with Fern
-FERN: Is it morning? ...Don't tell me.
+SCENE: Use: anything with Wren
+WREN: Is it morning? ...Don't tell me.
 
 
 == The harbor floor ==

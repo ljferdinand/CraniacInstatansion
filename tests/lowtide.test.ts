@@ -1,6 +1,7 @@
 /** What's particular to Slack Harbor. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { names } from '../src/cast/names.ts';
 import { outfits } from '../src/cast/outfits.ts';
 import { recast } from '../src/cast/cast.ts';
 import { play } from '../src/core/autoplay.ts';
@@ -56,10 +57,14 @@ test('no doom is a false alarm', () => {
 });
 
 test('everybody in town has something to say about every outfit', () => {
-  for (const by of ['captain', 'gull', 'dot', 'pym', 'fern', 'diver']) {
+  for (const by of ['captain', 'gull', 'dot', 'pym', 'wren', 'diver']) {
     const said = scenario.dialog.pieces.filter((p) => p.talk === 'notice' && p.by === by && p.wearing).map((p) => p.wearing);
     assert.deepEqual(said.sort(), outfits.map((o) => o.id).sort(), by);
   }
+});
+
+test('nobody in town shares a name with a kid', () => {
+  for (const { name, kid } of scenario.base.actors) if (!kid) assert.ok(!(names as readonly string[]).includes(name), name);
 });
 
 test('a stroll around the harbor changes nothing that matters', () => {

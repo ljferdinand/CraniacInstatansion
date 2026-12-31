@@ -44,8 +44,8 @@ export const smallTalk: Move[] = moves(`
   read tideTable
   next kid
   walk toLight
-  whatis fern
-  whatis fern
+  whatis wren
+  whatis wren
   use telescope
   read logBook
   walk lightOut

@@ -44,7 +44,7 @@ const facts: Fact[] = [
   ...KIDS.map((k): Fact => ({ id: held(k), when: [flag(keptFor(k))], in: 'pier' })),
   { id: 'rackEmpty', when: [flag('gotRack')], in: 'here' },
   { id: 'dotHappy', when: [flag('potDone')], in: 'chowder' },
-  { id: 'fernDown', when: [flag('fernSleeps')], in: 'lightRoom' },
+  { id: 'wrenDown', when: [flag('wrenSleeps')], in: 'lightRoom' },
   { id: 'captainHappy', when: [flag('captainSways')], in: 'pier' },
   { id: 'diverHappy', when: [flag('diverBreathes')], in: 'harborFloor' },
   { id: 'owlBeaten', when: [flag('owlDone')], in: 'arcade' },

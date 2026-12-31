@@ -10,7 +10,7 @@ export const voices = {
   dot: { wave: 'pulse', pitch: 65, spread: 4, cutoff: 2600 },
   tidewell: { wave: 'triangle', pitch: 54, spread: 6, volume: 1.2 },
   /** Up a tower, alone, and used to whispering. */
-  fern: { wave: 'triangle', pitch: 64, spread: 2, cutoff: 1400, volume: 1.2 },
+  wren: { wave: 'triangle', pitch: 64, spread: 2, cutoff: 1400, volume: 1.2 },
   gull: { wave: 'saw', pitch: 74, spread: 8, rasp: 0.25 },
   /** Through a brass hat. */
   diver: { wave: 'triangle', pitch: 41, spread: 1, cutoff: 420, volume: 1.5 },
