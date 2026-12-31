@@ -78,7 +78,7 @@ function deal(scenario: Scenario, roll: () => number): Plan {
 
   plan.losses = shuffled(scenario.losses.filter((l) => !l.withoutGiver || !present.has(l.withoutGiver))).slice(0, size.losses).map((l) => l.id);
 
-  const fits = shuffled(scenario.endings.filter((e) => (!e.withGiver || present.has(e.withGiver)) && (!e.withTwist || plan.twists?.includes(e.withTwist))));
+  const fits = shuffled(scenario.endings.filter((e) => (!e.withGiver || present.has(e.withGiver)) && (!e.withTwist || [e.withTwist].flat().some((t) => plan.twists?.includes(t)))));
   plan.endings = [
     ...fits.filter((e) => e.kind === 'always'),
     ...fits.filter((e) => e.kind === 'drift').slice(0, 1),
@@ -196,6 +196,8 @@ export function assemble(scenario: Scenario, plan: Plan): Game {
   const twists = (plan.twists ?? []).map((id) => find(scenario.twists ?? [], id, 'twist'));
   for (const goal of [...scenario.goals, ...twists.flatMap((t) => t.goals)]) if (plan.meets[goal]) shared[goal] = slot(plan.meets[goal]);
   for (const t of twists) shared[t.kind] = { id: t.id, words: t.words };
+  // What is said about one twist can depend on another, such as what tonight's culprit has in its pockets.
+  for (const t of twists) shared[t.kind] = { id: t.id, words: fillIn(t.words, shared) };
   /** Slots that belong to one giver or one item that is made. */
   const own = (id: string): Slots =>
     Object.fromEntries(Object.entries(plan.meets).flatMap(([key, i]) => (key.startsWith(`${id}.`) ? [[key.slice(id.length + 1), slot(i)]] : [])));

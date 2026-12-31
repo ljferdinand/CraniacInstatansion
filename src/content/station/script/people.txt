@@ -1,0 +1,597 @@
+# Station Zero: who the extra one is, what sort it is, and whoever has something the kids need. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# CLUE reads detective stories and suspects everybody, RECORD does everything first and loudest, and NANA quotes a grandmother who was right about most
+# things. They are parts: every night casts three other kids in them. KID: is said by whichever of them is being played. When all three have a line in a
+# row, only the one being played says theirs. EXTRA is whichever of the crew is one too many tonight.
+# docs/scripts.md explains the rest.
+
+== Names ==
+
+WORDS: What people drink
+cocoa: cocoa
+tea: tea
+coffee: coffee
+
+WORDS: What color their mittens are
+red: red
+green: green
+yellow: yellow
+
+WORDS: What people sleep with
+bear: a teddy bear
+torch: a flashlight
+harp: a harmonica
+
+
+== Who it is ==
+
+WORDS: The extra one is Cookie
+caught: I laid the twelfth plate myself. I laid it for ME. ...I wondered why I kept counting.
+end: It turns out there was never a cook. Somebody still does the dishes.
+
+WORDS: The extra one is Commander Bly
+caught: I counted everybody. Every day. I always left one out, and I always knew which one.
+end: The station has no commander now. Nobody has noticed any difference.
+
+WORDS: The extra one is Dr. Vesper
+caught: I looked at myself under the microscope, in June. I was ever so interesting. I didn't publish.
+end: Dr. Vesper's paper was printed after all. It is called "ME."
+
+WORDS: The extra one is Sparks
+caught: I told the mainland to send for twelve of everything. I thought that I was being CLEVER.
+end: The radio at Station Zero still says good night. Nobody is sitting at it.
+
+WORDS: The extra one is Gasket
+caught: I broke that generator. It hums in the same key as I do. It was giving me AWAY.
+end: Gasket's toolbox is still there. Somebody oils it.
+
+WORDS: The extra one is Mr. Auger
+caught: I drilled down, and I found me. So I came up to see who was making all the noise.
+end: The big drill has been retired. It is a coat rack.
+
+
+== What sort it is ==
+
+WORDS: A homesick one
+sort: That isn't a nest. That's a homesick person's shelf. I think this is a NICE one.
+nest: Eleven birthday cards, all signed. None of them were ever sent. "I HOPE THIS IS HOW YOU DO IT."
+verdict: It wrote you all birthday cards. It's a nice one.
+parting: I heard singing, through the ice. I'd never heard that before. I only wanted to be in the room.
+after: It has a birthday now. They picked one for it. It cried, and it froze, and they had to help it with its face.
+
+WORDS: A helpful one
+sort: It's been digging the station out every night, so that nobody'd be snowed in! It's a NICE one!
+nest: A snow shovel, worn down to a stub. A list: "DIG OUT DOOR. FIX PIPE. TUCK IN COOKIE. DO NOT GET SEEN."
+verdict: It's been digging you out of the snow every night. It's a nice one.
+parting: You were all going to be snowed in by May. I didn't like to say. I just got a shovel.
+after: It still does the digging. It gets a hot drink now, when it comes in.
+
+WORDS: A hungry one
+sort: Those are place cards. For DINNER. This is NOT a nice one.
+nest: Eleven little cards, in very neat handwriting. "COOKIE, WITH POTATOES. BLY, WITH PEAS."
+verdict: It's been writing a menu. We were ALL on it. It's not a nice one.
+parting: It's been a long, long time since dinner. ...You can't blame me for laying the table.
+after: They found the rest of the menu when the snow went. There were desserts. There were three of them.
+
+WORDS: A collecting one
+sort: It's a COLLECTION. It's collecting PEOPLE. This is NOT a nice one.
+nest: Eleven buttons, sewn in a row. One from each of the crew. Then three more threads, already cut to length.
+verdict: It's been collecting you, a button at a time. It's not a nice one.
+parting: You were such a lovely set. I'd only three more to go.
+after: Everybody counted their buttons. Everybody was one short. Nobody has ever sewn on another.
+
+
+== The supply cage ==
+
+SCENE: What is: supply cage, with something in it, Commander Bly in the way
+KID: There's {gift.a} in the supply cage. Commander Bly's standing right in front of it. She's counting it. It's one.
+
+SCENE: Pick up / Open / Pull / Use: supply cage, Commander Bly in the way
+BLY: Hands off. That's inventory. If you touch it, I'll have to start again from one.
+KID: We need her out of this room.
+
+SCENE: Pick up: the thing, holding it
+KID: I've got that already.
+
+SCENE: Commander Bly leaves the boot room
+BLY: Somebody needs counting? Nobody move! Nobody move until I get there!
+
+SCENE: What is: Commander Bly, somewhere else
+KID: Commander Bly, away from her cage. So nobody's watching the supplies.
+
+SCENE: Robbing the cage
+KID: {gift.line}
+[we see where she is; Commander Bly goes back; back to the kids]
+BLY: Something's different in here. ...What have you got behind your back?
+KID: My other hand.
+
+WORDS: Getting each thing from the supply cage
+lockerKey: A little key. The label says "SPARE LOCKER. NOBODY'S. DON'T ASK."
+fanBelt: A fan belt! The generator's been out all day, and she had one the whole TIME!
+icePick: An ice pick. The label says "NOT FOR ICE." Then what's it FOR?
+saltBag: A bag of road salt. There isn't a road for nine hundred miles.
+canOpener: A can opener. It's signed out to nobody. It's never come back.
+candyBar: A candy bar. The label says "EMERGENCY." I think that this is one.
+
+
+== The supply cage, by alarm ==
+
+SCENE: Read: head-count alarm
+KID: "HEAD COUNT. IF PULLED, COMMANDER WILL COME AND COUNT WHOEVER PULLED IT. TWICE."
+CLUE: So she'd be out here, counting. And who'd be watching the supply cage? Nobody. Interesting.
+RECORD: She'd come running! How fast? I want to TIME her! ...Oh. And then there's nobody at the cage!
+NANA: She'd come all the way out here to make sure we're all right. And leave the cage by itself. Hm.
+
+SCENE: Push / Pull / Use: head-count alarm, once the cage is empty
+NARRATOR: *wooOOOooo*
+KID: She isn't coming. I think she's counting the cage. It won't take long.
+
+SCENE: Push / Pull / Use: head-count alarm, Commander Bly in the hall
+BLY: One alarm at a time! I've lost my place!
+
+SCENE: Push / Pull / Use: head-count alarm
+NARRATOR: *wooOOOOOooo* *wooOOOOOooo*
+[we see the boot room; Commander Bly leaves; a pause; back to the kids; Commander Bly appears]
+BLY: Head count! Stand still! One. ...One. ...No, you moved. One.
+CLUE: I'm being held for questioning. By arithmetic. Somebody else go and look at that cage.
+RECORD: I can't move! She starts again if I MOVE! Somebody go to the cage! GO!
+NANA: I'd better stay until she's happy. Nana says never interrupt counting. YOU could go and see to that cage.
+
+SCENE: Walk to: a way out, she has hold of this kid
+BLY: One! ...You moved. Stand still. One.
+KID: I can't get away. Somebody else will have to do it.
+
+SCENE: Robbing the cage after the alarm
+BLY: ONE! Exactly one. Good. I had a feeling that you'd be two. As you were.
+
+REACTION: chat, point
+[news: cageGuarded; if not gotCage; if bly is in boots]
+CLUE: There's {gift.a} in the supply cage, and Bly's on guard. She'd leave for a head count. There's an alarm in the hall.
+RECORD: {gift.Name}, in the supply cage! But Bly won't MOVE! Somebody pull that head-count alarm in the hall!
+NANA: The Commander won't leave her cage, and there's {gift.a} in it. She'd come if she was worried. There's an alarm.
+
+
+== The supply cage, by call box ==
+
+SCENE: Read: call box
+KID: "PRESS TO TALK. IF YOU FIND TWELVE OF ANYTHING, REPORT IT, AND COMMANDER BLY WILL COME AT ONCE."
+CLUE: So a tip would get her out of the boot room. An anonymous tip. In a funny voice.
+RECORD: One call, and she RUNS! And then there's nobody at the cage!
+NANA: It isn't a fib if you just say "I counted twelve." There are twelve of LOTS of things.
+
+SCENE: Push / Use / Turn on: call box, once the cage is empty
+KID: We've got what we needed. Let her have a sit down.
+
+SCENE: Push / Use / Turn on: call box, Commander Bly in the radio room
+VOICE: *kssht* "Whoever this is, get off the line! I'm on tape NINE!"
+
+SCENE: Push / Use / Turn on: call box
+KID: *ahem* "This is... the wind. There are TWELVE CLOCKS in the radio room. Not eleven. TWELVE."
+[we see the boot room; Commander Bly leaves; a pause; Commander Bly appears in the radio room]
+BLY: Six. There are SIX clocks. But who said twelve? Somebody start from the beginning. Get me the TAPES.
+SPARKS: You want to hear ALL of them? Oh, boy. Sit down. I'll get the good headphones.
+[back to the kids]
+KID: That'll keep her out of the boot room.
+
+SCENE: Robbing the cage after the call
+BLY: Two hundred tapes, and not a single clock on any of them. Good. I'm going back to my cage.
+
+REACTION: chat, point
+[news: cageGuarded; if not gotCage; if bly is in boots]
+CLUE: There's {gift.a} in the supply cage, and Bly's on guard. A tip might shift her. There's a call box in the hall.
+RECORD: {gift.Name}! In the cage! And Bly won't MOVE! What if somebody CALLED her? There's a box in the hall!
+NANA: The Commander's guarding {gift.a}. She'd go anywhere if somebody counted wrong. There's a call box in the hall.
+
+
+== Cookie ==
+
+WORDS: Getting each thing from Cookie
+canOpener: Take the can opener. I know what's in all the cans. It's beans.
+cake: You have this cake. It was for whoever's birthday it is. Nobody'll say.
+eggWhisk: Have my whisk. There hasn't been an egg here since March. Don't tell the Admiral.
+suspenders: Take my suspenders. The apron does most of the work.
+marshmallows: Marshmallows. I hid them behind the prunes. Nobody ever looks behind the prunes.
+hairpin: This hairpin was in the soup. It isn't anybody's. I asked eleven people.
+candyBar: Here. I was saving it for the last day. It keeps not being the last day.
+saltBag: Take the big salt. I've been told that I'm heavy with it.
+
+SCENE: What is: Cookie, before the trade
+KID: Cookie, the cook. He's got {gift.a} on the counter behind him.
+COOKIE: Everything I make tastes of BEIGE. I'd swap {gift.a} for anything with a bit of zing.
+
+SCENE: What is: Cookie, once the trade
+KID: Cookie's tasting everything, and saying "HA!" at it.
+
+SCENE: Give: anything to Cookie, before the trade
+COOKIE: That's got no zing. I need something that bites back.
+
+SCENE: Use / Give: the right thing with Cookie
+NARRATOR: {spice.kind}
+[a pause]
+COOKIE: {spice.thanks}
+COOKIE: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thanks, Cookie!
+
+REACTION: chat, point
+[news: cookieWants; if not cookiePaid]
+CLUE: Cookie would trade {gift.a} for something with a taste. Any taste. He sounded desperate. Suspiciously desperate.
+RECORD: Cookie's got {gift.a}! He'd swap it for the ZINGIEST thing in Antarctica!
+NANA: Poor Cookie's food has lost its zing. He'd give us {gift.a} for something with a bite to it.
+
+
+== Sparks ==
+
+WORDS: Getting each thing from Sparks
+coatHanger: Take this coat hanger. I never hang up my coat. I never take it OFF.
+hairpin: Here's a hairpin. I was picking up Peru on it.
+umbrella: Have the umbrella. It rained in here once. It was the pipes. It was the best day of the year.
+fanBelt: This rubber belt goes with something. I've been snapping it, for the rhythm.
+jumpRope: Take my jump rope. I got up to nine, and then I was sick on a transmitter.
+hairDryer: Here's a hair dryer. If you hold it to the mike, it sounds like Tuesday.
+marshmallows: Take these marshmallows. I tried them as earplugs. They go sticky.
+icePick: Take my ice pick. I use it for opening mail. There isn't any mail.
+
+SCENE: What is: Sparks, before the trade
+KID: Sparks, who runs the radio. That's {gift.a}, holding the door of the set shut.
+SPARKS: Eight months of STATIC! I'd give you {gift.a} for a tune. ANY tune. I've started to hum the static.
+
+SCENE: What is: Sparks, once the trade
+KID: Sparks is tapping one foot. I don't think it's stopped since we came in.
+
+SCENE: Give: anything to Sparks, before the trade
+SPARKS: Does it play a tune? Then I love it, but no.
+
+SCENE: Use / Give: the right thing with Sparks
+NARRATOR: {tune.kind}
+[a pause]
+SPARKS: {tune.thanks}
+SPARKS: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thanks, Sparks!
+
+REACTION: chat, point
+[news: sparksWants; if not sparksPaid]
+CLUE: Sparks has {gift.a}, and hasn't heard music since April. That's a motive. I'm not sure what for.
+RECORD: Sparks hasn't heard a song in EIGHT MONTHS! That's a terrible record! We could get {gift.a} for ONE TUNE!
+NANA: Sparks misses music. We'd get {gift.a} for anything with a tune in it. Even a silly one.
+
+
+== Gasket ==
+
+WORDS: Getting each thing from Gasket
+fanBelt: There! I had a belt all along! I just couldn't feel which pocket!
+icePick: Take my ice pick. It's been stuck to my hand since Sunday. *pop* There.
+jumpRope: Here's a jump rope. I was going to tie the tractor to it, and go home.
+lockerKey: This key was in the snow, right by the door. It's not one of mine. Mine are all frozen together.
+coatHanger: Take this. I use it to get the ice out of places. I won't say what places.
+canOpener: Have the can opener. I've been fixing the tractor with it. That's why it's a can now.
+umbrella: Take the umbrella. It went inside out in May. So did I, nearly.
+suspenders: Have my suspenders. These coveralls stand up without me.
+
+SCENE: What is: Gasket, before the trade
+KID: Gasket, who mends things. That's {gift.a}, hung on the side of the generator.
+GASKET: Can't feel my hands! If I had anything to put this one in, I'd give you {gift.a}. I'd give you the TRACTOR.
+
+SCENE: What is: Gasket, once the trade
+KID: Gasket's wiggling five fingers, and saying hello to each one.
+
+SCENE: Give: anything to Gasket, before the trade
+GASKET: Can I put my hand in it? Would it be WARM in there? Then no.
+
+SCENE: Use / Give: the right thing with Gasket
+NARRATOR: {mitt.kind}
+[a pause]
+GASKET: {mitt.thanks}
+GASKET: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thanks, Gasket!
+
+REACTION: chat, point
+[news: gasketWants; if not gasketPaid]
+CLUE: Gasket's got {gift.a}, and one very cold hand. We're looking for something that a hand would fit in.
+RECORD: Gasket's hand is the COLDEST HAND IN THE WORLD! Find something to stick it in, and we get {gift.a}!
+NANA: Gasket's poor hand. If we found something warm to put it in, I'm sure we could have {gift.a}.
+
+
+== Dr. Vesper ==
+
+WORDS: Getting each thing from Dr. Vesper
+hairDryer: Take my hair dryer. It's for the samples. They like to look nice.
+lockerKey: This key was frozen in a core from nine hundred feet down. I didn't write it up. I had questions.
+hairpin: A hairpin. I used it to get a snowflake out of a mitten.
+cake: Have this cake. I've been studying it. My conclusion is that it's a cake.
+eggWhisk: Here's my centrifuge. ...All right, it's an egg whisk. The money ran out.
+candyBar: Take this candy bar. I was going to drill a sample out of it.
+saltBag: You may have the salt. It was the control group.
+jumpRope: Take this rope. It has knots in it, every foot. I was measuring how far down I was feeling.
+
+SCENE: What is: Dr. Vesper, before the trade
+KID: Dr. Vesper, staring at a white wall. That's {gift.a} on the bench.
+VESPER: I've forgotten what summer looks like. I'd trade {gift.a} for a bit of it. Even a silly bit.
+
+SCENE: What is: Dr. Vesper, once the trade
+KID: Dr. Vesper's got sunglasses on. I don't know where they came from.
+
+SCENE: Give: anything to Dr. Vesper, before the trade
+VESPER: Very nice. It isn't very JULY, though, is it?
+
+SCENE: Use / Give: the right thing with Dr. Vesper
+NARRATOR: {summer.kind}
+[a pause]
+VESPER: {summer.thanks}
+VESPER: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thanks, Dr. Vesper!
+
+REACTION: chat, point
+[news: vesperWants; if not vesperPaid]
+CLUE: Dr. Vesper can't remember summer. I've written that down. We can have {gift.a} for something beachy.
+RECORD: Dr. Vesper's gone the longest EVER without a beach! Find something summery, and we get {gift.a}!
+NANA: Dr. Vesper needs a holiday. We'd get {gift.a} for anything that looks like the seaside.
+
+
+== Mr. Auger ==
+
+WORDS: Getting each thing from Mr. Auger
+suspenders: Take the suspenders. If I don't have to hear it, I can stand up straight on my own.
+coatHanger: Have this. I bent it to look for water. It just points down. It all points down.
+umbrella: The umbrella's yours. It drips in here. It's not supposed to be warm enough to drip.
+canOpener: Here's a can opener. I found it in the ice. It was already open.
+cake: You take the cake. I was saving it for when the knocking stopped.
+lockerKey: This was on the floor, by that hole in the wall. I thought that it was mine. It isn't mine.
+fanBelt: Take this belt. It's off the drill. Then it can't get started without me knowing.
+candyBar: Have this. I left one out for the knocking. It left the wrapper.
+
+SCENE: What is: Mr. Auger, before the trade
+KID: Mr. Auger, who runs the drill. That's {gift.a}, sticking out of his boot.
+AUGER: Hear that? Knock, knock. Down there. All day. I'd give you {gift.a} for a bit of quiet.
+
+SCENE: What is: Mr. Auger, once the trade
+KID: Mr. Auger's smiling at the floor. The floor's still knocking. He can't hear it.
+
+SCENE: Give: anything to Mr. Auger, before the trade
+AUGER: Can't put that in my ears. I tried a spoon. Don't try a spoon.
+
+SCENE: Use / Give: the right thing with Mr. Auger
+NARRATOR: {hush.kind}
+[a pause]
+AUGER: {hush.thanks}
+AUGER: {gift.line}
+[and it changes hands]
+KID: {gift.Name}. Thanks, Mr. Auger!
+
+REACTION: chat, point
+[news: augerWants; if not augerPaid]
+CLUE: Mr. Auger hears knocking under the drill. So do I. He'd swap {gift.a} for something to stop his ears.
+RECORD: That's the DEEPEST knock-knock joke in the world! He'd give us {gift.a} just to not hear it!
+NANA: Mr. Auger can't sleep for the knocking. Something soft over his ears, and he'd give us {gift.a}.
+
+
+== The locked cabinet ==
+
+WORDS: Getting each thing from the locked cabinet
+marshmallows: Marshmallows. With a label. "EXPERIMENT 4: NOT EATING THEM."
+hairpin: A hairpin. "EXHIBIT B." There isn't an Exhibit A. I like this place more and more.
+musicBox: A music box. The label says "PLAYS BY ITSELF. INVESTIGATE LATER."
+mixTape: A tape. "SUMMER HITS. DO NOT PLAY WHEN SAD."
+toothpaste: Toothpaste. She had it locked up. She's seen how people squeeze it.
+eggWhisk: An egg whisk. "PROPERTY OF THE LAB." No, it isn't.
+cottonBalls: Cotton balls. The label says "CLOUDS (SMALL)."
+icePick: An ice pick, wrapped in a sock. "BLUNT ONE. FOR VISITORS."
+flamingo: A plastic flamingo. The label says "SPECIMEN 1. IT NEVER BLINKS."
+
+SCENE: What is: locked cabinet, before it is open
+KID: A cabinet with a letter lock. Six letters. If you look in the crack, there's {gift.a} in there.
+VESPER: Six letters! It's been driving everybody mad since May. I've forgotten it myself.
+
+SCENE: Open / Push / Pull / Use: locked cabinet, once it is open
+KID: It's empty. All that's left is a note. "WELL DONE."
+
+SCENE: Open / Push / Pull / Use: locked cabinet, as CLUE
+CLUE: Six letters. The A, the I and the T are worn. There's a snowflake painted on the door. And everybody's been doing it since May.
+[a pause]
+CLUE: "WAITED." *click* Case closed. ...Cabinet open.
+[and it changes hands]
+CLUE: {gift.line}
+
+SCENE: Open / Push / Pull / Use: locked cabinet, CLUE is gone
+KID: What would {clue} do? {clue} would look at which letters are worn. The A, the I, the T... and somebody's underlined "SINCE MAY."
+[a pause]
+KID: "WAITED." *click* ...I wish {clue} had seen that.
+[and it changes hands]
+KID: {gift.line}
+
+SCENE: Open / Push / Pull / Use: locked cabinet, before it is open
+RECORD: "MUSCLE!" No. "FASTER!" No. ...That one's too long. {clue}'s the one who reads all those detective books!
+NANA: "PLEASE." No? That usually works. {clue} would know. It's just like the ones in those paperbacks.
+CLUE: I only need a minute with it.
+
+REACTION: chat, point
+[news: cabinetLocked; if not cabinetDone]
+CLUE: There's a letter lock in the lab, with {gift.a} behind it. Let ME at it. I've read about these.
+RECORD: That cabinet in the lab's got {gift.a} in it! It wants a six-letter word! I only know loud ones! Ask {clue}!
+NANA: There's {gift.a} in Dr. Vesper's cabinet. It's a puzzle. {clue} would like that. It'd cheer {clue} up.
+
+
+== The top of the Pole ==
+
+WORDS: Getting each thing from the top of the Pole
+umbrella: An umbrella! It blew all the way up here! That's an UMBRELLA record!
+coatHanger: There's a coat hanger! Somebody hung their coat on the TOP of the BOTTOM of the WORLD!
+beachBall: A beach ball! It was stuck behind the gold one! It's nearly bigger!
+kazoo: A kazoo! Somebody climbed up here to play a KAZOO! I'm not the first! ...I'm the first to get it DOWN!
+jumpRope: A jump rope! They must have been trying to lasso the moon!
+pickles: A jar of PICKLES! That's the highest pickle in Antarctica!
+sockPuppet: A sock puppet! He's got the best view in the WORLD! He looks sick!
+teaCozy: A tea cozy! Somebody gave the Pole a HAT!
+
+SCENE: What is: top of the Pole, before it is empty
+KID: There's {gift.a} on top of the Pole, next to the gold ball. It's twelve feet up, and it's all ice.
+
+SCENE: Pick up / Pull / Push / Use: top of the Pole, once it is empty
+KID: There's only the gold ball left. It ought to stay. It's sort of the point.
+
+SCENE: Pick up / Pull / Push / Use: top of the Pole, as RECORD
+RECORD: STAND BACK! World record for climbing the WORLD! Three! Two! ONE!
+[a pause]
+RECORD: Four seconds! And nobody else has EVER done it, so nobody can tell me it's SLOW!
+[and it changes hands]
+RECORD: {gift.line}
+
+SCENE: Pick up / Pull / Push / Use: top of the Pole, RECORD is gone
+KID: "Don't look down, and don't stop yelling." That's what {record} always said. ...Aaaaaaaaaa!
+[a pause]
+KID: Nine seconds. {record} still holds it. {record} can always hold it.
+[and it changes hands]
+KID: {gift.line}
+
+SCENE: Pick up / Pull / Push / Use: top of the Pole, before it is empty
+CLUE: I got one foot up. I slid down with dignity. {record} climbs everything. This is a job for {record}.
+NANA: I can't, not in mittens. Nana says not to climb what you can't hug. {record} would be up there like a squirrel.
+RECORD: That's not a pole. That's a DARE.
+
+REACTION: chat, point
+[news: poleHigh; if not poleDone]
+CLUE: There's {gift.a} on top of the South Pole. It would take somebody reckless. I'm looking at {record}.
+RECORD: There's {gift.a} on top of the POLE! And nobody's climbed it! I'm going to CLIMB it!
+NANA: Somebody's left {gift.a} on top of the Pole. {record} could get up there. Tell {record} to wear a scarf.
+
+
+== What the Admiral is standing on ==
+
+WORDS: Getting each thing from the Admiral
+candyBar: A candy bar. It's a bit flat. It's been under an admiral.
+hairDryer: So THAT'S why he looks so fluffy. It's a hair dryer.
+kazoo: A kazoo. ...So that's what the noise was.
+paperPalm: A little paper palm tree. I think that he was going on holiday.
+ovenMitt: An oven mitt. He was keeping it warm. Or it was keeping him warm.
+hotSauce: Hot sauce. It explains the hopping.
+earmuffs: Earmuffs. Do penguins even HAVE ears? I didn't like to ask.
+pillow: A pillow. He was only standing on it. He says that he never sleeps on duty.
+musicBox: A music box. It's still warm. He gave it one last look.
+lockerKey: A key. He's been standing on it since somebody dropped it. He says they were in a hurry.
+
+SCENE: What is: the Admiral, before he steps off it
+KID: A penguin, in a very small tie. He's standing on {gift.a}, and he's pretending that he isn't.
+ADMIRAL: HONK.
+
+SCENE: Push / Pull / Pick up: the Admiral, once he has stepped off it
+ADMIRAL: HONK.
+KID: That's all he had. He's turned out his pockets. He hasn't got pockets.
+
+SCENE: Push / Pull / Pick up: the Admiral, as NANA
+NANA: Good evening, sir. My nana says a gentleman always gives up his seat. Would you be a dear?
+ADMIRAL: ...Honk.
+[he steps off it]
+NANA: {gift.line}
+
+SCENE: Push / Pull / Pick up: the Admiral, NANA is gone
+KID: {nana} would just have ASKED him. ...Excuse me, sir. {nana}'s nana says that a gentleman gives up his seat.
+[a pause]
+ADMIRAL: ...Honk.
+KID: He took off his tie for a second. I think that it was for {nana}.
+[he steps off it]
+KID: {gift.line}
+
+SCENE: Push / Pull / Pick up: the Admiral, before he steps off it
+ADMIRAL: HONK!
+CLUE: He won't talk. I've tried good cop AND bad cop. He wants somebody with manners. He wants {nana}.
+RECORD: He's the most stubborn penguin in the WORLD! {nana} could do it! Old people LOVE {nana}!
+NANA: He only wants asking nicely.
+
+REACTION: chat, point
+[news: admiralStands; if not admiralDone]
+CLUE: The Admiral's standing on {gift.a}. He won't crack. {nana} has a way with that sort of person.
+RECORD: The penguin's got {gift.a} under his FEET! He won't budge! Get {nana}! {nana}'s good at being POLITE!
+NANA: The Admiral's standing on {gift.a}. I'll have a word. He's just like my nana's friend Mr. Pell.
+
+
+== Things with something in them ==
+
+WORDS: Getting each thing from the vending machine
+candyBar: A CANDY BAR! It had one the whole time! It was ashamed of it!
+hotSauce: Hot sauce. It's the only thing in there that hasn't frozen.
+toothpaste: Toothpaste. Mint. I suppose it's sort of like ice.
+cottonBalls: Cotton balls. The button said "SNOW." That's cheating.
+mixTape: A tape. The button said "ICE, VARIOUS ARTISTS."
+
+SCENE: What is: vending machine, before it is empty
+KID: A vending machine. "ICE. SNOW. MORE ICE." There's something else, stuck at the back. It might want a thump.
+
+SCENE: Push / Pull / Use: vending machine, before it is empty
+NARRATOR: *whirr* ...*thump* ...*clunk*
+[and it changes hands]
+KID: {gift.line}
+
+WORDS: Getting each thing from the laundry bag
+pillow: A pillow. It's the one that everybody's been blaming each other for.
+teaCozy: A tea cozy. Or a hat, for somebody with two very sad ears.
+ovenMitt: An oven mitt, in with the socks. It's been trying to pass.
+earmuffs: Earmuffs. One of them's shrunk.
+sockPuppet: A sock with a FACE. ...Oh. It's a puppet. It's a puppet. All right.
+beachBall: A beach ball, folded up very small. Somebody packed it, in hope.
+kazoo: A kazoo. It's been through the wash. It's very clean, and a bit flat.
+
+SCENE: What is: laundry bag, before it is empty
+KID: A laundry bag. In with the socks there's something that isn't a sock.
+
+SCENE: Open / Pull / Pick up: laundry bag, before it is empty
+KID: Sock. Sock. Sock. Not a sock.
+[and it changes hands]
+KID: {gift.line}
+
+WORDS: Getting each thing from the parka
+kazoo: A kazoo, in the secret pocket. With the instructions. "HUM."
+hotSauce: Hot sauce. It's what they put in their boots.
+cottonBalls: Cotton balls. So THAT'S how you sleep through eleven people snoring.
+earmuffs: Earmuffs! Under the hood! That's a parka that wears its own hat.
+sockPuppet: A sock puppet. He was looking out of the pocket. I think he saw us come in.
+paperPalm: A paper palm tree. Somebody was carrying it next to their heart.
+mixTape: A tape. "SONGS WITH THE WORD SUN IN THEM."
+toothpaste: Toothpaste. "MINT. EXTRA COLD." Who NEEDS that here?
+
+SCENE: What is: spare parka, before it is empty
+KID: A spare parka, on a hook. One of the pockets is bulging. It isn't feathers.
+
+SCENE: Open / Pick up / Pull: spare parka, before it is empty
+KID: There's nobody in it. I checked twice. So I don't think they'd mind.
+[and it changes hands]
+KID: {gift.line}
+
+WORDS: Getting each thing from the snow tractor
+flamingo: A plastic flamingo! In the passenger seat! With its seat belt on!
+beachBall: A beach ball. It was the spare tire.
+paperPalm: A paper palm tree, hanging off the mirror. It smells of coconuts, and engine.
+hotSauce: Hot sauce. The gas cap says "PREMIUM."
+pickles: A jar of pickles, in the cup holder. It's a perfect fit.
+pillow: A pillow, shaped like whoever sits here.
+musicBox: A music box, where the radio ought to be. They made do.
+
+SCENE: What is: snow tractor, before it is empty
+KID: A snow tractor, up to its windows in snow. There's something on the seat.
+
+SCENE: Open / Pull / Use: snow tractor, before it is empty
+NARRATOR: *crrrrk* ...*fwump*
+KID: The door's open. So's all the snow. Wait. There.
+[and it changes hands]
+KID: {gift.line}
+
+WORDS: Getting each thing from the shelf of tapes
+mixTape: This one isn't static! It says "DANCING." It's been filed under "FAULTS."
+musicBox: A music box, in a tape case. It says "MONDAY." That's the best Monday in here.
+kazoo: A kazoo, in between Tuesday and Wednesday. That's what Wednesday's afraid of.
+earmuffs: Earmuffs. They're next to Wednesday. I think that's on purpose.
+cottonBalls: Cotton balls, in the Wednesday box. It says "USE THESE FIRST."
+teaCozy: A tea cozy. It's been keeping the big tape machine warm.
+
+SCENE: What is: shelf of tapes, before it is empty
+KID: Reel after reel of tape. One of the boxes rattles. Tape doesn't rattle.
+
+SCENE: Open / Pull / Pick up: shelf of tapes, before it is empty
+SPARKS: Go on, then. Any of them but Wednesday.
+[and it changes hands]
+KID: {gift.line}
