@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { names } from '../src/cast/names.ts';
+import { wardrobe } from '../src/cast/wardrobe.ts';
 import { recast } from '../src/cast/cast.ts';
 import { play } from '../src/core/autoplay.ts';
 import { type Move, solve } from '../src/core/solver.ts';
@@ -61,5 +62,12 @@ test('a stroll around the abbey changes nothing that matters', () => {
     const world = act(recast(assemble(scenario, plan(scenario, seed)), seed), smallTalk);
     assert.equal(world.state.ended, null);
     assert.equal(world.state.flags.ruined ?? false, false);
+  }
+});
+
+test("everybody at the abbey has something to say about every outfit worn there", () => {
+  for (const by of ['keeper', 'gardener', 'weaver', 'archivist', 'ringer']) {
+    const said = scenario.dialog.pieces.filter((p) => p.talk === 'notice' && p.by === by && p.wearing).map((p) => p.wearing);
+    assert.deepEqual(said.sort(), wardrobe('chiaroscuro').map((o) => o.id).sort(), by);
   }
 });

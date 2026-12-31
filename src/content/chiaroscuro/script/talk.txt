@@ -86,6 +86,56 @@ VEIL: Careful what you wake tonight.
 == Guild notes ==
 
 REACTION: notice, point
+KEEPER (candlekeeper): You wear the robe. Then you know the first rule. Never blow. Only ask.
+KEEPER (bellringer): A ringer, down among the candles? Tread softly. They flinch at bells.
+KEEPER (nightgarden): There is moss on your hem. The nave has missed the smell of it.
+KEEPER (starcloak): Somebody has sewn you a sky. Ours stopped moving. Does yours?
+KEEPER (glassmaker): A glassmaker. The rose window has been waiting to be looked at properly.
+KEEPER (weaver): That shawl is the color the east window used to turn, just before morning.
+KEEPER (scribe): Ink to the elbows. Good. Somebody ought to write down how dark it was.
+KEEPER (pilgrim): You have walked far, to come on the one night that will not end. Sit, if you like.
+
+REACTION: notice, point
+GARDENER (candlekeeper): Wax on your sleeve. Mind the moths, child. They will think you are the way home.
+GARDENER (bellringer): When you ring, my lilies open. Have they told you that, up there?
+GARDENER (nightgarden): One of mine! Then you know not to step on the blue ones.
+GARDENER (starcloak): Do not lean over the pool in that. The fish will try to learn the constellations.
+GARDENER (glassmaker): Glass is only sand that saw a great light once. Be kind to it.
+GARDENER (weaver): I grew the dye in that shawl. It took nine summers to agree to be that color.
+GARDENER (scribe): You have written on your own hands. So does the ivy, on everything.
+GARDENER (pilgrim): There are seeds in the hem of that cloak. Shake it out here. Let us see where you have been.
+
+REACTION: notice, point
+WEAVER (candlekeeper): That robe has been mended by six different hands. One of them was mine.
+WEAVER (bellringer): A ringer's tunic. I leave the shoulders loose, so that the arms can remember the rope.
+WEAVER (nightgarden): You have pulled a thread on a thorn. Leave it. The garden likes to keep something.
+WEAVER (starcloak): I sewed those stars in the order they came out. The last one is still in my needle.
+WEAVER (glassmaker): So many burns in one apron. Every one of them is a window somewhere.
+WEAVER (weaver): You wear the shawl. Then your fingers are already counting. So are mine.
+WEAVER (scribe): Ink will never leave that cloth. Cloth is a very loyal sort of page.
+WEAVER (pilgrim): Good plain wool, and rained on by strangers. I could not weave that if I tried.
+
+REACTION: notice, point
+ARCHIVIST (candlekeeper): Keep that wax away from the charts. The last drip became an island.
+ARCHIVIST (bellringer): I have every hour that you ever rang, written down. The page for tonight is still wet.
+ARCHIVIST (nightgarden): I have a pressed fern from your garden. It is still a little indignant.
+ARCHIVIST (starcloak): Third star from the hem. It is a little too far to the left. Forgive me. I notice.
+ARCHIVIST (glassmaker): You make the windows. I only write down what comes through them.
+ARCHIVIST (weaver): A shawl is a book that keeps you warm. I have often been jealous.
+ARCHIVIST (scribe): A scribe! Is your hand sore? Mine has been sore since the second age.
+ARCHIVIST (pilgrim): Every road on my maps ends at this door. I have always wanted to ask somebody if it is so.
+
+REACTION: notice, point
+RINGER (candlekeeper): From up here, your candles look like a town. I ring for it sometimes.
+RINGER (bellringer): You have the tunic. Have you the ears? What did you say? Yes. You have the ears.
+RINGER (nightgarden): I can smell the garden on you. It does not climb this high by itself.
+RINGER (starcloak): Hold still. I thought for a moment that they were moving again.
+RINGER (glassmaker): One wrong note, and all your work is on the floor. I think about that at every rope.
+RINGER (weaver): Warp, weft. Pull, let go. We have the same trade, you and I. Yours is quieter.
+RINGER (scribe): How do you spell the sound of a bell? I have always wanted somebody to ask.
+RINGER (pilgrim): Did you hear us from the road? Good. That is what the big one is for.
+
+REACTION: notice, point
 KEEPER: Walk gently beneath the rose window.
 GARDENER: Do not drop bright metal into the still pool.
 WEAVER: Every thread remembers who pulled it.

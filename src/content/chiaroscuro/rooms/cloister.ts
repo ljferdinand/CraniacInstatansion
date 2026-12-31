@@ -11,8 +11,8 @@ function courtyard(morning: 0 | 1 | 2): Canvas {
     if (morning === 2) c.pool(122, 74, 60, 60, 1).oval(122, 70, 12, 24, YELLOW).oval(122, 70, 10, 20, CREAM).oval(122, 70, 7, 14, WHITE);
   } else {
     // Moon and pale clouds, over the courtyard walls
-    c.oval(32, 24, 7, 14, CREAM).pool(32, 24, 18, 30, 1).oval(30, 20, 1.5, 3, SILVER);
     c.ramp(0, 42, 240, 58, [NAVY, MIDNIGHT, NAVY]);
+    c.oval(32, 24, 7, 14, CREAM).pool(32, 24, 18, 30, 1).oval(30, 20, 1.5, 3, SILVER);
   }
   for (let x = 8; x < 240; x += 28) pillar(c, x, 24, 76);
   // Mossy courtyard floor and stone path

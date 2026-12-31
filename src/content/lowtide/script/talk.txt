@@ -671,112 +671,64 @@ DEAL: I'm not done with this town. It's still got something of ours.
 == The people of Slack Harbor ==
 
 REACTION: notice, point
-CAPTAIN (purplejacket): That's a fine purple. We'd fly that for "all is well, but strangely."
-CAPTAIN (bowling): A bowling shirt. Good. If the ground ever moves again, you'll know how to stand.
-CAPTAIN (coveralls): Coveralls! Are you the engineer? Please say you're the engineer.
-CAPTAIN (letterman): What does the letter stand for? At sea it'd mean "keep clear, I'm on fire."
-CAPTAIN (tracksuit): You look fast. Could you run out and see what's keeping the sea?
-CAPTAIN (overalls): Overalls. My first mate wore overalls. He went ashore. He LIKED it.
-CAPTAIN (plaid): Plaid. If I look at the lines, it nearly feels like something's moving. Turn a bit?
 CAPTAIN (raincoat): A raincoat! At last, somebody dressed for a boat.
-CAPTAIN (scout): Can you do knots? I've tied this booth down twice, and it's STILL not moving.
-CAPTAIN (marching): Brass buttons! I ought to be saluting you. I would, if I could let go.
-CAPTAIN (prom): Well, look at you. Dressed for the captain's table. It's on its side, I'm afraid.
 CAPTAIN (hawaiian): Now that's a cruise shirt. All you need's a cruise.
-CAPTAIN (skeleton): Bones, is it? We'd fly that one too. I'm not allowed to, any more.
-CAPTAIN (mascot): I've seen some things over the rail, but never one with a zipper.
-CAPTAIN (karate): White suit, bare feet. You're dressed to scrub a deck. I'll keep you in mind.
-CAPTAIN (hotdog): Is it a bun, or a life jacket? ...Would it FLOAT?
+CAPTAIN (sailor): Stripes! You're crew. Good. Go and tell the sea that we're ready.
+CAPTAIN (waders): Waders! They'd have been just the thing for this harbor. On Saturday.
+CAPTAIN (lifevest): A life vest. Very sensible. You could still fall over, and land on something.
+CAPTAIN (sweater): That's a proper sweater. Every village has its own knot, so they know where to send you back.
+CAPTAIN (wetsuit): All dressed to dive, I see. I'd check first. I didn't check.
+CAPTAIN (lobster): Permission to come aboard, whatever you are. Mind the rails with those.
 
 REACTION: notice, point
-GULL (purplejacket): PURPLE! LIKE A MUSSEL! OPEN UP!
-GULL (bowling): SHIRT HAS A NAME ON IT! NAME IS NOT GERALD! BAD SHIRT!
-GULL (coveralls): MANY POCKETS! WHAT IS IN POCKETS! IS IT CHIPS!
-GULL (letterman): BIG LETTER! IS IT G! IT SHOULD BE G!
-GULL (tracksuit): SHINY LEGS! SWISHY SWISHY! LIKE A SARDINE!
-GULL (overalls): STRAPS! GERALD CAN CARRY YOU BY STRAPS! MAYBE! TRY!
-GULL (plaid): SQUARES! TABLECLOTH! WHERE IS PICNIC!
 GULL (raincoat): YELLOW! LIKE THE BOAT PEOPLE! WHERE ARE BOAT PEOPLE!
-GULL (scout): LITTLE BADGES! SHINY! GIVE ONE! GIVE!
-GULL (marching): GOLD BUTTONS! GERALD WANTS! GERALD COUNTED! NINE!
-GULL (prom): FRILLS! GOOD NEST! STAND STILL!
 GULL (hawaiian): FLOWERS! NO GOOD! NOT FOOD! GERALD TRIED ONE!
-GULL (skeleton): BONES! WHO ATE YOU! WAS IT GOOD!
-GULL (mascot): BIG HEAD! WHAT ARE YOU! GERALD IS NOT SCARED! ...STAY THERE!
-GULL (karate): WHITE! LIKE GERALD! COUSIN!
-GULL (hotdog): FOOD! FOOD! IT IS WALKING! FOOD!
+GULL (sailor): STRIPES! SAILOR! SAILORS HAVE SANDWICHES! WHERE!
+GULL (waders): BIG PANTS! ROOM FOR FISH IN THERE! IS THERE FISH IN THERE!
+GULL (lifevest): PUFFY! GERALD IS ALSO PUFFY! LOOK! PUFF!
+GULL (sweater): WOOL! GOOD NEST! TAKE IT OFF! NO? GERALD WILL WAIT!
+GULL (wetsuit): SHINY! SLIPPERY! ARE YOU A SEAL! SEALS OWE GERALD!
+GULL (lobster): LOBSTER! BIG LOBSTER! BIGGEST LOBSTER! GERALD NEEDS A BIGGER GERALD!
 
 REACTION: notice, point
-DOT (purplejacket): Ooh, purple. You look like a blackberry, love. I'd have put you in a pie.
-DOT (bowling): Bowling, is it? Mind you don't knock over my stools.
-DOT (coveralls): You'd be handy, love. The sink's been making a noise since Sunday. It's missing something, too.
-DOT (letterman): Big letter on you. Is it the first one of your name, or your favorite?
-DOT (tracksuit): You must've worked up an appetite. It's a pity about what I've got for it.
-DOT (overalls): Overalls. Good. You won't mind a splash.
-DOT (plaid): I had curtains in that plaid. I had cushions, too. It was hard to find the window.
 DOT (raincoat): Hang your coat up, love. It's not going to rain. I'd be GLAD if it rained.
-DOT (scout): Is there a badge for soup? I'll sign for it. I'll sign anything if you finish the bowl.
-DOT (marching): Are you in the parade, love? We used to have a boat parade. We'll... yes. Well.
-DOT (prom): Oh, don't you look a picture! And here's me, with onion on my elbow.
 DOT (hawaiian): That shirt's cheered me right up. It's got more flowers than the whole town.
-DOT (skeleton): You're all bones! Sit down. SIT. I'll get the big ladle.
-DOT (mascot): No animals in the kitchen, love. ...Oh! It's a hat! It's ALL a hat!
-DOT (karate): White, love? In a soup kitchen? That's courage, that is.
-DOT (hotdog): We don't do hot dogs, love. I wouldn't know where to look.
+DOT (sailor): Look at you, all shipshape. You'll be wanting two bowls, then. Sailors do.
+DOT (waders): Waders, in my kitchen? You've heard how full I pour the bowls.
+DOT (lifevest): You won't need that, love. The soup's not THAT deep.
+DOT (sweater): Now that's a sweater. Somebody loves you, or somebody's got a lot of wool.
+DOT (wetsuit): You'll catch your death in that, love. Sit by the stove. You might squeak a bit.
+DOT (lobster): Oh! Oh, love. Don't stand so near the pot. It's giving me a turn.
 
 REACTION: notice, point
-PYM (purplejacket): A purple jacket. How festive. As if there were something to take our minds off.
-PYM (bowling): Bowling! Yes! Do more bowling. Indoors. Facing away from the harbor.
-PYM (coveralls): If you've come about a leak, there isn't one. If anything, it's the reverse.
-PYM (letterman): One letter on the jacket. I've had a great many letters this week. I filed them.
-PYM (tracksuit): No running, please. Running makes people ask what from.
-PYM (overalls): Overalls. Very sensible. Is there some work being done? There's no need for any work.
-PYM (plaid): I like plaid. Every line goes exactly where you expect it to.
 PYM (raincoat): A raincoat? Why? Has somebody said that there's WATER? ...There is, of course. Plenty.
-PYM (scout): A scout. You'll have been taught to notice things. I'd be obliged if you didn't.
-PYM (marching): A uniform! At last. Stand over there, and look as if everything's in hand.
-PYM (prom): Evening dress. That's the spirit. Nothing's wrong at a party.
 PYM (hawaiian): A holiday shirt. Quite right. It's a seaside town. There's the side. And there's the...
-PYM (skeleton): I don't think a skeleton gives quite the right impression. Could you smile? ...Ah.
-PYM (mascot): The town has no rule about that costume. I shall write one tonight.
-PYM (karate): No kicking in the harbor office. I've had it only just straightened.
-PYM (hotdog): You're dressed as a hot dog. I've decided that's normal. I've decided that about a lot of things.
+PYM (sailor): Very nautical. Visitors like that. It suggests that there's something to sail on.
+PYM (waders): Waders. Good. Anybody who sees those will assume that there's water. Stay all week.
+PYM (lifevest): A life vest! Quite right. Safety first. There's so much sea about. Generally.
+PYM (sweater): A fisherman's sweater. The fishing's excellent. The fish have never been easier to find.
+PYM (wetsuit): Going for a swim? Splendid. It's a bit of a walk, at present. Take a sandwich.
+PYM (lobster): The Lobster Festival is in August. I'd like it noted that we're still having it.
 
 REACTION: notice, point
-WREN (purplejacket): *yawn* That's the color it goes out there, just after the sun's down. Used to go.
-WREN (bowling): *yawn* Is that a name on your shirt? I read it twice. I've forgotten it twice.
-WREN (coveralls): *yawn* Did you come to oil the lamp? It isn't the oil. It's the sea.
-WREN (letterman): *yawn* I had a jacket with a letter on it. Z, I think. Z, Z, Z...
-WREN (tracksuit): *yawn* You ran up all those stairs? I'd have to lie down for a week.
-WREN (overalls): *yawn* You look like somebody who gets up early. I used to know what early was.
-WREN (plaid): *yawn* It's like a blanket with buttons. Can I just lean on it? No? No.
 WREN (raincoat): *yawn* That's my coat. No. Mine's on the hook. There's two coats. There's two of YOU.
-WREN (scout): *yawn* I'd have a badge in staying awake. I'd swap it for a badge in not.
-WREN (marching): *yawn* No drums. Please. Nobody's got a drum, have they?
-WREN (prom): *yawn* You look like a dream. No, I mean it. I had this one on Monday.
 WREN (hawaiian): *yawn* It's a very loud shirt. It's all right. It's the only loud thing up here.
-WREN (skeleton): *yawn* I can see right through you. That's not good. I ought to lie down.
-WREN (mascot): *yawn* There's a big furry animal in my lighthouse. That's it. That's the tiredness.
-WREN (karate): *yawn* Is that pajamas? You came in your PAJAMAS? I'm so jealous.
-WREN (hotdog): *yawn* I've been awake since Sunday, and I've just seen a hot dog. Is that a lot of days?
+WREN (sailor): *yawn* I tried counting stripes once. It's like sheep. You're not helping.
+WREN (waders): *yawn* You could sleep standing up in those. They'd hold you. I'm only saying.
+WREN (lifevest): *yawn* That's got a pillow built in. You're wearing a PILLOW.
+WREN (sweater): *yawn* That looks so warm. If you hear snoring, it's the lamp.
+WREN (wetsuit): *yawn* Did you swim here? In what? No, don't tell me. It's gone again.
+WREN (lobster): *yawn* There's a lobster at the top of my stairs. All right. All right. That's fine.
 
 REACTION: notice, point
-DIVER (purplejacket): PURPLE. I SAW A FISH THAT COLOR. IT WAS VERY FULL OF ITSELF.
-DIVER (bowling): BOWLING. I WOULD LIKE TO BOWL. I AM ALREADY WEARING THE BALL.
-DIVER (coveralls): COVERALLS. MINE COVER MORE.
-DIVER (letterman): IS THAT LETTER FOR ME? I CANNOT READ IT. IT IS FOGGY IN HERE.
-DIVER (tracksuit): YOU LOOK QUICK. I HAVE BEEN CROSSING THIS HARBOR SINCE MARCH.
-DIVER (overalls): OVERALLS. I HAD A PAIR. THE PRESSURE GOT THEM.
-DIVER (plaid): SQUARES. LIKE A NET. NO OFFENSE. I HAVE BAD MEMORIES OF NETS.
 DIVER (raincoat): A RAINCOAT. HA. HA HA. THAT WOULD NOT LAST A MINUTE. DOWN HERE. BEFORE.
-DIVER (scout): ARE YOU LOST? SCOUTS ARE NOT SUPPOSED TO BE LOST. I WILL TELL NOBODY.
-DIVER (marching): CAN YOU MARCH IN LEAD BOOTS? I CAN. SLOWLY. THERE. THAT WAS ONE.
-DIVER (prom): VERY SMART. I AM ALSO WEARING MY GOOD SUIT.
 DIVER (hawaiian): FLOWERS. WE HAVE THOSE DOWN HERE. THEY EAT PEOPLE.
-DIVER (skeleton): AH. YOU MUST BE THE LAST DIVER.
-DIVER (mascot): THAT IS A VERY GOOD HELMET. DOES IT LEAK?
-DIVER (karate): WHITE SUIT. BLACK SUIT. WE COULD PLAY CHESS.
-DIVER (hotdog): YOU ARE BAIT. I DO NOT MEAN THAT RUDELY. I WOULD JUST BE CAREFUL.
+DIVER (sailor): A SAILOR. YOU ARE THE ONES WHO STAY ON TOP. I HAVE HEARD OF YOU.
+DIVER (waders): THOSE ARE HALF A SUIT. WHERE DO YOU KEEP THE OTHER HALF?
+DIVER (lifevest): THAT GOES UP. MINE GOES DOWN. WE WOULD MEET ONCE.
+DIVER (sweater): WOOL. I HAVE THREE OF THOSE ON UNDER THIS. IT IS STILL MARCH IN HERE.
+DIVER (wetsuit): SO THIN. SO BENDY. IN MY DAY A SUIT CAME WITH A CRANE.
+DIVER (lobster): YOU HAVE COME FOR ME AT LAST. I SAID SORRY ABOUT YOUR COUSIN.
 
 REACTION: notice, point
 [if gurgling]

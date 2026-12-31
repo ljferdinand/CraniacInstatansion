@@ -118,11 +118,12 @@ function limb(p: Painter, o: Outfit, region: Region, view: View, through: Point[
   }
 }
 
-function hand(p: Painter, [x, y]: Point, far = false): void {
+function hand(p: Painter, o: Outfit, [x, y]: Point, far = false): void {
   const [l, t] = [Math.round(x - 1.5), NECK + Math.round(y - 1)];
-  const ink = far ? 'S' : 's';
+  const bare = o.glove ?? 's';
+  const ink = far ? dark(bare) : bare;
   p.box(l, t, l + 3, t + 2, ink);
-  p.dot(l + 3, t + 2, 'S');
+  p.dot(l + 3, t + 2, dark(bare));
 }
 
 /** Chest, coat tails and trimmings, all as they hang on somebody standing still. */
@@ -152,8 +153,8 @@ function side(p: Painter, o: Outfit, pose: Pose): void {
   const arm = (i: number) => {
     const elbow = reach(shoulder, UPPER, arms[i].upper);
     const wrist = reach(elbow, FORE - 1, arms[i].fore);
-    limb(p, o, 'sleeve', 'side', [shoulder, elbow, wrist], 4.2, 11.5, 2, i === 1);
-    hand(p, reach(wrist, 2, arms[i].fore), i === 1);
+    limb(p, o, 'sleeve', 'side', [shoulder, elbow, wrist], o.sleeve ?? 4.2, 11.5, 2, i === 1);
+    hand(p, o, reach(wrist, 2, arms[i].fore), i === 1);
   };
   const leg = (i: number) => {
     const { thigh, shin, swing } = legs[i];
@@ -233,8 +234,8 @@ function facing(p: Painter, o: Outfit, view: View, pose: Pose): void {
     const flex = Math.min(1, (g.elbow + g.pump * forward + g.swing * forward * 0.7) / 110);
     const elbow = reach(shoulder, UPPER, upper * way);
     const wrist = reach(elbow, Math.max(1.5, (FORE - 1) * (walking ? 1 - flex * 0.75 : 1)), fore * way);
-    limb(p, o, 'sleeve', view, [shoulder, elbow, wrist], 4.2, right ? 20.5 : 2.5, 1);
-    hand(p, reach(wrist, 2, fore * way));
+    limb(p, o, 'sleeve', view, [shoulder, elbow, wrist], o.sleeve ?? 4.2, right ? 20.5 : 2.5, 1);
+    hand(p, o, reach(wrist, 2, fore * way));
   });
   // Epaulets and puffed sleeves sit on top of the arms.
   const trim = new Painter();

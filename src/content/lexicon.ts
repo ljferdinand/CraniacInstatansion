@@ -59,6 +59,7 @@ export const spelled: Lexicon = {
   fogged: 'F AO1 G D', glorp: 'G L AO1 R P', glowworm: 'G L OW1 W ER2 M', glowworms: 'G L OW1 W ER2 M Z', gumball: 'G AH1 M B AO2 L', "here'll": 'HH IH1 R AH0 L',
   hnngh: 'HH AH1 N NG', inkwell: 'IH1 NG K W EH2 L', limpet: 'L IH1 M P IH0 T', minty: 'M IH1 N T IY0', mislay: 'M IH0 S L EY1', "nobody'll": 'N OW1 B AA2 D IY0 L',
   ohhh: 'OW1 OW1', "one'll": 'W AH1 N AH0 L', oooo: 'UW1 UW1', periwinkle: 'P EH1 R IY0 W IH2 NG K AH0 L', porthole: 'P AO1 R T HH OW2 L', purl: 'P ER1 L', pym: 'P IH1 M', "pym's": 'P IH1 M Z',
+  candlekeeper: 'K AE1 N D AH0 L K IY2 P ER0', "candlekeeper's": 'K AE1 N D AH0 L K IY2 P ER0 Z',
   "shan't": 'SH AE1 N T', shhhh: 'SH SH SH SH', shhhhhh: 'SH SH SH SH SH', skraw: 'S K R AO1', slops: 'S L AA1 P S', snorkels: 'S N AO1 R K AH0 L Z', somebodies: 'S AH1 M B AA2 D IY0 Z',
   speckles: 'S P EH1 K AH0 L Z', swishy: 'S W IH1 SH IY0', "thing'll": 'TH IH1 NG AH0 L', tidewell: 'T AY1 D W EH2 L', tidying: 'T AY1 D IY0 IH0 NG', tighty: 'T AY1 T IY0',
   tobogganing: 'T AH0 B AA1 G AH0 N IH0 NG', unposted: 'AH0 N P OW1 S T IH0 D', wheee: 'W IY1 IY1', woah: 'W OW1', wobbles: 'W AA1 B AH0 L Z',
