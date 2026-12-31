@@ -136,12 +136,13 @@ function words(p: Pen, lines: string[], x: number, y: number, size: number, line
 }
 
 /** The story, talking to itself. `alarm` is for news nobody wants. */
-export function caption(p: Pen, text: string, age: number, { alarm = false, heard = false } = {}): void {
+export function caption(p: Pen, text: string, age: number, { alarm = false, heard = false, low = false } = {}): void {
   const { g } = p;
   const { lines, w, h } = lay(g, text, SIZE, 210);
   const [bw, bh] = [w + 14, h + 8];
-  const x = heard ? WIDE / 2 - bw / 2 : 7;
-  const y = 6;
+  // Under a title, not over it.
+  const x = heard || low ? WIDE / 2 - bw / 2 : 7;
+  const y = low ? 136 - bh - 5 : 6;
   g.save();
   g.globalAlpha = Math.min(1, age / 0.12);
   g.translate(0, (1 - Math.min(1, age / 0.12)) * -3);
@@ -165,19 +166,26 @@ export function caption(p: Pen, text: string, age: number, { alarm = false, hear
   g.restore();
 }
 
+/** Where the last words go, in rooms with something at the end that nobody should miss. Everywhere else they're in the middle. */
+const ASIDE: Record<string, 'top' | 'bottom'> = { lot: 'bottom', ride: 'bottom', behind: 'bottom', bedroom: 'bottom', highway: 'top' };
+
 /** The last words of a night. */
-export function finale(p: Pen, text: string, good: boolean, age: number): void {
+export function finale(p: Pen, text: string, good: boolean, age: number, room: string): void {
   const { g } = p;
-  const size = 24;
-  const { lines, h } = lay(g, text.toUpperCase(), size, 290, FONT.scream);
+  const aside = ASIDE[room];
+  const size = aside ? 15 : 24;
+  // The screen behind them already says it.
+  const { lines, h } = lay(g, (good ? text.replace(/^THE END\.\s*/i, '') : text).toUpperCase(), size, 296, FONT.scream);
   g.save();
   g.globalAlpha = Math.min(1, age / 0.9);
-  const y = 68;
-  p.glow(160, y, 150, good ? '#ff7a4a' : '#a01020', 0.35, 0.4);
+  const y = !aside ? 68 : aside === 'top' ? 7 + h / 2 : 131 - h / 2;
+  if (aside) p.box(0, y - h / 2 - 18, 320, h + 36, p.ramp(0, y - h / 2 - 18, 0, y + h / 2 + 18, 'rgba(8,4,18,0)', [0.3, 'rgba(8,4,18,0.78)'], [0.7, 'rgba(8,4,18,0.78)'], 'rgba(8,4,18,0)'));
+  else p.glow(160, y, 150, good ? '#ff7a4a' : '#a01020', 0.35, 0.4);
   lines.forEach((l, i) => {
     const ly = y - h / 2 + (i + 0.5) * size * (LINE / SIZE);
-    p.text(l, 161.5, ly + 1.8, size, '#12081a', { font: FONT.scream, ink: '#12081a', w: 1.8 });
-    p.text(l, 160, ly, size, p.ramp(0, -40, 0, 40, ...(good ? ['#fff3c4', '#ffb04a', '#e0503a'] : ['#ffd0b0', '#d8302a', '#6d1028'])), { font: FONT.scream, ink: INK, w: 1.1 });
+    const w = size / 24;
+    p.text(l, 160 + 1.5 * w, ly + 1.8 * w, size, '#12081a', { font: FONT.scream, ink: '#12081a', w: 1.8 * w });
+    p.text(l, 160, ly, size, p.ramp(0, -40, 0, 40, ...(good ? ['#fff3c4', '#ffc05a', '#f0703a'] : ['#ffd0b0', '#e8402f', '#a01a2c'])), { font: FONT.scream, ink: INK, w: 1.1 * w });
   });
   g.restore();
 }

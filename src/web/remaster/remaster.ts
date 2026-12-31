@@ -16,7 +16,7 @@ import { Walker } from './people/walker.ts';
 import { picture } from './pixels.ts';
 import type { Art, Light } from './rooms/art.ts';
 import { arts } from './rooms/index.ts';
-import { Score } from './sound.ts';
+import { Score } from './sound/score.ts';
 import { effectsOf } from './effects.ts';
 
 const [WIDE, TALL] = [320, 200];
@@ -38,7 +38,7 @@ interface Backdrop {
 }
 
 export class Remastered implements View {
-  sound?: Score;
+  readonly sound = new Score();
   private readonly canvas = document.createElement('canvas');
   private readonly g = this.canvas.getContext('2d')!;
   private readonly watch = new ResizeObserver(() => this.resize());
@@ -102,7 +102,7 @@ export class Remastered implements View {
   hide(): void {
     this.watch.disconnect();
     this.canvas.remove();
-    this.sound?.room('', undefined);
+    this.sound.room('', undefined);
     this.stage = this.page = this.now = null;
     this.walkers.clear();
   }
@@ -169,7 +169,7 @@ export class Remastered implements View {
     if (this.mouse.y < ROOM) return world.click(...this.classic(this.mouse), right);
     const spot = spotAt(world, this.top, this.mouse.x, this.mouse.y);
     if (!spot) return;
-    this.sound?.effect('click');
+    this.sound.effect('click');
     if ('verb' in spot) world.chooseVerb(spot.verb);
     else if ('scroll' in spot) this.scroll(spot.scroll);
     else {
@@ -307,7 +307,7 @@ export class Remastered implements View {
         line: talking ? said!.text.trim() : null,
         look: speaker && !talking ? { x: speaker.x, y: speaker.y - 46 } : b.id !== state.ego && !said ? this.walkers.get(state.ego)! : this.mouse && this.mouse.y < ROOM && !world.locked ? { x: this.mouse.x + cam, y: this.mouse.y } : null,
         busy: b.id === state.ego && t - this.acted.since < 0.55 && !b.leg,
-        onStep: (x: number) => this.sound?.step(art?.air, (x - cam) / WIDE),
+        onStep: (x: number) => this.sound.step(art?.air, (x - cam) / WIDE),
       };
       const p = into(20);
       if (!role) {
@@ -357,7 +357,7 @@ export class Remastered implements View {
       }
       this.room = world.room.id;
       this.walkers.clear();
-      this.sound?.room(world.room.id, arts[world.room.id]?.air);
+      this.sound.room(world.room.id, arts[world.room.id]?.air);
     }
     const jump = cut || Math.abs(world.scroll - this.camera.to) > 40;
     this.camera.from = jump ? world.scroll : this.camera.to;
@@ -380,11 +380,11 @@ export class Remastered implements View {
     }
     const heard = effectsOf(world, this.noticed);
     this.noticed = heard;
-    for (const e of heard.play) this.sound?.effect(e);
+    for (const e of heard.play) this.sound.effect(e);
   }
 
   private mouth(t: number): { open: number; wide: number } {
-    const heard = this.sound?.mouth();
+    const heard = this.sound.mouth();
     if (heard) return heard;
     // Nobody can be heard, so the lips make something up.
     const open = Math.max(0, Math.sin(t * 17) * 0.5 + Math.sin(t * 11.3) * 0.35 + 0.15);
@@ -398,8 +398,8 @@ export class Remastered implements View {
     const { who, text } = speech.it;
     const age = t - speech.since;
     const plain = text.replace(/\s+/g, ' ').trim();
-    if (world.state.ended && who === 'narrator') return finale(p, plain, !world.state.ending || world.state.ending === 'theEnd', t - this.ended);
-    if (who === 'narrator') return caption(p, plain, age, { alarm: plain === DOOMED, heard: /^["“].*["”]$/.test(plain) });
+    if (world.state.ended && who === 'narrator') return finale(p, world.state.ended, !world.state.ending || world.state.ending === 'theEnd', t - this.ended, world.room.id);
+    if (who === 'narrator') return caption(p, plain, age, { low: world.room.id === 'title', alarm: plain === DOOMED, heard: /^["“].*["”]$/.test(plain) });
     const at = this.at.get(who);
     if (at?.here) return balloon(p, plain, at, age);
     // Said by somebody who isn't in the picture: from whichever side they'd be on.

@@ -186,7 +186,13 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !started || busy || demo || desk.open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || (!started && !demo) || busy || desk.open || settings.open) return;
+  if (e.key === 'Escape') {
+    // Or the same press would close them again.
+    e.preventDefault();
+    return openSettings();
+  }
+  if (demo) return;
   if (e.key === '.') return world.skip();
   const verb = show.scenario.base.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
@@ -195,9 +201,12 @@ document.addEventListener('keydown', (e) => {
 // ---- The curtain: shown before the game starts, and while a night is dealt ----
 
 const cover = $('#cover');
+const gear = $('#gear');
+const settings = $<HTMLDialogElement>('#settings');
 const startButton = $<HTMLButtonElement>('#start');
 function curtain(label: string | null): void {
   cover.hidden = label === null;
+  gear.hidden = !cover.hidden;
   startButton.textContent = label;
   startButton.disabled = busy;
   // Asked once, before the first night. After that it's under the game.
@@ -236,7 +245,7 @@ const made = new Map<string, View>();
 /** The World the view was last told about. */
 let viewed: World | null = null;
 const page: Page = {
-  get open() { return started && !busy && !demo && !desk.open; },
+  get open() { return started && !busy && !demo && !desk.open && !settings.open; },
   press() { if (demo) world.skip(); },
   leave() {
     const kept = remembered();
@@ -276,10 +285,13 @@ function present(id: string | null): void {
     heard.match(sound);
     heard.perform(show.scenario.base);
     sound = heard;
-    if (loud) sound.unlock();
+    if (loud) {
+      sound.unlock();
+      if (started || demo) sound.play(world.tune);
+    }
     for (const relabel of soundLabels) relabel();
   }
-  stageElement.dataset.view = view?.id ?? 'classic';
+  settings.dataset.view = stageElement.dataset.view = view?.id ?? 'classic';
   showLooks();
   canvas.style.visibility = view ? 'hidden' : '';
   if (view && world) view.view.show(stageElement, (viewed = world), page);
@@ -288,7 +300,7 @@ function present(id: string | null): void {
 /** The looks anybody may pick, for the scenarios that have more than one. */
 function showLooks(): void {
   const open = views.filter((v) => v.remember && v.shows.includes(show.scenario.base.id)).map((v) => v.id);
-  for (const group of Array.from(document.querySelectorAll<HTMLElement>('.looks'))) group.hidden = !open.length;
+  for (const group of Array.from(document.querySelectorAll<HTMLElement>('.looks, #looks'))) group.hidden = !open.length;
   for (const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look]'))) {
     b.hidden = !!b.dataset.look && !open.includes(b.dataset.look);
     b.setAttribute('aria-pressed', String(b.dataset.look === (view?.id ?? '')));
@@ -307,6 +319,36 @@ function listen(): void {
   counted = world.did.length;
   const secret = views.find((v) => v.summoned && v.id !== view?.id && v.shows.includes(show.scenario.base.id) && v.summoned(world));
   if (secret) setView(secret.id);
+}
+
+// ---- Settings: open at any moment of a night, which waits meanwhile ----
+
+/** The line that was cut short by opening the settings, or by a change of voices in them. */
+let interrupted: World['speech'] = null;
+function openSettings(): void {
+  if (settings.open || desk.open || busy) return;
+  interrupted = sound.speaking ? world.speech : null;
+  sound.hush();
+  settings.showModal();
+}
+settings.addEventListener('close', () => {
+  // Whoever was talking starts the line over, in whatever voice they have now.
+  if (interrupted && world.speech === interrupted && sound.talking === 'speech') {
+    interrupted.ticks = Math.max(interrupted.ticks, speak(spoken.who, spoken.text) + 12);
+    aloud = interrupted;
+  }
+  interrupted = null;
+});
+settings.addEventListener('click', (e) => {
+  const box = settings.getBoundingClientRect();
+  if (e.target === settings && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) settings.close();
+});
+$('#carryOn').addEventListener('click', () => settings.close());
+for (const b of Array.from(document.querySelectorAll<HTMLElement>('[data-settings]'))) {
+  b.addEventListener('click', () => {
+    b.blur();
+    openSettings();
+  });
 }
 
 // ---- After things go wrong, and the endings seen so far ----
@@ -348,15 +390,18 @@ function remember(ending: string | null): void {
 
 const soundLabels: (() => void)[] = [];
 for (const kind of ['music', 'voices'] as const) {
-  const button = $<HTMLButtonElement>(`#${kind}`);
+  const [button, also] = [$<HTMLButtonElement>(`#${kind}`), $<HTMLButtonElement>(`[data-sound=${kind}]`)];
   const label = () => {
-    button.textContent = kind === 'music' ? `Music: ${sound.music ? 'on' : 'off'}` : `Voices: ${sound.talking}`;
+    also.textContent = kind === 'voices' ? sound.talking : sound.music ? 'on' : 'off';
+    button.textContent = `${kind === 'music' ? 'Music' : 'Voices'}: ${also.textContent}`;
   };
-  button.addEventListener('click', () => {
-    sound.toggle(kind);
-    label();
-    button.blur();
-  });
+  for (const b of [button, also]) {
+    b.addEventListener('click', () => {
+      sound.toggle(kind);
+      label();
+      button.blur();
+    });
+  }
   soundLabels.push(label);
   label();
 }
@@ -564,13 +609,19 @@ let last = performance.now();
 let owed = 0;
 /** The page of speech being spoken out loud. */
 let aloud: World['speech'] = null;
+/** What was last spoken, and by whom. */
+let spoken = { who: '', text: '' };
+function speak(who: string, text: string): number {
+  spoken = { who, text };
+  return sound.speak(who, who === 'narrator' ? undefined : world.ix.actor(who).voice, text);
+}
 /** Demos faster than this only babble. */
 const SPEECH_SPEED = 2;
 /** What the buttons under the game were last drawn for. */
 let shown = '';
 function loop(now: number): void {
   // After a hidden tab comes back, carry on from where it was instead of racing to catch up.
-  const running = !busy && !desk.open && (demo ? !paused : started);
+  const running = !busy && !desk.open && !settings.open && (demo ? !paused : started);
   const rush = demo ? Number(speed.value) : 1;
   // Speech takes as long as it takes, even in a demo.
   owed += running ? Math.min(now - last, 250) * (sound.speaking ? 1 : rush) : 0;
@@ -582,7 +633,7 @@ function loop(now: number): void {
       owed = 0;
       break;
     }
-    world.speak = sound.talking === 'speech' && rush <= SPEECH_SPEED ? (who, text) => sound.speak(who, who === 'narrator' ? undefined : world.ix.actor(who).voice, text) : null;
+    world.speak = sound.talking === 'speech' && rush <= SPEECH_SPEED ? speak : null;
     const before = world.speech;
     world.tick();
     if (world.speech) said = world.speech.text.replaceAll('\n', ' ');

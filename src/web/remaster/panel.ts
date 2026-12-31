@@ -62,7 +62,7 @@ export function panel(p: Pen, world: World, top: number, hover: Hover, t: number
   const { g } = p;
   const { x, y, w, h } = MARQUEE;
   // While there's nothing to say, it says what's on.
-  const idle = world.locked && !world.first;
+  const idle = !!world.state.ended || (world.locked && !world.first);
   const sentence = (idle ? world.ix.game.title : world.sentence()).replace(/\s+/g, ' ').trim();
   p.text(sentence.toUpperCase(), x + w / 2, y + h / 2 + 0.4, 7.4, '#3a1626', { font: FONT.verb, squeeze: w - 12 });
   // A light that chases its own tail, faster when something is about to happen.
