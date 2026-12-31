@@ -280,9 +280,25 @@ function present(id: string | null): void {
     for (const relabel of soundLabels) relabel();
   }
   stageElement.dataset.view = view?.id ?? 'classic';
+  showLooks();
   canvas.style.visibility = view ? 'hidden' : '';
   if (view && world) view.view.show(stageElement, (viewed = world), page);
   else if (world) draw();
+}
+/** The looks anybody may pick, for the scenarios that have more than one. */
+function showLooks(): void {
+  const open = views.filter((v) => v.remember && v.shows.includes(show.scenario.base.id)).map((v) => v.id);
+  for (const group of Array.from(document.querySelectorAll<HTMLElement>('.looks'))) group.hidden = !open.length;
+  for (const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look]'))) {
+    b.hidden = !!b.dataset.look && !open.includes(b.dataset.look);
+    b.setAttribute('aria-pressed', String(b.dataset.look === (view?.id ?? '')));
+  }
+}
+for (const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look]'))) {
+  b.addEventListener('click', () => {
+    setView(b.dataset.look || null);
+    b.blur();
+  });
 }
 /** How many commands had been given when the secret views were last asked. */
 let counted = 0;

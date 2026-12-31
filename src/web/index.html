@@ -24,6 +24,10 @@
   #shows button:hover, #shows button:focus-visible { opacity: 1; background: #352879; }
   #shows button[aria-pressed=true] { opacity: 1; border-color: #cfc9ee; }
   #shows canvas { cursor: pointer; aspect-ratio: 320 / 136; }
+  .looks button { opacity: 0.6; }
+  .looks button:first-child { border-right: 0; }
+  .looks button[aria-pressed=true] { opacity: 1; background: #6c5eb5; color: #fff; }
+  #cover .looks button { font-size: 17px; padding: 5px 16px; }
   #start { font-size: 20px; padding: 8px 20px; }
   #start:disabled { border-color: transparent; background: none; color: #cfc9ee; cursor: default; }
   fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 34em; }
@@ -74,6 +78,7 @@
     <label><input type="radio" name="warn" value="tell" checked> Tell me</label>
     <label><input type="radio" name="warn" value="undo"> Tell me, and let me take it back</label>
   </fieldset>
+  <div class="looks" role="group" aria-label="How it looks and sounds" hidden><button type="button" data-look="">Classic</button><button type="button" data-look="remastered">Remastered</button></div>
   <button type="button" id="start" disabled>One moment...</button>
 </div>
 </div>
@@ -92,6 +97,7 @@
   <span>Click or press . to skip speech.</span>
   <span>It saves as you go.</span>
   <span id="cast"></span>
+  <span class="looks" role="group" aria-label="How it looks and sounds" hidden><button type="button" data-look="">Classic</button><button type="button" data-look="remastered">Remastered</button></span>
   <button type="button" id="music">Music: on</button>
   <button type="button" id="voices" title="Speech, babble or off">Voices: speech</button>
   <label>If I ruin it: <select id="warn"><option value="quiet">don't tell me</option><option value="tell" selected>tell me</option><option value="undo">let me take it back</option></select></label>

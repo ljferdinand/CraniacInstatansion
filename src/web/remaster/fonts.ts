@@ -12,5 +12,5 @@ const faces: [name: string, weight: string, file: string][] = [
 /** Signs are painted with these, so nothing can be painted before they're here. */
 export const ready: Promise<unknown> = Promise.all(faces.map(async ([name, weight, file]) => {
   const face = new FontFace(name, `url(${file})`, { weight });
-  document.fonts.add(await face.load());
+  (document.fonts as unknown as Set<FontFace>).add(await face.load());
 })).catch(() => undefined);

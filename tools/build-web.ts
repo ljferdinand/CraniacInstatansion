@@ -16,7 +16,7 @@ const texts: Plugin = { name: 'texts', setup: (b) => void b.onResolve({ filter: 
 /** Put a script and the data it expects as constants into its page. */
 async function page(name: string, out: string, constants: Record<string, unknown>): Promise<void> {
   const { outputFiles } = await build({
-    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts],
+    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts], loader: { '.woff2': 'dataurl' },
   });
   // "<" can't appear raw inside a script tag's JSON, in case a line of dialog ever spells a closing tag.
   const data = Object.entries(constants).map(([key, value]) => `const ${key}=${JSON.stringify(value).replaceAll('<', '\\u003c')};\n`);
