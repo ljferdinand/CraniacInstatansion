@@ -34,6 +34,7 @@ const CSS = `
 .fp-talk span { background: #0007; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 2px 10px; }
 .fp-corner { position: absolute; font-size: .95em; text-shadow: 0 1px 2px #000; }
 .fp-clock { right: 2%; top: 3%; font: 1.7em Creepster, Impact; letter-spacing: .06em; pointer-events: none; }
+#stage:has(#gear) .fp-clock { right: calc(2% + 52px); }
 .fp-power { left: 2%; top: 3%; pointer-events: none; }
 .fp-tools { left: 50%; bottom: 1.4%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 5px; }
 .fp-tools button, .fp-more button { padding: 5px 12px 2px; background: #000a; border: 1px solid #efe6cf66; text-align: center; white-space: nowrap; }

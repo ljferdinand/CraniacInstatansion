@@ -247,7 +247,6 @@ export class FirstPerson implements View {
     if (e.repeat) return;
     if (key === 'l') this.toggleLight();
     if (key === 'm') this.toggleMonitor();
-    if (key === 'escape' && this.feed) this.toggleMonitor();
   };
   private readonly keyup = (e: KeyboardEvent) => { this.keys.delete(e.key.toLowerCase()); };
 
