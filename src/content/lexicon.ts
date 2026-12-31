@@ -68,6 +68,11 @@ export const spelled: Lexicon = {
   mends: 'M EH1 N D Z', milepost: 'M AY1 L P OW2 S T', quenched: 'K W EH1 N CH T', reliquary: 'R EH1 L AH0 K W EH2 R IY0', scriptorium: 'S K R IH0 P T AO1 R IY0 AH0 M', spooled: 'S P UW1 L D',
   teardrop: 'T IH1 R D R AA2 P', trembles: 'T R EH1 M B AH0 L Z', unclouded: 'AH0 N K L AW1 D IH0 D', unpick: 'AH0 N P IH1 K', unstrung: 'AH0 N S T R AH1 NG', vellum: 'V EH1 L AH0 M',
   weft: 'W EH1 F T', whorled: 'W ER1 L D',
+  // Station Zero.
+  aaaaaaaaaa: 'AA1 AA0', boooo: 'B UW1 UW0', drat: 'D R AE1 T', elev: 'IH0 L EH1 V', hairpin: 'HH EH1 R P IH2 N', hairpins: 'HH EH1 R P IH2 N Z', handwritings: 'HH AE1 N D R AY2 T IH0 NG Z',
+  hankie: 'HH AE1 NG K IY0', kink: 'K IH1 NG K', kssht: 'K S SH T', merriment: 'M EH1 R IH0 M AH0 N T', mmm: 'M M M', "nana'd": 'N AE1 N AH0 D', plonk: 'P L AA1 NG K', scuse: 'S K Y UW1 Z',
+  slippy: 'S L IH1 P IY0', snowsuit: 'S N OW1 S UW2 T', "somebody'll": 'S AH1 M B AA2 D IY0 AH0 L', southest: 'S AW1 TH AH0 S T', stretchy: 'S T R EH1 CH IY0', sulky: 'S AH1 L K IY0',
+  summery: 'S AH1 M ER0 IY0', tink: 'T IH1 NG K', tinks: 'T IH1 NG K S', toasty: 'T OW1 S T IY0', tocka: 'T AA1 K AH0', whisking: 'W IH1 S K IH0 NG', zingiest: 'Z IH1 NG IY0 AH0 S T', zwip: 'Z W IH1 P',
   // The trailer, played backward.
   ylno: 'IH0 L N OW1', hserf: 'HH S ER1 F', gnipparw: 'N IH1 P AH0 R AW2', nac: 'N AE1 K', dnes: 'D N EH1 Z', mih: 'M IH1', kcab: 'K AE1 B',
   // Spelled one way and said two. This is the one we use more.

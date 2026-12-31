@@ -288,7 +288,7 @@ const station: Outfit[] = [
     },
   },
   {
-    id: 'snowsuit', label: 'a puffy snowsuit', garment: 'snowsuit', inks: { a: 'pink', b: 'purple', c: 'cyan', d: 'white' }, gait: 'waddle', hem: 19, sleeve: 6.4, glove: 'c',
+    id: 'snowsuit', label: 'a puffy snowsuit', garment: 'snowsuit', inks: { a: 'pink', b: 'purple', c: 'cyan', d: 'white' }, gait: 'puff', hem: 19, sleeve: 5.8, glove: 'c',
     // Quilted all the way down, so it creases every fourth row.
     cloth: (a) => (a.region === 'shoe' ? 'b' : a.region === 'torso' && a.v > 11 && a.v < 14 ? 'c' : a.y % 5 === 3 ? 'A' : a.region === 'sleeve' && a.v > 10 ? 'b' : 'a'),
     trim: (p, view) => {
