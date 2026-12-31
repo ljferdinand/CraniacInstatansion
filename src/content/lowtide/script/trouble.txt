@@ -1,0 +1,662 @@
+# Low Tide: everything that can go wrong, and the bad endings.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# DOUBT has a normal explanation for everything, SHELL makes friends with anything in a shell and DEAL has never paid full price. They are parts:
+# every night casts three other kids in them. KID: is said by whichever of them is being played. When all three have a line in a row, only the one
+# being played says theirs. THIEF is whoever took the sea tonight, and UNDER is whatever was under it.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the ways to lose a kid
+fourPoses: The photo booth
+ownFootsteps: The wet footprints
+goodLikeness: The still pool
+castOff: The rowboat
+aloneDoom: Losing two kids
+
+WORDS: Names of the ways to go wrong
+gulped: Feeding it to Gerald
+sunkIn: Dropping it in the still pool
+inTheSoup: Putting it in the chowder
+nowAPrize: Feeding it to the claw
+posted: Mailing it
+filedAway: Handing it in
+soldBack: Giving it to Mr. Tidewell
+burntOut: Using up the light
+letLoose: Letting the glowworms out
+chewed: Chewing the gum
+unwound: Pulling the yarn
+popped: Popping the balloon
+allUsedUp: Trying out the stamp
+plugDoom: Letting the drain run
+
+WORDS: Names of the bad endings
+highTide: High Tide
+population: Population
+shaken: Souvenir
+actingCaptain: Acting Captain
+freeLunch: Catch of the Day
+finalNotice: Final Notice
+putAway: Put Away
+goodFit: Good Acoustics
+roomToLet: Room to Let
+inLine: Boarding
+hatched: Mama
+everythingsFine: Everything's Fine
+lastFerry: The Last Ferry
+thePlug: The Plug
+
+
+== Losing a kid ==
+
+SCENE: When nobody is left to come looking
+KID: No. There's nobody left to come looking for me.
+
+SCENE: After a kid is gone
+NARRATOR: Whatever {them} was carrying is in your pockets now. It's a little damp.
+[if that leaves only one]
+KID: ...Is anybody there? ...It's just me. It's just me now.
+[otherwise]
+KID: ...{them}? {them}, where ARE you?
+
+SCENE: The photo booth
+NARRATOR: "FOUR POSES. ONE OF THEM IS YOURS." And scratched into the frame: "don't smile back."
+KID: Back at WHOM?
+[a moment later]
+KID: The curtain moved. There's nobody in there, and the curtain moved. I'll just count to ten out here.
+[a moment later]
+DOUBT: It's a camera and a bulb. I'm going to sit down and prove it.
+SHELL: It must be so lonely, with nobody to take a picture of. Just one.
+DEAL: Four pictures for a penny? I'd be robbing THEM.
+[a moment later]
+NARRATOR: *flash* ...*flash* ...*flash*
+[a pause]
+NARRATOR: *whirr* The strip drops into the tray. It's still wet.
+[a pause]
+NARRATOR: In the first picture, {them} is laughing. In the second, {them} has noticed something. In the third, there is a hand on the curtain.
+[a pause]
+NARRATOR: The fourth is a very nice picture of an empty stool. *flash*
+
+SCENE: The wet footprints
+NARRATOR: Next to the last one, somebody has written in the wet with a finger: "ONE SIZE FITS YOU."
+KID: Fits WHO?
+[a moment later]
+KID: I put my foot next to one. It's exactly my size. It's exactly my SHOE. I'm going to stand over here now.
+[a moment later]
+DOUBT: If I put my foot in one, and it's only a footprint, then that's that settled.
+SHELL: Somebody walked all this way in bare feet. I'll walk with them a little.
+DEAL: Free footprints. Hardly used. Let's see where they go.
+[a moment later]
+NARRATOR: *pat* *pat* *pat* *pat*
+[a pause]
+NARRATOR: They used to stop in the middle of the road. Now they go all the way back to the harbor.
+[a pause]
+NARRATOR: There are two sets of them, side by side. One is {them}'s.
+[a pause]
+NARRATOR: The other one is walking very close.
+
+SCENE: The still pool
+NARRATOR: Somebody has set white pebbles around the edge, in letters: "DON'T WAVE FIRST."
+KID: ...I wasn't going to.
+[a moment later]
+KID: My reflection's smiling. I'm not. I'm really, really not. I'm going to back away now. ...It isn't.
+[a moment later]
+DOUBT: Light goes in, and light comes out. If I wave, it waves. Watch.
+SHELL: You look so cold in there. Here. Take my hand.
+DEAL: You look like somebody I could do business with. Shake on it?
+[a moment later]
+NARRATOR: There isn't a splash. There isn't even a ring.
+[a pause]
+NARRATOR: The pool is very still. {them} is in it, looking up, one hand flat against the top of the water.
+[a pause]
+NARRATOR: From this side, it's only a reflection. There's just nobody here for it to be a reflection of.
+[a pause]
+NARRATOR: *tap* ...*tap* ...*tap*
+
+SCENE: The rowboat
+NARRATOR: Under the seat, in very small letters: "SHE GOES OUT WITH THE TIDE. SHE DOESN'T CARE WHICH TIDE."
+KID: There isn't one. ...There isn't one, is there?
+[a moment later]
+KID: It rocked. I got one foot in, and it ROCKED, on dry ground, and I heard water. I'm getting out.
+[a moment later]
+DOUBT: It's a boat on dry mud. It's the safest boat in the world. I'm going to sit in it.
+SHELL: You must miss it so much. I'll sit with you for a bit. We can pretend.
+DEAL: A boat with nobody in it is a free boat. That's the law of the sea.
+[a moment later]
+NARRATOR: *creak* ...*plash* ...*creak* ...*plash*
+[a pause]
+NARRATOR: The rope lies on the mud, untied. The boat's already a long way off.
+[a pause]
+NARRATOR: There's no water under it. It goes up and down all the same, as though it was on some other sea.
+[a pause]
+NARRATOR: {them} is waving. It might mean "look at me." It's getting too far off to tell.
+
+
+== Feeding it to Gerald ==
+
+SCENE: Feeding it to Gerald
+NARRATOR: *gulp*
+[and it is wasted; a pause]
+GULL: ...MORE?
+KID: That was {item.a}! That wasn't FOOD!
+[a moment later]
+KID: "GERALD EATS WHAT GERALD IS HANDED." It's written in bottle caps, all around the rim.
+
+
+== Dropping it in the still pool ==
+
+SCENE: Dropping it in the still pool
+KID: I'll just see how deep it is...
+[and it is wasted; a pause]
+KID: It didn't splash. It didn't sink. It just isn't up here anymore. My reflection's holding it.
+[a moment later]
+KID: White pebbles, around the edge. "WHAT I TAKE I KEEP."
+
+
+== Putting it in the chowder ==
+
+SCENE: Putting it in the chowder
+NARRATOR: *plop* ...*bloop*
+[and it is wasted; a pause]
+DOT: Well, it isn't what I'd have put in, love. But it's soup now.
+KID: Can we get it back out?
+DOT: Out? Of SOUP?
+[a moment later]
+KID: "SLACK HARBOR'S FAMOUS CHOWDER. WHAT GOES IN STAYS IN." Better keep anything important away from it.
+
+
+== Feeding it to the claw ==
+
+SCENE: Feeding it to the claw
+NARRATOR: *clamp* ...*whirrrrr*
+[and it is wasted; a pause]
+KID: It took it right out of my HAND! Now it's in with the prizes. It's looking at me through the glass. Ten thousand tickets.
+[a moment later]
+KID: "THE CLAW TAKES. THE CLAW DOES NOT GIVE BACK. PLEASE DO NOT HAND IT THINGS."
+
+
+== Mailing it ==
+
+SCENE: Mailing it
+NARRATOR: *clunk*
+[and it is wasted; a pause]
+KID: Gone. ...Who did I just send that TO?
+[a moment later]
+KID: "NEXT COLLECTION: BY BOAT. NOTHING POSTED CAN BE UNPOSTED. DON'T ASK. PEOPLE DO."
+
+
+== Handing it in ==
+
+SCENE: Handing it in
+KID: Somebody might be looking for this, I suppose...
+NARRATOR: *shhhk* *click*
+[and it is wasted; a pause]
+KID: Filed. Under "FINE." I don't think anything's ever come out of there.
+[a moment later]
+KID: "LOST AND FOUND. ONCE IT'S HANDED IN, IT WAS NEVER LOST. SO YOU CAN'T HAVE IT BACK. -PYM."
+
+
+== Giving it to Mr. Tidewell ==
+
+SCENE: Giving it to Mr. Tidewell
+TIDEWELL: For me? How GENEROUS.
+NARRATOR: *ka-ching*
+[and it is wasted; a pause]
+KID: There's a price tag on it already. It has a lot of numbers in it. I think it's gone for good.
+[a moment later]
+KID: "LOW TIDE SALE! ALL DONATIONS FINAL! WHAT YOU GIVE ME, I SELL! NOT TO YOU!"
+
+
+== Using up the light ==
+
+SCENE: Using up the light
+KID: Just for a second, to see if it works...
+NARRATOR: *fzzzzzt*
+[and it is wasted; a pause]
+KID: It worked. It worked BEAUTIFULLY. And that was the only time it was going to.
+[a moment later]
+KID: "GOOD FOR ONE LIGHT ONLY. ONCE IT'S OUT, IT'S OUT." We'd better save it for the lighthouse.
+
+
+== Letting the glowworms out ==
+
+SCENE: Letting the glowworms out
+KID: Just a crack, so they can breathe...
+[and it is wasted; a pause]
+KID: ...And there they go. Every one of them. It's the prettiest mistake I ever made.
+[a moment later]
+KID: "DO NOT OPEN. THEY WILL NOT WAIT FOR YOU." So the lid stays on.
+
+
+== Chewing the gum ==
+
+SCENE: Chewing the gum
+KID: One stick can't hurt. ...Two. ...These are very small sticks.
+[and it is wasted; a pause]
+KID: That was twenty sticks. I've swallowed it. I've swallowed ALL of it. I think I'm waterproof.
+[a moment later]
+KID: "STICKS ONCE. ONCE IT'S CHEWED, IT'S DONE." One bored minute, and there'd be nothing left.
+
+
+== Pulling the yarn ==
+
+SCENE: Pulling the yarn
+KID: There's a loose end. I'll just...
+[and it is wasted; a pause]
+KID: ...It was ALL loose end. It's gone right down between the planks, for about a mile.
+[a moment later]
+KID: A ball of yarn, with one loose end. If anybody pulls that, there won't be a ball. There'll only be yarn.
+
+
+== Popping the balloon ==
+
+SCENE: Popping the balloon
+KID: *squeak* *squeak* It's so SQUEAKY...
+NARRATOR: *BANG*
+[and it is wasted; a pause]
+KID: ...That was somebody's whole breath.
+[a moment later]
+KID: "SLACK HARBOR REGATTA." And on the knot: "DON'T SQUEEZE. I'M MOSTLY NERVES."
+
+
+== Trying out the stamp ==
+
+SCENE: Trying out the stamp
+KID: Just to see if there's any ink...
+NARRATOR: *THUMP*
+[and it is wasted; a pause]
+KID: There WAS ink. Now it's on my hand. I'm paid.
+[a moment later]
+KID: "PAID." And on the side: "ENOUGH INK FOR ONE. DO NOT TRY IT OUT TO SEE."
+
+
+== High Tide ==
+
+SCENE: Read: harbor bell
+KID: "I CALL THE SEA. IT COMES WHEN IT'S CALLED, WHETHER OR NOT ANYBODY IS READY." And: "SEE PLAQUE FIRST."
+KID: So nobody ring that until everything on the plaque is done.
+
+SCENE: High Tide
+KID: It's only a bell.
+NARRATOR: *BONG*
+[we look along the pier; a pause]
+KID: See? Nothing. It's just...
+[a long pause]
+KID: Did it get quiet?
+[the sea is there]
+NARRATOR: It comes back all at once. It doesn't make a sound.
+[we see it from underneath; three lights, going down]
+NARRATOR: Three flashlights, sinking.
+[a little further; if somebody was gone already]
+NARRATOR: No. There are only two of you left. The third light is coming up to meet you. It's {them}'s.
+[otherwise]
+NARRATOR: They go down slowly. They stay very close together.
+[and further, with no music]
+NARRATOR: They're still moving, long after they should be.
+[and one by one, out of sight]
+ENDING: HIGH TIDE. You called it, and it came. In the morning the harbor is full, and very beautiful, and everything is fine.
+
+
+== Population ==
+
+SCENE: Read: harbor book
+KID: "SIGN HERE TO STAY." Everybody who signed it arrived. Nobody who signed it ever left.
+KID: I'm not putting my name in that.
+
+SCENE: Population
+KID: It's only a guest book. It's rude not to sign.
+NARRATOR: *scritch* *scritch*
+[a pause]
+NARRATOR: The ink is wet. It's wetter than ink. It's running down the page, and off the page.
+[a pause]
+NARRATOR: There are two more names under it now. They're in the same handwriting. Nobody else touched the pen.
+[it goes dark]
+NARRATOR: "ARRIVED," it says. "ARRIVED. ARRIVED."
+[we see the town sign; Mr. Pym is there]
+NARRATOR: Later, a man with a small pot of paint goes to see to the town sign. He adds three.
+[the number changes]
+PYM: There. Everything up to date.
+[a pause]
+NARRATOR: The paint doesn't run. It drifts. He's working underwater. He's been working underwater the whole time, and so has {them}.
+[a pause]
+ENDING: POPULATION. 215. It's a friendly town. Nobody ever leaves.
+
+
+== Souvenir ==
+
+SCENE: Read: snow globe
+KID: "SLACK HARBOR. WISH YOU WERE HERE." And underneath: "SHAKE ONCE, AND YOU ARE."
+
+SCENE: Souvenir
+NARRATOR: *shaka* *shaka* *shaka*
+KID: Look at it go!
+[a pause]
+TIDEWELL: You shook it. You bought it.
+[a pause; and it is snowing on Main Street]
+KID: ...It's snowing.
+[a pause]
+KID: It isn't cold. It doesn't melt. I think it's plastic.
+[a pause; something looks in]
+NARRATOR: Something enormous leans over the end of the street. It's got a price tag on its tie.
+[a pause; if somebody was gone already]
+KID: {them}! {them}'s HERE! ...Why isn't {them} moving?
+[otherwise]
+KID: We could wave. ...I can't move my arm. Can you move your arm?
+[a pause]
+ENDING: SOUVENIR. Genuine! Hand painted! Three little figures, very lifelike. Ninety dollars.
+
+
+== Acting Captain ==
+
+SCENE: Read: spare hat
+KID: "WHOEVER WEARS THIS HAT IS THE CAPTAIN. NO RETURNS." There are nine names in it. The last one's "LULL."
+
+SCENE: Pick up: spare hat, while it is trouble
+KID: I'd have to put it on, to carry it. I don't think I ought to put it on.
+
+SCENE: Acting Captain
+KID: How do I look?
+[a pause; we look along the pier]
+CAPTAIN: Like a CAPTAIN! Oh, thank goodness! Thirty years! It's YOURS!
+[Captain Lull goes, at a run]
+KID: Wait! I only wanted to see if it FIT!
+[a pause; Dot appears; Mr. Tidewell appears]
+DOT: Is that the new captain? Evening, Captain! The soup's cold and the roof leaks!
+TIDEWELL: Captain! About that sea you owe us!
+[a pause]
+KID: It won't come OFF.
+[it goes dark; a pause]
+NARRATOR: Captain {them} ran the ferry "Perseverance" for the next thirty years. She never went anywhere.
+[a pause]
+ENDING: ACTING CAPTAIN. Somewhere inland, somebody with no hat is having a very nice nap.
+
+
+== Catch of the Day ==
+
+SCENE: Read: sandwich
+KID: There's a tag on the string. "FRESH BAIT."
+KID: It's a sandwich. Who'd fish with a SANDWICH? ...Who for?
+
+SCENE: Catch of the Day
+KID: Well, if nobody's having it...
+NARRATOR: *chomp* ...*twang*
+[a pause]
+KID: Mmf?
+[a pause; up]
+NARRATOR: *zzzzzzzzzzzzzzzzzip*
+[a long way up]
+NARRATOR: There's a very large boat up here. It isn't on anything. There's a very large face over the side of it.
+[a pause]
+NARRATOR: Somebody holds up a ruler.
+[a pause]
+VOICE: Something up there sighs. "Too small. Throw it back."
+[a long, long way down]
+ENDING: CATCH OF THE DAY. You came down three counties over, still holding half a sandwich. It was a good sandwich.
+
+
+== Final Notice ==
+
+SCENE: Read: the clerk
+KID: "WATER DEPARTMENT. PLEASE DO NOT LEAN ON THE CLERK. PEOPLE ARE SEVENTY PERCENT WATER, AND IT IS ALL OURS."
+
+SCENE: Final Notice
+KID: Can we just TAKE the sea? Would that be...
+CLERK: Oh, dear.
+[a pause]
+CLERK: That would be a dispute. Let me look you up.
+[a pause]
+CLERK: You've been using water, too. All of you. Since you were born. Nobody has ever paid for any of it.
+[a pause]
+CLERK: I'm so sorry. It's nothing personal. I'll have to ask for it back.
+[it goes dark]
+NARRATOR: *stamp*
+[a pause; if somebody was gone already]
+CLERK: I see that {them}'s account is already closed.
+[otherwise]
+CLERK: Three small accounts. It won't take long. Please hold hands. It keeps the paperwork together.
+[a pause]
+NARRATOR: *stamp* ...*stamp* ...*stamp*
+[a pause]
+ENDING: FINAL NOTICE. There are three sets of clothes on the harbor floor, neatly folded. They're perfectly dry.
+
+
+== Put Away ==
+
+SCENE: Read: Miss Inkwell
+KID: It's a list, pinned to her apron. "FOLD SEA. DUST ROCKS. PUT AWAY ANYTHING THAT WANDERS UP AND TOUCHES THINGS."
+
+SCENE: Put Away
+KID: Can I just hold the...
+OCTOPUS: Oh, but you're all over the PLACE, dears.
+[a pause]
+OCTOPUS: Look at you. Not one of you the same height. Come here. It won't take a moment.
+[a pause]
+NARRATOR: She's very gentle, and very quick. She's got an arm for each of you, and five left over for the lids.
+[we see the pantry]
+OCTOPUS: There. Now I know where you are.
+[a pause]
+NARRATOR: *tink* *tink* *tink* She's put air holes in the lids. She thinks of everything.
+[a pause; if somebody was gone already]
+NARRATOR: One of the jars was already full. She'd found {them} earlier.
+[otherwise]
+OCTOPUS: Smallest to tallest. Oh, that IS better.
+[a pause]
+ENDING: PUT AWAY. Third shelf, behind the pickles. She dusts you on Thursdays.
+
+
+== Good Acoustics ==
+
+SCENE: Read: Mr. Pinch
+KID: There's a card in the window of the shell. "VISITORS WELCOME. BRING A STRING. NOBODY BRINGS A STRING."
+
+SCENE: Good Acoustics
+KID: I'll only put my head in. HELLO?
+[a pause]
+NARRATOR: "hello," says the shell. It's got a nice voice. It's further in.
+[a pause]
+CRAB: Oh, do be careful. It goes on a bit. I've never found the end of it.
+[in here]
+KID: It's all curves. It just keeps curving. HELLO?
+[a pause]
+NARRATOR: "hello." "hello." "HELLO." That last one wasn't an echo.
+[a pause; a little further round the bend; it goes dark]
+NARRATOR: Everybody knows that if you hold a seashell up to your ear, you can hear the sea.
+NARRATOR: If you hold this one up, you can hear {them}.
+[a pause]
+ENDING: GOOD ACOUSTICS. "hello?" it says. "hello? hello? hello?"
+
+
+== Room to Let ==
+
+SCENE: Read: the Mayor Below
+KID: There's a notice in every window. "ROOMS TO LET. NO RENT. NO STAIRS UP." No stairs UP?
+
+SCENE: Room to Let
+KID: Could we come in for a minute, just to look?
+MAYOR: COME IN? Nobody's asked to come in for sixty years!
+[a pause]
+MAYOR: Mind the step. It's a long one.
+[a pause]
+NARRATOR: The water closes over the top of you, like somebody pulling up a blanket.
+[we see the old street]
+MAYOR: Your rooms are just here. We've kept the beds made.
+[the sign in the window goes out]
+NARRATOR: *click* Somebody has taken the sign out of the window.
+[a pause]
+KID: It's nice. ...Why am I not holding my breath?
+[a pause; if somebody was gone already]
+MAYOR: And here's {them}! {them}'s been here since this evening. {them}'s settled in so WELL.
+[otherwise]
+MAYOR: You'll want to write home, I expect. Everybody does. The mailbox is just there. It's quite full.
+[a pause]
+ENDING: ROOM TO LET. From the pier, on a still night, you can see three more lamps.
+
+
+== Boarding ==
+
+SCENE: Read: the Purser
+KID: "NOTICE. ONCE ABOARD, PASSENGERS MUST REMAIN ABOARD UNTIL ARRIVAL. ARRIVAL IS DELAYED."
+
+SCENE: Boarding
+KID: Excuse me, is this the ferry home?
+SHIP: It certainly is. Mind the gap.
+[a pause]
+SHIP: Back of the line, please. That's it. Nice and straight.
+[a pause]
+NARRATOR: Everybody moves up a little, to make room. Nobody turns around.
+[we see the deck]
+KID: How long till we get there?
+[a pause]
+SHIP: Any moment now.
+[a long pause]
+NARRATOR: The person in front is holding a suitcase. There's seaweed on the handle, and it has been there long enough to flower.
+[a pause; if somebody was gone already]
+NARRATOR: The person in front of that is {them}. {them} doesn't turn around, either.
+[otherwise]
+KID: Maybe we could just ask how... No. It's rude to push.
+[a pause]
+ENDING: BOARDING. Any moment now.
+
+
+== Mama ==
+
+SCENE: Read: the egg
+KID: Somebody has chalked a line on it. "DO NOT KNOCK. IT THINKS THE FIRST THING IT SEES IS ITS MOTHER."
+
+SCENE: Mama
+NARRATOR: *knock* *knock*
+EGG: *thump* ...*thump* *thump*
+[a pause]
+NARRATOR: *crack*
+[a long pause]
+KID: Um.
+[it goes dark]
+NARRATOR: The top of the egg goes up, like a hat. There's an eye under it. It's the size of a car.
+[a pause, and no music at all]
+EGG: ...MAMA?
+KID: Oh, no. No no no. ...Hello. ...Hello, sweetheart.
+[a pause]
+NARRATOR: {them} has been feeding it for eleven years now. It eats a barn on weekdays and two on Sundays. It's learning to fetch.
+[a pause]
+ENDING: MAMA. It isn't what you had planned. But look at that FACE.
+
+
+== Everything's Fine ==
+
+SCENE: Everything's Fine
+KID: You know, it isn't so bad here. It's quiet.
+[some time later]
+KID: What were we looking for? It was something big. ...It'll come to me.
+[some time later]
+NARRATOR: There's no hurry. Has anybody noticed that? There isn't any hurry at all.
+[we see the Chowder House]
+DOT: There you are, my loves. Your usual?
+[a pause]
+KID: Yes, please, Dot.
+[a pause]
+DOT: And how was the sea today?
+[a pause]
+KID: What sea?
+[it goes dark]
+NARRATOR: There are twelve stools now at the Chowder House, and twelve cups. Nobody can remember when there were nine.
+[a pause]
+ENDING: EVERYTHING'S FINE. The tide's just running a little late.
+
+
+== The Last Ferry ==
+
+SCENE: The Last Ferry
+NARRATOR: *hoooooooot* A long way off. It sounds like a ferry.
+[some time later]
+KID: That was a ferry. That can't have been a ferry. It's on its side. In the MUD.
+[some time later]
+NARRATOR: *hoooooooot* That one was much closer.
+[we see the end of the pier, and the ferry]
+NARRATOR: And there it goes, right on time, with all its lights on. There's no water under it.
+[a pause]
+NARRATOR: There are three kids on the deck, going home. One's in {doubt.wearing}, one's in {shell.wearing}, one's in {deal.wearing}.
+[a pause]
+NARRATOR: They look back at the pier, at whoever's still standing there. They wave.
+[further off]
+KID: That's US. They're US. ...Then who are WE?
+[further off, and gone]
+NARRATOR: Nobody at home will notice. They're very, very good at it.
+[a pause]
+ENDING: THE LAST FERRY. You got home safe that night. All three of you did. You're still on the pier.
+
+
+== The Plug ==
+
+SCENE: Too late to do anything else
+KID: There isn't any TIME!
+NARRATOR: *glug* ...*glug* ...*glug*
+
+SCENE: Read: tag
+KID: "DO NOT PULL. THIS IS THE PLUG."
+KID: "THE REST OF THE OCEAN IS ON TOP OF IT. SOMETHING ELSE IS UNDERNEATH. IF PULLED, PUSH IT BACK AT ONCE."
+KID: So nobody touch that. EVER.
+
+SCENE: What is: chain, once it snapped
+KID: There's half a chain, and half a chain. The other half's going down.
+
+SCENE: What is: chain, once it is pulled
+KID: The chain's come up by about a yard. There's a noise coming from under it. We have to PUSH it back!
+
+SCENE: Push / Close / Fix: chain, once it snapped
+KID: There's nothing left to push! It's GONE!
+
+SCENE: Push / Close / Fix: chain, once it is pulled
+NARRATOR: *clank* *clank* *clank* ...*thup*
+KID: It's back in. It's in. Nobody pull that again. Nobody even LOOK at it.
+
+SCENE: Pull / Use / Open: chain, once it is pulled
+KID: It's been pulled ENOUGH! We have to push it BACK!
+
+SCENE: Pull / Use / Open: chain
+KID: What's on the other end of this?
+[the chain moves; a pause]
+NARRATOR: *clank* *clank* *clank*
+[a pause]
+NARRATOR: *thup*
+KID: That was a plug. That was a PLUG. I should push that back.
+
+SCENE: The Plug
+NARRATOR: *glug*
+[some time later]
+KID: The floor just swallowed. Did anybody else feel the floor swallow?
+[some time later]
+NARRATOR: *glug* ...*glug* ...*glug*
+KID: That's the drain! Somebody go and push that chain BACK!
+[some time later]
+KID: It's getting LOUDER! The chain! Push the CHAIN back in!
+[we see the chain]
+NARRATOR: *creeeeeeak* ...*TING*
+NARRATOR: The chain snaps. The short end stays. The long end goes down the hole, and it takes a very long time to finish.
+[some time later]
+KID: We can't put it back. We can't put it back! RUN! Up the ladder! RUN!
+[we see where the plug was]
+NARRATOR: There's a whirlpool now where the plug was. It isn't in any hurry.
+[some time later]
+KID: Don't look back at it. Just keep GOING!
+[some time later, and no music at all]
+NARRATOR: It's stopped. All the noise has stopped.
+[from the end of the pier]
+NARRATOR: The rest of the ocean goes, the way a bath goes. First you can't see it going, and then that's all that you can see.
+[further down]
+NARRATOR: You can see the shelf. You can see where the shelf stops. Down past that, there are mountains that nobody ever had to name.
+[all the way down; a long pause]
+KID: That's the bottom.
+[a pause]
+NARRATOR: No. That isn't the bottom.
+[it opens]
+NARRATOR: Something the size of a country rolls over in the dark, the way you do when somebody takes the covers off.
+[a long pause]
+NARRATOR: It opens its eye.
+[a long pause]
+KID: ...It's looking for whoever did it.
+[a very long pause]
+ENDING: THE PLUG. It was asleep. It was only ever asleep.

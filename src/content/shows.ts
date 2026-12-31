@@ -11,6 +11,9 @@ import { scenario as drivein } from './drivein/catalog/index.ts';
 import driveinDemos from './drivein/demos.json' with { type: 'json' };
 import { night, originals } from './drivein/night.ts';
 import { playthrough, smallTalk as driveinTalk } from './drivein/playthrough.ts';
+import { scenario as lowtide } from './lowtide/catalog/index.ts';
+import lowtideDemos from './lowtide/demos.json' with { type: 'json' };
+import { smallTalk as lowtideTalk } from './lowtide/smalltalk.ts';
 
 export interface Show {
   scenario: Scenario;
@@ -36,6 +39,11 @@ export const shows: Show[] = [
     scenario: drivein, smallTalk: driveinTalk, demos: driveinDemos as Demo[], handmade: { night, originals, playthrough },
     blurb: 'A mummy has climbed out of his own movie. Get him back in before it ends.',
     curtain: 'Threading the film...',
+  },
+  {
+    scenario: lowtide, smallTalk: lowtideTalk, demos: lowtideDemos as Demo[],
+    blurb: "The sea left on Sunday. The town says it's fine. The last ferry needs it back.",
+    curtain: 'Waiting for the tide...',
   },
 ];
 
