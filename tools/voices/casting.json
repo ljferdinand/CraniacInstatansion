@@ -1,0 +1,14 @@
+{
+  "drivein": {
+    "roxy": { "as": "roxy" }, "gus": { "as": "gus" }, "dee": { "as": "dee" }, "mummy": { "as": "mummy" }, "filmMummy": { "as": "mummy" },
+    "pell": { "as": "pell" }, "crumb": { "as": "crumb" }, "crumbOut": { "as": "crumb" }, "clerk": { "as": "clerk" },
+    "stallMan": { "as": "stallMan", "through": "lowpass=f=2600" }, "narrator": { "as": "unseen" }
+  },
+  "dredge": {
+    "badge": { "as": "badge" }, "tape": { "as": "tape" }, "dare": { "as": "dare" }, "pal": { "as": "pal" }, "palIn": { "as": "pal", "through": "lowpass=f=2600" },
+    "aunt": { "as": "aunt" }, "uncle": { "as": "uncle" }, "wick": { "as": "wick" }, "lodger": { "as": "lodger", "through": "lowpass=f=3200" },
+    "portrait": { "as": "portrait" }, "sly": { "as": "sly" }, "ham": { "as": "ham" },
+    "machine": { "as": "machine", "through": "highpass=f=350,lowpass=f=4200" }, "chess": { "as": "chess", "through": "highpass=f=220,lowpass=f=5000" },
+    "narrator": { "as": "unseen" }
+  }
+}

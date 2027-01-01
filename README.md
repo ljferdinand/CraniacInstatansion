@@ -75,6 +75,18 @@ The remasters can play recordings of the lines, from an actor or from anything e
 2. Put recordings in `recordings/drivein/<character>/`, as `.wav`, `.mp3`, `.flac` or another usual kind.
 3. After `npm run build`, `npm run voices -- pack drivein` compresses them, evens out how loud they are, and puts them next to the page. It needs ffmpeg.
 
+Until there are actors, `tools/voices/record.py` records the lines with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache License 2.0). It copies the voices in
+`tools/voices/cast`, three moods for each character, and `tools/voices/casting.json` says who has which. It needs Python with `pip install qwen-tts sherpa-onnx`, and the
+speech recognizer from `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2` (sherpa-onnx's `asr-models` release on GitHub) unpacked in `vendor/parakeet`:
+
+```sh
+npm run voices -- sheet drivein
+python tools/voices/record.py drivein           # every line without a name in it
+python tools/voices/record.py drivein --named   # and then those with names
+```
+
+It can be stopped at any time and carries on where it was. To recast somebody, replace their three clips and the words in `cast/lines.json`, and delete their recordings.
+
 A recording belongs to the exact words of a line. Change the line, and it goes back to the modeled voice until somebody records it again. Run `sheet` again to
 see how many are done. Browsers only let a page fetch its recordings from a server, so a page opened from disk plays without them.
 

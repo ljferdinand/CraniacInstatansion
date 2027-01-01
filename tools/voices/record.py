@@ -1,0 +1,155 @@
+"""
+Records every line that has no recording yet, with Qwen3-TTS copying the voices in tools/voices/cast. See "Recorded voices" in the README.
+
+  python tools/voices/record.py drivein [--named] [--minutes 30] [--who crumb,pell]
+
+A line whose words changed has a new name, so only those are recorded again. Every take is listened to by a speech recognizer, which also says where
+to cut a line that is shown in two pages. What it couldn't make out after three takes is listed in recordings/<game>/check.txt.
+"""
+import argparse, glob, json, os, re, time, warnings
+warnings.filterwarnings('ignore')
+import librosa, numpy as np, sherpa_onnx, soundfile as sf, torch
+from qwen_tts import Qwen3TTSModel
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RATE = 24000
+MOODS = ['plain', 'big', 'hushed']
+# How the recognizer and the voice need names spelled.
+SOUNDS = {'lupe': 'Loopay', 'rafi': 'Rahfee', 'pell': 'Pell'}
+SAID = {'loopay': 'lupe', 'loopy': 'lupe', 'rahfee': 'rafi', 'raffi': 'rafi', 'raffie': 'rafi'}
+
+ap = argparse.ArgumentParser()
+ap.add_argument('game'); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--who'); ap.add_argument('--named', action='store_true')
+ap.add_argument('--batch', type=int, default=16); ap.add_argument('--limit', type=int)
+ap.add_argument('--model', default='Qwen/Qwen3-TTS-12Hz-1.7B-Base'); ap.add_argument('--ears', default='vendor/parakeet')
+ap.add_argument('--out', default='recordings')
+
+def mood(text):
+    loud = len(re.findall(r"\b[A-Z][A-Z']{2,}\b", text)) + text.count('!')
+    if loud >= 2 and not text.isupper(): return 1
+    if text.startswith('...') or text.count('...') >= 2 or re.search(r'\b(shh+|whisper\w*|quiet|hush)\b', text, re.I): return 2
+    return 0
+
+def spoken(text):
+    """The words as the voice should get them: no stage noises, no shouting in capitals, names spelled as they sound."""
+    t = re.sub(r'\*[^*]*\*', ' ', text)
+    t = re.sub(r"\b[A-Z][A-Z']+\b", lambda m: m[0] if m[0] in ('TV', 'OK') else m[0].lower(), t)
+    t = re.sub(r"\bi(?=\b|')", 'I', t)
+    t = re.sub(r'\b[A-Za-z]+\b', lambda m: SOUNDS.get(m[0].lower(), m[0]), t)
+    t = re.sub(r'\s+', ' ', t.replace('"', '')).strip(' ,')
+    t = re.sub(r'(^|[.!?]\s+)([a-z])', lambda m: m[1] + m[2].upper(), t)
+    return t if re.search(r'[.!?]$', t) else t + '.'
+
+NUM = {w: str(i) for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve'.split())}
+def words(text):
+    got = re.findall(r"[a-z\d]+", text.lower().replace("'", ''))
+    return [SAID.get(NUM.get(w, w), NUM.get(w, w)) for w in got]
+
+def align(want, got):
+    """Edit distance, and for each wanted word the index of the heard one that goes with it, or None."""
+    n, m = len(want), len(got)
+    d = np.zeros((n + 1, m + 1), int); d[:, 0] = range(n + 1); d[0] = range(m + 1)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1): d[i, j] = min(d[i-1, j] + 1, d[i, j-1] + 1, d[i-1, j-1] + (want[i-1] != got[j-1]))
+    at, i, j = [None] * n, n, m
+    while i and j:
+        if d[i, j] == d[i-1, j-1] + (want[i-1] != got[j-1]): i, j = i - 1, j - 1; at[i] = j
+        elif d[i, j] == d[i-1, j] + 1: i -= 1
+        else: j -= 1
+    return int(d[n, m]), at
+
+class Ears:
+    def __init__(self, folder, threads):
+        f = lambda p: glob.glob(f'{folder}/**/{p}', recursive=True)[0]
+        self.r = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f('encoder*.onnx'), decoder=f('decoder*.onnx'), joiner=f('joiner*.onnx'), tokens=f('tokens.txt'), num_threads=threads, model_type='nemo_transducer')
+    def hear(self, clips):
+        ss = []
+        for y in clips:
+            s = self.r.create_stream(); s.accept_waveform(RATE, y); ss.append(s)
+        self.r.decode_streams(ss)
+        out = []
+        for s in ss:
+            got = []
+            for t, at in zip(s.result.tokens, s.result.timestamps):
+                if t[:1] in ' \u2581' or not got: got.append([t.strip(' \u2581'), at])
+                else: got[-1][0] += t
+            flat = [(w, at) for g, at in got for w in words(g)]
+            out.append(flat)
+        return out
+
+def cut(y, pages, want, heard, at):
+    """Where each page ends, in samples: the quietest moment between the last word of it and the first of the next."""
+    ends, k = [], 0
+    for p in pages[:-1]:
+        k += len(words(re.sub(r'\*[^*]*\*', ' ', p)))
+        nxt = next((heard[at[i]][1] for i in range(k, len(want)) if at[i] is not None), None)
+        prev = next((heard[at[i]][1] + 0.06 + 0.045 * len(heard[at[i]][0]) for i in range(k - 1, -1, -1) if at[i] is not None), None)
+        guess = len(y) / RATE * k / max(1, len(want))
+        a, b = (prev if prev is not None else guess - 0.3), (nxt + 0.04 if nxt is not None else guess + 0.3)
+        if b <= a + 0.03: a, b = b - 0.12, b + 0.02
+        a, b = int(max(0, a) * RATE), int(min(len(y) / RATE, b) * RATE)
+        h = RATE // 100
+        if b - a < 2 * h: ends.append(max(a, ends[-1] if ends else 0)); continue
+        e = [float(np.sum(y[i:i + h] ** 2)) for i in range(a, b - h, h // 2)]
+        ends.append(a + int(np.argmin(e)) * (h // 2) + h // 2)
+    return ends
+
+def trim(y):
+    t, _ = librosa.effects.trim(y, top_db=42)
+    return t if len(t) > RATE // 20 else y
+
+def main():
+    a = ap.parse_args(); t0 = time.time()
+    device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+    casting = json.load(open(f'{HERE}/casting.json'))[a.game]
+    notes = json.load(open(f'{HERE}/cast/lines.json'))
+    lines = json.load(open(f'build/sheets/{a.game}/lines.json'))
+    path = lambda who, name: f'{a.out}/{a.game}/{who}/{name}.flac'
+    who = a.who and a.who.split(',')
+    todo = [l for l in lines if (a.named or not l['named']) and (not who or l['who'] in who) and any(p['name'] and not os.path.exists(path(l['who'], p['name'])) for p in l['pages'])]
+    todo = [l for l in todo if words(spoken(' '.join(p['text'] for p in l['pages'])))]
+    if a.limit: todo = todo[:a.limit]
+    print(f'{len(todo)} lines to record on {device}', flush=True)
+    if not todo: return
+    model = Qwen3TTSModel.from_pretrained(a.model, device_map=device, dtype=torch.bfloat16 if device != 'mps' else torch.float16)
+    ears = Ears(a.ears, torch.get_num_threads())
+    prompts = {}
+    def prompt(voice, m):
+        if (voice, m) not in prompts: prompts[voice, m] = model.create_voice_clone_prompt(f'{HERE}/cast/{voice}-{MOODS[m]}.flac', notes[voice][m])[0]
+        return prompts[voice, m]
+    for l in todo:
+        l['text'] = ' '.join(p['text'] for p in l['pages']); l['say'] = spoken(l['text']); l['mood'] = mood(l['text']); l['best'] = None; l['tries'] = 0
+    # Lines of about the same length go together, so that none of them waits for another.
+    groups = [todo[i:i + a.batch * 40] for i in range(0, len(todo), a.batch * 40)]
+    done = made = 0
+    for group in groups:
+        queue = sorted(group, key=lambda l: len(l['say']))
+        while queue:
+            if (time.time() - t0) / 60 > a.minutes: print(f'out of time: {done} recorded', flush=True); return
+            b, queue = queue[:a.batch], queue[a.batch:]
+            longest = max(len(l['say']) for l in b)
+            torch.manual_seed(int(time.time() * 10) % 2**31)
+            clips, _ = model.generate_voice_clone(text=[l['say'] for l in b], language=['English'] * len(b), voice_clone_prompt=[prompt(casting[l['who']]['as'], l['mood']) for l in b], max_new_tokens=int(40 + longest * 1.5))
+            clips = [trim(np.asarray(y, dtype=np.float32)) for y in clips]
+            again = []
+            for l, y, h in zip(b, clips, ears.hear(clips)):
+                want = words(l['say']); wrong, at = align(want, [w for w, _ in h]); made += len(y) / RATE
+                # Much too long is a voice that wandered off.
+                score = wrong + (5 if len(y) / RATE > 2.5 + len(l['say']) / 7 else 0); l['tries'] += 1
+                if l['best'] is None or score < l['best'][0]: l['best'] = (score, y, h, at, want)
+                if l['best'][0] > max(1, len(want) * 0.12) and l['tries'] < 3: again.append(l); continue
+                score, y, h, at, want = l['best']
+                pages = [p for p in l['pages']]
+                ends = [0] + cut(y, [p['text'] for p in pages], want, h, at) + [len(y)]
+                for p, s, e in zip(pages, ends, ends[1:]):
+                    if not p['name'] or not words(re.sub(r'\*[^*]*\*', ' ', p['text'])): continue
+                    f = path(l['who'], p['name']); os.makedirs(os.path.dirname(f), exist_ok=True)
+                    piece = y[s:max(e, s + 480)].copy(); n = min(120, len(piece) // 4); piece[:n] *= np.linspace(0, 1, n); piece[-n:] *= np.linspace(1, 0, n)
+                    sf.write(f + '.part', piece, RATE, format='FLAC'); os.replace(f + '.part', f)
+                if score > max(1, len(want) * 0.12): open(f'{a.out}/{a.game}/check.txt', 'a').write(f"{l['who']} | {l['text']} | {' '.join(w for w, _ in h)}\n")
+                l['best'] = None; done += 1
+            queue = sorted(queue + again, key=lambda l: len(l['say']))
+            spent = time.time() - t0
+            print(f'{done}/{len(todo)}  {made / 60:.1f} min of speech in {spent / 60:.1f}', flush=True)
+
+if __name__ == '__main__': main()
