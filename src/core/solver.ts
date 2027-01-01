@@ -360,7 +360,8 @@ export function solve(game: Game, { limit = 200_000, pastDoom = false } = {}): S
     if (lost !== undefined && !more.length && !lostAt.has(lost)) lostAt.set(lost, i);
     if (s.ended) {
       if (wonWithout < 0 && lost !== undefined && isMain(s)) wonWithout = i;
-      if (won < 0 && isMain(s)) won = i;
+      // The first way to win, or the first that gets everybody through it.
+      if (isMain(s) && (won < 0 || (lost === undefined && Object.keys(states[won].lost).length))) won = i;
       if (s.ending && !endedAt.has(s.ending)) endedAt.set(s.ending, i);
       continue;
     }

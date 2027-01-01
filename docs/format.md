@@ -114,12 +114,12 @@ rejects the game if there isn't one.
 ## The catalog
 
 A scenario can be one handmade game, or a catalog that nights are dealt from. `src/generator/catalog.ts` is the full
-definition, and `src/content/dredge/catalog`, `src/content/drivein/catalog`, `src/content/lowtide/catalog` and `src/content/chiaroscuro/catalog` are the four there are. A catalog is data too, so that people can add to it one day.
+definition, and `src/content/dredge/catalog`, `src/content/drivein/catalog`, `src/content/lowtide/catalog`, `src/content/chiaroscuro/catalog`, `src/content/station/catalog` and `src/content/afraid/catalog` are the six there are. A catalog is data too, so that people can add to it one day.
 
 | Piece | What it is |
 | --- | --- |
 | Need | Something the night takes, such as light, and how things that meet it are used. `goals` are the needs of every night |
-| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist`. A kind with no needs at all, such as `occasion`, only changes what people talk about: `opening` is what's said about it at the start |
+| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist`, or for any of a list. A twist's words can have blanks filled by the other twists, so what gives somebody away can depend on what everybody wears tonight. A kind with no needs at all, such as `occasion`, only changes what people talk about: `opening` is what's said about it at the start |
 | Item | Something to carry, the needs it serves, and words about it |
 | Giver | Somebody or something that hands over one item, and what they want first |
 | Ruin | A way to waste an item, with its doom and its sign |
@@ -134,6 +134,10 @@ fireflies". Any giver's lines have to make sense with everything it can hold.
 
 To add a scenario, give it a folder with a catalog and the six scripts, and add it to `src/content/shows.ts`. The page, the demos, the tools and the
 general tests pick it up from there.
+
+A scenario there can be `hidden`. Then it isn't among the others until somebody finds the way in, which is in `src/web/main.ts`. It can also list what it
+`keeps`: pairs of flags, where winning with the first one set starts the next night in that browser with the second one set. Nothing that
+a night needs should depend on one, since the solver and ScummVM start every night without them.
 
 A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
 
@@ -153,7 +157,10 @@ Until a game is cast, its lines can use these words, where `gus` is any kid's id
 | `{gus.remark}` | What a friend says about the hair |
 | `{you}`, `{you.wearing}` | The same, for whichever kid is listening. Only in dialog pieces |
 
-A character who isn't one of the three can be cast too, with `"castAs": { "role": "pal" }`. They get a look and a name that nobody else has that night.
+A character who isn't one of the three can be cast too, with `"castAs": { "role": "pal" }`. They get a look and a name that nobody else has that night. With `"later"` as well,
+the id of a uniform in `src/cast/wardrobe.ts`, it's the same person's face many years on, in other clothes and under the character's own name.
+
+A kid with `asIs` isn't cast at all, and is the same every night, with its own name, drawing and words for `wearing`, `garment` and `remark`.
 
 A dialog piece can also be for one outfit only, with `"wearing": "hotdog"`.
 

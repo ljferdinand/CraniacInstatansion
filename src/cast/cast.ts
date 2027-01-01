@@ -9,7 +9,7 @@ import { hair, type Hair } from './hair.ts';
 import { heads, paintHead, type Head } from './heads.ts';
 import { names } from './names.ts';
 import { outfits, type Outfit } from './outfits.ts';
-import { wardrobe } from './wardrobe.ts';
+import { uniforms, wardrobe } from './wardrobe.ts';
 import { CLEAR, MARGIN, Painter, type View } from './painter.ts';
 
 /** Everything about a kid that can change between runs. What they can do and how they talk stays with the role. */
@@ -24,6 +24,8 @@ export interface Member {
   remark: string;
   /** Which outfit that is, if it's one from the catalog. */
   outfit?: string;
+  /** What they were put together from, for drawing them again when they're older. */
+  parts?: Parts;
 }
 /** Who plays each kid in a game, by the kid's id. */
 export type Cast = Record<string, Member>;
@@ -114,8 +116,16 @@ export function dress(head: (view: View, talking: boolean) => Image, outfit: Out
 }
 
 export const member = (parts: Parts): Member => ({
-  name: parts.name, costume: costume(parts), wearing: parts.outfit.label, garment: parts.outfit.garment, remark: parts.hair.remark, outfit: parts.outfit.id,
+  name: parts.name, costume: costume(parts), wearing: parts.outfit.label, garment: parts.outfit.garment, remark: parts.hair.remark, outfit: parts.outfit.id, parts,
 });
+
+/** Somebody many years on. The face and the haircut are the same, and the hair has gone gray. */
+export function older({ costume: now, parts }: Member, uniform: string): Actor['costume'] {
+  const outfit = uniforms.find((u) => u.id === uniform);
+  if (!outfit) throw new Error(`There is no uniform called ${uniform}`);
+  if (!parts) return now;
+  return costume({ ...parts, outfit, hair: { ...parts.hair, inks: { ...parts.hair.inks, h: 'gray' } } });
+}
 
 // ---- Rolling ----
 
@@ -160,7 +170,9 @@ export function readSeed(text: string | null | undefined): string | null {
  * Give a game its cast. Lines can mention any kid: `{gus}` is the name, and `{gus.wearing}`, `{gus.garment}`
  * and `{gus.remark}` are about the look.
  */
-export function fill(game: Game, cast: Cast): Game {
+export function fill(game: Game, casting: Cast): Game {
+  const themselves = game.actors.flatMap((a) => (a.asIs ? [[a.id, { ...a.asIs, name: a.name, costume: a.costume, outfit: a.id }]] : []));
+  const cast: Cast = { ...casting, ...Object.fromEntries(themselves) };
   const words = (text: string) => text.replace(/\{(\w+)(?:\.(\w+))?\}/g, (_, id: string, key = 'name') => {
     const word = (cast[id] as unknown as Record<string, unknown> | undefined)?.[key];
     if (typeof word !== 'string') throw new Error(`No ${key} for ${id} in "${text}"`);
@@ -181,8 +193,9 @@ export function fill(game: Game, cast: Cast): Game {
     ...(pieces ? { pieces: walk(pieces) as Game['pieces'] } : {}),
     ...(game.clocks ? { clocks: walk(game.clocks) as Game['clocks'] } : {}),
     start: walk(game.start) as Game['start'],
-    actors: game.actors.map(({ castAs, ...a }) => {
+    actors: game.actors.map(({ castAs, asIs, ...a }) => {
       const part = cast[castAs?.role ?? a.id];
+      if (part && castAs?.later) return { ...a, costume: older(part, castAs.later) };
       return part ? { ...a, name: part.name, costume: castAs?.rows ? cropped(part.costume, castAs.rows) : part.costume } : a;
     }),
   };
@@ -196,7 +209,7 @@ function cropped({ S }: Actor['costume'], rows: number): Actor['costume'] {
 
 /** A game with a cast rolled from a seed and dressed for the scenario: the kids first, then anybody else who is cast. */
 export function recast(game: Game, seed: string): Game {
-  const roles = [...new Set([...game.actors.filter((a) => a.kid).map((a) => a.id), ...game.actors.flatMap((a) => (a.castAs ? [a.castAs.role] : []))])];
+  const roles = [...new Set([...game.actors.filter((a) => a.kid && !a.asIs).map((a) => a.id), ...game.actors.flatMap((a) => (a.castAs ? [a.castAs.role] : []))])];
   const parts = roll(seed, roles.length, wardrobe(game.id));
   return fill(game, Object.fromEntries(roles.map((id, i) => [id, member(parts[i])])));
 }

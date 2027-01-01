@@ -28,7 +28,13 @@ export function checkNight(seed: string, scenario: Scenario = drivein): void {
 
   test(`night ${seed} can be won, and only planted choices can ruin it`, () => {
     assert.equal(flaw, null);
-    assert.equal(run.plan.endings.length, 4);
+    // Everything that fits tonight's twists, one thing that happens by waiting too long, and as many dealt ones as there ought to be.
+    const kinds = run.plan.endings.map((id) => scenario.endings.find((e) => e.id === id)!.kind);
+    const fits = scenario.endings.filter((e) => e.kind === 'always' && (!e.withTwist || [e.withTwist].flat().some((t) => run.plan.twists!.includes(t))));
+    assert.equal(kinds.filter((k) => k === 'always').length, fits.length);
+    assert.equal(kinds.filter((k) => k === 'drift').length, 1);
+    assert.equal(kinds.filter((k) => k === 'dealt').length, scenario.size.dealt);
+    assert.ok(kinds.length >= 4);
     const world = act(game, solution.moves!);
     assert.equal(world.state.ending, 'theEnd');
     assert.equal(world.tune, scenario.base.finale);

@@ -12,7 +12,7 @@ text editor, and you can't break a puzzle by doing it.
 | `extras.txt` | Other ways to win, odd things that can happen, and what sort of night it is |
 | `talk.txt` | Small talk, gossip, and what everybody notices |
 
-They are in `src/content/drivein/script`, `src/content/dredge/script`, `src/content/lowtide/script` and `src/content/chiaroscuro/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
+They are in `src/content/drivein/script`, `src/content/dredge/script`, `src/content/lowtide/script`, `src/content/chiaroscuro/script`, `src/content/station/script` and `src/content/afraid/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
 
 ## Words are free, brackets are rules
 
@@ -72,9 +72,10 @@ things.txt, line 33: "enormous jar of pickles" is too long. There's room for 18 
 
 The kids go by their part, since three different kids are cast every night. In the Drive-In, `ROXY` has seen the movie eleven times, `GUS` is hungry and `DEE`
 fixes cars. In the house, `BADGE` has a merit badge for everything, `TAPE` records everything and `DARE` never says no. In the harbor, `DOUBT` has a normal explanation for everything, `SHELL` makes friends with anything in a shell and `DEAL` has never paid full price. In the abbey, `PRISM` sees what hides in white light, `CHORD` hears the hum in stone and glass and `VEIL` reaches calmly into shadow.
+In 2026, `HOPE` loves robots, `FEAR` has seen the movie, and `PIP` is a robot, and the same one every night.
 
 Some characters are there twice, because they are drawn differently: `CRUMB` is in his booth and `CRUMB OUT` is out of it, `MUMMY` is in the parking lot and
-`FILM MUMMY` is back in the movie, `PAL IN` is the friend behind the door and `PAL` is the friend once out. `BOSS` is whoever gives the orders in the cellar tonight. `THIEF` is whoever took the sea tonight, and `UNDER` is whatever was under it.
+`FILM MUMMY` is back in the movie, `PAL IN` is the friend behind the door and `PAL` is the friend once out. `BOSS` is whoever gives the orders in the cellar tonight. `THIEF` is whoever took the sea tonight, and `UNDER` is whatever was under it. `PAL` holds the door in 1987, and `GUARD` is the same friend in 2026. `CRADLE` is whatever is in the nursery tonight.
 
 ## Blanks
 

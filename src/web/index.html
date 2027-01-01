@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Craniac Instansion</title>
-<meta name="claude:search" content="A playable retro point-and-click adventure in the style of 1980s Commodore 64 games like Maniac Mansion. Four scenarios to choose from: The House on Dredge Hill, an old mansion; Drive-In of the Damned, with a movie mummy on the loose, playable in its original look or remastered as an inked cartoon; Low Tide, a harbor town that has lost its sea and says it is fine; and Chiaroscuro, a dreamy twilight abbey with a broken light to mend. Every night deals new puzzles, new kids and new bad endings. A demo mode plays by itself and shows every way to win, lose a kid or ruin a night. Characters speak in a synthesized home computer voice, and an editor lets you rewrite any line.">
+<meta name="claude:search" content="A playable retro point-and-click adventure in the style of 1980s Commodore 64 games like Maniac Mansion. Five scenarios to choose from: The House on Dredge Hill, an old mansion; Drive-In of the Damned, with a movie mummy on the loose, in its original look or remastered; Low Tide, a harbor town that has lost its sea and says it is fine; Chiaroscuro, a dreamy twilight abbey; and Station Zero, an Antarctic whodunit with one guest too many. Every night deals new puzzles and kids. A demo mode shows every way to win, lose a kid or ruin a night. Characters speak, and any line can be rewritten.">
 <style>
   :root { color-scheme: dark; }
   body {
@@ -29,6 +29,11 @@
   .looks button[aria-pressed=true] { opacity: 1; background: #6c5eb5; color: #fff; }
   #cover .looks button { font-size: 17px; padding: 5px 16px; }
   #start { font-size: 20px; padding: 8px 20px; }
+  #ready { align-self: flex-start; width: 100%; color: #6c5eb5; }
+  #ready p { margin: 0; white-space: pre-line; }
+  #ready label { display: flex; flex-direction: column; width: 12em; max-width: 100%; }
+  #ready input { font: inherit; font-size: 16px; color: #cfc9ee; caret-color: #cfc9ee; caret-shape: block; text-transform: uppercase; background: none; border: 0; padding: 0; outline: none; }
+  #ready input:focus-visible { box-shadow: 0 1px #6c5eb5; }
   #start:disabled { border-color: transparent; background: none; color: #cfc9ee; cursor: default; }
   fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 34em; }
   legend { padding: 0 0 8px; }
@@ -43,9 +48,10 @@
   #pick { width: 17em; }
   @media (max-width: 700px) {
     #shows span { display: none; }
-    #shows button { padding: 6px; font-size: 13px; }
+    #shows { flex-wrap: wrap; }
+    #shows button { flex: 0 0 31%; box-sizing: border-box; padding: 6px; font-size: 13px; }
     #cover { inset: 0 0 auto; min-height: 100%; }
-    #stage:has(#cover:not([hidden])) { min-height: 390px; }
+    #stage:has(#cover:not([hidden])) { min-height: 560px; }
   }
   #gear { position: absolute; top: 1.4%; right: 1%; width: 34px; height: 34px; padding: 4px; border: 0; border-radius: 50%; background: #0009; color: #fff; opacity: 0.55; line-height: 0; }
   #gear:hover, #gear:focus-visible { opacity: 1; }
@@ -93,6 +99,10 @@
   </fieldset>
   <div class="looks" role="group" aria-label="How it looks and sounds" hidden><button type="button" data-look="">Original</button><button type="button" data-look="remastered">Remastered</button></div>
   <button type="button" id="start" disabled>One moment...</button>
+  <form id="ready">
+    <p id="reply" aria-live="polite"></p>
+    <label>READY.<input id="line" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Type something, and press Enter"></label>
+  </form>
 </div>
 <button type="button" id="gear" data-settings aria-label="Settings" title="Settings" hidden><svg viewBox="-12 -12 24 24" aria-hidden="true"><g fill="none" stroke="currentColor"><circle r="6.2" stroke-width="3.4"/><circle r="9.2" stroke-width="3.2" stroke-dasharray="3.61 3.61"/></g></svg></button>
 </div>

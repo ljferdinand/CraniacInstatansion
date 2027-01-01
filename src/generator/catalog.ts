@@ -88,7 +88,7 @@ export interface KidLoss extends Loss {
 
 /**
  * Something about a run that isn't a thing to find, such as who is behind it all, or what sort of night it is. A run has one twist of each `kind`, and any line can mention it:
- * for the kind `boss`, `{boss.name}` is one of its words and `$boss` is its id, which is also its character's.
+ * for the kind `boss`, `{boss.name}` is one of its words and `$boss` is its id, which is also its character's. Its words can have blanks about the other kinds in them.
  */
 export interface Twist {
   id: string;
@@ -110,7 +110,8 @@ export interface BadEnding extends Ending {
   /** `always` is in every run. `drift` is where a ruined run ends up, and a run has one. The rest are dealt. */
   kind: 'always' | 'drift' | 'dealt';
   withGiver?: string;
-  withTwist?: string;
+  /** Only when this twist, or one of these, is in the run. */
+  withTwist?: string | string[];
   rules: Rule[];
   flags?: string[];
   rooms?: Room[];

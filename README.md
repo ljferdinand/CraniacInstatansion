@@ -3,7 +3,7 @@
 A point-and-click adventure in the style of the Commodore 64's Maniac Mansion. The goal is a
 game that builds a new, solvable story each time you play, in the browser or in ScummVM.
 
-There are four scenarios to choose from:
+There are five scenarios to choose from:
 
 - **The House on Dredge Hill**: a friend went up to the old house to use the phone, and is still there. Ten rooms, a
   family with alarming house rules, and something in the cellar that gives the orders.
@@ -12,6 +12,10 @@ There are four scenarios to choose from:
   last, somebody who has the sea, and whatever was under it.
 - **Chiaroscuro: The Living Light**: twilight has forgotten how to end above the Abbey of Seven Panes. Six places, a broken
   light to mend, and something tall and quiet in the mirror beside it. Gentler than the others, in the spirit of Loom.
+- **Station Zero**: eleven people work at the bottom of the world, and tonight the cook laid twelve plates. Eight places and a
+  whodunit: three clues say who the extra one is, a fourth says whether it's a nice one, and then somebody has to say so.
+
+The computer that lists them says `READY.` underneath. It's polite to say something back.
 
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. Nearly every night also has

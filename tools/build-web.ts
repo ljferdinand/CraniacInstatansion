@@ -34,7 +34,7 @@ const notices = [
 ].join('\n').replaceAll('*/', '* /').replaceAll('<', '(').replaceAll('>', ')');
 await page('main', 'index.html', { SCRIPTS: scripts }, `/*\n${notices}*/\n`);
 /** Which room the cast sheet shows behind the kids, and from where. The first room, if a scenario isn't named here. */
-const views: Record<string, [room: string, x: number]> = { dredge: ['porch', 128], drivein: ['lot', 580], lowtide: ['pier', 160] };
+const views: Record<string, [room: string, x: number]> = { dredge: ['porch', 128], drivein: ['lot', 580], lowtide: ['pier', 160], station: ['mess', 180], afraid: ['barn', 70] };
 const backdrops = shows.map(({ scenario: { base } }) => {
   const [id, x] = views[base.id] ?? [base.rooms[0].id, 0];
   const room = base.rooms.find((r) => r.id === id) ?? base.rooms[0];

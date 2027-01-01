@@ -201,6 +201,8 @@ ${talks.map(talkScript).join('\n')}` : '';
 
   const canLose = game.losses?.length ? kids : [];
   const lostBit = (kid: string) => `lost_${kid}`;
+  /** Which way each kid was last put facing, and in which room. ScummVM forgets it if that room isn't the one on screen, so it's said again after the cut to there. */
+  const facing = new Map<string, { room: string; to: number }>();
   /** Steps about a lost kid don't happen. */
   const step = (s: Step): string[] => {
     const who = 'say' in s ? s.say : 'talk' in s ? s.who : 'walk' in s ? s.walk : 'face' in s ? s.face : 'hide' in s ? s.hide : 'place' in s ? s.place : null;
@@ -249,12 +251,21 @@ ${talks.map(talkScript).join('\n')}` : '';
     if ('face' in s) return [`setCurrentActor(${s.face === 'ego' ? 'VAR_EGO' : thing(s.face)});`, `setActorDirection(${ANGLE[s.to]});`];
     if ('hide' in s) return [`putActorAt(${thing(s.hide)}, 0, 0, 0);`];
     if ('place' in s) {
+      if (kids.includes(s.place)) facing.set(s.place, { room: s.room, to: ANGLE[s.at.face] });
       return [
         `putActorAt(${thing(s.place)}, ${s.at.x}, ${s.at.y}, ${r(s.room)});`,
-        `setCurrentActor(${thing(s.place)});`, `setActorDirection(${ANGLE[s.at.face]});`,
+        // Somebody out of sight keeps the picture they last had. Putting the costume on again makes ScummVM draw them the way they face now.
+        `setCurrentActor(${thing(s.place)});`, `setActorDirection(${ANGLE[s.at.face]});`, `setActorCostume(c_${s.place});`,
       ];
     }
-    if ('cut' in s) return [`startRoom(${r(s.cut)});`, `setCameraAt(${s.x});`, 'breakScript();'];
+    if ('cut' in s) {
+      const again = [...facing].filter(([, at]) => at.room === s.cut).flatMap(([id, { to }]) => {
+        facing.delete(id);
+        // Turning to where somebody already faces does nothing, not even draw them that way.
+        return [`setCurrentActor(${thing(id)});`, `setActorDirection(${(to + 180) % 360});`, `setActorDirection(${to});`];
+      });
+      return [`startRoom(${r(s.cut)});`, `setCameraAt(${s.x});`, ...again, 'breakScript();'];
+    }
     if ('back' in s) return ['cameraFollowActor(VAR_EGO);', 'breakScript();'];
     if ('wait' in s) return [`delay(${s.wait});`];
     if ('hush' in s) return ['hushed = 1;', 'forced = 0;'];
@@ -287,6 +298,7 @@ ${talks.map(talkScript).join('\n')}` : '';
   };
   const rule = (x: Rule): string[] => {
     about = x.a;
+    facing.clear();
     const code = guarded([...matches('a', x.a), ...matches('b', x.b), ...(x.when ?? []).map(cond)], [...x.do.flatMap(step), 'return;']);
     about = undefined;
     return code;

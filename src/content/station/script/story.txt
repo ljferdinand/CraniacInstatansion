@@ -1,0 +1,985 @@
+# Station Zero: the opening, the ending, and everything there is to look at and use on any night.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# CLUE reads detective stories and suspects everybody, RECORD does everything first and loudest, and NANA quotes a grandmother who was right about most
+# things. They are parts: every night casts three other kids in them. KID: is said by whichever of them is being played. When all three have a line in a
+# row, only the one being played says theirs. EXTRA is whichever of the crew is one too many tonight.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: About the scenario
+title: Station Zero
+
+WORDS: Names of the people
+cookie: Cookie
+bly: Commander Bly
+vesper: Dr. Vesper
+sparks: Sparks
+gasket: Gasket
+auger: Mr. Auger
+admiral: the Admiral
+
+WORDS: Names of things in the rooms
+freezer: walk-in freezer
+stove: stove
+cupboard: cupboard
+compactor: trash compactor
+chart: house rules
+plates: twelve plates
+crossword: crossword
+messTable: dinner table
+messWindow: window
+thermostat: thermostat
+gong: dinner gong
+messOut: way out
+messDoor: mess hall
+callBox: call box
+radioDoor: radio room
+vending: vending machine
+labDoor: laboratory
+vent: air vent
+dish: dinner dish
+bunkDoor: bunk room
+photo: crew photo
+hatch: little hatch
+alarm: head-count alarm
+bootDoor: boot room
+radioSet: big radio
+mike: microphone
+worldMap: map of the world
+clocks: row of clocks
+tapeShelf: shelf of tapes
+radioOut: way out
+coreRack: ice cores
+oldAir: oldest ice
+microscope: microscope
+samples: sample tray
+calendar: calendar
+cabinet: locked cabinet
+labOut: way out
+sleepers: night shift
+bunkTwelve: twelfth bunk
+laundry: laundry bag
+nightLight: night light
+bunksOut: way out
+lockers: eleven lockers
+lockerTwelve: twelfth locker
+cage: supply cage
+cageSign: sign
+parka: spare parka
+airlock: outside door
+bootsOut: way back
+toBoots: way inside
+poleTop: top of the Pole
+pole: South Pole
+snowman: snowman
+snowcat: snow tractor
+generator: generator
+crate: airdrop crate
+crevasse: crack in the ice
+guideRope: guide rope
+iceDoor: tunnel mouth
+sky: southern lights
+plane: plane
+drill: big drill
+gauge: depth gauge
+hollow: hollow in the ice
+tunnelOut: way out
+
+
+== The beginning ==
+
+SCENE: The opening
+NARRATOR: You won it out of a cereal box. FIRST PRIZE: ONE NIGHT AT THE BOTTOM OF THE WORLD.
+NARRATOR: It has been dark at Station Zero since April. Eleven people work here. The plane comes back at breakfast.
+NARRATOR: The cook always lays one plate for each of them.
+
+SCENE: Meanwhile, at the table
+NARRATOR: Tonight there are twelve plates.
+COOKIE: I always lay the right number. I've never once been wrong. So which of you is NEW?
+[everybody is at the table]
+BLY: Nobody's new. I've known every one of you since we got here.
+VESPER: So have I. I remember everybody.
+SPARKS: We ALL remember everybody.
+NARRATOR: Six are awake, and six are asleep. That's one too many. And everybody remembers everybody.
+
+
+== The end ==
+
+SCENE: Everything on the list is done
+CLUE: That's the whole list. Now we ring the gong, get everybody in one room, and say who. I've waited my whole LIFE for this.
+RECORD: Five for five! That's a record! Ring that gong! Let's do the bit where we point!
+NANA: That's everything on the list. Nana says never point at the table. But we'd better ring the gong.
+
+SCENE: Ringing the gong
+NARRATOR: *BONNNNNNNG*
+[they all come in, and stand in a line]
+COOKIE: That's my gong. Who's ringing my gong?
+KID: Everybody stand in a line, please. One of you is one too many. We know what you drink, and what you wear, and what you sleep with.
+NARRATOR: It drinks {extra.drink}. It has {extra.mitt} mittens. It sleeps with {extra.bed}.
+KID: And we've seen what it keeps behind the hatch. {nature.verdict}
+[a pause]
+NARRATOR: PUSH somebody out of the door, or PULL up a chair for them. READ them first, if you're not sure. You only get to do this once.
+
+SCENE: Ringing the gong, once everybody is here
+KID: They're all here. Now I have to say who. PUSH somebody out, or PULL up a chair. READ them first.
+
+SCENE: Ringing the gong, with only one kid left
+KID: It takes two of us to hold that door, whichever way this goes. There's only one of me.
+
+SCENE: Ringing the gong, with the drill going
+KID: Not with that drill going! Nobody could hear a gong! Somebody has to turn it OFF!
+
+SCENE: Ringing the gong, too soon
+NARRATOR: *bong*
+COOKIE: Not yet! Nothing's hot, and nobody knows anything!
+KID: He's right. There's a list on the wall. We need to do all of that first.
+
+SCENE: Not sure enough
+KID: I'd better be sure. READ them. What do they drink, what do they wear, and what do they sleep with?
+
+SCENE: Leaving, once everybody is here
+KID: Nobody leaves the room. That goes for me, too.
+
+SCENE: The good ending, when it has to go
+KID: It's you. You're the twelfth one.
+EXTRA: {extra.caught}
+[a pause; nobody else moves]
+CLUE: The mug, the mittens and the bunk. You only got one thing wrong. There were already eleven.
+RECORD: And that's the fastest anybody ever caught one! Door! Somebody get the DOOR!
+NANA: Nana says a guest knocks first. You never knocked. ...There's the door.
+[a pause; it lets go of the face it was using]
+EXTRA: {nature.parting}
+[the outside door, from the inside]
+NARRATOR: *clang* ...*clunk*
+NARRATOR: It knocked all night. It knocked in everybody's voice, one after the other. It knocked in yours.
+[a long pause]
+NARRATOR: Nobody opened it. {nature.after}
+[outside, in the morning]
+NARRATOR: And then the plane came, right on time. Eleven people stood in the snow and waved, and somebody counted them.
+
+SCENE: The good ending, when it can stay
+KID: It's you. You're the twelfth one. ...Sit down. That's your plate.
+EXTRA: {extra.caught}
+[a pause; nobody else moves]
+CLUE: We know what you've been doing all winter. Case closed. Pass the potatoes.
+RECORD: First twelfth person EVER! That's got to be some kind of record!
+NANA: Nana says there's always room for one more, if everybody moves up. Move up, everybody.
+[a pause; it lets out a breath]
+EXTRA: {nature.parting}
+[and there are twelve people at the table]
+COOKIE: Twelve plates. Told you. I ALWAYS lay the right number.
+[a pause]
+NARRATOR: {nature.after}
+[outside, in the morning]
+NARRATOR: And then the plane came, right on time. Twelve people stood in the snow and waved.
+
+SCENE: Going home
+NARRATOR: {occasion.end}
+[CLUE says something from the "lookBack" reactions; RECORD says something from the "lookBack" reactions; if that kid is gone; a pause]
+NARRATOR: The pilot kept the engines running for one more. There was a third seat, with its belt laid out. Then the wind got up.
+ENDING: THE END. {extra.end} {them} is still out there.
+[either way]
+ENDING: THE END. {extra.end}
+
+
+== The list on the wall ==
+
+SCENE: What is / Read: house rules
+KID: "HOUSE RULE 12. IN CASE THERE IS EVER ONE TOO MANY."
+[if the twelfth locker is shut]
+KID: "ONE. LOOK IN THE SPARE LOCKER." Not yet.
+[otherwise]
+KID: "ONE. LOOK IN THE SPARE LOCKER." Done! It has {extra.mitt} mittens.
+[if the power is off]
+KID: "TWO. LOOK IN THE SPARE BUNK." Not yet. The bunk room door is electric, and the power's out.
+[otherwise]
+KID: "TWO. LOOK IN THE SPARE BUNK." Done! It sleeps with {extra.bed}.
+[if the radio is dead]
+KID: "THREE. ASK THE MAINLAND." Not yet.
+[otherwise]
+KID: "THREE. ASK THE MAINLAND." Done! It drinks {extra.drink}.
+[if the tunnel is frozen shut]
+KID: "FOUR. LOOK WHERE IT CAME FROM." The old tunnel, I suppose. Not yet.
+[otherwise]
+KID: "FOUR. LOOK WHERE IT CAME FROM." Done. I didn't like it.
+[if the hatch is shut]
+KID: "FIVE. LEAVE SOMETHING SWEET BY THE HATCH, AND SEE WHAT SORT IT IS." Not yet.
+[otherwise]
+KID: "FIVE. LEAVE SOMETHING SWEET BY THE HATCH, AND SEE WHAT SORT IT IS." Done.
+[and what comes after]
+KID: "THEN RING THE GONG AND SAY WHO. IF IT IS NICE, PULL UP A CHAIR. IF IT IS NOT, PUSH IT OUT. DO NOT GUESS."
+
+SCENE: Fixing the generator
+CLUE: {belt.fixClue}
+RECORD: {belt.fixRecord}
+NANA: {belt.fixNana}
+[the lights come on; we see the bunk room]
+NARRATOR: *clunk* All the way down the hall, a door slides open by itself.
+NARRATOR: Six bunks, with somebody asleep in every one. Five that are empty and neat. And one more, with the blankets still warm, and {extra.bed} on the pillow.
+[back to the kids]
+KID: So the extra one sleeps with {extra.bed}. Write that down.
+
+SCENE: Opening the tunnel
+CLUE: {thaw.meltClue}
+RECORD: {thaw.meltRecord}
+NANA: {thaw.meltNana}
+[we see the tunnel]
+NARRATOR: At the end of the tunnel there's a hollow in the ice. It's the shape of somebody standing up. It's been there for a very long time.
+NARRATOR: There are footprints coming out of it. They're bare for the first ten steps. After that, they've got boots on.
+[back to the kids]
+KID: Something heard dinner, and got up.
+
+SCENE: Fixing the radio
+CLUE: {aerial.tuneClue}
+RECORD: {aerial.tuneRecord}
+NANA: {aerial.tuneNana}
+[a pause]
+VOICE: *kssht* "Station Zero, this is the mainland. Who's the twelfth mug for? We sent eleven of you. You keep ordering for twelve."
+VOICE: *kssht* "It's always more {extra.drink}. Somebody down there drinks a lot of {extra.drink}. Over."
+KID: So the extra one drinks {extra.drink}. Write that down.
+
+SCENE: Opening the twelfth locker
+CLUE: {pick.openClue}
+RECORD: {pick.openRecord}
+NANA: {pick.openNana}
+KID: There's no name in it. There's no photo of anybody's cat. There's only one pair of mittens, on a string, and they're wet. They're {extra.mitt}.
+KID: So the extra one has {extra.mitt} mittens. Write that down.
+
+SCENE: Leaving something by the hatch
+CLUE: {treat.leaveClue}
+RECORD: {treat.leaveRecord}
+NANA: {treat.leaveNana}
+[we look the other way, for a pause]
+NARRATOR: *click* ...*munch* ...*munch*
+[the hatch is open]
+KID: It's gone! And the hatch is open! There's a sort of a nest in there. It's where it keeps things.
+NARRATOR: {nature.nest}
+KID: {nature.sort}
+
+
+== Doors ==
+
+SCENE: Walk to: bunk room, with no power
+NARRATOR: *bzzt* ...*clunk*
+KID: It's an electric door, and there's no electric. The generator's outside.
+
+SCENE: What is: bunk room, with no power
+KID: The bunk room. It's an electric door. It's gone to sleep, along with everybody behind it.
+
+SCENE: What is: bunk room
+KID: The bunk room. The door's wide open now. You can hear six people snoring in there. I counted.
+
+SCENE: Open / Push / Pull: bunk room, with no power
+KID: It won't budge. It wants electricity. The generator's outside, being sulky.
+
+SCENE: Walk to: tunnel mouth
+CLUE: Frozen solid. Whoever came out of there shut it after them. We need to melt it, or chip it.
+RECORD: It's ALL ICE! I ran at it! I hold the record for bouncing off! We need something to melt it or crack it.
+NANA: It's iced right over. Nana puts salt on hers. Or something hot. Or something with a point.
+
+SCENE: What is: tunnel mouth, once it is open
+KID: The old tunnel. It's open, and it's breathing out.
+
+SCENE: What is: tunnel mouth
+KID: The old tunnel, where the drill is. The way in has frozen shut. There's a light on, on the other side.
+
+SCENE: Use: anything with tunnel mouth
+KID: That won't get through ice. It has to be something hot, or salty, or pointy.
+
+SCENE: What is: mess hall
+KID: The mess hall. It's where the food is. It's also where the twelve plates are.
+
+SCENE: What is: radio room
+KID: The radio room. I can hear Sparks in there, talking to nobody.
+
+SCENE: What is: laboratory
+KID: "LABORATORY. PLEASE DO NOT BREATHE ON ANYTHING."
+
+SCENE: What is: boot room
+KID: The boot room. The outside is on the other side of it.
+
+SCENE: Read: outside door
+KID: "ONCE IT'S SHUT, IT STAYS SHUT UNTIL MORNING. COUNT EVERYBODY FIRST. THEN COUNT AGAIN."
+
+SCENE: What is: outside door
+KID: A door like a bank's. It's the only thing between us and all of Antarctica.
+
+SCENE: What is: any way out
+KID: That's the way to somewhere else. Somewhere else is just as cold.
+
+SCENE: Read: any way out
+KID: There's no sign. In the winter, everybody here knows where everything is.
+
+SCENE: Open: any way out
+KID: I could just walk through it.
+
+
+== The mess hall ==
+
+SCENE: What is: walk-in freezer
+KID: A walk-in freezer. In ANTARCTICA. They must have been cold when they ordered it.
+
+SCENE: Read: walk-in freezer
+KID: "KEEP SHUT." And underneath, in other handwriting: "PLEASE."
+
+SCENE: Open / Use / Pull: walk-in freezer
+KID: It's locked from this side. Good. You wouldn't want it locked from the other one.
+
+SCENE: What is: stove
+KID: The stove. Everything on it is beige.
+
+SCENE: Open / Use / Turn on: stove
+COOKIE: That's hot! I mean, it's supposed to be!
+
+SCENE: Read: stove
+KID: "BEIGE. DO NOT ADJUST."
+
+SCENE: What is: cupboard
+KID: The cupboard over the stove. There's enough in there to feed eleven people. It's having to stretch.
+
+SCENE: Read: cupboard
+KID: "ELEVEN CUPS. PLEASE PUT ELEVEN BACK."
+
+SCENE: Open: cupboard, while shut
+NARRATOR: *creak*
+KID: Beans, beans, and a can that just says "WINTER."
+
+SCENE: What is: trash compactor
+KID: A trash compactor. Everything that goes in comes out as a very small cube.
+
+SCENE: Read: trash compactor
+KID: "NO HANDS." That's good advice almost anywhere.
+
+SCENE: Open / Push / Turn on: trash compactor
+NARRATOR: *GRONCH*
+KID: It wasn't even holding anything. It just likes doing that.
+
+SCENE: Use / Give: anything with trash compactor
+KID: I don't want a very small cube of that.
+
+SCENE: What is: twelve plates
+CLUE: Twelve plates, twelve forks. All of them have been used. So whoever it is, it eats.
+RECORD: Twelve clean plates! Somebody licked theirs! I respect that!
+NANA: One plate too many. Nana says that's better than one too few. ...Usually.
+
+SCENE: Read: twelve plates
+KID: There's a name on the bottom of every plate, in marker. The twelfth one says "ME."
+
+SCENE: Pick up / Push / Pull: twelve plates
+COOKIE: Leave those! I've counted them nine times, and I don't want to have to do it again!
+
+SCENE: What is: crossword
+KID: A crossword. Everybody does a bit. There's just the one clue left.
+
+SCENE: Read: crossword
+KID: "TWELVE DOWN." Somebody's torn off the rest of the clue.
+
+SCENE: Use / Fix / Pick up: crossword
+KID: I haven't got a pencil. And I don't know what twelve down IS.
+
+SCENE: What is: dinner table
+KID: A long table, with a bench down each side. The benches are for eleven.
+
+SCENE: What is: window
+KID: A window. It's black, all the way to the edge of the world. You can see the whole room in it, backward.
+
+SCENE: Open: window
+KID: It isn't that kind of window. It isn't that kind of outside.
+
+SCENE: What is: thermostat
+KID: A thermostat. It only has three settings. "COLD," "NOT COLD," and one more with tape over it.
+
+SCENE: Push / Pull / Turn on / Use: thermostat
+KID: It's on "NOT COLD." I think that's as good as it gets.
+
+SCENE: Read: thermostat
+KID: "COMMANDER ONLY." It's got a tiny padlock painted on it.
+
+SCENE: What is: dinner gong, once it is time
+KID: The dinner gong. Everything on the list is done. It's time to ring it, and say who.
+
+SCENE: What is: dinner gong
+KID: A dinner gong. When it rings, everybody comes. EVERYBODY.
+
+SCENE: Read: dinner gong
+KID: "RING ONCE FOR DINNER. SEE HOUSE RULES FOR ANYTHING ELSE."
+
+
+== The hall ==
+
+SCENE: What is: call box
+KID: A call box. It talks to every room in the station at once, if anybody has anything to say.
+
+SCENE: Read: call box
+KID: "PRESS TO TALK." Somebody has drawn a face on it. It's a listening sort of face.
+
+SCENE: Push / Use / Turn on: call box
+VOICE: *kssht* "...kssht... hello? ...hello?" It's me. It comes back a second late, and it sounds a bit braver.
+
+SCENE: What is: vending machine
+KID: A vending machine. "ICE. SNOW. MORE ICE." It's never sold a thing.
+
+SCENE: Read: vending machine
+KID: "EXACT CHANGE ONLY." There isn't a shop for nine hundred miles. Where would you get change?
+
+SCENE: Push / Pull / Use: vending machine
+NARRATOR: *whirr* ...*clunk*
+KID: It gave me an ice cube.
+
+SCENE: What is: air vent
+KID: An air vent. There's warm air coming out of it. Somebody's humming, a long way down.
+
+SCENE: Read: air vent
+KID: "TO ALL ROOMS." There's a scratch next to it. It goes in.
+
+SCENE: Open / Pull / Use: air vent
+KID: It opened a crack. The humming stopped. I shut it again. The humming didn't start.
+
+SCENE: What is: dinner dish
+KID: The Admiral's dinner dish. It's silver. It's got a napkin.
+
+SCENE: Read: dinner dish
+KID: "ADMIRAL. DO NOT SALUTE WHILE EATING."
+
+SCENE: Pick up: dinner dish
+ADMIRAL: HONK.
+KID: Sorry, sir.
+
+SCENE: What is: crew photo
+KID: The whole crew, on the first day. Eleven people, squinting. And a thumb. Somebody must have been holding the camera.
+
+SCENE: Read: crew photo
+KID: "DAY ONE. ALL ELEVEN OF US." The last "S" has been gone over, a few times. It looks like it's thinking about being "ALL TWELVE."
+
+SCENE: Pick up: crew photo
+KID: It's screwed on. The wind gets in here sometimes, and it steals things.
+
+SCENE: What is: little hatch, once it is open
+KID: The hatch marked "12." It's open. {nature.sort}
+
+SCENE: What is: little hatch
+KID: A little hatch, down by the floor. "12." It's latched from the inside. The rules say to leave something sweet.
+
+SCENE: Read: little hatch, once it is open
+NARRATOR: {nature.nest}
+
+SCENE: Read: little hatch
+KID: "12." Somebody has painted that on quite neatly. The other hatches stop at eleven.
+
+SCENE: Open / Push / Pull / Use: little hatch
+KID: It's latched from the inside. *knock* *knock* ...There was a third knock. That wasn't me.
+
+SCENE: Use / Give: anything with little hatch
+NARRATOR: *shove*
+KID: It pushed it back out. The rules say something SWEET.
+
+SCENE: What is: head-count alarm
+KID: A red handle in a glass box. It's for counting everybody, if anybody's not sure.
+
+SCENE: Read: head-count alarm
+KID: "HEAD COUNT. PULL ONCE A DAY, OR IF WORRIED."
+
+SCENE: Push / Pull / Use: head-count alarm
+KID: It's been pulled already today. Eleven times.
+
+
+== The people in the hall ==
+
+SCENE: What is: the Admiral
+KID: A penguin, in a very small tie. He came with the building.
+
+SCENE: Give: anything to the Admiral
+ADMIRAL: HONK?
+KID: He looked at it as if I'd handed him a parking ticket.
+
+SCENE: Use: anything with the Admiral
+ADMIRAL: HONK!
+
+SCENE: Push / Pull: the Admiral
+KID: He's heavier than he looks. He's standing on his dignity.
+
+SCENE: Pick up: the Admiral
+KID: You don't pick up an admiral.
+
+SCENE: Read: the Admiral
+KID: There's a tag on the tie. "ADMIRAL FLIPPERS, RETIRED." He's the only one here I'm sure about.
+
+
+== The radio room ==
+
+SCENE: What is: big radio, once it works
+KID: The radio. It's talking to the mainland again. They're still asking about the {extra.drink}.
+
+SCENE: Read: big radio, once it works
+KID: Somebody's written it down. "MAINLAND SAYS: ELEVEN OF YOU, TWELVE MUGS. EXTRA ONE IS ALWAYS {extra.drink}."
+
+SCENE: What is: big radio
+CLUE: The radio's dead. The aerial's snapped off. Somebody didn't want us to ask the mainland. Or it was windy.
+RECORD: A radio with no aerial! Stick something metal in the top, and I bet we could reach the MOON!
+NANA: The radio's lost its aerial. Nana fixed hers with a fork. Anything metal and pointy would do.
+
+SCENE: Read: big radio
+KID: "TO TALK TO THE MAINLAND, FIRST HAVE AN AERIAL."
+
+SCENE: Turn on / Push / Use: big radio
+NARRATOR: *kssssssssh*
+KID: It's all snow. There's no aerial on it. It needs something metal, sticking up.
+
+SCENE: Fix: big radio with anything, once it works
+KID: It works. Let's not breathe on it.
+
+SCENE: Use / Fix: anything with big radio
+KID: That wouldn't pick up a thing. It has to be metal, and it has to stick up.
+
+SCENE: What is: microphone
+KID: A microphone, on a bendy stalk. There's a card taped to it.
+
+SCENE: Read: microphone
+KID: "THINK BEFORE YOU TALK. SPARKS."
+
+SCENE: Use / Turn on / Push / Pick up: microphone
+SPARKS: I wouldn't. It's been listening more than it ought to.
+
+SCENE: What is: map of the world
+KID: A map of the world. We're not on it. We're the bit where the staples go.
+
+SCENE: Read: map of the world
+KID: "YOU ARE HERE," and an arrow. It's pointing at the wall, under the map.
+
+SCENE: What is: row of clocks
+KID: Six clocks. New York, London, Tokyo, Cairo, Rio, and Here. Here's hasn't got any hands.
+
+SCENE: Read: row of clocks
+KID: Every time zone in the world meets here. So it's always lunchtime, and it's always bedtime.
+
+SCENE: What is: shelf of tapes
+KID: Reel after reel of tape. Sparks records the static. All of it.
+
+SCENE: Read: shelf of tapes
+KID: "MONDAY, STATIC. TUESDAY, STATIC. WEDNESDAY, BREATHING. THURSDAY, STATIC."
+
+SCENE: Use / Turn on / Pick up: shelf of tapes
+SPARKS: Not Wednesday. You can have any of them but Wednesday.
+
+
+== The laboratory ==
+
+SCENE: What is: ice cores
+KID: Long sticks of ice, in racks, with labels on. The deeper you drill, the older it gets.
+
+SCENE: Read: ice cores
+KID: "A HUNDRED YEARS OLD. A THOUSAND. TEN THOUSAND." It's like a library, but you'd have to lick it.
+
+SCENE: Pick up / Open / Use: ice cores
+VESPER: Please don't. That one is older than soup.
+
+SCENE: What is: oldest ice
+KID: The oldest ice in the world, in a glass tube. There's one bubble in it. It's a big one.
+
+SCENE: Read: oldest ice
+KID: "FORTY THOUSAND YEARS." It doesn't say what of.
+
+SCENE: Open / Push / Pull / Use: oldest ice
+VESPER: Hands off! That bubble's been holding still for forty thousand years. Let's not be the ones who make it jump.
+
+SCENE: What is: microscope
+KID: A microscope. There's a snowflake under it.
+
+SCENE: Use / Read: microscope
+KID: No two snowflakes are the same. ...I found two that are the same. I'm not going to tell anybody.
+
+SCENE: What is: sample tray
+KID: A tray of samples, all frozen flat. A leaf, a button, a sandwich.
+
+SCENE: Read: sample tray
+KID: "FROZEN FOR SCIENCE."
+
+SCENE: Pick up / Open: sample tray
+VESPER: Those are in order. It isn't an order that anybody else would understand.
+
+SCENE: What is: calendar
+KID: A calendar. Nobody's crossed off anything since April. It's all been the one night.
+
+SCENE: Read: calendar
+KID: "SUNSET: APRIL. SUNRISE: SEPTEMBER." Somebody's drawn a small sun, and then a very sad arrow.
+
+SCENE: What is: locked cabinet
+KID: A cabinet with a lock on it, with letters instead of numbers. Six letters.
+
+SCENE: Read: locked cabinet
+KID: "IF YOU CAN WORK IT OUT, YOU CAN HAVE IT. DR. VESPER."
+
+SCENE: Open / Push / Pull / Use: locked cabinet
+NARRATOR: *click* *click* *click*
+KID: No. Dr. Vesper says it isn't "PLEASE."
+
+
+== The bunk room ==
+
+SCENE: What is: night shift
+CLUE: Six sleepers, six name tags, sewn on by somebody at home. They've got alibis. They're snoring them.
+RECORD: Six people, all snoring at once! That's got to be a record! That one's doing HARMONY!
+NANA: The night shift. All tucked in. Every one's got a name tag, sewn on by somebody who loves them.
+
+SCENE: Read: night shift
+KID: The name tags are all sewn on with home-made stitches. It isn't any of these six. It's one of the ones who's awake.
+
+SCENE: Push / Pull / Pick up: night shift
+KID: Nobody's ever been thanked for waking up a night shift.
+
+SCENE: What is: twelfth bunk
+KID: The twelfth bunk. Eleven people, twelve bunks. There's {extra.bed} on the pillow.
+
+SCENE: Read: twelfth bunk
+KID: The label says "SPARE." Somebody's crossed it out, and written "MINE." There's {extra.bed} on the pillow.
+
+SCENE: Use: twelfth bunk
+KID: It's still warm. I'm not getting in there.
+
+SCENE: Push / Pull / Open: twelfth bunk
+KID: I looked underneath. There wasn't anything there. There was a lot of it.
+
+SCENE: What is: laundry bag
+KID: A laundry bag. In the winter, everybody washes their socks by leaving them outside and hitting them.
+
+SCENE: Read: laundry bag
+KID: "SOCKS ONLY. ONE EACH." One EACH?
+
+SCENE: Open / Pull / Pick up: laundry bag
+KID: Socks. They're standing up by themselves.
+
+SCENE: What is: night light
+KID: A night light, shaped like a sun. I suppose that's as close as they get.
+
+SCENE: Turn off / Pull: night light
+KID: No. There are six people asleep in here, and they're all grown-ups, and one of them would cry.
+
+
+== The boot room ==
+
+SCENE: What is: eleven lockers
+KID: Eleven lockers, with eleven names. There's a photo of somebody's cat in nearly every one.
+
+SCENE: Read: eleven lockers
+KID: "COOKIE. BLY. VESPER. SPARKS. GASKET. AUGER." And the ones for the night shift. That IS twelve. One of these labels is very new. I can't tell which.
+
+SCENE: Open / Push / Pull: eleven lockers
+BLY: Those are private. Everybody's entitled to one secret, and it has to fit in a locker.
+
+SCENE: What is: twelfth locker, once it is open
+KID: The spare locker. One pair of wet mittens, on a string. They're {extra.mitt}.
+
+SCENE: What is: twelfth locker
+KID: A twelfth locker, with no name on it. It's supposed to be empty. It's dripping.
+
+SCENE: Read: twelfth locker
+KID: "SPARE. NOBODY'S." There's a wet ring on the floor under it, the size of two mittens.
+
+SCENE: Open / Push / Pull: twelfth locker
+KID: It's locked. Who locks an empty locker?
+
+SCENE: Unlock: twelfth locker with anything, once it is open
+KID: It's open. I've seen what's in it.
+
+SCENE: Unlock / Use: twelfth locker with anything
+KID: That won't do it. It's a small, cheap lock. It wants its key. Or something thin and sneaky. Or something rude.
+
+SCENE: What is: supply cage, Commander Bly in the way
+KID: The supply cage. Commander Bly's standing right in front of it, with a clipboard.
+
+SCENE: What is: supply cage
+KID: The supply cage. Everything in it has been counted twice.
+
+SCENE: Read: supply cage
+KID: "SUPPLIES. COUNTED. ASK BLY."
+
+SCENE: Pick up / Open / Pull: supply cage
+KID: Everything's wired down. She's even counted the wire.
+
+SCENE: What is: sign in the boot room
+KID: A sign, about the supplies. It's got a great deal of underlining.
+
+SCENE: Read: sign in the boot room
+KID: "ELEVEN CANS. ELEVEN SPOONS. ELEVEN OF EVERYTHING. IF YOU FIND TWELVE OF ANYTHING, TELL ME. -BLY."
+
+SCENE: What is: spare parka
+KID: A spare parka, on a hook. It's stuffed so full of feathers that it's standing up without anybody.
+
+SCENE: Read: spare parka
+KID: "ONE SIZE FITS SOME."
+
+SCENE: Open / Pick up / Pull: spare parka
+KID: A tissue, a button and a feather. The feather's cold.
+
+
+== Outside ==
+
+SCENE: What is: South Pole
+CLUE: The South Pole. It's an actual pole. It's got stripes. I don't know what I expected.
+RECORD: The SOUTH POLE! I touched it! I'm the first one to touch it with my ELBOW!
+NANA: That's the bottom of the world. Nana says don't lick it. She said that before I'd even thought of it.
+
+SCENE: Read: South Pole
+KID: "SOUTH POLE. EVERY WAY IS NORTH."
+
+SCENE: Push / Pull / Use: South Pole
+KID: It turned, a bit. I turned it back.
+
+SCENE: What is: top of the Pole
+KID: There's a gold ball on top of the Pole. You could see your face in it, if your face was twelve feet up.
+
+SCENE: Read: top of the Pole
+KID: It's too high up. I can read "DO NOT," and then it goes round the back.
+
+SCENE: Pick up / Pull / Push / Use: top of the Pole
+KID: I can't reach. It's twelve feet up, and it's a POLE.
+
+SCENE: What is: snowman
+KID: A snowman, with a carrot, and somebody's old scarf. He's looking at the door.
+
+SCENE: Read: snowman
+KID: There's a button on him that says "ASK ME ABOUT THE WEATHER."
+
+SCENE: Use / Push / Pull: snowman
+KID: I straightened his scarf. He was warmer than I thought he'd be.
+
+SCENE: What is: snow tractor
+KID: A snow tractor, up to its windows in snow. It hasn't gone anywhere since April.
+
+SCENE: Read: snow tractor
+KID: "MY OTHER CAR IS ALSO STUCK."
+
+SCENE: Open / Pull / Use: snow tractor
+KID: The seat's got a person-shaped dent in it. The dent's got frost on it.
+
+SCENE: What is: generator, once it runs
+KID: The generator. It's going "tocka tocka tocka," like somebody walking home.
+
+SCENE: What is: generator
+CLUE: The generator's stopped. The belt's snapped. Clean through. Or dirty through. I need my magnifying glass.
+RECORD: The belt's snapped! We need something stretchy that goes round and round! I could run round it! I could do that!
+NANA: Poor thing's lost its belt. Nana once drove home on a stocking. It wants something long, that goes all the way round.
+
+SCENE: Read: generator
+KID: "BEST GENERATOR AT THE SOUTH POLE." It's the only generator at the South Pole.
+
+SCENE: Turn on / Push / Pull: generator, once it runs
+KID: It's running. I'm not going to touch a thing that's running.
+
+SCENE: Turn off: generator, once it runs
+KID: And sit in the dark, with one too many? No, thank you.
+
+SCENE: Turn on / Push / Pull: generator
+NARRATOR: *cough* ...*cough*
+KID: It wants to. It hasn't got a belt. It needs something long that'll go round and round.
+
+SCENE: Fix: generator with anything, once it runs
+KID: It's fixed. If I fix it any more, it'll break.
+
+SCENE: Use / Fix: anything with generator
+KID: That won't go round and round. It needs something long and bendy, like a belt.
+
+SCENE: Open: airdrop crate, while shut
+NARRATOR: *creeeeak*
+KID: Straw. More straw. A note: "SORRY ABOUT THE STRAW."
+
+SCENE: What is: airdrop crate
+KID: A crate, with a parachute on it. They must have dropped it out of the plane.
+
+SCENE: Read: airdrop crate
+KID: "THIS WAY UP." It's the right way up. Somebody ought to be told. I bet it hardly ever happens.
+
+SCENE: What is: crack in the ice
+KID: A crack in the ice. It's blue at the top, and bluer, and then it isn't any color.
+
+SCENE: Read: crack in the ice
+KID: There's a flag next to it. "NO BOTTOM. WE CHECKED."
+
+SCENE: Use / Push: crack in the ice
+KID: I shouted "HELLO." It said "HELLO?" It put the question mark in by itself.
+
+SCENE: Use / Give: anything with crack in the ice
+KID: I'd never see it again. I don't think anybody would.
+
+SCENE: What is: guide rope
+KID: A rope, on posts, so nobody gets lost in the snow. It goes off into the dark.
+
+SCENE: Read: guide rope
+KID: "HOLD ON TO THE ROPE."
+
+SCENE: Use / Push / Pull: guide rope
+KID: I gave it a tug. A long way off, somebody gave it a tug back. That's just the wind. The wind's got hands.
+
+SCENE: What is: southern lights
+CLUE: The southern lights. They're moving like somebody's going through a filing cabinet.
+RECORD: That's the biggest light show in the WORLD! And we've got the front row! We've got the ONLY row!
+NANA: Oh, look at that. It's like the inside of a shell. Nana'd make us all stop and say thank you.
+
+SCENE: Push / Pull / Pick up: southern lights
+KID: I reached up. I don't know what I thought would happen.
+
+
+== The tunnel ==
+
+SCENE: What is: big drill
+KID: A drill as big as a school bus, standing on its nose. It's switched off. It's pointing straight down.
+
+SCENE: Read: big drill
+KID: "BIG DRILL." There's a dial next to it with more to say.
+
+SCENE: Turn on / Push / Use: big drill
+KID: I don't think anybody should drill any further than they've already drilled.
+
+SCENE: Turn off / Pull: big drill
+KID: It's off. Let's leave it thinking that.
+
+SCENE: What is: depth gauge
+KID: It says how far down the hole goes. The needle's nearly at a red line.
+
+SCENE: Read: depth gauge
+KID: "FEET." It's got a lot of nines on it. And then a red line.
+
+SCENE: What is: hollow in the ice
+KID: A hollow in the ice, the shape of somebody standing up. You could fit yourself in it. You'd fit very well. I'm not going to.
+
+SCENE: Read: hollow in the ice
+KID: There are scratches on the inside. They're in rows. It was counting something. It got to eleven.
+
+SCENE: Use / Push: hollow in the ice
+KID: No. Somebody only just got OUT of there.
+
+
+== The crew ==
+
+SCENE: What is: Cookie
+KID: Cookie, the cook. He's still counting under his breath.
+
+SCENE: Read: Cookie
+KID: There's {habits.cookieDrink} down the apron, {habits.cookieMitt} mittens on a string, and {habits.cookieBed} in the big front pocket.
+
+SCENE: Give / Use: anything to Cookie
+COOKIE: If it isn't food, it can't help me. If it is food, I've cooked it already.
+
+SCENE: What is: Commander Bly
+KID: Commander Bly. She runs the station. She's got a clipboard, and it's got a clipboard.
+
+SCENE: Read: Commander Bly
+KID: She's holding a mug of {habits.blyDrink}. She's got {habits.blyMitt} mittens clipped to her clipboard. And under one arm, very casually, {habits.blyBed}.
+
+SCENE: Give / Use: anything to Commander Bly
+BLY: Is that on the list? Then I haven't seen it, and you aren't holding it.
+
+SCENE: What is: Dr. Vesper
+KID: Dr. Vesper, who looks after the ice. It's a very quiet job.
+
+SCENE: Read: Dr. Vesper
+KID: There's a flask marked "{habits.vesperDrink}." There are {habits.vesperMitt} mittens in the lab coat. And there's {habits.vesperBed} on the stool, with a label on it.
+
+SCENE: Give / Use: anything to Dr. Vesper
+VESPER: Fascinating. No, it isn't. I'm so sorry. I've been polite since April, and it's wearing off.
+
+SCENE: What is: Sparks
+KID: Sparks, who runs the radio. The headphones haven't come off since spring.
+
+SCENE: Read: Sparks
+KID: Six empty mugs, and they all smell of {habits.sparksDrink}. The mittens are {habits.sparksMitt}. And that's {habits.sparksBed}, wearing its own little headphones.
+
+SCENE: Give / Use: anything to Sparks
+SPARKS: Does it make a noise? No? Then I've got plenty of that.
+
+SCENE: What is: Gasket
+KID: Gasket, who mends things. There's a lot to mend, and most of it's frozen.
+
+SCENE: Read: Gasket
+KID: There's a tin mug of {habits.gasketDrink} on the ice, {habits.gasketMitt} mittens hung on a wrench, and {habits.gasketBed} in the toolbox. In its own drawer.
+
+SCENE: Give / Use: anything to Gasket
+GASKET: Can't hold it. Can't hold anything. Look at me. I'm all thumbs, and I can't feel them.
+
+SCENE: What is: Mr. Auger
+KID: Mr. Auger, who runs the drill. He's got his head on one side, listening to the floor.
+
+SCENE: Read: Mr. Auger
+KID: He's got {habits.augerDrink} in his mustache, {habits.augerMitt} mittens in his hard hat, and {habits.augerBed} propped up where it can see the drill.
+
+SCENE: Give / Use: anything to Mr. Auger
+AUGER: Shh. Not while it's knocking.
+
+SCENE: What is: somebody in the line
+KID: One of the six. I should READ them, and then decide. PUSH them out, or PULL up a chair.
+
+
+== Friends ==
+
+SCENE: Give: something carried to a friend
+KID: Here. You take this one.
+
+SCENE: Use: something carried with a friend
+KID: Here. You take this one.
+
+SCENE: Pull: a friend
+CLUE: Come on. Stay close. Trust nobody. Except me. And even then.
+RECORD: Come ON! We can beat our record for crossing this room!
+NANA: Hold hands. Nana says you can't lose somebody you're holding.
+
+
+== Anything else ==
+
+SCENE: What is: anything
+KID: It's cold. Everything here's cold.
+
+SCENE: Push / Pull: something carried
+KID: I'd rather keep hold of it.
+
+SCENE: Push / Pull: a person
+KID: Not yet. You can't go pushing people around until you know who's who.
+
+SCENE: Pick up: a person
+KID: They've got four sweaters on. I couldn't get my arms round.
+
+SCENE: Pick up: something carried
+KID: I've got it already.
+
+SCENE: Open: a person
+KID: There's nothing to open but zips. It's zips all the way in.
+
+SCENE: Close: anything
+KID: That's about as shut as it gets.
+
+SCENE: Read: anything
+KID: There's nothing written on it.
+
+SCENE: Unlock: anything
+KID: It isn't locked.
+
+SCENE: Unlock: anything with anything
+KID: There's no lock for that.
+
+SCENE: Fix: a person
+KID: You can't fix people. You can only bring them a hot drink.
+
+SCENE: Fix: anything with anything
+KID: That's not going to fix it.
+
+SCENE: Turn on: a person
+KID: No switch. I checked. You have to check, tonight.
+
+SCENE: Turn on: anything
+KID: There's nothing to turn on.
+
+SCENE: Turn off: anything
+KID: It isn't on.
+
+SCENE: Give: anything
+KID: Give it to whom?
+
+SCENE: Use: anything
+KID: I don't see how that would work by itself.
+
+SCENE: Pick up: something already carried
+KID: I'm already carrying that.
