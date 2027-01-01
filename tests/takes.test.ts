@@ -25,6 +25,15 @@ test('a line is cut out of the file it is in, for whoever says it', async () => 
   assert.equal(takes.find('constructor', 'NO REFUNDS.'), null);
 });
 
+test('only the files with lines of this night in them are fetched ahead', async () => {
+  const two: TakesIndex = { parts: ['1.mp3', '2.mp3', '3.mp3'], lines: { crumb: { [takeName('One.')]: [0, 0, 1, 9], [takeName('Two.')]: [1, 0, 1, 9], [takeName('Three.')]: [2, 0, 1, 9] } } };
+  const asked: string[] = [];
+  const takes = new Takes('drivein', async (file) => (asked.push(file), new Response(file.endsWith('json') ? JSON.stringify(two) : new Uint8Array([7]))));
+  await takes.expect([{ who: 'crumb', text: 'Three.' }, { who: 'crumb', text: 'One.' }, { who: 'crumb', text: 'Rewritten.' }]);
+  assert.deepEqual(asked, ['voices/drivein/index.json', 'voices/drivein/3.mp3', 'voices/drivein/1.mp3']);
+  assert.deepEqual([...new Uint8Array((await takes.find('crumb', 'Two.')!.sound)!)], [7]);
+});
+
 test('without recordings, or without a connection, nothing breaks', async () => {
   const none = new Takes('drivein', server({}));
   const offline = new Takes('drivein', () => Promise.reject(new TypeError('offline')));

@@ -152,7 +152,10 @@ def main():
         if (voice, m) not in prompts: prompts[voice, m] = model.create_voice_clone_prompt(f'{HERE}/cast/{voice}-{MOODS[m]}.flac', notes[voice][m])[0]
         return prompts[voice, m]
     for l in todo:
-        l['text'] = ' '.join(p['text'] for p in l['pages']); l['say'] = spoken(l['text']); l['mood'] = mood(l['text']); l['best'] = None; l['tries'] = 0
+        l['text'] = ' '.join(p['text'] for p in l['pages'])
+        # Spoken backwards: said forwards, and then turned around.
+        l['flip'] = len(l['pages']) == 1 and bool(re.match(r'[.!?][a-z]', l['text']))
+        l['say'] = spoken(l['text'][::-1] if l['flip'] else l['text']); l['mood'] = mood(l['text']); l['best'] = None; l['tries'] = 0
     # Lines of about the same length go together, so that none of them waits for another.
     groups = [todo[i:i + a.batch * 40] for i in range(0, len(todo), a.batch * 40)]
     done = made = 0
@@ -176,6 +179,7 @@ def main():
                 if l['best'] is None or score < l['best'][0]: l['best'] = (score, y, h, at, want)
                 if l['best'][0] > max(1, len(want) * 0.12) and l['tries'] < 3: again.append(l); continue
                 score, y, h, at, want = l['best']
+                if l['flip']: y = y[::-1]
                 pages = [p for p in l['pages']]
                 ends = [0] + cut(y, [p['text'] for p in pages], want, h, at) + [len(y)]
                 for p, s, e in zip(pages, ends, ends[1:]):

@@ -77,6 +77,9 @@ export class Sound {
     setTimeout(() => this.prepare());
   }
 
+  /** Hears which night it is, so that whatever can be said in it is at hand. */
+  expect(_night: Game): void {}
+
   /** Music goes on or off, and talking to the next of its three ways. */
   toggle(kind: Kind): void {
     if (kind === 'music') this.music = !this.music;

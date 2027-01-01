@@ -13,6 +13,7 @@ import type { Effect } from '../effects.ts';
 import type { Talking } from '../roto/walker.ts';
 import { Performance, echo } from './band.ts';
 import { effects, feet, places } from './foley.ts';
+import { spoken } from '../../../format/spoken.ts';
 import { LIPS_MS, type Take, Takes, follow } from './takes.ts';
 import { type Throat, VOICE_RATE, lips, say } from './voice.ts';
 
@@ -166,6 +167,9 @@ export class Score extends Sound {
   override perform(game: Game): void {
     if (game !== this.game) this.takes = new Takes(game.id);
     super.perform(game);
+  }
+  override expect(night: Game): void {
+    void this.takes?.expect(spoken(night));
   }
   override hush(): void {
     this.spoken = this.coming = null;

@@ -1,4 +1,5 @@
 /** Lines that somebody has recorded, for the remastered games. Where there are none, or not yet, the throat in voice.ts says the line. */
+import type { Spoken } from '../../../format/spoken.ts';
 import { type TakesIndex, takeName } from '../../../format/takes.ts';
 
 export interface Take {
@@ -12,11 +13,13 @@ export class Takes {
   private readonly parts = new Map<number, Promise<ArrayBuffer | null>>();
   private readonly get: (file: string) => Promise<Response>;
   private readonly folder: string;
+  private readonly ready: Promise<void>;
+  private wanted: Spoken[] = [];
 
   constructor(game: string, get: (file: string) => Promise<Response> = (file) => fetch(file)) {
     this.get = get;
     this.folder = `voices/${game}/`;
-    void this.load();
+    this.ready = this.load();
   }
 
   /** Opened straight from disk, or built without recordings, there's nothing to find, and that's fine. */
@@ -26,10 +29,17 @@ export class Takes {
       if (!found.ok) return;
       this.index = (await found.json()) as TakesIndex;
     } catch {
-      return;
+      // There's nothing to play, then.
     }
-    // Everything is fetched ahead of time, one file after the other, so that nobody has to be waited for.
-    for (let i = 0; i < this.index.parts.length; i++) await this.part(i);
+  }
+
+  /** What can be said tonight is fetched ahead of time, one file after the other, so that nobody has to be waited for. Other nights' lines stay where they are. */
+  async expect(lines: Spoken[]): Promise<void> {
+    this.wanted = lines;
+    await this.ready;
+    const parts = new Set(lines.flatMap(({ who, text }) => this.at(who, text)?.[0] ?? []));
+    for (const i of this.parts.keys()) if (!parts.has(i)) this.parts.delete(i);
+    for (const i of parts) if (this.wanted === lines) await this.part(i);
   }
 
   private part(i: number): Promise<ArrayBuffer | null> {
@@ -43,11 +53,16 @@ export class Takes {
     return part;
   }
 
-  find(who: string, text: string): Take | null {
+  private at(who: string, text: string): TakesIndex['lines'][string][string] | null {
     const lines = this.index && Object.hasOwn(this.index.lines, who) ? this.index.lines[who] : null;
     const name = takeName(text);
-    if (!lines || !Object.hasOwn(lines, name)) return null;
-    const [part, at, bytes, ms] = lines[name];
+    return lines && Object.hasOwn(lines, name) ? lines[name] : null;
+  }
+
+  find(who: string, text: string): Take | null {
+    const found = this.at(who, text);
+    if (!found) return null;
+    const [part, at, bytes, ms] = found;
     return { ms, sound: this.part(part).then((all) => all?.slice(at, at + bytes) ?? null) };
   }
 }

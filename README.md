@@ -73,7 +73,11 @@ The remasters can play recordings of the lines, from an actor or from anything e
 
 1. `npm run voices -- sheet drivein` writes a sheet for each character to `build/sheets/drivein`: every line, and what to call its recording.
 2. Put recordings in `recordings/drivein/<character>/`, as `.wav`, `.mp3`, `.flac` or another usual kind.
-3. After `npm run build`, `npm run voices -- pack drivein` compresses them, evens out how loud they are, and puts them next to the page. It needs ffmpeg.
+3. After `npm run build`, `npm run voices -- pack drivein` compresses them, evens out how loud they are, and puts them next to the page. It needs ffmpeg and
+   [Velvet](https://github.com/marcoarment/velvet-mp3), a public domain MP3 encoder (`brew install marcoarment/tap/velvetmp3` or `cargo install velvetmp3`). `KBPS=64` before
+   the command makes larger files that sound better; it's 48 otherwise. Recordings of lines that were rewritten since are left out.
+
+The page only fetches the lines that can be said on the night being played.
 
 Until there are actors, `tools/voices/record.py` records the lines with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache License 2.0). It copies the voices in
 `tools/voices/cast`, three moods for each character, and `tools/voices/casting.json` says who has which. It needs Python with `pip install qwen-tts sherpa-onnx`, and the
