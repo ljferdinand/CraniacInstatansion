@@ -5,6 +5,7 @@ import { behind } from './behind.ts';
 import { boothArt } from './booth.ts';
 import * as house from './dredge/index.ts';
 import { bedroom, dark, eyes, glare, highway, kitchen, ride, white } from './endings.ts';
+import * as harbor from './lowtide/index.ts';
 import { gate } from './gate.ts';
 import { lot } from './lot.ts';
 import { playground } from './playground.ts';
@@ -17,7 +18,7 @@ const driveIn: Record<string, Art> = {
   lot, gate, snackBar, restroom, booth: boothArt, playground, behind, tomb, title,
   dark, white, eyes, ride, bedroom, highway, kitchen, glare1: glare(0.12), glare2: glare(0.35), glare3: glare(0.6), glare4: glare(0.85),
 };
-const all: Record<string, Record<string, Art>> = { drivein: driveIn, dredge: house.rooms };
+const all: Record<string, Record<string, Art>> = { drivein: driveIn, dredge: house.rooms, lowtide: harbor.rooms };
 /** The games that have been remastered, by id. */
 export const remastered = Object.keys(all);
 /** The places of a game, by id. */

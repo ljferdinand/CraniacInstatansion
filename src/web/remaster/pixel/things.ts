@@ -1,5 +1,6 @@
 /** Everything a kid can carry. The same painting serves in the room and among their things. */
 import { belongings } from './rooms/dredge/things.ts';
+import { belongings as washedUp } from './rooms/lowtide/things.ts';
 import { type Paint, S, STUFF, type Stuff, chance, cloud } from './paint.ts';
 
 export type Food = 'pickles' | 'sardines' | 'marshmallows' | 'licorice';
@@ -116,4 +117,5 @@ export const things: Record<string, (p: Paint, x: number, y: number) => void> = 
   cup: (p, x, y) => cone(p, x, y, STUFF.paper, STUFF.red, false),
   hat: (p, x, y) => cone(p, x, y, STUFF.purple, STUFF.gold, true),
   ...belongings,
+  ...washedUp,
 };
