@@ -184,12 +184,14 @@ def main():
                 ends = [0] + cut(y, [p['text'] for p in pages], want, h, at) + [len(y)]
                 for p, s, e in zip(pages, ends, ends[1:]):
                     if not p['name'] or not words(re.sub(r'\*[^*]*\*', ' ', p['text'])): continue
-                    save(path(l['who'], p['name']), y[s:max(e, s + 480)])
+                    # A page that another line has too keeps its first recording.
+                    if not os.path.exists(path(l['who'], p['name'])): save(path(l['who'], p['name']), y[s:max(e, s + 480)])
                 if score > max(1, len(want) * 0.12): open(f'{a.out}/{a.game}/check.txt', 'a').write(f"{l['who']} | {l['text']} | {' '.join(w for w, _ in h)}\n")
                 l['best'] = None; done += 1
             queue = sorted(queue + again, key=lambda l: len(l['say']))
             spent = time.time() - t0
             print(f'{done}/{len(todo)}  {made / 60:.1f} min of speech in {spent / 60:.1f}', flush=True)
-    recut(todo, path, ears)
+    # Lines with names share most of their pages, and halves of two performances can't be joined.
+    if not a.named: recut(todo, path, ears)
 
 if __name__ == '__main__': main()
