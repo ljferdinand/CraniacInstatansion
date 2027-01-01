@@ -22,6 +22,8 @@ export const SKINS: Record<string, Flesh> = {
   tan: { ramp: ['#351b38', '#643648', '#8e5248', '#b07350', '#cb9160', '#e0ac74', '#f2c890', '#fee4b4'], lip: '#9e4848' },
   brown: { ramp: ['#281632', '#48273c', '#683a3c', '#85503f', '#a06848', '#ba8256', '#d4a06c', '#ecc28c'], lip: '#873f42' },
   deep: { ramp: ['#1c112a', '#331c34', '#482835', '#5d3736', '#73493b', '#8e6046', '#ac7c56', '#cda074'], lip: '#783a40' },
+  /** Whoever has been under it for a while. They're very well. */
+  drowned: { ramp: ['#10203c', '#1c3a54', '#2c5a6c', '#448084', '#6aa69c', '#98c8b0', '#cceacc', '#f4fff0'], lip: '#3c5a78' },
 };
 
 const along = (table: readonly (readonly number[])[], v: number, k: number): number => {

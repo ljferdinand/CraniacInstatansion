@@ -9,7 +9,7 @@ export interface Heard {
   /** What just happened, as names of sounds. */
   play: Effect[];
 }
-export type Effect = 'take' | 'give' | 'door' | 'clunk' | 'zap' | 'power' | 'splash' | 'gulp' | 'click' | 'sting' | 'reel' | 'coin' | 'rattle' | 'ring';
+export type Effect = 'take' | 'give' | 'door' | 'clunk' | 'zap' | 'power' | 'splash' | 'gulp' | 'click' | 'sting' | 'reel' | 'coin' | 'rattle' | 'ring' | 'surge' | 'chain' | 'horn';
 
 /** What some things sound like when they change. Everything else clunks. */
 const NOISES: Record<string, Effect> = {
@@ -17,6 +17,9 @@ const NOISES: Record<string, Effect> = {
   // Dredge Hill: lids and doors, bells, and things that pour.
   guestDoor: 'door', fridge: 'door', trunk: 'door', mailbox: 'door', gloom: 'power', furnaceFire: 'power', lightHook: 'zap', frame: 'door',
   bikeBell: 'ring', dinnerBell: 'ring', cowbell: 'ring', lantern: 'rattle', cellarKey: 'coin', skeletonKey: 'coin', woodenNickel: 'coin', checker: 'rattle', domino: 'rattle', stringLights: 'rattle', tinsel: 'rattle', warmMilk: 'gulp', cocoa: 'gulp', oilCan: 'gulp', butter: 'gulp', hairTonic: 'gulp', mustard: 'splash',
+  // Slack Harbor: what opens, what floods, and what's on the end of the chain.
+  harborGate: 'door', seaChest: 'door', iceChest: 'door', glare: 'power', tide: 'surge', basin: 'surge', lookingIn: 'surge', sinking: 'splash', deepMud: 'splash', chain: 'chain', departing: 'horn', letSign: 'click', newNumber: 'click',
+  gateKey: 'coin', ticketPunch: 'click', paidStamp: 'clunk', fishHook: 'coin', boltCutters: 'clunk', waterBottle: 'gulp', gum: 'gulp', teapot: 'splash', tankCastle: 'splash', glowworms: 'rattle', bigBulb: 'rattle', candles: 'rattle', jigsaw: 'rattle', bakingTrays: 'rattle', radio: 'click',
 };
 
 export function effectsOf(world: World, before: Heard | null): Heard {

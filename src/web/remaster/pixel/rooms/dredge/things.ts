@@ -9,9 +9,9 @@ const TONIC = ['#201024', '#40202c', '#6c3430', '#9c5432', '#c87c38', '#e8a84c',
 const WOOL = ['#14283c', '#1e4258', '#2c6078', '#428098', '#64a2b4', '#90c4ca', '#c4e4e0', '#ffffff'];
 const COTTON = ['#6a6488', '#8e88a8', '#b0acc4', '#cecbdc', '#e6e4ee', '#f6f4f8', '#ffffff', '#ffffff'];
 
-type Draw = (p: Paint, x: number, y: number) => void;
-const round = (_: number, __: number, u: number, v: number) => 6 - Math.hypot(u - 0.32, v - 0.28) * 4.6;
-const ring = (p: Paint, x: number, y: number, rx: number, ry: number, stuff: Stuff, wide: number): void => {
+export type Draw = (p: Paint, x: number, y: number) => void;
+export const round = (_: number, __: number, u: number, v: number) => 6 - Math.hypot(u - 0.32, v - 0.28) * 4.6;
+export const ring = (p: Paint, x: number, y: number, rx: number, ry: number, stuff: Stuff, wide: number): void => {
   const pts: number[] = [];
   for (let a = 0; a <= 28; a++) pts.push(x + Math.cos((a / 28) * 6.2832) * rx, y + Math.sin((a / 28) * 6.2832) * ry);
   p.line(pts, stuff, 0, wide + 2).line(pts, stuff, (a, b) => 4.6 - ((a / S - x) / rx) * 1 - ((b / S - y) / ry) * 1.6, wide);

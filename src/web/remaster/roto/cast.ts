@@ -43,6 +43,17 @@ Object.assign(GROWN, {
   wick: { look: { head: adult({ shape: 'long', brows: 'worried', nose: 'long', mouth: 'grin' }), skin: 'tan', hair: 'shock', wear: 'bells', grown: true }, walk: 'bounce', lively: 1 },
 } satisfies Record<string, Role>);
 
+/** The neighbors, in Slack Harbor. Nothing is the matter. */
+Object.assign(GROWN, {
+  captain: { look: { head: adult({ brows: 'thick', nose: 'wide' }), skin: 'brown', hair: 'skipper', wear: 'peacoat', above: 31, grown: true }, walk: 'plain', lively: 0.4 },
+  pym: { look: { head: adult({ shape: 'long', brows: 'worried', nose: 'long' }), skin: 'pale', hair: 'pomade', wear: 'harborsuit', extra: 'spectacles', grown: true }, walk: 'plain', lively: 0.5 },
+  dot: { look: { head: adult({ brows: 'thin', mouth: 'lips' }), skin: 'pale', hair: 'cook', wear: 'galley', above: 28, grown: true }, walk: 'plain', lively: 0.6 },
+  tidewell: { look: { head: adult({ shape: 'pear', brows: 'thick', nose: 'wide', mouth: 'grin' }), skin: 'tan', hair: 'visor', wear: 'blazer', extra: 'both', above: 28, grown: true }, walk: 'bounce', lively: 1 },
+  wren: { look: { head: adult({ shape: 'heart', extra: 'freckles' }), skin: 'tan', hair: 'storm', wear: 'keeper' }, walk: 'amble', lively: 0.8 },
+} satisfies Record<string, Role>);
+// Before anybody is cast for the night, somebody has to hold the flashlight.
+Object.assign(FIRST, { doubt: FIRST.roxy, shell: FIRST.gus, deal: FIRST.dee });
+
 /** Ways of walking that other scenarios' outfits have, for a kid who got lost. */
 const WALK: Partial<Record<GaitName, Clip>> = { roll: 'swagger', wade: 'march', scuttle: 'rattle', glide: 'plain', toll: 'bowl', tread: 'plain', scurry: 'jog' };
 

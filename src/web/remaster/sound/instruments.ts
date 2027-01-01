@@ -254,6 +254,55 @@ export const calliope: Instrument = (n) => {
   return out;
 };
 
+/** A squeezebox: three reeds for every button, one of them flat and one of them sharp, and a bellows with a patch on it. */
+export const squeezebox: Instrument = (n) => {
+  const out = room(n, 0.16);
+  const roll = chance(n.seed);
+  const reeds = [[-13, 0.8], [0, 1], [11, 0.8]].map(([c, loud]) => ({ off: 2 ** ((c + roll() * 3) / 1200), loud, play: saw(n.rate), second: saw(n.rate) }));
+  const fs = [filter('peak', 620, 1.1, n.rate, 5), filter('peak', 2100, 1.4, n.rate, 6), filter('low', 4600, 0.7, n.rate), filter('high', 130, 0.7, n.rate)];
+  const air = filter('band', 1500, 0.7, n.rate);
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    let x = 0;
+    // Two saws, a little apart, make the thin square sound of a reed that's shut most of the time.
+    for (const r of reeds) { const hz = n.hz * r.off * (1 - 0.006 * Math.exp(-t * 30)); x += (r.play(hz) - 0.45 * r.second(hz * 2)) * r.loud; }
+    x = x * 0.2 + air(roll() * 2 - 1) * (0.05 + 0.22 * Math.exp(-t * 60));
+    for (const f of fs) x = f(x);
+    // Whoever is playing leans into the long ones.
+    out[i] = Math.tanh(x * swell(t, 0.03, n.seconds, 0.16) * (0.82 + 0.18 * Math.sin(Math.min(1, t / 0.5) * Math.PI))) * 0.75;
+  }
+  return out;
+};
+/** A great deal of water, finding a small hole. */
+export const gurgles: Instrument = (n) => {
+  const out = room(n, 0.5);
+  const roll = chance(n.seed + Math.round(n.hz));
+  const f = filter('band', 420, 1.2, n.rate);
+  const pops = Array.from({ length: 5 }, (_, k) => ({ at: k * 0.05 + roll() * 0.06, hz: n.hz * (1 + roll() * 1.6), up: 3 + roll() * 7, loud: 0.4 + roll() * 0.6 }));
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    let x = Math.sin(TAU * n.hz * t * (1 - 0.14 * Math.min(1, t * 3))) * Math.exp(-t * 6) * 0.8;
+    for (const p of pops) if (t > p.at) { const u = t - p.at; x += Math.sin(TAU * p.hz * (u + p.up * u * u)) * Math.min(1, u / 0.006) * Math.exp(-u * 19) * p.loud; }
+    out[i] = Math.tanh((x + f(roll() * 2 - 1) * Math.exp(-t * 5) * 0.8) * 0.8) * Math.min(1, (out.length - i) / (0.1 * n.rate)) * 0.8;
+  }
+  return out;
+};
+/** Something very large, asleep. In, and then out. */
+export const breath: Instrument = (n) => {
+  const out = room(n, 1.4);
+  const roll = chance(n.seed);
+  const [a, b, c] = [filter('band', 130, 1.4, n.rate), filter('band', 310, 2, n.rate), filter('band', 760, 2.4, n.rate)];
+  let turn = 0;
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    const e = Math.sin(Math.min(1, t / (n.seconds + 1.4)) * Math.PI) ** 1.5;
+    const x = roll() * 2 - 1;
+    turn += (TAU * (31 + 7 * e)) / n.rate;
+    out[i] = Math.tanh((a(x) * 3.4 + b(x) * 2 * e + c(x) * e ** 3) * e * (0.85 + 0.15 * Math.sin(TAU * 17 * t)) + Math.sin(turn) ** 3 * e * 0.5) * 0.85;
+  }
+  return out;
+};
+
 // ---- Keys, bars and bells ----
 
 /** Drawbars, a click at the start, and a speaker going round. */
@@ -435,3 +484,10 @@ export const pots: Kit = { ...lounge, tek: metal(0.05, 2600, 0.4, 0.01), hat: wo
 export const cellar: Kit = { ...garage, kick: skin(74, 0.9, 0.16, 1.1), dum: skin(48, 0.5, 0.4, 0.3), tek: metal(0.12, 1500, 0.35, 0.02) };
 /** Two of them, and one never looks up. */
 export const typists: Kit = { ...lounge, tek: wood(2900, 0.005, 1.1), snare: jingle(0.5) };
+
+/** Boots on a deck, and somebody's spoons. */
+export const deckhands: Kit = { ...lounge, kick: skin(70, 0.5, 0.1, 1.4), dum: skin(84, 0.5, 0.11, 1.2), tek: wood(1750, 0.01, 0.6), hat: wood(2350, 0.007, 0.34), snare: wires(200, 0.08, 0.6, 0.7) };
+/** A halyard against a mast. It isn't keeping time. */
+export const halyard: Kit = { ...lounge, hat: metal(0.07, 3000, 0.4, 0.001) };
+/** One of these is a door, miles down. */
+export const abyss: Kit = { ...garage, dum: skin(33, 0.7, 0.62, 0.12) };
