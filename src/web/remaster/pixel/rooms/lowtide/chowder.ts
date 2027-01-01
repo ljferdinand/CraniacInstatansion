@@ -3,7 +3,7 @@ import { type Paint, S, STUFF, type Stuff, chance, cloud, rough } from '../../pa
 import type { Light } from '../../../roto/figure.ts';
 import type { Art } from '../art.ts';
 import { standing } from './things.ts';
-import { BARN, BRASS, DRIFT, ICE, IRON, NAVY, PAPER, PITCH, ROPE, SEAGREEN, SHELL, WHITEWASH, cabin, corners, decking, door, hangingLamp, porthole, starfish, swing } from './town.ts';
+import { BARN, BRASS,  ICE, IRON, NAVY, PAPER, PITCH, ROPE, SEAGREEN, SHELL, WHITEWASH, cabin, corners, decking, door, hangingLamp, porthole, starfish, swing } from './town.ts';
 
 /** Inside, by one lamp, with the cold at the window. */
 export const INDOORS: Light = { tint: '#ffeacc', shade: '#9c7c9c', rim: '#ffdc9c', from: -1, ground: 0.45 };
@@ -58,7 +58,7 @@ export const chowder: Art = {
     p.line([113, 45, 117, 39, 122, 38, 126, 41, 122, 44, 117, 43, 113, 38], CHALK, 3, 1).box(76, 50, 7, 1.5, CHALK, 5, { ink: true }).box(118, 50, 5, 1.5, ICE, 4, { ink: true });
     // What's on the wall: one that got away, and came back, and was mounted.
     p.box(170, 14, 1, 3, IRON, 4).box(224, 14, 1, 3, IRON, 4).oval(197, 20, 30, 5.6, PITCH, (_, __, u, v) => 4.6 - u - v, { ink: true, edge: 1 });
-    p.fill([174, 20, 183, 15.6, 200, 15.4, 212, 19, 220, 15, 218, 20, 221, 25, 212, 21.4, 199, 24.4, 183, 24], SEAGREEN, (x, y, u, v) => 6 - v * 3.6 + ((x + (y & 3)) % 5 === 0 ? -0.9 : 0), { ink: true }).oval(181, 19, 1.5, 1.5, SHELL, 6, { ink: true }).dot(181, 19, STUFF.night, 0).line([175, 21.6, 179, 22], STUFF.night, 0, 1);
+    p.fill([174, 20, 183, 15.6, 200, 15.4, 212, 19, 220, 15, 218, 20, 221, 25, 212, 21.4, 199, 24.4, 183, 24], SEAGREEN, (x, y, _u, v) => 6 - v * 3.6 + ((x + (y & 3)) % 5 === 0 ? -0.9 : 0), { ink: true }).oval(181, 19, 1.5, 1.5, SHELL, 6, { ink: true }).dot(181, 19, STUFF.night, 0).line([175, 21.6, 179, 22], STUFF.night, 0, 1);
     starfish(p, 64, 62, 5); p.line([290, 12, 291, 30], ROPE, 4, 1).oval(291, 38, 8, 8, SHELL, (x, y, u, v) => (Math.floor(Math.atan2(y / S - 38, x / S - 291) / 0.785 + 8.2) % 2 ? 5.8 : 1) - u - v * 0.6, { ink: true, edge: 1 }).oval(291, 38, 4.4, 4.4, STUFF.cream, 3, { ink: true });
 
     // The counter.
@@ -77,7 +77,7 @@ export const chowder: Art = {
     p.oval(70, 122, 9, 2.2, STUFF.oldWood, 2, { holes: (x, y) => Math.hypot((x / S - 70) / 9, (y / S - 122) / 2.2) < 0.8 });
     hangingLamp(p, 157, 22, 0.8, '#ffc068', 120);
     p.lamp(257, 30, 40, '#70b0c8', 0.35); corners(p, 320, 0.55);
-    void DRIFT;
+
   } }],
   objects: {
     ...standing(['bigCork', 'conch', 'oldBoot', 'bakingTrays', 'waterBottle'], 284, 66),

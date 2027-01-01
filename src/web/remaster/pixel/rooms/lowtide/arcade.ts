@@ -1,5 +1,5 @@
 /** The penny arcade: 320 by 136. All of it is switched on, and none of it is plugged in. */
-import { type Paint, S, STUFF, type Stuff, chance, cloud, rough } from '../../paint.ts';
+import { type Paint,  STUFF, type Stuff, chance,  rough } from '../../paint.ts';
 import { drift } from '../../live.ts';
 import type { Light } from '../../../roto/figure.ts';
 import type { Art } from '../art.ts';
@@ -64,7 +64,7 @@ export const arcade: Art = {
     ring(p, 294.5, 45, 14, 13.4); p.line([284.4, 42, 286.4, 37.6, 290, 34.8], ICE, 7, 3, { soft: true, glows: true }).oval(294.5, 31.4, 5, 1.8, STUFF.red, 5, { ink: true, edge: 1 }).box(284, 56.6, 21, 2.5, STUFF.chrome, (_, __, u) => 6.4 - u * 3, { ink: true });
     // Pools of it on the floor.
     p.lamp(89, 112, 50, '#ffb860', 0.6, 0.3, 1.3).lamp(166, 112, 60, '#70b0ff', 0.55, 0.3, 1.3).lamp(242, 112, 56, '#60e8d0', 0.55, 0.3, 1.3).lamp(296, 46, 40, '#ffb0d0', 0.4); corners(p, 320, 0.6);
-    void [S, cloud];
+   
   } }],
   live: (l, t) => {
     for (let x = 5, i = 0; x < 320; x += 10, i++) if (Math.sin(t * 2.2 + i * 1.9) > 0.1) l.glow(x, wire(x) + 3, 6, ['#ff6040', '#ffd860', '#80e8e0', '#c080ff'][i % 4], 0.34);

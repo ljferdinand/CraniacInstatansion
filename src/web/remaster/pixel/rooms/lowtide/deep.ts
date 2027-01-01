@@ -15,7 +15,7 @@ function chain(p: Paint, from: number, to: number): void {
 }
 /** Iron, with a ring in it, and rivets, and something stamped round the rim in a hand nobody reads. */
 function plug(p: Paint, y: number): void {
-  p.oval(178.5, y + 6, 41, 11.4, IRON, (_, __, u, v) => 2.6 - u + v, { ink: true }).oval(178.5, y + 2, 41, 11.4, IRON, (x, yy, u, v) => 5 - u * 1.8 - v * 0.8 + (cloud(x / 9, yy / 3, 3) - 0.5) * 2, { ink: true, edge: 1.3 }).oval(178.5, y + 1.6, 33, 8.6, IRON, (_, __, u, v) => 2.4 + v * 1.6, { ink: true }).oval(178.5, y + 2.4, 32, 7.8, IRON, (x, yy, u) => 4.6 - u * 1.6 + (cloud(x / 7, yy / 3, 8) - 0.5) * 2.4);
+  p.oval(178.5, y + 6, 41, 11.4, IRON, (_, __, u, v) => 2.6 - u + v, { ink: true }).oval(178.5, y + 2, 41, 11.4, IRON, (x, yy, u, v) => 5 - u * 1.8 - v * 0.8 + (cloud(x / 9, yy / 3, 3) - 0.5) * 2, { ink: true, edge: 1.3 }).oval(178.5, y + 1.6, 33, 8.6, IRON, (_, __, _u, v) => 2.4 + v * 1.6, { ink: true }).oval(178.5, y + 2.4, 32, 7.8, IRON, (x, yy, u) => 4.6 - u * 1.6 + (cloud(x / 7, yy / 3, 8) - 0.5) * 2.4);
   for (let k = 0; k < 18; k++) { const a = (k / 18) * 6.2832; p.oval(178.5 + Math.cos(a) * 37, y + 2 + Math.sin(a) * 10, 1.3, 0.9, IRON, 6.4, { ink: true }); }
   for (let k = 0; k < 26; k++) { const a = (k / 26) * 6.2832; p.box(178.5 + Math.cos(a) * 28, y + 2.2 + Math.sin(a) * 6.6, 1 + (k % 3) * 0.5, 1, BRASS, 4.4); }
   p.oval(178.5, y, 9, 3.6, IRON, (_, __, u, v) => 6.6 - u * 2 - v * 2, { ink: true, edge: 1, holes: (a, b) => Math.hypot((a / S - 178.5) / 4.6, (b / S - y) / 1.4) < 1 });

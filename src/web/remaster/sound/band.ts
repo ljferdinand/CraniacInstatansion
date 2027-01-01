@@ -23,7 +23,7 @@ interface Player {
   /** Shakes its volume, as guitar amplifiers did. */
   tremolo?: number;
 }
-type Through = 'air' | 'wall' | 'radio' | 'dashboard' | 'far';
+type Through = 'air' | 'wall' | 'radio' | 'dashboard' | 'far' | 'under';
 interface Arrangement {
   players: Player[];
   through?: Through;
@@ -68,6 +68,31 @@ const pipework = (level: number): Arrangement => ({ level, echo: 'hall', players
   { part: 1, play: I.bell, loud: 0.3, pan: 0.35, wet: 0.5 },
   { part: 2, play: I.cellos, loud: 0.4, pan: -0.2, wet: 0.6 },
   { part: 2, play: I.ground, loud: 0.4, wet: 0.2 },
+] });
+
+/** Three people on a pier who used to be five. */
+const shanty: Player[] = [
+  { part: 0, play: I.squeezebox, loud: 0.5, pan: -0.15, wet: 0.3 },
+  { part: 0, play: I.violins, loud: 0.13, pan: 0.45, wet: 0.45 },
+  { part: 1, play: I.squeezebox, loud: 0.13, pan: 0.2, wet: 0.25 },
+  { part: 1, play: I.lute, loud: 0.3, pan: 0.5, wet: 0.25, strum: 0.018 },
+  { part: 2, play: I.upright, loud: 0.62, wet: 0.14 },
+  { part: 3, kit: I.deckhands, loud: 0.6, pan: -0.1, wet: 0.2 },
+];
+/** A street where every shop has the same record on. */
+const mainStreet: Player[] = [
+  { part: 0, play: I.vibes, loud: 0.5, pan: 0.15, wet: 0.25 },
+  { part: 0, play: I.calliope, loud: 0.1, pan: -0.35, wet: 0.35 },
+  { part: 1, play: I.squeezebox, loud: 0.13, pan: -0.3, wet: 0.25 },
+  { part: 1, play: I.lute, loud: 0.26, pan: 0.4, wet: 0.2, strum: 0.014 },
+  { part: 2, play: I.upright, loud: 0.6, wet: 0.14 },
+];
+const drain = (level: number): Arrangement => ({ level, echo: 'hall', players: [
+  { part: 0, play: I.gurgles, loud: 0.7, pan: 0.1, wet: 0.5 },
+  { part: 0, play: I.tuba, loud: 0.2, pan: -0.3, wet: 0.5 },
+  { part: 1, play: I.cellos, loud: 0.2, up: 1, pan: -0.2, wet: 0.5 },
+  { part: 1, play: I.ground, loud: 0.5, wet: 0.2 },
+  { part: 2, kit: I.abyss, loud: 0.8, wet: 0.4 },
 ] });
 
 export const arrangements: Record<string, Arrangement> = {
@@ -187,6 +212,58 @@ export const arrangements: Record<string, Arrangement> = {
     { part: 1, play: I.brass, loud: 0.4, pan: 0.3, wet: 0.25 },
     { part: 2, kit: I.parade, loud: 0.8, wet: 0.2 },
   ] },
+  // ---- Slack Harbor ----
+  lowtide: { level: 0.74, echo: 'hall', players: shanty },
+  harbor: { level: 0.8, echo: 'hall', players: [
+    { part: 0, play: I.bell, loud: 0.34, pan: 0.45, wet: 0.7 },
+    { part: 1, play: I.squeezebox, loud: 0.26, pan: -0.5, wet: 1 },
+    { part: 2, play: I.cellos, loud: 0.3, up: 1, pan: -0.15, wet: 0.5 },
+    { part: 2, play: I.choir, loud: 0.14, up: 1, pan: 0.25, wet: 0.8 },
+    { part: 3, kit: I.halyard, loud: 0.3, pan: 0.6, wet: 0.5 },
+  ] },
+  fine: { level: 0.6, echo: 'hall', players: [...mainStreet, { part: 3, kit: I.lounge, loud: 0.5, pan: 0.1, wet: 0.15 }] },
+  pennies: { level: 0.61, echo: 'hall', players: [
+    { part: 0, play: I.calliope, loud: 0.3, pan: -0.45, wet: 0.2 },
+    { part: 0, play: I.toyPiano, loud: 0.34, pan: 0.45, wet: 0.2 },
+    { part: 1, play: I.tuba, loud: 0.36, pan: -0.1, wet: 0.15 },
+    { part: 2, kit: I.toys, loud: 0.5, pan: 0.2, wet: 0.2 },
+  ] },
+  lonely: { level: 0.9, echo: 'hall', players: [
+    { part: 0, play: I.musicBox, loud: 0.4, pan: 0.2, wet: 0.7 },
+    { part: 0, play: I.theremin, loud: 0.07, up: -1, pan: -0.4, wet: 1, slides: true },
+    { part: 1, play: I.violins, loud: 0.2, pan: -0.2, wet: 0.7 },
+    { part: 2, kit: I.halyard, loud: 0.2, pan: 0.6, wet: 0.7 },
+  ] },
+  seabed: { level: 1, echo: 'hall', players: [
+    { part: 0, play: I.shivers, loud: 0.4, up: 1, pan: -0.2, wet: 0.5 },
+    { part: 0, play: I.ground, loud: 0.3, wet: 0.2 },
+    { part: 1, play: I.glockenspiel, loud: 0.2, up: -1, pan: 0.4, wet: 1 },
+    { part: 2, play: I.choir, loud: 0.26, pan: 0.1, wet: 0.9 },
+    { part: 2, play: I.squeezebox, loud: 0.1, pan: -0.5, wet: 1 },
+  ] },
+  homeward: { level: 0.61, echo: 'hall', players: [
+    ...shanty.filter((p) => !p.kit),
+    { part: 0, play: I.brass, loud: 0.18, pan: -0.45, up: -1, wet: 0.3 },
+    { part: 0, play: I.glockenspiel, loud: 0.1, pan: 0.5, wet: 0.4 },
+    { part: 3, kit: I.parade, loud: 0.45, wet: 0.2 },
+    { part: 3, kit: I.deckhands, loud: 0.4, pan: -0.2, wet: 0.2 },
+  ] },
+  gurgle: drain(0.45),
+  draining: drain(0.36),
+  waking: { level: 0.52, echo: 'hall', players: [
+    { part: 0, play: I.breath, loud: 0.9, wet: 0.4 },
+    { part: 1, play: I.cellos, loud: 0.3, pan: -0.3, wet: 0.6 },
+    { part: 1, play: I.choir, loud: 0.3, up: 2, pan: 0.3, wet: 0.9 },
+    { part: 2, kit: I.abyss, loud: 1, wet: 0.5 },
+  ] },
+  drowned: { level: 1.14, echo: 'hall', through: 'under', players: [...shanty.filter((p) => p.part < 3 && p.play !== I.lute), { part: 1, play: I.choir, loud: 0.1, pan: 0.3, wet: 0.8 }] },
+  stillFine: { level: 0.74, echo: 'hall', through: 'under', players: mainStreet },
+  promoted: { level: 0.75, echo: 'hall', players: [
+    { part: 0, play: I.brass, loud: 0.4, pan: 0.15, wet: 0.25 },
+    { part: 0, play: I.reed, loud: 0.14, pan: -0.35, wet: 0.25 },
+    { part: 1, play: I.tuba, loud: 0.45, wet: 0.15 },
+    { part: 2, kit: I.parade, loud: 0.45, wet: 0.2 },
+  ] },
 };
 /** For a tune nobody has arranged yet. */
 function unrehearsed(tune: Tune): Arrangement {
@@ -303,6 +380,18 @@ export class Performance {
     if (what === 'wall') {
       input.connect(tone('lowpass', 340)).connect(tone('lowpass', 520)).connect(tone('peaking', 120, 2)).connect(out);
       return input;
+    }
+    if (what === 'under') {
+      // Everything above you goes missing first, and then the pitch starts to lean.
+      const drift = context.createDelay(0.1);
+      drift.delayTime.value = 0.03;
+      const [lean, much] = [context.createOscillator(), context.createGain()];
+      [lean.frequency.value, much.gain.value] = [0.31, 0.009];
+      lean.connect(much).connect(drift.delayTime);
+      lean.start();
+      this.extras.push(lean);
+      drift.connect(tone('lowpass', 620)).connect(tone('lowpass', 1100)).connect(tone('peaking', 240, 1.4)).connect(out);
+      return drift;
     }
     const [low, high] = { radio: [480, 3000], dashboard: [240, 2600], far: [380, 1500] }[what];
     const hot = context.createWaveShaper();

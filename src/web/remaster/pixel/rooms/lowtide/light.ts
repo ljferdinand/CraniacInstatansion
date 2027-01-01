@@ -1,9 +1,9 @@
 /** The top of the lighthouse: 320 by 136, with windows all the way around. */
-import { type Paint, S, STUFF, chance, cloud, rough } from '../../paint.ts';
+import { type Paint,  STUFF, chance, cloud, rough } from '../../paint.ts';
 import { drift } from '../../live.ts';
 import type { Light } from '../../../roto/figure.ts';
 import type { Art } from '../art.ts';
-import { BARN, BRASS, ICE, IRON, MUD, NAVY, PAPER, POOL, SHELL, WHITEWASH, decking, fog, harborSky, mudflats } from './town.ts';
+import { BARN, BRASS, ICE, IRON,  NAVY, PAPER, POOL, SHELL, WHITEWASH, decking, fog, harborSky, mudflats } from './town.ts';
 
 const ALOFT: Light = { tint: '#c4dcea', shade: '#6474b0', rim: '#c8fff0', from: 1, ground: 0.5 };
 const RAIN = ['#4a2c1c', '#7c4c20', '#b07c24', '#dca830', '#f6cc44', '#fee47c', '#fff6b8', '#ffffff'];
@@ -19,7 +19,7 @@ function lens(p: Paint, lit: boolean): void {
   }
   for (const d of [-1, -0.36, 0.36, 1]) p.line([161 + d * 17, 14, 161 + d * 30, 42, 161 + d * 30, 58, 161 + d * 17, 86], BRASS, d < 0 ? 5 : 3, 2, { soft: true, glows: lit });
   // The bull's-eye, and what ought to be in it.
-  p.oval(161, 50, 13, 13, BRASS, (_, __, u, v) => 6.4 - (u + v) * 2, { ink: true, glows: lit }).oval(161, 50, 11, 11, lit ? STUFF.lamp : STUFF.night, (x, y, u, v) => (lit ? 8 - Math.hypot(u - 0.5, v - 0.5) * 2 : 1 + Math.hypot(u - 0.5, v - 0.5) * 2), { glows: true, ink: true });
+  p.oval(161, 50, 13, 13, BRASS, (_, __, u, v) => 6.4 - (u + v) * 2, { ink: true, glows: lit }).oval(161, 50, 11, 11, lit ? STUFF.lamp : STUFF.night, (_x, _y, u, v) => (lit ? 8 - Math.hypot(u - 0.5, v - 0.5) * 2 : 1 + Math.hypot(u - 0.5, v - 0.5) * 2), { glows: true, ink: true });
   if (!lit) { for (const r of [9, 7]) { const pts: number[] = []; for (let a = 0; a <= 24; a++) pts.push(161 + Math.cos(a * 0.2618) * r, 50 + Math.sin(a * 0.2618) * r); p.line(pts, ICE, 2.2, 1, { glows: true }); } p.box(158.5, 53, 5, 7, BRASS, (_, b, u) => 5 - u * 3 - (b % 3 ? 0 : 1), { ink: true }).box(160, 50, 2, 3, IRON, 3, { ink: true }).line([153, 45, 156, 41.6, 160, 40.4], ICE, 6, 2, { soft: true, glows: true }); }
   p.fill([143, 86, 179, 86, 184, 91, 138, 91], BRASS, (_, __, u) => 6 - u * 3, { ink: true, edge: 1 });
 }
@@ -64,7 +64,7 @@ export const lightRoom: Art = {
       const tube = (a: number, b: number, w: number, c: readonly string[]) => { const at = (k: number, d: number) => [266 + k * 42 + d * 0.38, 76 - k * 20 + d]; p.fill([...at(a, -w), ...at(b, -w), ...at(b, w), ...at(a, w)], c, (_, __, ___, v) => 6.6 - v * 4.4, { ink: true }); };
       tube(0, 0.3, 2.4, BRASS); tube(0.28, 0.66, 3.4, BARN); tube(0.66, 1, 4.4, BRASS); tube(0.28, 0.33, 4, BRASS); tube(0.96, 1, 5.2, BRASS); tube(-0.05, 0, 3, IRON);
       stand(p); lens(p, false);
-      p.lamp(64, 110, 60, '#90c8e0', 0.35, 0.35, 1.3); p.wash('#040a1c', (x, y) => 0.5 * Math.max(0, (y - 116) / 30) + 0.35 * Math.max(0, 1 - Math.min(x, 320 - x) / 40)); void [MUD, S];
+      p.lamp(64, 110, 60, '#90c8e0', 0.35, 0.35, 1.3); p.wash('#040a1c', (x, y) => 0.5 * Math.max(0, (y - 116) / 30) + 0.35 * Math.max(0, 1 - Math.min(x, 320 - x) / 40));
     } },
   ],
   objects: { glare: (p) => { lens(p, true); p.lamp(161, 50, 130, '#ffe8a0', 0.9, 1, 1.4); } },

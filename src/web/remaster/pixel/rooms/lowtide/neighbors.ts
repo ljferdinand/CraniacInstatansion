@@ -50,9 +50,9 @@ const diver: Creature = (l, x, y, { t, open, to }) => {
   for (let k = 0; k < 24; k++) { const a = x + 12 + Math.sin(k * 0.3 + t * 0.7) * k * 0.12; l.box(a, y - 52 - k * 4, 2, 4.5, k % 2 ? '#3c2c34' : '#54424a').box(a, y - 52 - k * 4, 0.5, 4.5, '#8a7468'); }
   l.put('lt diver', -19, -44, 38, 46, (p) => {
     for (const d of [-1, 1]) {
-      p.fill([d * 1, -22, d * 9, -22, d * 9.6, -8, d * 8.6, -5, d * 2, -5], CANVAS, (a, b, u) => (d < 0 ? 5 : 4) - u * 1.6 + Math.sin(b * 0.7) * 0.7, { ink: true, edge: 1 });
+      p.fill([d * 1, -22, d * 9, -22, d * 9.6, -8, d * 8.6, -5, d * 2, -5], CANVAS, (_a, b, u) => (d < 0 ? 5 : 4) - u * 1.6 + Math.sin(b * 0.7) * 0.7, { ink: true, edge: 1 });
       p.fill([d * 0.6, -6, d * 10, -6, d * 12.4, -2, d * 12, 0.6, d * 0.6, 0.6], IRON, (_, __, u, v) => 5 - u * 1.4 - v * 1.4, { ink: true, edge: 1.2 }).box(d > 0 ? 1.4 : -10.4, -5, 9, 1, STUFF.wood, 4);
-      p.fill([d * 8, -38, d * 14.6, -35, d * 16.4, -24, d * 15.4, -17, d * 11, -17, d * 9.6, -26], CANVAS, (a, b, u) => (d < 0 ? 5 : 4) - u * 1.4 + Math.sin(b * 0.8 + 1) * 0.7, { ink: true, edge: 1 }).oval(d * 13.2, -14.6, 3.4, 3.6, BARN, (_, __, u, v) => 5.4 - u * 1.6 - v, { ink: true });
+      p.fill([d * 8, -38, d * 14.6, -35, d * 16.4, -24, d * 15.4, -17, d * 11, -17, d * 9.6, -26], CANVAS, (_a, b, u) => (d < 0 ? 5 : 4) - u * 1.4 + Math.sin(b * 0.8 + 1) * 0.7, { ink: true, edge: 1 }).oval(d * 13.2, -14.6, 3.4, 3.6, BARN, (_, __, u, v) => 5.4 - u * 1.6 - v, { ink: true });
     }
     p.fill([-9.6, -40, 9.6, -40, 12, -34, 11, -20, -11, -20, -12, -34], CANVAS, (a, b, u, v) => 5.6 - u * 2 - v * 0.8 + (cloud(a / 5, b / 4, 5) - 0.5) * 1.8, { ink: true, edge: 1 }).box(-11, -22.4, 22, 3, PITCH, 4, { ink: true, edge: 1 }).box(-2, -22.6, 4, 3.4, BRASS, 5.4, { ink: true, edge: 1 });
     // Lead, over the heart.
@@ -65,7 +65,7 @@ const diver: Creature = (l, x, y, { t, open, to }) => {
     for (const d of [-1, 1]) p.oval(d * 11.2, 0, 3, 4, BRASS, d < 0 ? 5 : 3, { ink: true, edge: 1 }).oval(d * 11.6, 0, 1.6, 2.4, STUFF.night, 2);
     p.oval(0, 0, 11, 11, BRASS, (a, b, u, v) => 6.6 - Math.hypot(u - 0.3, v - 0.25) * 5.4 + (cloud(a / 3, b / 3, 4) - 0.5) * 1, { ink: true }).oval(0, -10.4, 2.2, 1.4, BRASS, 5, { ink: true, edge: 1 });
     p.oval(0, 0.6, 8, 8, BRASS, (_, __, u, v) => 6.8 - (u + v) * 2, { ink: true }); for (let k = 0; k < 8; k++) p.dot(Math.cos(k * 0.785) * 7.2 - 0.25, 0.4 + Math.sin(k * 0.785) * 7.2, BRASS, 1);
-    p.oval(0, 0.6, 6.2, 6.2, SEA, (_, __, u, v) => 1 + v * 2, { ink: true, glows: true });
+    p.oval(0, 0.6, 6.2, 6.2, SEA, (_, __, _u, v) => 1 + v * 2, { ink: true, glows: true });
   }, { dx: hx, dy: hy });
   // A face, a long way in. It's a nice face.
   l.glow(hx, hy + 1, 5, '#58b8b8', 0.25 + n * 0.1); const e = Math.round(to) / 2;

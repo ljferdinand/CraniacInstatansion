@@ -65,9 +65,30 @@ const stone = over(0.26, (rate, roll) => {
     return knock(n) * hit(t, 0, 0.013) * 3 + grit(n) * (hit(t, slide, 0.045) * 0.5 + hit(t, 0, 0.006));
   };
 });
+/** A boot going in, and the mud deciding to give it back. */
+const mud = over(0.34, (rate, roll) => {
+  const [body, suck] = [filter('low', 420, 1.1, rate), filter('band', 900 + roll() * 300, 2.4, rate)];
+  const [hz, lift] = [120 + roll() * 50, 0.13 + roll() * 0.04];
+  return (t) => {
+    const n = hiss(roll);
+    const u = Math.max(0, t - lift);
+    return body(n) * (hit(t, 0, 0.03) * 1.8 + hit(t, 0.02, 0.05)) + suck(n) * Math.sin(Math.min(1, u / 0.12) * Math.PI) * 0.9 + Math.sin(TAU * (hz + 900 * u) * u) * hit(t, lift + 0.07, 0.03) * 0.5;
+  };
+});
+/** A step with a whole harbor on top of it. */
+const wade = over(0.5, (rate, roll) => {
+  const f = filter('low', 320 + roll() * 80, 0.8, rate);
+  return (t) => f(hiss(roll)) * Math.sin(Math.min(1, t / 0.5) * Math.PI) ** 2 * 1.5 + Math.sin(TAU * 62 * t) * hit(t, 0.02, 0.06) * 0.5;
+});
+const snow = over(0.26, (rate, roll) => {
+  const f = [filter('band', 1500, 1.1, rate), filter('band', 3100, 1.4, rate)];
+  let k = 0;
+  return (t) => { if (roll() < 0.05) k = 0.3 + roll(); k *= 0.97; const n = hiss(roll) * k; return (f[0](n) * 1.8 + f[1](n)) * Math.sin(Math.min(1, t / 0.24) * Math.PI) * 1.3; };
+});
 
 /** What the ground is made of, by place. */
-export const feet: Record<string, Made> = { outdoors: gravel, snackBar: tile, restroom: tile, booth: boards, behind: grass, tomb: stone, house: boards, car: grass, scullery: tile, attic: boards, cellar: stone };
+export const feet: Record<string, Made> = { outdoors: gravel, snackBar: tile, restroom: tile, booth: boards, behind: grass, tomb: stone, house: boards, car: grass, scullery: tile, attic: boards, cellar: stone,
+  pier: boards, street: stone, chowder: boards, shop: boards, office: boards, arcade: tile, lighthouse: stone, floor: mud, deep: mud, under: wade, globe: snow, shell: wade };
 
 // ---- What just happened ----
 
@@ -195,6 +216,17 @@ export const effects: Record<Effect, Made> = {
       return (f[0](n) + f[1](n)) * k * 2 * Math.exp(-t * 2.5);
     };
   }),
+  /** All of it, moving at once, and whatever moves under it. */
+  surge: over(2.8, (rate, roll) => {
+    const f = [filter('low', 240, 0.8, rate), filter('band', 700, 0.6, rate), filter('band', 2600, 0.7, rate)];
+    return (t) => { const n = hiss(roll); const e = Math.sin(Math.min(1, t / 2.8) * Math.PI) ** 1.3; return (f[0](n) * 2.6 + f[1](n) * e + f[2](n) * e * e * 0.5) * e + Math.sin(TAU * (48 - 5 * t) * t) * e * 0.5; };
+  }),
+  chain: over(1.5, (rate, roll) => {
+    const links = Array.from({ length: 11 }, (_, i) => [i * 0.11 + roll() * 0.03, 640 + roll() * 900, 0.5 + roll() * 0.5]);
+    const f = filter('band', 2400, 1.1, rate);
+    return (t) => { let x = 0; for (const [at, hz, l] of links) if (t >= at && t < at + 0.25) { const u = t - at; x += ((Math.sin(TAU * hz * u) + 0.6 * Math.sin(TAU * hz * 2.76 * u)) * 0.34 + f(hiss(roll)) * 1.1) * hit(t, at, 0.035) * l; } return x; };
+  }),
+  horn: (rate, seed) => foghorn(rate, seed),
 };
 
 // ---- Places ----
@@ -310,6 +342,77 @@ const pipe: Made = over(1.4, (rate, roll) => {
   const taps = [0, 0.22 + roll() * 0.08, 0.5 + roll() * 0.2];
   return (t) => { let x = 0; for (const at of taps) x += (Math.sin(TAU * hz * t) + 0.5 * Math.sin(TAU * hz * 2.7 * t) + 0.3 * Math.sin(TAU * hz * 5.2 * t)) * hit(t, at, 0.11) * 0.4 + f(hiss(roll)) * hit(t, at, 0.008); return x; };
 });
+// What a harbor says when it's asked where the sea is.
+
+const gull: Made = over(1.9, (rate, roll) => {
+  const f = filter('band', 2300, 1.3, rate);
+  const [calls, hz] = [2 + Math.floor(roll() * 3), 1150 + roll() * 250];
+  let turn = 0;
+  return (t) => {
+    const k = Math.floor(t / 0.42);
+    const u = (t % 0.42) / 0.36;
+    turn += (TAU * hz * (1 + 0.42 * Math.sin(Math.min(1, u) * Math.PI) - 0.2 * u) * (1 - k * 0.05)) / rate;
+    return k < calls && u < 1 ? (Math.sin(turn) + 0.6 * Math.sin(2 * turn) + 0.4 * Math.sin(3 * turn) + f(hiss(roll)) * 0.5) * Math.sin(u * Math.PI) * 0.34 : 0;
+  };
+});
+/** It's lying on its side, out there. It still rings when it can. */
+const buoy: Made = over(3.4, (_, roll) => {
+  const hz = 610 + roll() * 20;
+  const second = 0.5 + roll() * 0.5;
+  return (t) => { let x = 0; for (const [k, l, gone] of [[1, 1, 0.9], [2.01, 0.5, 0.6], [2.74, 0.4, 0.3], [4.2, 0.2, 0.14]]) x += Math.sin(TAU * hz * k * t) * l * (hit(t, 0, gone) + hit(t, second, gone) * 0.5); return x * 0.3; };
+});
+const foghorn: Made = over(3.6, (rate, roll) => {
+  const f = filter('low', 420, 0.9, rate);
+  return (t) => { const x = ((92 * t) % 1) * 2 - 1 + (((92.7 * t) % 1) * 2 - 1) * 0.7 + hiss(roll) * 0.1; return f(x) * Math.min(1, t / 0.2) * Math.min(1, Math.max(0, 3.1 - t) / 0.5) * (t > 2.6 ? 0.7 : 1) * 0.5; };
+});
+/** Mud, thinking. */
+const blurp: Made = over(0.6, (rate, roll) => {
+  const f = filter('low', 500, 1, rate);
+  const hz = 90 + roll() * 110;
+  return (t) => Math.sin(TAU * hz * t * (1 + 2.6 * t)) * hit(t, 0.01, 0.07) + f(hiss(roll)) * hit(t, 0.07, 0.02) * 0.9 + Math.sin(TAU * hz * 1.9 * t * (1 + 5 * t)) * hit(t, 0.16, 0.03) * 0.5;
+});
+/** One of whatever lives past where the light stops. */
+const whale: Made = over(5.5, (_, roll) => {
+  const [low, bend, slow] = [70 + roll() * 40, 0.35 + roll() * 0.5, 0.3 + roll() * 0.4];
+  let turn = 0;
+  let last = 0;
+  return (t) => { const u = t / 5.5; turn += TAU * low * (1 + bend * Math.sin(u * Math.PI * (1 + slow)) ** 2) * (t - last); last = t; return (Math.sin(turn) + 0.45 * Math.sin(2 * turn + 1) + 0.2 * Math.sin(3 * turn)) * Math.sin(u * Math.PI) ** 1.6 * 0.5; };
+});
+const fizz: Made = over(1.5, (_, roll) => {
+  const all = Array.from({ length: 9 }, () => [roll() * 1.1, 380 + roll() * 900, roll()]);
+  return (t) => { let x = 0; for (const [at, hz, l] of all) if (t > at) { const u = t - at; x += Math.sin(TAU * hz * (u + 4 * u * u)) * Math.min(1, u / 0.004) * Math.exp(-u * 34) * l; } return x * 0.6; };
+});
+const simmer = over(6, (rate, roll) => {
+  const [f, hob] = [filter('low', 320, 0.7, rate), filter('band', 1900, 0.6, rate)];
+  const lids = Array.from({ length: 26 }, () => [roll() * 6, 190 + roll() * 260, 0.3 + roll() * 0.7]);
+  return (t) => { let x = f(hiss(roll)) * 0.16 + hob(hiss(roll)) * 0.03; for (const [at, hz, l] of lids) if (t > at && t < at + 0.2) { const u = t - at; x += Math.sin(TAU * hz * u * (1 + 5 * u)) * hit(t, at, 0.03) * l * 0.22; } return x; };
+});
+/** Three machines, waiting for a token. */
+const machines = over(7, (rate, roll) => {
+  const f = filter('low', 420, 0.7, rate);
+  const notes = [523, 659, 784, 1047, 784, 659];
+  return (t) => {
+    const k = Math.floor(t * 6);
+    const tune = k % 36 < 6 ? ((notes[k % 6] * t) % 1 < 0.25 ? 1 : -1) * 0.035 : 0;
+    const other = (k + 17) % 42 < 3 ? Math.sin(TAU * (1300 - 260 * ((k + 17) % 42)) * t) * 0.04 : 0;
+    return (Math.sin(TAU * 60 * t) + 0.5 * Math.sin(TAU * 180 * t)) * 0.08 + f(hiss(roll)) * 0.12 + tune + other;
+  };
+});
+/** Gears that have carried a light round since before anybody was counting. */
+const gears = over(9, (rate, roll) => {
+  const [air, tooth, low] = [filter('band', 520, 2.4, rate), filter('band', 1900, 2.2, rate), filter('low', 190, 0.8, rate)];
+  return (t) => { const n = hiss(roll); const gust = 0.5 + 0.5 * Math.sin((TAU * t) / 8); return air(n) * (0.12 + 0.4 * gust ** 2) + low(n) * 0.24 + tooth(n) * Math.exp(-((t * 2) % 1) * 60) * 0.7 + Math.sin(TAU * 47 * t) * 0.05; };
+});
+const pressure = over(9, (rate, roll) => {
+  const [a, b] = [filter('low', 130, 0.9, rate), filter('band', 340, 1.2, rate)];
+  return (t) => { const n = hiss(roll); const slow = Math.sin((TAU * t) / 8); return a(n) * (1 + 0.3 * slow) + b(n) * (0.14 + 0.08 * slow) + Math.sin(TAU * 44 * t) * 0.07; };
+});
+/** You know the sound. This is where it comes from. */
+const inside = over(9, (rate, roll) => {
+  const f = [310, 620, 1180].map((hz) => filter('band', hz, 3.4, rate));
+  return (t) => { const n = hiss(roll); const e = 0.55 + 0.45 * Math.sin((TAU * t) / 4); return (f[0](n) * 0.9 + f[1](n) * 0.7 * e + f[2](n) * 0.5 * e ** 3) * (0.5 + e); };
+});
+const tinkle: Made = (rate, seed) => { const roll = chance(seed); return chime(...Array.from({ length: 4 }, (_, i): [number, number] => [i * 0.13 + roll() * 0.08, [1319, 1568, 1976, 2349, 2637][Math.floor(roll() * 5)]]))(rate, seed); };
 
 export const places: Record<string, Place> = {
   /** The screen is a very large wall a long way off, and gives every loud noise back once. */
@@ -325,4 +428,17 @@ export const places: Record<string, Place> = {
   /** The wind has been trying to get in since it was built. */
   attic: { bed: round(wind(260, 0.8), 8), loud: 0.34, wet: 0.16, echo: { seconds: 0.5, dark: 0.55, before: 0.006 }, strays: [{ make: creak, every: [5, 16], loud: 0.24 }] },
   cellar: { bed: round(boiler, 6), loud: 0.45, wet: 0.34, echo: { seconds: 1.7, dark: 0.35, before: 0.014 }, strays: [{ make: drip, every: [1.4, 5], loud: 0.24 }, { make: pipe, every: [8, 24], loud: 0.2 }] },
+  /** There ought to be waves. That's what's wrong with it. */
+  pier: { bed: round(wind(290, 0.8), 8), loud: 0.42, wet: 0.14, echo: { seconds: 1.2, dark: 0.55, before: 0.04, slaps: [[0.24, 0.3]] }, strays: [{ make: gull, every: [14, 36], loud: 0.09 }, { make: buoy, every: [11, 26], loud: 0.09 }, { make: creak, every: [8, 20], loud: 0.16 }, { make: foghorn, every: [50, 110], loud: 0.1 }] },
+  street: { bed: round(wind(360, 0.6), 8), loud: 0.34, wet: 0.2, echo: { seconds: 0.9, dark: 0.45, before: 0.014, slaps: [[0.07, 0.4], [0.13, 0.2]] }, strays: [{ make: creak, every: [7, 18], loud: 0.15 }, { make: gull, every: [24, 60], loud: 0.06 }, { make: buoy, every: [22, 48], loud: 0.05 }] },
+  chowder: { bed: round(simmer, 5), loud: 0.5, wet: 0.14, echo: { seconds: 0.4, dark: 0.45, before: 0.005 }, strays: [{ make: pop, every: [4, 12], loud: 0.06 }, { make: creak, every: [16, 40], loud: 0.1 }] },
+  shop: { bed: round(icebox, 4), loud: 0.16, wet: 0.13, echo: { seconds: 0.4, dark: 0.5, before: 0.005 }, strays: [{ make: tock, every: [1, 1], loud: 0.09 }, { make: tinkle, every: [12, 34], loud: 0.05 }, { make: creak, every: [18, 44], loud: 0.1 }] },
+  office: { bed: round(fan, 4), loud: 0.2, wet: 0.16, echo: { seconds: 0.5, dark: 0.4, before: 0.006 }, strays: [{ make: tock, every: [1, 1], loud: 0.12 }, { make: pipe, every: [20, 50], loud: 0.08 }] },
+  arcade: { bed: round(machines, 6), loud: 0.5, wet: 0.2, echo: { seconds: 0.7, dark: 0.2, before: 0.007 }, strays: [{ make: ember, every: [5, 16], loud: 0.1 }] },
+  lighthouse: { bed: round(gears, 8), loud: 0.5, wet: 0.36, echo: { seconds: 2.1, dark: 0.3, before: 0.016 }, strays: [{ make: creak, every: [6, 18], loud: 0.16 }, { make: foghorn, every: [30, 70], loud: 0.16 }, { make: gull, every: [20, 50], loud: 0.06 }] },
+  floor: { bed: round(wind(200, 0.9), 8), loud: 0.4, wet: 0.24, echo: { seconds: 1.8, dark: 0.6, before: 0.05, slaps: [[0.31, 0.3]] }, strays: [{ make: drip, every: [1, 4], loud: 0.16 }, { make: blurp, every: [3, 9], loud: 0.24 }, { make: creak, every: [9, 24], loud: 0.24 }, { make: gull, every: [30, 80], loud: 0.04 }] },
+  deep: { bed: round(pressure, 8), loud: 0.5, wet: 0.4, echo: { seconds: 3, dark: 0.55, before: 0.06 }, strays: [{ make: whale, every: [14, 34], loud: 0.2 }, { make: blurp, every: [4, 11], loud: 0.2 }, { make: drip, every: [2, 7], loud: 0.14 }] },
+  under: { bed: round(pressure, 8), loud: 0.6, wet: 0.3, echo: { seconds: 2.4, dark: 0.8, before: 0.01 }, strays: [{ make: fizz, every: [1.5, 6], loud: 0.2 }, { make: whale, every: [12, 30], loud: 0.16 }] },
+  globe: { bed: round(wind(620, 0.4), 8), loud: 0.3, wet: 0.5, echo: { seconds: 1.4, dark: 0, before: 0.004, slaps: [[0.012, 0.6], [0.024, 0.4]] }, strays: [{ make: tinkle, every: [3, 9], loud: 0.1 }] },
+  shell: { bed: round(inside, 8), loud: 0.5, wet: 0.6, echo: { seconds: 3.6, dark: 0.3, before: 0.03, slaps: [[0.16, 0.5], [0.32, 0.35], [0.48, 0.25]] }, strays: [{ make: drip, every: [2, 6], loud: 0.16 }] },
 };

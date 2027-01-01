@@ -76,7 +76,7 @@ function eye(p: Paint, open: number, look: readonly [number, number], slit: numb
   const low = (x: number) => EY + 3 + arch(x) * RY * 0.86 * open;
   const within = (x: number, y: number, by = 0) => Math.abs(x / S - EX) < RX - 1 && y / S > top(x) - by && y / S < low(x) + by;
   // A wet edge, and then the thing itself.
-  p.box(EX - RX, HORIZON, RX * 2, 80, STUFF.night, (x, y) => (y / S < EY ? 0 : 2.4), { glows: true, holes: (x, y) => !within(x, y, 2) });
+  p.box(EX - RX, HORIZON, RX * 2, 80, STUFF.night, (_x, y) => (y / S < EY ? 0 : 2.4), { glows: true, holes: (x, y) => !within(x, y, 2) });
   if (open < 0.1) return;
   const [cx, cy] = [EX + look[0], EY + 2 + look[1]];
   const R = 33;
@@ -237,7 +237,7 @@ function giant(p: Paint): void {
   p.fill([96, 112, 112, 92, 146, 98, 160, 104, 174, 98, 206, 92, 220, 112], WHITEWASH, (_, __, u, v) => 6.6 - u * 1.4 - v, { ink: true, edge: 1.2 }).fill([150, 97, 170, 97, 168, 106, 174, 116, 146, 116, 152, 106], STUFF.teal, (x, y, u) => 5 - u * 2 + ((x + y) % 14 < 4 ? 1.6 : 0), { ink: true, edge: 1 });
   p.line([152, 100, 134, 93, 128, 88], ROPE, 1, 4).line([152, 100, 134, 93, 128, 88], ROPE, 6, 2).fill([106, 84, 124, 79, 130, 86, 131, 93, 111, 98], PAPER, (_, __, u, v) => 6.8 - u - v * 0.8, { ink: true, edge: 1.2 }).text('$4', 117.5, 88.5, BARN, 2, { font: 'big' }).oval(127.5, 88, 1, 1, STUFF.night, 0);
   // Fingers, all the way round the glass.
-  for (const [x, d] of [[0, 1], [320, -1]]) for (let k = 0; k < 4; k++) p.fill([x - d * 4, 34 + k * 17, x + d * 22, 36 + k * 17, x + d * 29, 42 + k * 17, x + d * 22, 50 + k * 17, x - d * 4, 52 + k * 17], SKIN, (_, __, u, v) => 5.6 - v * 2.6 - (d > 0 ? 0 : 0.6), { ink: true, soft: true }).fill([x + d * 20, 38.6 + k * 17, x + d * 27, 40 + k * 17, x + d * 27, 46 + k * 17, x + d * 20, 47 + k * 17], SHELL, 5.6, { ink: true });
+  for (const [x, d] of [[0, 1], [320, -1]]) for (let k = 0; k < 4; k++) p.fill([x - d * 4, 34 + k * 17, x + d * 22, 36 + k * 17, x + d * 29, 42 + k * 17, x + d * 22, 50 + k * 17, x - d * 4, 52 + k * 17], SKIN, (_, __, _u, v) => 5.6 - v * 2.6 - (d > 0 ? 0 : 0.6), { ink: true, soft: true }).fill([x + d * 20, 38.6 + k * 17, x + d * 27, 40 + k * 17, x + d * 27, 46 + k * 17, x + d * 20, 47 + k * 17], SHELL, 5.6, { ink: true });
 }
 /** The end of everything, going round. */
 const glassy = (l: Live): void => void l.put('lt globe glass', 0, 0, 320, 136, (p) => {
@@ -294,7 +294,7 @@ const watching = (l: Live, x: number): void => void l.put('lt pantry eye', 0, 0,
   p.fill([38, 42, 82, 42, 84, 46, 82, 50, 38, 50, 36, 46], STUFF.night, 0, { glows: true }).fill([20, 30, 40, 18, 62, 15, 84, 19, 99, 31, 98, 22, 80, 12, 60, 10, 38, 13, 22, 22], INK, 4, { glows: true, ink: true }).box(42, 30, 7, 5, SHELL, 7, { glows: true });
 }, { dx: x, dy: 12 });
 const jar = (l: Live, x: number): void => void l.put('lt pantry jar back', -38, 10, 76, 112, (p) => {
-  p.box(-34, 28, 68, 90, STUFF.glass, (a, b, u) => 3.4 - Math.abs(u - 0.4) * 1.6 + Math.abs(u - 0.5) ** 4 * 30, { glows: true }).oval(0, 114, 30, 3.6, STUFF.glass, 4.4, { glows: true });
+  p.box(-34, 28, 68, 90, STUFF.glass, (_a, _b, u) => 3.4 - Math.abs(u - 0.4) * 1.6 + Math.abs(u - 0.5) ** 4 * 30, { glows: true }).oval(0, 114, 30, 3.6, STUFF.glass, 4.4, { glows: true });
 }, { dx: x, a: 0.4 });
 const lid = (l: Live, x: number, i: number): void => void l.put(`lt pantry jar front ${i}`, -40, 8, 80, 114, (p) => {
   p.air('#e4dcec', '#7868ac');
@@ -435,7 +435,7 @@ function alongside(p: Paint): void {
   for (const x of [226, 256, 286]) { p.box(x, 22, 20, 28, BRASS, 4.6, { ink: true, edge: 1.2 }).box(x + 2, 24, 16, 24, STUFF.lamp, (_, __, u, v) => 6.8 - Math.hypot(u - 0.5, v - 0.3) * 2.4, { glows: true, ink: true }).box(x + 9.5, 24, 1, 24, BRASS, 3); p.lamp(x + 10, 36, 40, '#ffc868', 0.5, 1, 1.2); }
   // Her deck, and her side, in far better paint than anybody has seen on her.
   p.fill([14, 72, 320, 72, 320, 78, 17, 78], STUFF.wood, 5.4, { ink: true });
-  p.fill([10, 74, 320, 74, 320, 114, 40, 114, 22, 96], NAVY, (x, y, u, v) => 4.4 - u * 0.8 - v * 1.4 + (y % 15 === 0 ? -1 : y % 15 === 1 ? 0.6 : 0), { ink: true }).fill([10, 74, 320, 74, 320, 90, 18, 90], WHITEWASH, (_, __, u, v) => 6.6 - u * 0.6 - v, { edge: 1 }).fill([18, 90, 320, 90, 320, 94, 20.6, 94], BARN, (_, __, ___, v) => 5.8 - v * 2);
+  p.fill([10, 74, 320, 74, 320, 114, 40, 114, 22, 96], NAVY, (_x, y, u, v) => 4.4 - u * 0.8 - v * 1.4 + (y % 15 === 0 ? -1 : y % 15 === 1 ? 0.6 : 0), { ink: true }).fill([10, 74, 320, 74, 320, 90, 18, 90], WHITEWASH, (_, __, u, v) => 6.6 - u * 0.6 - v, { edge: 1 }).fill([18, 90, 320, 90, 320, 94, 20.6, 94], BARN, (_, __, ___, v) => 5.8 - v * 2);
   p.sign('perseverance', 122, 82.5, NAVY, 1.8); for (const x of [44, 210, 250, 290]) p.oval(x, 101, 4, 4, BRASS, 5, { ink: true, edge: 1 }).oval(x, 101, 2.6, 2.6, STUFF.lamp, 7, { glows: true });
   p.tone([30, 112, 320, 112, 320, 120, 44, 120], -1.8);
 }

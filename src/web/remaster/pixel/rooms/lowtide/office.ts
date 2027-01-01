@@ -3,7 +3,7 @@ import { type Paint, STUFF, cloud, rough } from '../../paint.ts';
 import type { Art } from '../art.ts';
 import { INDOORS, out } from './chowder.ts';
 import { standing } from './things.ts';
-import { BARN, BRASS, ICE, IRON, NAVY, PAPER, PITCH, SEAGREEN, SHELL, WHITEWASH, cabin, corners, decking, door, hangingLamp, notice, porthole, swing } from './town.ts';
+import { BARN, BRASS,  IRON, NAVY, PAPER, PITCH, SEAGREEN, SHELL, WHITEWASH, cabin, corners, decking, door, hangingLamp, notice, porthole, swing } from './town.ts';
 
 const BLUE = ['#0c1228', '#142040', '#1e3458', '#2c4c6e', '#426882', '#648a98', '#98b8b0', '#dce8c8'];
 const FILE = ['#10161c', '#1c262c', '#2c3a3e', '#425452', '#5e7268', '#84967e', '#b2be9c', '#e6ecc8'];
@@ -51,7 +51,7 @@ export const office: Art = {
     for (const [x, n] of [[228, 4], [243, 1]]) { for (let k = 0; k < n; k++) p.box(x - 4.6 + (k % 2), 64.4 - k * 1.3, 10, 1.2, PAPER, 6.4, { ink: true }); p.box(x - 6, 65.6, 12.6, 1.8, IRON, 5, { ink: true }); }
     hangingLamp(p, 222, 17, 0.72, '#ffdc98', 118);
     p.lamp(204, 30, 34, '#70b0c8', 0.35); corners(p, 320, 0.55);
-    void ICE;
+
   } }],
   objects: {
     keyRack: (p) => rack(p, true),

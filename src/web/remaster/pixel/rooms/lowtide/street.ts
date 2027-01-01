@@ -2,7 +2,7 @@
 import { type Paint, S, STUFF, type Stuff, chance, cloud } from '../../paint.ts';
 import { drift } from '../../live.ts';
 import type { Art } from '../art.ts';
-import { BARN, BRASS, DRIFT, DUSK, ICE, IRON, MUD, NAVY, OUT, PAPER, PITCH, POOL, SEAGREEN, SHELL, WHITEWASH, clapboard, cobbles, door, fog, harborSky, mudflats, notice, post, wayTo, weed } from './town.ts';
+import { BARN, BRASS, DRIFT, DUSK, ICE, IRON,  NAVY, OUT, PAPER, PITCH, POOL, SEAGREEN, SHELL, WHITEWASH, clapboard, cobbles, door, fog, harborSky, mudflats, post, wayTo, weed } from './town.ts';
 
 const GROUND = 104;
 const SLATE = ['#0a0f20', '#131b30', '#1f2a42', '#2e3c54', '#425266', '#5c6c7a', '#84929a', '#bcc6c2'];
@@ -118,7 +118,7 @@ export const street: Art = {
       }
       for (const [x, y] of [[60, 105], [160, 105], [288, 105], [398, 105]]) weed(p, x, y, 6, 5, x, -1);
       p.lamp(473, 32, 70, '#d8f0d0', 0.6, 1, 1.3).lamp(470, 112, 56, '#d8f0d0', 0.6, 0.35, 1.6).lamp(132, 62, 46, '#ffc060', 0.5, 1, 1).lamp(132, 111, 46, '#ffb850', 0.7, 0.3, 1.7).lamp(366, 62, 50, '#ffc060', 0.5, 1, 1).lamp(366, 111, 50, '#ffb850', 0.7, 0.3, 1.7).lamp(434, 112, 44, '#ff6ab4', 0.5, 0.3, 1.2);
-      void MUD;
+
     } },
   ],
   live: (l, t) => {
