@@ -9,6 +9,8 @@ import { playing } from '../core/autoplay.ts';
 import { render } from '../core/render.ts';
 import { openDesk, rehearsed } from './desk.ts';
 import { Sound } from './sound.ts';
+import type { Page, View } from './view.ts';
+import { views } from './views.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
 const canvas = $<HTMLCanvasElement>('canvas');
@@ -88,7 +90,9 @@ let saved = true;
 let started = false;
 /** A night is being dealt. */
 let busy = true;
-const sound = new Sound(show.scenario.base);
+const classic = new Sound(show.scenario.base);
+/** The sound of whichever view is on. */
+let sound = classic;
 
 const castOf = (game: Game): string => {
   const who = game.actors.filter((a) => a.kid).map((a) => a.name);
@@ -156,6 +160,7 @@ const store = (save: Save | null): void =>
   write(saveKey(), save && { edition, attempt, ...night, save, before: world.before } satisfies Saved);
 
 function draw(): void {
+  if (view) return;
   render(world, buffer);
   for (let i = 0; i < buffer.length; i++) {
     const [r, g, b] = PALETTE[buffer[i]];
@@ -190,7 +195,13 @@ canvas.addEventListener('pointerdown', (e) => {
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey || !started || busy || demo || desk.open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || (!started && !demo) || busy || desk.open || settings.open) return;
+  if (e.key === 'Escape') {
+    // Or the same press would close them again.
+    e.preventDefault();
+    return openSettings();
+  }
+  if (demo) return;
   if (e.key === '.') return world.skip();
   const verb = show.scenario.base.verbs.find((v) => v.key === e.key.toLowerCase());
   if (verb) world.chooseVerb(verb.id);
@@ -199,9 +210,12 @@ document.addEventListener('keydown', (e) => {
 // ---- The curtain: shown before the game starts, and while a night is dealt ----
 
 const cover = $('#cover');
+const gear = $('#gear');
+const settings = $<HTMLDialogElement>('#settings');
 const startButton = $<HTMLButtonElement>('#start');
 function curtain(label: string | null): void {
   cover.hidden = label === null;
+  gear.hidden = !cover.hidden;
   startButton.textContent = label;
   startButton.disabled = busy;
   // Asked once, before the first night. After that it's under the game.
@@ -229,6 +243,128 @@ function setWarn(to: Warn): void {
   refresh();
 }
 for (const c of choices) c.addEventListener('change', () => setWarn(c.value as Warn));
+
+// ---- Other ways to look at a night: see view.ts ----
+
+const VIEW_KEY = 'craniac:view';
+const stageElement = $('#stage');
+/** The one on stage, or null for the classic screen. */
+let view: { id: string; view: View } | null = null;
+/** Views that have been on, so that each is only made once. */
+const made = new Map<string, View>();
+/** The World the view was last told about. */
+let viewed: World | null = null;
+const page: Page = {
+  get open() { return started && !busy && !demo && !desk.open && !settings.open; },
+  press() { if (demo) world.skip(); },
+  leave() {
+    const kept = remembered();
+    // From a secret one, back to whatever was chosen before.
+    setView(kept === view?.id ? null : kept);
+  },
+};
+/** Changes how the night looks and sounds. The night itself carries on where it was. */
+function setView(id: string | null): void {
+  const next = views.find((v) => v.id === id && v.shows.includes(show.scenario.base.id));
+  if (next?.id === view?.id) return;
+  // Kept per scenario, so another one doesn't lose it.
+  const kept = read<Record<string, string>>(VIEW_KEY) ?? {};
+  if (next?.remember) write(VIEW_KEY, { ...kept, [show.scenario.base.id]: next.id });
+  else if (!next) forget();
+  present(next?.id ?? null);
+}
+function forget(): void {
+  const { [show.scenario.base.id]: _, ...rest } = read<Record<string, string>>(VIEW_KEY) ?? {};
+  write(VIEW_KEY, Object.keys(rest).length ? rest : null);
+}
+function present(id: string | null): void {
+  view?.view.hide();
+  view = null;
+  viewed = null;
+  const listed = views.find((v) => v.id === id);
+  if (listed) {
+    let it = made.get(listed.id);
+    try {
+      if (!it) made.set(listed.id, (it = listed.make()));
+      view = { id: listed.id, view: it };
+    } catch (e) {
+      // Not every browser can draw every view. The classic screen always works.
+      console.warn(e);
+    }
+  }
+  const heard = view?.view.sound ?? classic;
+  if (heard !== sound) {
+    const loud = sound.unlocked;
+    sound.hush();
+    sound.play(undefined);
+    heard.match(sound);
+    heard.perform(show.scenario.base);
+    sound = heard;
+    if (loud) {
+      sound.unlock();
+      if (started || demo) sound.play(world.tune);
+    }
+    for (const relabel of soundLabels) relabel();
+  }
+  settings.dataset.view = stageElement.dataset.view = view?.id ?? 'classic';
+  showLooks();
+  canvas.style.visibility = view ? 'hidden' : '';
+  if (view && world) view.view.show(stageElement, (viewed = world), page);
+  else if (world) draw();
+}
+/** The looks anybody may pick, for the scenarios that have more than one. */
+function showLooks(): void {
+  const open = views.filter((v) => v.remember && v.shows.includes(show.scenario.base.id)).map((v) => v.id);
+  for (const group of Array.from(document.querySelectorAll<HTMLElement>('.looks, #looks'))) group.hidden = !open.length;
+  for (const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look]'))) {
+    b.hidden = !!b.dataset.look && !open.includes(b.dataset.look);
+    b.setAttribute('aria-pressed', String(b.dataset.look === (view?.id ?? '')));
+  }
+}
+for (const b of Array.from(document.querySelectorAll<HTMLButtonElement>('[data-look]'))) {
+  b.addEventListener('click', () => {
+    setView(b.dataset.look || null);
+    b.blur();
+  });
+}
+/** How many commands had been given when the secret views were last asked. */
+let counted = 0;
+function listen(): void {
+  if (demo || !world.idle || world.did.length === counted) return;
+  counted = world.did.length;
+  const secret = views.find((v) => v.summoned && v.id !== view?.id && v.shows.includes(show.scenario.base.id) && v.summoned(world));
+  if (secret) setView(secret.id);
+}
+
+// ---- Settings: open at any moment of a night, which waits meanwhile ----
+
+/** The line that was cut short by opening the settings, or by a change of voices in them. */
+let interrupted: World['speech'] = null;
+function openSettings(): void {
+  if (settings.open || desk.open || busy) return;
+  interrupted = sound.speaking ? world.speech : null;
+  sound.hush();
+  settings.showModal();
+}
+settings.addEventListener('close', () => {
+  // Whoever was talking starts the line over, in whatever voice they have now.
+  if (interrupted && world.speech === interrupted && sound.talking === 'speech') {
+    interrupted.ticks = Math.max(interrupted.ticks, speak(spoken.who, spoken.text) + 12);
+    aloud = interrupted;
+  }
+  interrupted = null;
+});
+settings.addEventListener('click', (e) => {
+  const box = settings.getBoundingClientRect();
+  if (e.target === settings && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) settings.close();
+});
+$('#carryOn').addEventListener('click', () => settings.close());
+for (const b of Array.from(document.querySelectorAll<HTMLElement>('[data-settings]'))) {
+  b.addEventListener('click', () => {
+    b.blur();
+    openSettings();
+  });
+}
 
 // ---- After things go wrong, and the endings seen so far ----
 
@@ -270,16 +406,21 @@ function remember(ending: string | null): void {
   if (left.length) write(keptKey(), left);
 }
 
+const soundLabels: (() => void)[] = [];
 for (const kind of ['music', 'voices'] as const) {
-  const button = $<HTMLButtonElement>(`#${kind}`);
+  const [button, also] = [$<HTMLButtonElement>(`#${kind}`), $<HTMLButtonElement>(`[data-sound=${kind}]`)];
   const label = () => {
-    button.textContent = kind === 'music' ? `Music: ${sound.music ? 'on' : 'off'}` : `Voices: ${sound.talking}`;
+    also.textContent = kind === 'voices' ? sound.talking : sound.music ? 'on' : 'off';
+    button.textContent = `${kind === 'music' ? 'Music' : 'Voices'}: ${also.textContent}`;
   };
-  button.addEventListener('click', () => {
-    sound.toggle(kind);
-    label();
-    button.blur();
-  });
+  for (const b of [button, also]) {
+    b.addEventListener('click', () => {
+      sound.toggle(kind);
+      label();
+      button.blur();
+    });
+  }
+  soundLabels.push(label);
   label();
 }
 
@@ -491,8 +632,10 @@ function choose(next: Show): void {
   sound.perform(show.scenario.base);
   stage();
   load();
+  present(remembered());
   if (!busy) draw();
 }
+const remembered = () => (read<Record<string, string>>(VIEW_KEY) ?? {})[show.scenario.base.id] ?? null;
 /** Everything around the game that depends on which one it is. */
 function stage(): void {
   const { title, id } = show.scenario.base;
@@ -514,19 +657,25 @@ $('#other').addEventListener('click', (e) => {
 
 const frameTime = (1000 / 60) * TICKS_PER_FRAME;
 // Lets a test reach into the game.
-Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; }, get show() { return show.scenario.base.id; } } });
+Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; }, get show() { return show.scenario.base.id; }, get view() { return view?.id ?? null; }, get looking() { return view?.view ?? null; }, setView } });
 
 let last = performance.now();
 let owed = 0;
 /** The page of speech being spoken out loud. */
 let aloud: World['speech'] = null;
+/** What was last spoken, and by whom. */
+let spoken = { who: '', text: '' };
+function speak(who: string, text: string): number {
+  spoken = { who, text };
+  return sound.speak(who, who === 'narrator' ? undefined : world.ix.actor(who).voice, text);
+}
 /** Demos faster than this only babble. */
 const SPEECH_SPEED = 2;
 /** What the buttons under the game were last drawn for. */
 let shown = '';
 function loop(now: number): void {
   // After a hidden tab comes back, carry on from where it was instead of racing to catch up.
-  const running = !busy && !desk.open && (demo ? !paused : started);
+  const running = !busy && !desk.open && !settings.open && (demo ? !paused : started);
   const rush = demo ? Number(speed.value) : 1;
   // Speech takes as long as it takes, even in a demo.
   owed += running ? Math.min(now - last, 250) * (sound.speaking ? 1 : rush) : 0;
@@ -538,7 +687,7 @@ function loop(now: number): void {
       owed = 0;
       break;
     }
-    world.speak = sound.talking === 'speech' && rush <= SPEECH_SPEED ? (who, text) => sound.speak(who, who === 'narrator' ? undefined : world.ix.actor(who).voice, text) : null;
+    world.speak = sound.talking === 'speech' && rush <= SPEECH_SPEED ? speak : null;
     const before = world.speech;
     world.tick();
     if (world.speech) said = world.speech.text.replaceAll('\n', ' ');
@@ -570,6 +719,18 @@ function loop(now: number): void {
     }
     sound.play(world.tune);
     draw();
+    listen();
+  }
+  if (view && world) {
+    try {
+      if (viewed === null) view.view.show(stageElement, (viewed = world), page);
+      else if (viewed !== world) view.view.world((viewed = world));
+      view.view.draw(world, now);
+    } catch (e) {
+      // A view that trips never takes the night down with it.
+      console.error(e);
+      setView(null);
+    }
   }
   requestAnimationFrame(loop);
 }
@@ -577,6 +738,7 @@ if (rehearsed()) {
   if (warn) setWarn(warn);
   stage();
   load();
+  present(remembered());
   if (!busy) draw();
   requestAnimationFrame(loop);
 }

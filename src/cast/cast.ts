@@ -94,7 +94,14 @@ function frames(outfit: Outfit, picture: Drawn) {
   return { S: set('front'), N: set('back'), E: set('side') };
 }
 
-export const costume = (parts: Omit<Parts, 'name'>) => frames(parts.outfit, (...how) => draw(parts, ...how));
+/** What each costume was made from, for views that draw people their own way. */
+const made = new WeakMap<object, Omit<Parts, 'name'>>();
+export const partsOf = (costume: object): Omit<Parts, 'name'> | undefined => made.get(costume);
+export const costume = (parts: Omit<Parts, 'name'>) => {
+  const drawn = frames(parts.outfit, (...how) => draw(parts, ...how));
+  made.set(drawn, parts);
+  return drawn;
+};
 
 /** The shared body and its walk, under a head somebody drew by hand: a finished picture for each view, 24 across. */
 export function dress(head: (view: View, talking: boolean) => Image, outfit: Outfit, skin: SkinTone | Pair) {
