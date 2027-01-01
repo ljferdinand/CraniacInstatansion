@@ -21,6 +21,7 @@
   "devDependencies": {
     "@fontsource/creepster": "^6.0.0",
     "@fontsource/jersey-10": "^6.0.1",
+    "@fontsource/jersey-15": "^6.0.1",
     "@fontsource/oleo-script": "^6.0.0",
     "@fontsource/special-elite": "^6.0.0",
     "@fontsource/tiny5": "^6.0.2",

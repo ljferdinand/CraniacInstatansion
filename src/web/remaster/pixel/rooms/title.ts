@@ -32,10 +32,12 @@ export const title: Art = {
       // Dripping, letter by letter.
       const at = { dx: 0, dy: 0 };
       p.sign('damned', 160, 79, '#12061c', 0, { fat: 3 }).sign('damned', 160, 79, '#12061c', 0, { ...at, dx: 3, dy: 5 });
-      p.sign('damned', 160, 79, DAMNED, 1, { dx: 2, dy: 3 }).sign('damned', 160, 79, DAMNED, (v, x, y) => 6.9 - v * 5.6 + (chance(x >> 1, y >> 2, 4) - 0.5) * 0.8);
+      p.sign('damned', 160, 79, DAMNED, 1, { dx: 2, dy: 3, glows: true }).sign('damned', 160, 79, DAMNED, (v, x, y) => 6.9 - v * 5.6 + (chance(x >> 1, y >> 2, 4) - 0.5) * 0.8, { glows: true });
       p.sign('driveIn', 160, 27, '#12061c', 0, { fat: 3 }).sign('driveIn', 160, 27, '#12061c', 0, { dx: 3, dy: 4, fat: 1 });
-      p.sign('ofThe', 161, 53, '#12061c', 0, { fat: 2 }).sign('ofThe', 160, 52, STUFF.cream, (v) => 7 - v * 2, { dx: 1, dy: 1 });
-      p.box(112, 103, 97, 9, '#12061c', 0).text('R E M A S T E R E D', 160.5, 107.5, ['#3a9a9a', '#8fe6df', '#dcfff4'], 5, { glows: true });
+      p.sign('ofThe', 161, 53, '#12061c', 0, { fat: 2 }).sign('ofThe', 160, 52, STUFF.cream, (v) => 6.6 - v * 2, { dx: 1, dy: 1, glows: true });
+      const RIBBON = ['#0c1830', '#12283e', '#184050', '#1f5c66', '#2c7a7c', '#48a09a', '#8fd8c8', '#e0fff4'];
+      for (const d of [-1, 1]) p.fill([160.5 + d * 44, 105, 160.5 + d * 62, 105, 160.5 + d * 57.5, 109.5, 160.5 + d * 62, 114, 160.5 + d * 44, 114], RIBBON, (_, __, u) => 2.4 - Math.abs(u - 0.5), { ink: true });
+      p.box(108.5, 102.5, 104, 10, RIBBON, (_, __, ___, v) => 4 - v * 1.6, { ink: true, edge: 1, glows: true }).text('R E M A S T E R E D', 160.5, 107.5, ['#3a9a9a', '#8fe6df', '#f4fff8'], 7, { glows: true, shade: 3 });
     },
   }],
   live: (l, t) => {

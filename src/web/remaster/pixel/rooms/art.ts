@@ -54,7 +54,7 @@ export function sky(p: Paint, w: number, ground: number, { stars = 1, moon = nul
   }
   if (moon) {
     const [mx, my, r] = moon;
-    p.oval(mx, my, r, r, ['#a98a9a', '#c4a8a4', '#dcc4ac', '#eedcb8', '#f8eac8', '#fdf3d6', '#fffae6', '#ffffff'], (x, y, u, v) => {
+    p.oval(mx, my, r, r, ['#a98a9a', '#c4a8a4', '#dcc4ac', '#eedcb8', '#f8eac8', '#fdf3d6', '#fffae6', '#ffffff'], (_x, _y, u, v) => {
       const [a, b] = [u * 2 - 1, v * 2 - 1];
       let n = 5.4 - Math.max(0, a * 0.8 + b * 0.9) * 2.2;
       for (const [cx, cy, s] of [[-0.35, -0.3, 0.3], [0.28, 0.1, 0.36], [-0.25, 0.42, 0.22], [0.45, -0.48, 0.17], [0.05, -0.62, 0.13], [0.1, 0.7, 0.14]]) { const d = Math.hypot(a - cx, b - cy) / s; if (d < 1) n -= 1.3; else if (d < 1.25 && a > cx) n += 0.7; }

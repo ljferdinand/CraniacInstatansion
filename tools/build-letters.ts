@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 const file = (font: string, weight = 400) => readFileSync(`node_modules/@fontsource/${font}/files/${font}-latin-${weight}-normal.woff2`).toString('base64');
 const TEXT = `${Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')}“”‘’–—…¢éñü°½`;
 /** Whole alphabets: what they're called here, the font, and the size at which it fits the grid. */
-const FONTS = { say: ['jersey-10', 400, 18.7], tiny: ['tiny5', 400, 8], scream: ['creepster', 400, 30], shriek: ['creepster', 400, 44] } as const;
+const FONTS = { big: ['jersey-15', 400, 27], say: ['jersey-10', 400, 18.7], tiny: ['tiny5', 400, 8], scream: ['creepster', 400, 30], shriek: ['creepster', 400, 44] } as const;
 /** Signs, traced as they stand. */
 const SIGNS = {
   driveIn: ['Drive-In', 'oleo-script', 700, 92], ofThe: ['of the', 'oleo-script', 700, 32], damned: ['DAMNED', 'creepster', 400, 118], snackBar: ['Snack Bar', 'oleo-script', 700, 28], tickets: ['Tickets', 'oleo-script', 700, 21],

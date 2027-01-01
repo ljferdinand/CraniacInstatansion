@@ -109,7 +109,7 @@ export function face(fig: Figure, s: Skull, m: Mood, extra?: 'whiskers' | 'spect
   mouth(h, s, m);
   if (head.extra === 'mustache' || extra === 'whiskers') {
     const big = extra === 'whiskers';
-    for (const d of [-1, 1]) h.across(s.skin(d * 0.3, 6.5, 0.6), s.skin(d * (big ? 5.6 : 4), big ? 5 : 5.7, 0.4), (x, y, z, n, count, u) => { h.dot(x, y, z, big ? 'gray' : 'brow', big ? 5 : 4, 3.4); if (big || u < 0.6) h.dot(x, y + 1, z, big ? 'gray' : 'brow', big ? 3 : 4, 3.4); });
+    for (const d of [-1, 1]) h.across(s.skin(d * 0.3, 6.5, 0.6), s.skin(d * (big ? 5.6 : 4), big ? 5 : 5.7, 0.4), (x, y, z, _n, _count, u) => { h.dot(x, y, z, big ? 'gray' : 'brow', big ? 5 : 4, 3.4); if (big || u < 0.6) h.dot(x, y + 1, z, big ? 'gray' : 'brow', big ? 3 : 4, 3.4); });
   }
 
   if (wears || head.eyes === 'shades') {

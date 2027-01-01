@@ -12,7 +12,7 @@ export function floor(p: Paint, ground: number, light: Stuff, dark: Stuff, cell 
     const pts = [at(i * cell, y1) + 0.25, y1 + 0.25, at((i + 1) * cell, y1) - 0.25, y1 + 0.25, at((i + 1) * cell, y2) - 0.25, y2 - 0.25, at(i * cell, y2) + 0.25, y2 - 0.25];
     const own = (chance(i, r, seed) - 0.5) * 0.9;
     const worn = chance(i, r, seed + 1);
-    p.fill(pts, (i + r) % 2 ? dark : light, (x, y, u, v) => 4.3 + own - v * 0.5 + (worn > 0.8 && cloud(x / 7, y / 3, r * 9 + i) > 0.55 ? -1.2 : 0) + (chance(x, y, seed) > 0.985 ? -1.4 : 0), { edge: 0.7 });
+    p.fill(pts, (i + r) % 2 ? dark : light, (x, y, _u, v) => 4.3 + own - v * 0.5 + (worn > 0.8 && cloud(x / 7, y / 3, r * 9 + i) > 0.55 ? -1.2 : 0) + (chance(x, y, seed) > 0.985 ? -1.4 : 0), { edge: 0.7 });
     // A corner has gone.
     if (worn < 0.08) p.fill([pts[0], pts[1], pts[0] + 4, pts[1], pts[0] + 1, pts[1] + 2], STUFF.night, 2);
   }

@@ -10,7 +10,7 @@ const PALE: Stuff = g(0.1, 0.24, 0.4, 0.56, 0.72, 0.86, 0.95, 1);
 
 const column = (p: Paint, x: number) => {
   p.shadow(x + 14, 101, 28, 5, 2.6);
-  p.box(x, 0, 28, 98, STONE, (_, y, u) => 6.4 - u * 5 + (Math.abs(((u * 6) % 1) - 0.5) < 0.16 ? -1.5 : 0), { ink: true, grain: rough(0.7, 6, x) });
+  p.box(x, 0, 28, 98, STONE, (_, _y, u) => 6.4 - u * 5 + (Math.abs(((u * 6) % 1) - 0.5) < 0.16 ? -1.5 : 0), { ink: true, grain: rough(0.7, 6, x) });
   for (const y of [34, 66]) p.box(x, y, 28, 0.5, STONE, 1);
   for (const [y, h] of [[1, 11], [90, 12]]) p.fill([x - 4, y, x + 32, y, x + 30, y + h, x - 2, y + h], STONE, (_, __, u) => 6.6 - u * 3.6, { ink: true, edge: 1.3 });
   // Papyrus, all the way round.

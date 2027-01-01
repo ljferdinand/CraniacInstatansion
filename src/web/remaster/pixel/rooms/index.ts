@@ -1,5 +1,4 @@
 /** Every place in the Drive-In, by the id of its room. */
-import { ROOMS } from './sizes.ts';
 import { Paint, S } from '../paint.ts';
 import type { Art } from './art.ts';
 import { behind } from './behind.ts';
@@ -48,7 +47,7 @@ export function composed(id: string, from = 0, wide = 320, states: Record<string
     const p = new Paint(across, 136);
     paint(p, across);
     lay(p, -Math.round(from * depth * S), 0);
-    if (depth === 1) for (const [o, n] of Object.entries(states)) { const s = painted(art, p, o, n, ROOMS[id]?.[o] ?? [0, 0, width, 136]); if (s) lay(s.p, Math.round((s.x - from) * S), s.y * S); }
+    if (depth === 1) for (const [o, n] of Object.entries(states)) { const s = painted(art, p, o, n, [0, 0, width, 136]); if (s) lay(s.p, Math.round((s.x - from) * S), s.y * S); }
   }
   return { w, h, data };
 }

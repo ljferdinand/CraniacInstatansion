@@ -95,7 +95,7 @@ export class Skull {
 
 export function skull(s: Skull): void {
   const { k, head } = s;
-  const skin: Cloth = (d, a, v, side, c) => {
+  const skin: Cloth = (d, _a, v, side, c) => {
     d.mat = 1;
     // Under the brow, under the lip and under the jaw there is less light.
     if (c > 0.3 && v > 13.4 && v < 15.4 && Math.abs(side) < 0.72) d.tone -= 0.35;
@@ -114,8 +114,8 @@ export function skull(s: Skull): void {
   const [long, wide, up] = { button: [3.1, 1.7, 0.2], long: [4.8, 1.6, -0.5], wide: [3.3, 2.7, 0] }[head.nose];
   const z = 7.4;
   const bridge = (h: number, out: number, w: number, v: number): Ring => ({ at: s.at(0, h, z + out / 2 - 0.8), side: mul(s.f.side, w), out: mul(s.f.out, out / 2 + 0.9), v });
-  k.r.tube([bridge(14.2, 0.3, 0.5, 0), bridge(12, 1.2, 0.9, 0.3), bridge(9.9 + up, long * 0.72, 1.2, 0.6), bridge(8.3 + up, long, wide, 0.85), bridge(7.3 + up, long * 0.86, wide * 0.94, 0.95), bridge(6.6 + up, 0.5, wide * 0.5, 1)], (d, a, v) => { d.mat = 1; if (v > 0.9) d.tone -= 1.5; else if (v > 0.7) d.tone += 0.3; }, PART.head);
-  if (head.extra === 'chin') s.ball(0, 1.6, 7.6, [2.6, 1.8, 1.4], (d, a, v, sn, c) => { d.mat = 1; if (Math.abs(sn) < 0.16 && c > 0 && v > 0.3) d.tone -= 1.4; }, PART.head);
+  k.r.tube([bridge(14.2, 0.3, 0.5, 0), bridge(12, 1.2, 0.9, 0.3), bridge(9.9 + up, long * 0.72, 1.2, 0.6), bridge(8.3 + up, long, wide, 0.85), bridge(7.3 + up, long * 0.86, wide * 0.94, 0.95), bridge(6.6 + up, 0.5, wide * 0.5, 1)], (d, _a, v) => { d.mat = 1; if (v > 0.9) d.tone -= 1.5; else if (v > 0.7) d.tone += 0.3; }, PART.head);
+  if (head.extra === 'chin') s.ball(0, 1.6, 7.6, [2.6, 1.8, 1.4], (d, _a, v, sn, c) => { d.mat = 1; if (Math.abs(sn) < 0.16 && c > 0 && v > 0.3) d.tone -= 1.4; }, PART.head);
 }
 
 // ---- Hair ----
@@ -178,7 +178,7 @@ export const cuts: Record<string, (s: Skull) => void> = {
     const red = k.mat(DYE.red);
     const seven = k.mat(DYE.blue);
     const white = k.mat(DYE.white);
-    s.shell((d, a, v, sn, c) => {
+    s.shell((d, a, v, sn, _c) => {
       const t = Math.abs(a) * 360;
       if (v < 17.6 + (t > 150 && v < 20.4 ? 3 : 0)) { d.gone = true; return; }
       d.mat = red;
@@ -187,7 +187,7 @@ export const cuts: Record<string, (s: Skull) => void> = {
     }, { grow: 2, top: 3, from: 17, part: PART.extra });
     s.ball(0, 28.6, -1.8, [1, 0.7, 1], k.plain(DYE.red, 0), PART.extra);
     const brim = (z: number, w: number, h: number, v: number): Ring => ({ at: s.at(0, h, z), side: mul(s.f.side, w), out: mul(s.f.up, 0.7), v, box: 3 });
-    k.r.tube([brim(5, 8.8, 18.6, 0), brim(8, 8.9, 18.7, 0.2), brim(11.6, 8.4, 18.2, 0.5), brim(14.6, 6.8, 17.4, 0.8), brim(16.4, 4, 16.8, 0.96), brim(16.8, 0.4, 16.7, 1)], (d, a, v, sn, c) => { d.mat = red; d.tone += c < 0 ? -2.4 : -0.2; if (v > 0.1 && Math.abs(v - 0.72) < 0.03 && c > 0) d.tone -= 0.8; }, PART.brim);
+    k.r.tube([brim(5, 8.8, 18.6, 0), brim(8, 8.9, 18.7, 0.2), brim(11.6, 8.4, 18.2, 0.5), brim(14.6, 6.8, 17.4, 0.8), brim(16.4, 4, 16.8, 0.96), brim(16.8, 0.4, 16.7, 1)], (d, _a, v, _sn, c) => { d.mat = red; d.tone += c < 0 ? -2.4 : -0.2; if (v > 0.1 && Math.abs(v - 0.72) < 0.03 && c > 0) d.tone -= 0.8; }, PART.brim);
   },
   buns(s) {
     cap(s, TINT.black, { fringe: 20, sides: 14, nape: 6 }, 0.9, 2);
@@ -266,7 +266,7 @@ export const cuts: Record<string, (s: Skull) => void> = {
   braids(s) {
     cap(s, TINT.red, { fringe: 19.4, sides: 11, nape: 5 }, 1, 13);
     const m = s.k.mat(TINT.red);
-    const c: Cloth = (d, a, v, sn) => { d.mat = m; const w = (v * 8 + (sn > 0 ? 0.5 : 0)) % 1; d.tone += w < 0.25 ? -1.7 : w < 0.6 ? 0.9 : 0; };
+    const c: Cloth = (d, _a, v, sn) => { d.mat = m; const w = (v * 8 + (sn > 0 ? 0.5 : 0)) % 1; d.tone += w < 0.25 ? -1.7 : w < 0.6 ? 0.9 : 0; };
     const k = s.k.drag;
     for (const d of [-1, 1]) {
       s.lock([[d * 8.8, 10, -4.4], [d * 11, 4, -4 - k * 0.3], [d * 11.4, -4, -2 - k], [d * 10.4, -12, 1 - k * 2], [d * 9.8, -17, 1.6 - k * 2.6]], [2.4, 2.9, 2.8, 2.4, 1.8], c, 0.9);
@@ -308,7 +308,7 @@ export const cuts: Record<string, (s: Skull) => void> = {
     }
     for (const x of [-6, -2, 2, 6]) hang(s, x, 14, -9.6, 38 - Math.abs(x) * 0.3, [3.4, 3.8, 3.8, 3.4, 2.6, 0.7], l, { back: -0.6 });
     const pink = s.k.mat(DYE.pink);
-    s.shell((d, a, v, sn, c) => { if (Math.abs(v - 20.4 - c * 0.8) > 1) { d.gone = true; return; } d.mat = pink; }, { grow: 2.3, top: 2, from: 17, to: 25, part: PART.extra });
+    s.shell((d, _a, v, _sn, c) => { if (Math.abs(v - 20.4 - c * 0.8) > 1) { d.gone = true; return; } d.mat = pink; }, { grow: 2.3, top: 2, from: 17, to: 25, part: PART.extra });
   },
 
   // ---- Grown-ups ----
@@ -330,7 +330,7 @@ export const cuts: Record<string, (s: Skull) => void> = {
     const { f, k } = s;
     const [w, red] = [k.mat(DYE.white), k.mat(DYE.red)];
     const ring = (h: number, x: number, d: number, v: number): Ring => ({ at: s.at(0, h, -1.6), side: mul(f.side, x), out: mul(f.out, d), v, box: 2.2 });
-    k.r.tube([ring(19.4, 10.4, 11.2, 0), ring(25.6, 9.4, 11.8, 0.7), ring(28.6, 5.4, 10.8, 0.96), ring(28.2, 0.4, 9, 1)], (d, a, v, sn) => { d.mat = Math.abs(v - 0.14) < 0.07 ? red : w; if (Math.abs(Math.abs(sn) - 0.02) < 0.03 && v > 0.3) d.tone -= 1.4; if (Math.abs(v - 0.5) < 0.03) d.tone -= 0.8; }, PART.extra);
+    k.r.tube([ring(19.4, 10.4, 11.2, 0), ring(25.6, 9.4, 11.8, 0.7), ring(28.6, 5.4, 10.8, 0.96), ring(28.2, 0.4, 9, 1)], (d, _a, v, sn) => { d.mat = Math.abs(v - 0.14) < 0.07 ? red : w; if (Math.abs(Math.abs(sn) - 0.02) < 0.03 && v > 0.3) d.tone -= 1.4; if (Math.abs(v - 0.5) < 0.03) d.tone -= 0.8; }, PART.extra);
   },
 };
 export type { V3 };

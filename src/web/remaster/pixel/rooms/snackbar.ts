@@ -33,7 +33,7 @@ export const snackBar: Art = {
       p.box(151, 9, 2.5, 21, STUFF.gold, (_, y, u) => 5 - u * 2 + Math.sin(y / 3) * 0.8, { ink: true });
       for (let i = 0; i < 9; i++) p.dot(151 + chance(i, 1, 3) * 2, 12 + chance(i, 2, 3) * 17, STUFF.night, 0).dot(151.5 + chance(i, 1, 3) * 2, 12 + chance(i, 2, 3) * 17, STUFF.night, 1);
       // A poster for paper, starring a roll of it.
-      p.fill([56, 23.5, 112, 23, 112.5, 65, 57, 65], STUFF.teal, (x, y, u, v) => 3.6 + v * 2.4 + (Math.floor(Math.atan2(y / S - 49, x / S - 84) * 5.1) % 2 ? 0.9 : 0), { ink: true, edge: 1 });
+      p.fill([56, 23.5, 112, 23, 112.5, 65, 57, 65], STUFF.teal, (x, y, _u, v) => 3.6 + v * 2.4 + (Math.floor(Math.atan2(y / S - 49, x / S - 84) * 5.1) % 2 ? 0.9 : 0), { ink: true, edge: 1 });
       p.box(57, 24, 54.5, 11.5, STUFF.red, 3, {}).sign('ply', 84.5, 30.3, STUFF.night, 0, { dx: 1, dy: 1 }).sign('ply', 84.5, 30.3, STUFF.cream, 6.4);
       p.fill([89, 45, 97, 47, 100, 53, 99, 61, 96, 59.5, 94, 61, 91, 55], STUFF.paper, (_, __, u) => 5.6 - u * 2, { soft: true, ink: true }).ball(84, 48.5, 10.5, 10.5, STUFF.paper, { ink: true }, 4.4).oval(84, 48.5, 3.6, 3.6, STUFF.wood, 3, { ink: true, edge: -1 });
       for (const d of [-5.5, 5.5]) p.oval(84 + d, 44, 1.3, 2, STUFF.night, 0).dot(83.5 + d, 43.2, STUFF.paper, 7);
@@ -53,7 +53,7 @@ export const snackBar: Art = {
       p.shadow(176, 105, 68, 5, 2.2);
       quilt(p, 121, 78, 110, 26);
       for (let x = 126.5; x < 230; x += 11) for (const y of [84, 95]) stud(p, x, y - 0.5, STUFF.gold);
-      p.box(121, 101, 110, 3.5, STUFF.chrome, (_, __, u, v) => 5 - v * 3, { ink: true }).fall(121, 79, 110, 5, -1.8);
+      p.box(121, 101, 110, 3.5, STUFF.chrome, (_, __, _u, v) => 5 - v * 3, { ink: true }).fall(121, 79, 110, 5, -1.8);
       p.fill([116, 72.5, 236, 72.5, 239, 76, 239, 79, 113, 79, 113, 76], STUFF.chrome, (x, _, __, v) => (v < 0.3 ? 6.6 : v < 0.5 ? 5.4 : v < 0.62 ? 7 : v < 0.82 ? 3.4 : 2) + (cloud(x / 22, 1, 4) > 0.65 ? -0.9 : 0), { ink: true });
       popcorn(p);
       // Ketchup, mustard, napkins.

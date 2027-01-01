@@ -27,10 +27,10 @@ const bandages = (how: 'grimy' | 'clean'): Look => ({ head: adult({}), skin: 'pa
 export const GROWN: Record<string, Role> = {
   mummy: { look: bandages('grimy'), walk: 'shamble', lively: 0.7 },
   filmMummy: { look: bandages('clean'), walk: 'shamble', lively: 0.7 },
-  crumb: { look: { ...crumb, above: 35 }, walk: 'storm', lively: 1 },
+  crumb: { look: { ...crumb, above: 28 }, walk: 'storm', lively: 1 },
   crumbOut: { look: crumb, walk: 'storm', lively: 1 },
   pell: { look: { head: adult({ brows: 'thin', mouth: 'lips' }), skin: 'pale', hair: 'set', wear: 'cardigan', extra: 'spectacles', above: 23, grown: true }, walk: 'plain', lively: 0.5 },
-  clerk: { look: { head: adult({ shape: 'long', eyes: 'sleepy', nose: 'long' }), skin: 'tan', hair: 'paperhat', wear: 'counter', above: 35, grown: true }, walk: 'slouch', lively: 0.15 },
+  clerk: { look: { head: adult({ shape: 'long', eyes: 'sleepy', nose: 'long' }), skin: 'tan', hair: 'paperhat', wear: 'counter', above: 27, grown: true }, walk: 'slouch', lively: 0.15 },
 };
 
 /** Ways of walking that other scenarios' outfits have, for a kid who got lost. */

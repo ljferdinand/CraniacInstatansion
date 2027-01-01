@@ -1,5 +1,5 @@
 /** The lot: 960 by 136, on a warm night. */
-import { type Paint, S, STUFF, type Stuff, bricks, brushed, chance, cloud, planks, rough } from '../paint.ts';
+import { type Paint, S, STUFF, type Stuff, bricks, chance, cloud, rough } from '../paint.ts';
 import { drift } from '../live.ts';
 import { type Food, food } from '../things.ts';
 import { frame } from '../../roto/bones.ts';
@@ -16,7 +16,7 @@ const BOOTH = ['#181c3c', '#232a50', '#303a64', '#424d78', '#58668e', '#7484a6',
 const wheel = (p: Paint, x: number, y: number, r = 9.5) => {
   p.oval(x, y, r, r, STUFF.rubber, (a, b) => { const d = Math.hypot(a / S - x, b / S - y) / r; return d > 0.9 ? 3 - (b / S - y) / r : d > 0.84 ? 1 : 2.4 - ((b / S - y) / r) * 1.2; });
   p.oval(x, y, r * 0.68, r * 0.68, STUFF.cream, (_, __, u, v) => 5.6 - v * 2.2 - u * 0.6);
-  p.oval(x, y, r * 0.52, r * 0.52, STUFF.chrome, (a, b, u, v) => { const t = Math.atan2(v - 0.5, u - 0.5); return 4 + Math.cos(t * 2 + 1.4) * 2 - v * 1.4 + (Math.cos(t * 12) > 0.5 ? -0.8 : 0); }, { edge: -1.4 });
+  p.oval(x, y, r * 0.52, r * 0.52, STUFF.chrome, (_a, _b, u, v) => { const t = Math.atan2(v - 0.5, u - 0.5); return 4 + Math.cos(t * 2 + 1.4) * 2 - v * 1.4 + (Math.cos(t * 12) > 0.5 ? -0.8 : 0); }, { edge: -1.4 });
   p.oval(x, y, r * 0.2, r * 0.2, STUFF.chrome, (_, __, u, v) => 7 - (u + v) * 2.6, { ink: true });
 };
 /** Painted steel that has the evening in it: sky on top, a dark line where the world ends, then the ground. */
@@ -77,7 +77,7 @@ function snackBar(p: Paint): void {
   for (let k = 0; k < 6; k++) p.box(147, 57 + k * 2.5, 6 + chance(k, 2, 4) * 3, 0.5, STUFF.cream, 4.6).box(159, 57 + k * 2.5, 2, 0.5, STUFF.gold, 5);
   p.box(153, 71, 5, 1, STUFF.red, 5);
   // The restroom, round the side.
-  p.box(170, 41, 36, 55, STUFF.wood, 2.2, { edge: 1, ink: true }).box(173, 44, 30, 52, STUFF.teal, (x, y, u) => 3.8 - u * 0.9, { edge: 1.3, grain: rough(0.35, 7, 8) });
+  p.box(170, 41, 36, 55, STUFF.wood, 2.2, { edge: 1, ink: true }).box(173, 44, 30, 52, STUFF.teal, (_x, _y, u) => 3.8 - u * 0.9, { edge: 1.3, grain: rough(0.35, 7, 8) });
   for (const [y, h] of [[48, 18], [71, 20]]) p.box(177, y, 22, h, STUFF.teal, 2.8, { edge: -1.5 }).box(178.5, y + 1.5, 19, h - 3, STUFF.teal, 3.4, { edge: 1, grain: rough(0.3, 5, 9) });
   p.box(173, 90, 30, 5, STUFF.chrome, (x) => 3 - (x % 9 === 0 ? 1 : 0), { edge: 1 }).oval(199.5, 69, 1.7, 1.7, STUFF.gold, (_, __, u, v) => 7 - (u + v) * 2.4, { ink: true });
   p.wear(173, 76, 30, 20, -1, 8, 31, 0.3).box(176, 31.5, 24, 9.5, STUFF.cream, 5, { edge: 1, ink: true }).text('WC', 188, 36, STUFF.night, 1);
@@ -103,7 +103,7 @@ function convertible(p: Paint): void {
   // Red seats, and the folded roof behind them.
   p.fill([300, 82, 302, 78, 342, 76, 352, 82], STUFF.night, 2);
   p.fill([335, 83, 337, 71, 340, 67, 349, 67.5, 351.5, 71, 352, 83], STUFF.red, (x, _, u, v) => 4.8 - u * 1.8 - v * 1.2 + (x % 7 === 0 ? -1.4 : x % 7 === 1 ? 0.7 : 0), { soft: true, ink: true, edge: 1 });
-  p.fill([352, 82, 353, 77, 357, 75, 366, 75.5, 372, 79, 373, 82], STUFF.cream, (x, _, u, v) => 4.6 - v * 2.6 + ((x - Math.round(v * 9)) % 9 === 0 ? -1.5 : 0), { soft: true, ink: true });
+  p.fill([352, 82, 353, 77, 357, 75, 366, 75.5, 372, 79, 373, 82], STUFF.cream, (x, _, _u, v) => 4.6 - v * 2.6 + ((x - Math.round(v * 9)) % 9 === 0 ? -1.5 : 0), { soft: true, ink: true });
   // Steering wheel, dash.
   p.fill([297, 82, 299, 77, 306, 77, 308, 82], STUFF.rubber, 2.4, { ink: true }).line([304, 79, 307, 72], STUFF.chrome, 4, 2).line([303, 76, 306, 70, 311, 68.5], STUFF.cream, 5, 2, { soft: true });
   p.fill([256, 97, 256.5, 88, 259, 84, 266, 82, 292, 80.8, 300, 81, 368, 81, 376, 83, 378.5, 88, 378, 98, 362, 102, 262, 102], STUFF.teal, polish(0.1), { ink: true, edge: 0.6 });

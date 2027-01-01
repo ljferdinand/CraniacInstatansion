@@ -12,11 +12,19 @@ stopOnMistakes();
 /** A page has no files to read, so it brings its scripts along. */
 const scripts = Object.fromEntries(shows.flatMap(({ scenario: { base } }) => Object.keys(FILES).map((f) => [`${base.id}/${f}`, text(`${base.id}/${f}`)])));
 const texts: Plugin = { name: 'texts', setup: (b) => void b.onResolve({ filter: /^\.\/texts\.ts$/ }, () => ({ path: resolve('src/web/texts.ts') })) };
+/** A script for a thread of its own travels as text, already bundled. */
+const workers: Plugin = {
+  name: 'workers',
+  setup: (b) => {
+    b.onResolve({ filter: /\.worker$/ }, ({ path, resolveDir }) => ({ path: resolve(resolveDir, `${path}.ts`), namespace: 'worker' }));
+    b.onLoad({ filter: /.*/, namespace: 'worker' }, async ({ path }) => ({ contents: (await build({ entryPoints: [path], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022' })).outputFiles[0].text, loader: 'text' }));
+  },
+};
 
 /** Put a script and the data it expects as constants into its page. */
 async function page(name: string, out: string, constants: Record<string, unknown>, notice = ''): Promise<void> {
   const { outputFiles } = await build({
-    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts], loader: { '.woff2': 'dataurl' }, legalComments: 'none',
+    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts, workers], loader: { '.woff2': 'dataurl' }, legalComments: 'none',
   });
   // "<" can't appear raw inside a script tag's JSON, in case a line of dialog ever spells a closing tag.
   const data = Object.entries(constants).map(([key, value]) => `const ${key}=${JSON.stringify(value).replaceAll('<', '\\u003c')};\n`);
@@ -30,6 +38,8 @@ async function page(name: string, out: string, constants: Record<string, unknown
 const notices = [
   readFileSync('node_modules/three/LICENSE', 'utf8'),
   'The font Creepster:\n' + readFileSync('node_modules/@fontsource/creepster/LICENSE', 'utf8'),
+  ...['jersey-10', 'jersey-15', 'tiny5', 'oleo-script'].map((f) => `The font ${f}:\n${readFileSync(`node_modules/@fontsource/${f}/LICENSE`, 'utf8')}`),
+  'The motion of people in the remastered Drive-In comes from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.\n',
   'The font Special Elite, by Astigmatic, is under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0\n',
 ].join('\n').replaceAll('*/', '* /').replaceAll('<', '(').replaceAll('>', ')');
 await page('main', 'index.html', { SCRIPTS: scripts }, `/*\n${notices}*/\n`);

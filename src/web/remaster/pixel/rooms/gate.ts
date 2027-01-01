@@ -14,7 +14,7 @@ function phone(p: Paint): void {
   p.shadow(104, 106, 28, 5, 2.8);
   p.box(86, 42, 36, 64, PHONE, (_, __, u) => 4.6 - u * 2, { edge: 1.3, ink: true }).box(83, 37, 42, 5.5, PHONE, (_, __, u) => 5 - u * 1.8, { edge: 1.4, ink: true });
   p.box(88.5, 43.5, 31, 7, MILK, (_, __, u) => 6 - Math.abs(u - 0.5) * 2, { ink: true, glows: true }).text('TELEPHONE', 104, 47, PHONE, 1.4, { font: 'tiny', glows: true });
-  p.box(89.5, 53, 29, 49, STUFF.glass, (x, y, u, v) => 2.2 + (1 - v) * 1.8 + ((x + y * 2) % 61 < 12 ? 1.4 : (x + y * 2) % 61 < 15 ? 0 : (x + y * 2) % 61 < 18 ? 1 : 0), { edge: -1 });
+  p.box(89.5, 53, 29, 49, STUFF.glass, (x, y, _u, v) => 2.2 + (1 - v) * 1.8 + ((x + y * 2) % 61 < 12 ? 1.4 : (x + y * 2) % 61 < 15 ? 0 : (x + y * 2) % 61 < 18 ? 1 : 0), { edge: -1 });
   // The telephone itself.
   p.box(96, 55, 16, 26, STUFF.steel, (_, __, u) => 4.6 - u * 2, { edge: 1.4, ink: true }).box(104, 57, 6.5, 4, STUFF.chrome, 5, { ink: true }).box(105, 58.5, 4.5, 0.5, STUFF.night, 0).box(98.5, 74, 11, 5, STUFF.night, 1, { edge: -1 });
   for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) p.box(104 + c * 2.25, 63 + r * 2.5, 1.5, 1.5, STUFF.cream, 5.6, { edge: 1 });
@@ -86,7 +86,7 @@ export const gate: Art = {
         fence(p, 62, w, 92);
         rut(p, [60, 112, 180, 115, 320, 111, 480, 114], 4);
         // The road home. It goes a long way before it gets anywhere.
-        p.fill([0, 91, 26, 91, 78, 136, 0, 136], STUFF.steel, (x, y, _, v) => 2.2 + v * 0.6, { grain: (x, y) => (chance(x, y, 3) > 0.9 ? 1.1 : chance(x, y, 4) > 0.9 ? -1 : 0) + (cloud(x / 30, y / 7, 6) - 0.5) * 1.4 });
+        p.fill([0, 91, 26, 91, 78, 136, 0, 136], STUFF.steel, (_x, _y, _, v) => 2.2 + v * 0.6, { grain: (x, y) => (chance(x, y, 3) > 0.9 ? 1.1 : chance(x, y, 4) > 0.9 ? -1 : 0) + (cloud(x / 30, y / 7, 6) - 0.5) * 1.4 });
         p.line([26, 91, 78, 136], STUFF.cream, 3.4, 2);
         for (const [y, h, x, wide] of [[93, 2, 4, 1], [98, 3.5, 7, 1.5], [105, 6, 11, 2.2], [116, 10, 18, 3.4]]) p.fill([x, y, x + wide, y, x + wide * 1.2 + h * 0.62, y + h, x + h * 0.62, y + h], STUFF.gold, 4.4, { holes: (a, b) => chance(a >> 1, b >> 1, 6) > 0.9 });
         p.line([10, 124, 16, 119, 22, 121, 28, 115], STUFF.steel, 0.4, 1, { soft: true });
@@ -108,7 +108,7 @@ export const gate: Art = {
     // What shows with nobody in the window.
     ticketWindow: (p) => {
       shelf(p);
-      p.fill([351, 75, 351, 60, 354, 57, 374, 57, 377, 60, 377, 75], STUFF.wood, (x, _, u, v) => 3.8 - u * 1.4 - v * 0.6, { ink: true, edge: 1 });
+      p.fill([351, 75, 351, 60, 354, 57, 374, 57, 377, 60, 377, 75], STUFF.wood, (_x, _, u, v) => 3.8 - u * 1.4 - v * 0.6, { ink: true, edge: 1 });
       for (const [x, y] of [[357, 62], [364, 62], [371, 62], [360.5, 68], [367.5, 68]]) p.dot(x, y, STUFF.wood, 1);
     },
     reel: (p) => reel(p, 384, 54, 8.5, STUFF.teal, '3'),

@@ -4,7 +4,7 @@
  * (1980). What to say, and when, still comes from core/phonetics.ts, so everybody says everything the way they always did.
  */
 import { type Lexicon, POSE_MS, type Pose, type Speaker, perform } from '../../../core/phonetics.ts';
-import { chance } from '../brush.ts';
+import { chance } from './chance.ts';
 
 /** Samples a second. The top of an S is at about 9000, so this is plenty. */
 export const VOICE_RATE = 24000;

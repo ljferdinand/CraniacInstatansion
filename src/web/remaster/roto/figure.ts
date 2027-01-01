@@ -192,7 +192,7 @@ export class Figure {
   private measure(b: Bones, s: Skull): Drawn {
     const m = r.see(s.at(0, 5, 9));
     const t = r.see(add(b.head.at, mul(b.head.up, 29)));
-    let [x1, y1, x2, y2] = [SHEET.w, SHEET.h, 0, 0];
+    let [x1, y1, x2, y2]: number[] = [SHEET.w, SHEET.h, 0, 0];
     for (let y = 0; y < SHEET.h; y++) for (let x = 0; x < SHEET.w; x++) if (r.part[y * SHEET.w + x]) { if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y; }
     return { mouth: [m[0], m[1]], top: t[1], box: [x1, y1, x2 + 1, y2 + 1] };
   }
@@ -237,7 +237,7 @@ function wrapped(k: Kit, s: Skull, how: 'grimy' | 'clean'): void {
     if (c > 0 && Math.abs(v - 12 - sn * 0.4) < 2.9 && Math.abs(sn) < 0.94) { d.mat = k.mat('#1d1326'); d.tone = 0; }
   }, { grow: 0.9, top: 0.9 });
   // One end has come loose, and has plans.
-  const loose: Cloth = (d, a, v) => { d.mat = base; d.tone += Math.sin(v * 30) > 0.5 ? -0.8 : 0.3; };
+  const loose: Cloth = (d, _a, v) => { d.mat = base; d.tone += Math.sin(v * 30) > 0.5 ? -0.8 : 0.3; };
   const { at } = b.hands[0];
   const sway = Math.sin(k.t * 2.3) * 2 + k.drag * 2;
   k.rope([at, add(at, [-1, -7, -1]), add(at, [sway * 0.6, -15, -2 - sway * 0.4]), add(at, [sway * 1.4, -23, -2 - sway])], [1.2, 1.8, 1.7, 1.2], loose, PART.extra, 0.3);

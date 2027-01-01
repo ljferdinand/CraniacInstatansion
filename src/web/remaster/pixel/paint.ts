@@ -295,21 +295,18 @@ export class Paint {
 
   // ---- Words ----
 
-  private glyph([, gx, gy, gw, gh, dots]: Glyph, x: number, y: number, each: (x: number, y: number) => void): void {
-    for (let i = 0; i < gw * gh; i++) if (parseInt(dots[i >> 2], 16) & (8 >> (i & 3))) each(x + gx + (i % gw), y + gy + Math.floor(i / gw));
-  }
   /** Words centered on a point, or starting there, one dot to a pixel. */
   text(words: string, x: number, y: number, stuff: Stuff, tone = BASE, { font = 'say' as Font, left = false, glows = false, gap = 0, lean = 0, shade = 0 } = {}): this {
     const wide = measure(words, font, gap);
-    const tall = { say: 10, tiny: 5, scream: 22, shriek: 33 }[font];
+    const tall = { big: 15, say: 10, tiny: 5, scream: 22, shriek: 33 }[font];
     let at = Math.round(x * S - (left ? 0 : wide / 2));
     gap = Math.round(gap);
     const line = Math.round(y * S + tall / 2);
     for (const ch of words) {
       const g = FONTS[font][ch] ?? FONTS[font]['?'];
       const up = Math.round((at - x * S) * lean);
-      if (shade) this.glyph(g, at + 1, line + up + 1, (a, b) => { const i = (b - this.oy) * this.w + a - this.ox; if (a >= this.ox && a - this.ox < this.w && b >= this.oy && b - this.oy < this.h) this.lv[i] -= shade; });
-      this.glyph(g, at, line + up, (a, b) => this.px(a, b, stuff, tone, glows));
+      if (shade) glyph(g, at + 1, line + up + 1, (a, b) => { const i = (b - this.oy) * this.w + a - this.ox; if (a >= this.ox && a - this.ox < this.w && b >= this.oy && b - this.oy < this.h) this.lv[i] -= shade; });
+      glyph(g, at, line + up, (a, b) => this.px(a, b, stuff, tone, glows));
       at += g[0] + gap;
     }
     return this;
@@ -318,7 +315,7 @@ export class Paint {
   sign(name: Sign, x: number, y: number, stuff: Stuff, tone: number | ((v: number, x: number, y: number) => number) = BASE, { glows = false, dx = 0, dy = 0, fat = 0 } = {}): this {
     const g = SIGNS[name];
     const [l, t] = [Math.round(x * S - g[3] / 2) + dx, Math.round(y * S - g[4] / 2) + dy];
-    this.glyph([g[0], 0, 0, g[3], g[4], g[5]], l, t, (a, b) => {
+    glyph([g[0], 0, 0, g[3], g[4], g[5]], l, t, (a, b) => {
       const v = (b - t) / g[4];
       const s = typeof tone === 'number' ? tone : tone(v, a, b);
       for (let j = -fat; j <= fat; j++) for (let i = -fat; i <= fat; i++) if (!fat || Math.abs(i) + Math.abs(j) <= fat * 1.5) this.px(a + i, b + j, stuff, s, glows);
@@ -388,6 +385,10 @@ export class Paint {
   }
 }
 
+/** Every dot of a letter, or of a sign. */
+export function glyph([, gx, gy, gw, gh, dots]: Glyph, x: number, y: number, each: (x: number, y: number) => void): void {
+  for (let i = 0; i < gw * gh; i++) if (parseInt(dots[i >> 2], 16) & (8 >> (i & 3))) each(x + gx + (i % gw), y + gy + Math.floor(i / gw));
+}
 export const measure = (words: string, font: Font = 'say', gap = 0): number => [...words].reduce((n, ch) => n + (FONTS[font][ch] ?? FONTS[font]['?'])[0] + gap, 0);
 export { chance, cloud, FONTS, SIGNS };
 

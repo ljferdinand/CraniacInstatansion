@@ -84,7 +84,7 @@ export const things: Record<string, (p: Paint, x: number, y: number) => void> = 
     p.fill([x + 3, y - 7.6, x + 4.6, y - 7.4, x + 8, y - 2.6, x + 7.4, y - 1.6], STUFF.lamp, 6.4, { glows: true }).dot(x - 2.4, y + 1, STUFF.chrome, 6).dot(x - 1.9, y + 1, STUFF.night, 0);
   },
   headlight: (p, x, y) => {
-    p.oval(x, y, 7.2, 7.2, STUFF.chrome, (_, __, u, v) => 6.6 - (u + v) * 2.2, { ink: true }).oval(x, y, 5.6, 5.6, STUFF.cream, (a, b, u, v) => 5.2 - v * 1.8 + (a % 4 === 0 ? -1 : 0) + (Math.hypot(u - 0.5, v - 0.5) < 0.16 ? 1.4 : 0), { edge: -1 });
+    p.oval(x, y, 7.2, 7.2, STUFF.chrome, (_, __, u, v) => 6.6 - (u + v) * 2.2, { ink: true }).oval(x, y, 5.6, 5.6, STUFF.cream, (a, _b, u, v) => 5.2 - v * 1.8 + (a % 4 === 0 ? -1 : 0) + (Math.hypot(u - 0.5, v - 0.5) < 0.16 ? 1.4 : 0), { edge: -1 });
     p.fill([x - 3.5, y - 3, x - 2, y - 4.2, x - 1, y - 4, x - 3, y - 1.4], STUFF.chrome, 7);
   },
   paper: (p, x, y) => roll(p, x, y, STUFF.paper, STUFF.wood),

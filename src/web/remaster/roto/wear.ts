@@ -41,7 +41,7 @@ const plaid = (d: Dab, k: Kit, x: number, y: number): void => {
 export const wears: Record<string, Wear> = {
   purplejacket: {
     top: C.purple, legs: { color: C.lilac, wide: [6.4, 5, 3.9] }, sleeve: { color: C.purple, to: 1, wide: [4.7, 4.1, 3.5], cuff: '#5c2f86' }, shoe: { kind: 'shoe', color: C.black },
-    hem: { color: C.purple, drop: 3.5, flare: 1, stiff: true, paint: (d, k, s, c, v) => { if (c > 0 && Math.abs(s) < 0.34) d.gone = true; else if (c > 0 && Math.abs(s) < 0.42) d.tone -= 1; } },
+    hem: { color: C.purple, drop: 3.5, flare: 1, stiff: true, paint: (d, _k, s, c, _v) => { if (c > 0 && Math.abs(s) < 0.34) d.gone = true; else if (c > 0 && Math.abs(s) < 0.42) d.tone -= 1; } },
     chest: (d, k, s, c, v) => {
       if (c < 0) { if (near(s, 0, 0.06) && v > 0.55) d.tone -= 1.3; return; }
       const open = 0.34 + (v < 0.5 ? 0.12 * (0.5 - v) : 0);
@@ -89,7 +89,7 @@ export const wears: Record<string, Wear> = {
   },
   letterman: {
     top: C.red, legs: { color: C.blue, wide: [6.4, 5, 4.2], paint: jeans }, shoe: { kind: 'sneaker', color: C.white, sole: C.chalk }, girth: 1.06,
-    sleeve: { color: C.bone, to: 0.99, wide: [5.1, 4.6, 4.1], cuff: C.red, paint: (d, k, s, c, v) => { if (v > 0.93 && near(v, 0.96, 0.012)) set(d, k, C.bone); } },
+    sleeve: { color: C.bone, to: 0.99, wide: [5.1, 4.6, 4.1], cuff: C.red, paint: (d, k, _s, _c, v) => { if (v > 0.93 && near(v, 0.96, 0.012)) set(d, k, C.bone); } },
     chest: (d, k, s, c, v) => {
       if (v > 0.88) { set(d, k, near(v, 0.93, 0.018) || near(v, 1, 0.018) ? C.bone : C.red, Math.sin(s * 40) > 0.2 ? 0 : -0.6); return; }
       if (c > 0) {
@@ -106,8 +106,8 @@ export const wears: Record<string, Wear> = {
     collar: { color: C.bone, deep: 1.6 },
   },
   tracksuit: {
-    top: C.blue, legs: { color: C.blue, wide: [6.4, 5, 3.9], paint: (d, k, s, c, v, i) => stripe(d, k, i ? -s : s, v) },
-    sleeve: { color: C.blue, to: 1, wide: [4.8, 4.2, 3.4], cuff: C.cyan, paint: (d, k, s, c, v, i) => stripe(d, k, i ? -s : s, v) }, shoe: { kind: 'sneaker', color: C.white, sole: C.cyan },
+    top: C.blue, legs: { color: C.blue, wide: [6.4, 5, 3.9], paint: (d, k, s, _c, v, i) => stripe(d, k, i ? -s : s, v) },
+    sleeve: { color: C.blue, to: 1, wide: [4.8, 4.2, 3.4], cuff: C.cyan, paint: (d, k, s, _c, v, i) => stripe(d, k, i ? -s : s, v) }, shoe: { kind: 'sneaker', color: C.white, sole: C.cyan },
     chest: (d, k, s, c, v) => {
       const edge = 0.27 + 0.05 * (1 - Math.abs(s));
       if (v < edge) set(d, k, C.cyan); else if (v < edge + 0.05) set(d, k, C.white);
@@ -118,7 +118,7 @@ export const wears: Record<string, Wear> = {
   },
   overalls: {
     top: C.orange, legs: { color: C.blue, wide: [7, 6, 5.6], paint: (d, k, s, c, v, i) => { jeans(d, k, s, c, v); if (v > 0.9) { d.tone += 1; if (v < 0.915) d.tone -= 2.4; } if (i === 0 && c > 0.5 && near(v, 0.47, 0.045) && Math.abs(s) < 0.6) set(d, k, C.red, Math.sin(s * 20) * Math.sin(v * 200) > 0 ? 0.5 : -0.5); } },
-    sleeve: { color: C.orange, to: 0.94, wide: [4.8, 4, 3.5], paint: (d, k, s, c, v) => { if ((v * 9) % 1 < 0.42) set(d, k, C.white); } }, shoe: { kind: 'boot', color: C.brown }, girth: 1.05,
+    sleeve: { color: C.orange, to: 0.94, wide: [4.8, 4, 3.5], paint: (d, k, _s, _c, v) => { if ((v * 9) % 1 < 0.42) set(d, k, C.white); } }, shoe: { kind: 'boot', color: C.brown }, girth: 1.05,
     chest: (d, k, s, c, v) => {
       const bib = c > 0 ? (Math.abs(s) < 0.56 ? 0.3 : 0.62) : 0.58 - (Math.abs(s) < 0.3 ? 0.1 : 0);
       const strap = near(Math.abs(s), c > 0 ? 0.48 : 0.34, 0.11) && v < bib + 0.02;
@@ -138,7 +138,7 @@ export const wears: Record<string, Wear> = {
       // It came like that. It cost extra.
       if (i === 1 && c > 0.2 && near(v, 0.48, 0.045 * (1 - Math.abs(s) * 0.6))) { d.mat = 1; if (near(v, 0.48, 0.01)) set(d, k, C.white); }
     } },
-    sleeve: { color: C.red, to: 0.96, wide: [5, 4.4, 3.9], cuff: '#a02c30', paint: (d, k, s, c, v) => plaid(d, k, s * 1.4 + 0.3, v * 7) },
+    sleeve: { color: C.red, to: 0.96, wide: [5, 4.4, 3.9], cuff: '#a02c30', paint: (d, k, s, _c, v) => plaid(d, k, s * 1.4 + 0.3, v * 7) },
     hem: { color: C.red, drop: 9, flare: 2.6, folds: 3, paint: (d, k, s, c, v) => { if (c > 0 && Math.abs(s) < 0.36) d.gone = true; else plaid(d, k, s * 2.4, v * 2 + 0.3); } },
     chest: (d, k, s, c, v) => {
       if (c > 0 && Math.abs(s) < 0.4 - (v < 0.4 ? 0.05 : 0)) { set(d, k, C.white); if (Math.abs(s) > 0.3) d.tone -= 1.6; if ([-0.27, -0.06, 0.15].some((x) => letter('Z', (s - x) * 16, (v - 0.34) * 30))) set(d, k, C.slate); return; }
@@ -186,7 +186,7 @@ export const wears: Record<string, Wear> = {
   marching: {
     top: C.blue, glove: C.white, shoe: { kind: 'shoe', color: C.black },
     legs: { color: C.white, wide: [6.2, 4.8, 4.3], paint: (d, k, s, c, v, i) => { if (near(i ? -s : s, 0.97, 0.07)) set(d, k, C.gold, (v * 60) % 2 < 1 ? 0.4 : -0.3); else if (near(c, 1, 0.01)) d.tone += 0.8; } },
-    sleeve: { color: C.blue, to: 0.97, wide: [4.6, 3.9, 3.3], cuff: C.gold, paint: (d, k, s, c, v) => { if (near(v, 0.84 + Math.abs(s) * 0.05, 0.014)) set(d, k, C.gold); } },
+    sleeve: { color: C.blue, to: 0.97, wide: [4.6, 3.9, 3.3], cuff: C.gold, paint: (d, k, s, _c, v) => { if (near(v, 0.84 + Math.abs(s) * 0.05, 0.014)) set(d, k, C.gold); } },
     hem: { color: C.blue, drop: 5, flare: 1.4, stiff: true, paint: (d, k, s, c, v) => { if (v > 0.8) set(d, k, C.gold); else if (c > 0 && near(s, 0, 0.05)) d.tone -= 1; } },
     chest: (d, k, s, c, v) => {
       if (near(v, 0.93, 0.045)) { set(d, k, C.white); if (c > 0 && near(s, 0, 0.16)) set(d, k, C.gold, 1.2); return; }
@@ -213,7 +213,7 @@ export const wears: Record<string, Wear> = {
   },
   prom: {
     top: C.pink, legs: { color: C.pink, to: 0, sock: { color: C.white, from: 0.84 } }, sleeve: { color: C.pink, to: 0.24, wide: [6.4, 7, 5] }, shoe: { kind: 'sneaker', color: C.red, sole: C.white },
-    hem: { color: C.pink, drop: 27, flare: 10, folds: 6, paint: (d, k, s, c, v, a) => { if (v > 0.93 - 0.03 * Math.abs(Math.sin(a * 38))) set(d, k, C.white); else if (near(v, 0.88, 0.016)) d.tone -= 0.8; } },
+    hem: { color: C.pink, drop: 27, flare: 10, folds: 6, paint: (d, k, _s, _c, v, a) => { if (v > 0.93 - 0.03 * Math.abs(Math.sin(a * 38))) set(d, k, C.white); else if (near(v, 0.88, 0.016)) d.tone -= 0.8; } },
     chest: (d, k, s, c, v) => {
       // A neckline like the top of a heart.
       if (v < (c > 0 ? 0.13 + 0.05 * Math.cos(s * 4.6) * -1 : 0.1) + 0.02) { d.mat = 1; return; }
@@ -234,7 +234,7 @@ export const wears: Record<string, Wear> = {
     },
   },
   hawaiian: {
-    top: C.red, legs: { color: C.bone, to: 0.47, wide: [7.2, 6.8, 5.6], sock: { color: C.white, from: 0.74 } }, sleeve: { color: C.red, to: 0.48, wide: [5.4, 5.6, 5.4], paint: (d, k, s, c, v) => bloom(d, k, s * 1.5 + 7, v * 7, 3, [C.yellow, C.green]) }, shoe: { kind: 'sandal', color: C.brown }, girth: 1.1,
+    top: C.red, legs: { color: C.bone, to: 0.47, wide: [7.2, 6.8, 5.6], sock: { color: C.white, from: 0.74 } }, sleeve: { color: C.red, to: 0.48, wide: [5.4, 5.6, 5.4], paint: (d, k, s, _c, v) => bloom(d, k, s * 1.5 + 7, v * 7, 3, [C.yellow, C.green]) }, shoe: { kind: 'sandal', color: C.brown }, girth: 1.1,
     hem: { color: C.red, drop: 6.5, flare: 2.4, folds: 2, paint: (d, k, s, c, v) => { bloom(d, k, s * 2.1 + (c > 0 ? 4 : 11), v * 1.6 + 6, 3, [C.yellow, C.green, C.yellow]); if (c > 0 && near(s, 0, 0.05)) d.tone -= 1.5; } },
     chest: (d, k, s, c, v) => {
       if (c > 0 && v < 0.24 && Math.abs(s) < 0.34 * (1 - v / 0.25)) { d.mat = 1; return; }
@@ -268,7 +268,7 @@ export const wears: Record<string, Wear> = {
       const { hips, chest } = k.b;
       const wag = Math.sin(k.t * 3) * 2 + k.drag;
       const tail: V3[] = [[0, 4, -4], [0, 1, -10], [wag * 0.3, -6, -17], [wag, -13, -24], [wag * 2, -17, -32]].map(([x, y, z]) => add(add(add(hips.at, hips.side, x), hips.up, y), hips.out, z));
-      k.rope(tail, [7.5, 6.6, 5, 3.2, 1], (d, a, v, s, c) => { d.mat = k.mat(C.green); scales(d, k, s, c, v * 2); }, PART.extra, 1, hips.up);
+      k.rope(tail, [7.5, 6.6, 5, 3.2, 1], (d, _a, v, s, c) => { d.mat = k.mat(C.green); scales(d, k, s, c, v * 2); }, PART.extra, 1, hips.up);
       const spike = (at: V3, up: V3, along: V3, r: number): void => k.r.tube([{ at, side: mul(along, r), out: mul(hips.side, r * 0.5), v: 0 }, { at: add(at, up, r * 1.5), side: mul(along, 0.05), out: mul(hips.side, 0.05), v: 1 }], k.plain(C.yellow, 0), PART.extra);
       for (let n = 0; n < 4; n++) spike(k.onChest(0, 0.16 + n * 0.22, true, -0.5), mul(chest.out, -1), chest.up, 3.2 - n * 0.2);
       for (const n of [1, 2, 3]) spike(add(tail[n], hips.up, [6, 4.4, 2.8][n - 1]), hips.up, mul(hips.out, -1), 2.8 - n * 0.5);
@@ -276,7 +276,7 @@ export const wears: Record<string, Wear> = {
   },
   karate: {
     top: C.white, legs: { color: C.white, to: 0.86, wide: [7, 6.2, 6.4] }, sleeve: { color: C.white, to: 0.8, wide: [5.2, 5.4, 5.8] }, shoe: { kind: 'bare', color: C.white },
-    hem: { color: C.white, drop: 10, flare: 3, folds: 2, paint: (d, k, s, c, v) => { if (c > 0 && near(s, 0.24 + v * 0.1, 0.04)) d.tone -= 2; } },
+    hem: { color: C.white, drop: 10, flare: 3, folds: 2, paint: (d, _k, s, c, v) => { if (c > 0 && near(s, 0.24 + v * 0.1, 0.04)) d.tone -= 2; } },
     chest: (d, k, s, c, v) => {
       if (near(v, 0.86, 0.045)) { set(d, k, C.ink, near(v, 0.83, 0.014) ? 1 : 0); return; }
       if (c > 0) {
@@ -304,7 +304,7 @@ export const wears: Record<string, Wear> = {
   // ---- Only for people who work here ----
 
   manager: {
-    top: C.white, legs: { color: '#3b3f7c', wide: [7, 5.6, 4.9], paint: (d, k, s, c) => { if (near(c, 1, 0.012)) d.tone += 1; } }, sleeve: { color: C.white, to: 0.48, wide: [5, 5, 4.7], cuff: C.chalk }, shoe: { kind: 'shoe', color: C.black }, girth: 1.3,
+    top: C.white, legs: { color: '#3b3f7c', wide: [7, 5.6, 4.9], paint: (d, _k, _s, c) => { if (near(c, 1, 0.012)) d.tone += 1; } }, sleeve: { color: C.white, to: 0.48, wide: [5, 5, 4.7], cuff: C.chalk }, shoe: { kind: 'shoe', color: C.black }, girth: 1.3,
     chest: (d, k, s, c, v) => {
       if (v > 0.92 && v < 1.02) { set(d, k, C.ink); if (c > 0 && near(s, 0, 0.14)) set(d, k, C.gold, 1.4); return; }
       if (v >= 1.02) return set(d, k, '#3b3f7c');
@@ -319,7 +319,7 @@ export const wears: Record<string, Wear> = {
     collar: { color: C.white, deep: 2.8 },
   },
   counter: {
-    top: C.cyan, legs: { color: C.black, wide: [6, 4.8, 4] }, sleeve: { color: C.cyan, to: 0.46, wide: [5, 5, 4.6], cuff: C.white, paint: (d, k, s, c, v) => { if (Math.sin(s * 9) > 0.55) set(d, k, C.white); } }, shoe: { kind: 'shoe', color: C.black },
+    top: C.cyan, legs: { color: C.black, wide: [6, 4.8, 4] }, sleeve: { color: C.cyan, to: 0.46, wide: [5, 5, 4.6], cuff: C.white, paint: (d, k, s, _c, _v) => { if (Math.sin(s * 9) > 0.55) set(d, k, C.white); } }, shoe: { kind: 'shoe', color: C.black },
     chest: (d, k, s, c, v) => {
       if (c > 0 && v > 0.2 && Math.abs(s) < (v < 0.55 ? 0.56 : 0.56 + (v - 0.55) * 0.9)) {
         set(d, k, C.white);
@@ -342,20 +342,20 @@ export const wears: Record<string, Wear> = {
   },
 };
 
-function jeans(d: Dab, k: Kit, s: number, c: number, v: number): void {
+function jeans(d: Dab, _k: Kit, s: number, c: number, v: number): void {
   if (Math.abs(s) > 0.975) d.tone -= 1;
   // Worn pale where knees are.
   if (c > 0.35 && v > 0.1 && v < 0.62) d.tone += 0.5;
   if (v > 0.965) d.tone += 0.9;
 }
-function stripe(d: Dab, k: Kit, s: number, v: number): void { if (s > 0.2 && Math.abs(Math.acos(Math.min(1, s)) - 0.05) < 0.5 && (Math.abs(Math.acos(Math.min(1, s)) - 0.05) > 0.16)) set(d, k, C.white); }
-function rain(d: Dab, k: Kit, s: number, v: number): void { if (chance(Math.floor(s * 11), Math.floor(v * 24), 3) > 0.965) d.tone += 2.4; }
+function stripe(d: Dab, k: Kit, s: number, _v: number): void { if (s > 0.2 && Math.abs(Math.acos(Math.min(1, s)) - 0.05) < 0.5 && (Math.abs(Math.acos(Math.min(1, s)) - 0.05) > 0.16)) set(d, k, C.white); }
+function rain(d: Dab, _k: Kit, s: number, v: number): void { if (chance(Math.floor(s * 11), Math.floor(v * 24), 3) > 0.965) d.tone += 2.4; }
 function bone(d: Dab, k: Kit, s: number, c: number, v: number): void {
   const t = (v * 2) % 1;
   const w = near(v, 0.5, 0.045) ? 0.5 : t < 0.1 || t > 0.9 ? 0 : t < 0.2 || t > 0.8 ? 0.55 : 0.3;
   if (Math.abs(s) < w || Math.abs(c) < w * 0.7) set(d, k, C.white);
 }
-function scales(d: Dab, k: Kit, s: number, c: number, v: number): void {
+function scales(d: Dab, _k: Kit, s: number, _c: number, v: number): void {
   const [x, y] = [s * 4 + (Math.floor(v * 16) % 2) * 0.5, v * 16];
   if (chance(Math.floor(x), Math.floor(y), 7) > 0.8) d.tone -= 1.1;
 }
@@ -367,7 +367,7 @@ function dog(d: Dab, k: Kit, s: number, c: number, v: number): void {
     if (near(s, wave, 0.12)) set(d, k, C.yellow, near(s, wave - 0.04, 0.05) ? 1 : 0); else if (near(s, wave + 0.06, 0.13)) d.tone -= 1.2;
   } else if (Math.abs(s) < 0.66) d.tone -= 1.4; else if (Math.abs(s) < 0.76) d.tone += 1.2;
 }
-function knit(d: Dab, k: Kit, s: number, c: number, v: number): void { if (Math.sin(s * 22) > 0.5) d.tone -= 0.7; }
+function knit(d: Dab, _k: Kit, s: number, _c: number, _v: number): void { if (Math.sin(s * 22) > 0.5) d.tone -= 0.7; }
 
 // ---- Getting dressed ----
 
@@ -417,7 +417,7 @@ export function dress(k: Kit, wear: Wear): void {
   const { neck, head, chest } = b;
   const top2 = add(add(head.at, head.up, 4), head.out, -2.4);
   const base = add(neck, chest.up, -3);
-  k.r.tube([0, 0.3, 0.6, 1].map((t) => ({ at: mixed(base, top2, t), side: mul(chest.side, 4.1 - t * 0.5), out: mul(chest.out, 4 - t * 0.3), v: t })), (d, a, v) => { d.mat = 1; d.tone -= v > 0.45 ? 1.2 : 0.4; }, PART.neck);
+  k.r.tube([0, 0.3, 0.6, 1].map((t) => ({ at: mixed(base, top2, t), side: mul(chest.side, 4.1 - t * 0.5), out: mul(chest.out, 4 - t * 0.3), v: t })), (d, _a, v) => { d.mat = 1; d.tone -= v > 0.45 ? 1.2 : 0.4; }, PART.neck);
   if (wear.collar) {
     const { color, deep } = wear.collar;
     const m = k.plain(color, 0.5, 7);
@@ -443,7 +443,7 @@ export function foot(k: Kit, i: 0 | 1, shoe: Shoe): void {
   const big = shoe.kind === 'boot' ? 1.14 : bare || shoe.kind === 'foot' ? 0.9 : 1.04;
   const at = (fore: number, up: number, past = 0): V3 => add(add(add(f.at, f.out, fore), f.up, up), toe, past);
   const ring = (p: V3, w: number, h: number, v: number) => ({ at: p, side: mul(f.side, w * big), out: mul(f.up, h * big), v, box: 2.6 });
-  const cloth: Cloth = (d, a, v, s, c) => {
+  const cloth: Cloth = (d, _a, v, s, c) => {
     d.mat = upper;
     if (bare) {
       if (shoe.kind === 'sandal') { if (c < -0.62) d.mat = k.mat(shoe.color); if (c > -0.2 && (near(v, 0.66, 0.06) || near(v, 0.18, 0.05))) { d.mat = k.mat(shoe.color); } }
@@ -457,6 +457,6 @@ export function foot(k: Kit, i: 0 | 1, shoe: Shoe): void {
     if (shoe.kind === 'boot' && near(v, 0.72, 0.03)) d.tone -= 1;
   };
   k.r.tube([ring(at(-4.6, -2.2), 1, 1, 0), ring(at(-4.2, -2), 2.6, 2.7, 0.08), ring(at(-2, -1.4), 3.1, 3.4, 0.2), ring(at(1, -1.4), 3, 3.3, 0.4), ring(at(4, -2.3), 3.5, 2.4, 0.6), ring(at(6, -2.8), 3.7, 1.95, 0.74), ring(at(6, -2.8, 2.6), 3.4, 1.8, 0.86), ring(at(6, -2.9, 4.6), 2.4, 1.5, 0.96), ring(at(6, -3, 5.4), 0.3, 0.3, 1)], cloth, PART.shoe[i]);
-  if (shoe.kind === 'boot') k.limb(k.b.legs[i], 0.79, 1, () => 4.6, (d, a, v) => { d.mat = upper; if (v < 0.825) d.tone += 1; else if (v < 0.835) d.tone -= 1.6; if (v > 0.97) d.tone -= 0.6; }, PART.shoe[i], 'end');
+  if (shoe.kind === 'boot') k.limb(k.b.legs[i], 0.79, 1, () => 4.6, (d, _a, v) => { d.mat = upper; if (v < 0.825) d.tone += 1; else if (v < 0.835) d.tone -= 1.6; if (v > 0.97) d.tone -= 0.6; }, PART.shoe[i], 'end');
 }
 export type { Cloth };

@@ -9,7 +9,7 @@ import { POSE_MS, type Pose, type Speaker } from '../../../core/phonetics.ts';
 import type { Voice } from '../../../format/types.ts';
 import { Sound } from '../../sound.ts';
 import type { Effect } from '../effects.ts';
-import type { Talking } from '../people/walker.ts';
+import type { Talking } from '../roto/walker.ts';
 import { Performance, echo } from './band.ts';
 import { effects, feet, places } from './foley.ts';
 import { type Throat, VOICE_RATE, lips, say } from './voice.ts';

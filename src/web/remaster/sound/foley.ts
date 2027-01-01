@@ -1,5 +1,5 @@
 /** Everything that isn't music or talking: feet, doors, sparks, and what each place sounds like when nobody says anything. */
-import { chance } from '../brush.ts';
+import { chance } from './chance.ts';
 import type { Effect } from '../effects.ts';
 import { filter, musicBox } from './instruments.ts';
 

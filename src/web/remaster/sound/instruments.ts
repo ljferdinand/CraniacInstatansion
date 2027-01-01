@@ -1,5 +1,5 @@
 /** The band. Every instrument is worked out one note at a time, from how the real one makes its sound. */
-import { chance } from '../brush.ts';
+import { chance } from './chance.ts';
 
 export interface Played {
   hz: number;

@@ -54,12 +54,21 @@ catalog, run `npm run build:demos` to work the demos out again, or `npm run buil
 
 ## Drive-In Remastered
 
-The Drive-In can also be played as a hand-inked cartoon: every place and person redrawn, word balloons, a band instead of a sound chip, voices with a
-modeled throat, footsteps and weather. It is the same game underneath, so the nights, puzzles, lines, endings and saves are the same too. Pick it on the
-cover, or switch in **Settings** at any moment: the night carries on from exactly where it was. It is for the browser only.
+The Drive-In can also be played as high resolution pixel art: four dots for every one the original has, every place and person redrawn, people who move
+like the real people they were traced from, word balloons, a band instead of a sound chip, voices with a modeled throat, footsteps and weather. It is the
+same game underneath, so the nights, puzzles, lines, endings and saves are the same too. Pick it on the cover, or switch in **Settings** at any moment: the
+night carries on from exactly where it was. It is for the browser only.
 
-Everything in it is drawn or worked out by code in `src/web/remaster`, apart from its lettering: Mali, Boogaloo, Oleo Script, Bungee and Creepster, all under
-the SIL Open Font License, from [Fontsource](https://fontsource.org).
+It lives in `src/web/remaster`:
+
+- `pixel/` has the painter, which knows color ramps, textures and lamps but no smooth edges, and everything painted with it: `rooms/`, `things.ts`, the
+  panel and the balloons. A place is painted once, on a thread of its own, and lamps, flies and flames are drawn over it for every picture.
+- `roto/` has the people: `motion.ts` is the recorded motion, and `figure.ts` draws anybody in any frame of it. [Its README](src/web/remaster/roto/README.md)
+  says where the recordings come from.
+- `sound/` has the band, the voices and the feet.
+
+The lettering was turned into dots by `tools/build-letters.ts` from Jersey 10, Jersey 15, Tiny5, Creepster and Oleo Script, all under the SIL Open Font
+License, from [Fontsource](https://fontsource.org).
 
 ## Rewrite what they say
 
@@ -110,7 +119,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
-| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is Drive-In Remastered: `rooms/`, `people/` and `sound/` |
+| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is Drive-In Remastered: `pixel/`, `roto/` and `sound/` |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
 | `src/scumm` | The ScummVM exporter |
 
@@ -118,6 +127,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 
 - Font: [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper, public domain.
 - Pronunciations: the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), Carnegie Mellon University. Its license is in `src/content/lexicon.ts`.
+- Motion in Drive-In Remastered: the data used in this project was obtained from [mocap.cs.cmu.edu](http://mocap.cs.cmu.edu). The database was created with funding from NSF EIA-0196217.
 - 3D drawing in the browser: [three.js](https://threejs.org) (MIT). Fonts: Creepster by Font Diner (SIL Open Font License) and Special Elite by Astigmatic (Apache License 2.0).
 - ScummVM games are compiled with [ScummC](https://github.com/AlbanBedel/scummc) by Alban Bedel (GPL). It is
   downloaded as a separate tool and is not part of this repository.

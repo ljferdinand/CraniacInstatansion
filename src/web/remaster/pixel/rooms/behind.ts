@@ -79,7 +79,7 @@ export const behind: Art = {
   }],
   objects: {
     breakers: (p) => {
-      p.box(72, 32, 48, 40, STUFF.night, 2.4, { ink: true, edge: 1.3 }).box(74, 34, 44, 36, STUFF.steel, (x, y) => 2.6 - (y / S - 34) * 0.02, { edge: -1.2, grain: rough(0.4, 5, 3) }).box(95.5, 34, 1, 36, STUFF.night, 0.4);
+      p.box(72, 32, 48, 40, STUFF.night, 2.4, { ink: true, edge: 1.3 }).box(74, 34, 44, 36, STUFF.steel, (_x, y) => 2.6 - (y / S - 34) * 0.02, { edge: -1.2, grain: rough(0.4, 5, 3) }).box(95.5, 34, 1, 36, STUFF.night, 0.4);
       p.box(75.5, 36, 19, 8, STUFF.paper, 5.6, { ink: true }).text('PLAY', 85.5, 40, STUFF.night, 1, { font: 'tiny' }).box(97.5, 36, 20, 8, STUFF.paper, 5.6, { ink: true }).text('BOOTH', 108, 40, STUFF.night, 1, { font: 'tiny' });
       p.fill([120, 32, 130, 28, 130, 76, 120, 72], STUFF.teal, (_, __, u) => 5.4 - u * 2, { ink: true, edge: 1.3 }).box(122, 46, 5, 9, STUFF.paper, 4, { holes: (_, y) => y % 4 === 0 });
       lever(p, true);
