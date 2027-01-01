@@ -3,6 +3,7 @@ import { lexicon } from '../content/lexicon.ts';
 import type { Game, Voice } from '../format/types.ts';
 import { NOBODY, renderSpeech, speakerOf } from '../core/speech.ts';
 import { RATE, SYLLABLES, renderSyllable, renderTune } from '../core/synth.ts';
+import { speaker } from './speaker.ts';
 
 type Kind = 'music' | 'voices';
 /** Talking is spoken words, or one blip per syllable, or silent. */
@@ -39,10 +40,6 @@ export class Sound {
       // No storage: everything stays on.
     }
     setTimeout(() => this.prepare());
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) void this.context?.suspend();
-      else void this.context?.resume();
-    });
   }
 
   get unlocked(): boolean {
@@ -58,9 +55,9 @@ export class Sound {
 
   /** Call this from a click: browsers don't allow sound before one. */
   unlock(): void {
-    if (this.context || typeof AudioContext === 'undefined') return;
-    this.context = new AudioContext();
-    void this.context.resume();
+    if (this.context) return;
+    this.context = speaker();
+    if (!this.context) return;
     const gain = () => {
       const node = this.context!.createGain();
       node.connect(this.context!.destination);
