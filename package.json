@@ -19,7 +19,11 @@
     "compare": "node tools/compare-scummvm.ts"
   },
   "devDependencies": {
+    "@fontsource/boogaloo": "^6.0.0",
+    "@fontsource/bungee": "^6.0.2",
     "@fontsource/creepster": "^6.0.0",
+    "@fontsource/mali": "^6.0.2",
+    "@fontsource/oleo-script": "^6.0.0",
     "@fontsource/special-elite": "^6.0.0",
     "@types/node": "^22.0.0",
     "@types/three": "^0.188.0",
