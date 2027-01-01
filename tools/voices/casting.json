@@ -10,5 +10,12 @@
     "portrait": { "as": "portrait" }, "sly": { "as": "sly" }, "ham": { "as": "ham" },
     "machine": { "as": "machine", "through": "highpass=f=350,lowpass=f=4200" }, "chess": { "as": "chess", "through": "highpass=f=220,lowpass=f=5000" },
     "narrator": { "as": "unseen" }
+  },
+  "lowtide": {
+    "doubt": { "as": "lowtide-doubt" }, "shell": { "as": "lowtide-shell" }, "deal": { "as": "lowtide-deal" }, "captain": { "as": "lowtide-captain" },
+    "pym": { "as": "lowtide-pym" }, "dot": { "as": "lowtide-dot" }, "tidewell": { "as": "lowtide-tidewell" }, "wren": { "as": "lowtide-wren" },
+    "gull": { "as": "lowtide-gull" }, "diver": { "as": "lowtide-diver", "through": "highpass=f=140,lowpass=f=1500" }, "clerk": { "as": "lowtide-clerk" }, "octopus": { "as": "lowtide-octopus" },
+    "crab": { "as": "lowtide-crab" }, "mayor": { "as": "lowtide-mayor" }, "ship": { "as": "lowtide-ship" }, "egg": { "as": "lowtide-egg", "through": "asetrate=14400,aresample=32000,lowpass=f=2400" },
+    "narrator": { "as": "unseen" }
   }
 }

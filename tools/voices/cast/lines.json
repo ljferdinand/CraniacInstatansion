@@ -108,5 +108,85 @@
   "Ah, new pieces. Stand on a square, please. Do not speak until you are moved.",
   "Illegal! That is an illegal move! It has no face! How does it move?",
   "We opened thirty years ago, with the queen. It was a mistake."
+ ],
+ "lowtide-doubt": [
+  "The moon's supposed to pull the tide in. So either the moon's broken, or somebody's fibbing.",
+  "It's getting louder! The chain! Push the chain back in!",
+  "That's the bottom. That's the bottom, right?"
+ ],
+ "lowtide-shell": [
+  "The moon looks kind of lost. I bet it's looking for itself in the water.",
+  "It took my shoe! Hey! Hey, come back here with that!",
+  "Listen. There's no waves. It sounds like when somebody's trying not to cry."
+ ],
+ "lowtide-deal": [
+  "This is a harbor? This is a big hole with a gift shop!",
+  "The ferry's fixed! It didn't cost us a cent! I checked my pockets twice!",
+  "Wait a minute. Why's it free?"
+ ],
+ "lowtide-captain": [
+  "She sails at high tide. I don't make the tide. I just sell the tickets.",
+  "Occupied! Don't pull on that! I'm leaning on it!",
+  "I've heard a lot of water in my time. I've never heard any go down like that."
+ ],
+ "lowtide-pym": [
+  "The tide's running a little late. That's all. Anybody can be late.",
+  "There's no noise! If there was a noise, somebody ought to go and push something back!",
+  "Good evening. I don't mean to rush you. I only came to ask how much longer."
+ ],
+ "lowtide-dot": [
+  "I've been carrying that about so long, love, I'd stopped noticing it was heavy.",
+  "Not in the pot, love! Not in the pot!",
+  "You go careful down there, love. We don't all come back up."
+ ],
+ "lowtide-tidewell": [
+  "I'm not worried. Do I look worried? This is just my face.",
+  "Regatta hats! Half price! They were full price when there was a regatta!",
+  "You shook it. Oh dear. You bought it."
+ ],
+ "lowtide-wren": [
+  "If the lamp was lit, it might see its way back. I haven't got anything to put in it.",
+  "It's lit! Look at it go! Look how far it goes!",
+  "Twenty years I've watched it go in and out. I've never seen it go down."
+ ],
+ "lowtide-gull": [
+  "Wet. Gerald does not care for wet. Gerald was here first.",
+  "Bad water! Bad water! Gerald is leaving! Where is up!",
+  "Gerald saw something. Gerald is not going to say what."
+ ],
+ "lowtide-diver": [
+  "I've seen what's under there. I said hello. It was very polite.",
+  "Not that! Air! In here! Huff, puff, air!",
+  "It's very quiet down here tonight. It didn't use to be this quiet."
+ ],
+ "lowtide-clerk": [
+  "We're open nine to five. It is never nine to five.",
+  "That would be a dispute! I'll need that in writing!",
+  "I'm so sorry. It's nothing personal. I'll have to ask for it back."
+ ],
+ "lowtide-octopus": [
+  "Mind the arms, dear. No, the other arms. No, dear, the other ones.",
+  "Put that down! That was folded! Everything in here was folded!",
+  "There. Now I know where you are."
+ ],
+ "lowtide-crab": [
+  "Oh, it's open. That's the trouble. There's no door on it at all. Anything could wash in.",
+  "Out! Out, out, out! I've only just mopped!",
+  "It goes on a bit, in there. I've never found the end of it."
+ ],
+ "lowtide-mayor": [
+  "My door's always open. The hinges rusted that way.",
+  "Come in? Nobody's asked to come in for sixty years!",
+  "Your rooms are just here. We've kept the beds made."
+ ],
+ "lowtide-ship": [
+  "Back of the line, please. That's it. Nice and straight.",
+  "All aboard! All aboard, please! Any moment now!",
+  "Arrival is delayed. Nobody minds. Nobody has ever minded."
+ ],
+ "lowtide-egg": [
+  "Hello. Big. You are big. I am big.",
+  "Mama! Mama! Mama!",
+  "Mama is warm. Mama stays."
  ]
 }
