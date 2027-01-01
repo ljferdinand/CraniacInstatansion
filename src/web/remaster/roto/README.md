@@ -1,6 +1,6 @@
 # Rotoscoping
 
-Everybody in Drive-In Remastered moves the way a real person once did.
+Everybody in the remastered games moves the way a real person once did.
 
 `motion.ts` is made by `tools/build-roto.ts` from the Carnegie Mellon University Motion Capture Database, by way of the BVH conversion Bruce Hahne made and
 gives away. CMU puts no restrictions on the use of the data, and asks for this:

@@ -340,6 +340,165 @@ export const wears: Record<string, Wear> = {
       knit(d, k, s, c, v * 3);
     },
   },
+
+  // ---- What people wear to Dredge Hill ----
+
+  pajamas: {
+    top: C.cyan, legs: { color: C.cyan, wide: [7, 6, 5.8], paint: (d, k, s, _c, v) => { stripes(d, k, s * 2.6); if (v > 0.95) d.tone -= 0.8; } }, sleeve: { color: C.cyan, to: 0.97, wide: [5, 4.9, 4.8], cuff: C.cyan, paint: (d, k, s) => stripes(d, k, s * 1.9) }, shoe: { kind: 'foot', color: C.pink, sole: '#a84a74' }, girth: 1.08,
+    hem: { color: C.cyan, drop: 7, flare: 1.8, folds: 2, paint: (d, k, s, c, v) => { stripes(d, k, s * 4.2); if (c > 0 && near(s, 0, 0.05)) d.tone -= 1.6; if (v > 0.9) d.tone -= 0.6; } },
+    chest: (d, k, s, c, v) => {
+      if (c > 0 && v < 0.22 && Math.abs(s) < 0.3 * (1 - v / 0.23)) { d.mat = 1; return; }
+      stripes(d, k, s * 4.2);
+      if (c <= 0) return;
+      if (near(s, 0, 0.05)) d.tone -= 1.5;
+      if (near(s, 0.1, 0.055) && near((v * 4) % 1, 0.5, 0.11) && v > 0.24) set(d, k, C.ink, 1);
+      // A pocket, for a tissue.
+      if (s > 0.3 && s < 0.72 && v > 0.3 && v < 0.48) { if (v < 0.32 || s > 0.69 || s < 0.33 || v > 0.465) d.tone -= 1.5; else d.tone += 0.4; }
+    },
+    collar: { color: C.cyan, deep: 3.2 },
+    // Slippers, with the kind of fluff that gathers a house.
+    more: (k) => { for (const i of [0, 1] as const) { const f = k.b.feet[i]; k.lump(add(add(f.at, f.out, 5), f.up, -0.6), [3.2, 2.4, 2.6], (d, a, v) => { d.mat = k.mat('#f4a8c4'); d.tone += (chance(Math.floor(a * 20), Math.floor(v * 9), i) - 0.4) * 2; }, PART.shoe[i], f); } },
+  },
+  cape: {
+    top: C.white, legs: { color: C.black, wide: [6, 4.8, 4.1], paint: (d, _k, _s, c) => { if (near(c, 1, 0.012)) d.tone += 1; } }, sleeve: { color: C.white, to: 0.97, wide: [4.5, 4, 3.5], cuff: C.chalk }, shoe: { kind: 'shoe', color: C.black },
+    chest: (d, k, s, c, v) => {
+      if (near(v, 0.92, 0.06)) { set(d, k, C.red, Math.sin(v * 130) > 0 ? 0.3 : -0.8); return; }
+      if (v > 0.98) return set(d, k, C.black);
+      if (c > 0) { if (near(s, 0, 0.045)) d.tone -= 1; if (Math.abs(s) < 0.3 && Math.sin(s * 42) > 0.55) d.tone -= 0.8; if (near(s, 0, 0.055) && near((v * 5) % 1, 0.5, 0.13) && v > 0.25) set(d, k, C.ink); }
+    },
+    collar: { color: C.white, deep: 2.4 },
+    more: (k) => {
+      const { neck, chest, hips, head } = k.b;
+      const [out, lining] = [k.mat('#37325a'), k.mat('#b02a36')];
+      // It starts at the shoulders and goes where its owner has just been.
+      const rings = [0, 0.1, 0.22, 0.4, 0.6, 0.8, 1].map((t) => {
+        const drop = t * 59;
+        const at = t < 0.22 ? add(add(neck, chest.up, 5 - drop * 0.8), chest.out, -2.2) : add([neck[0] + (hips.at[0] - neck[0]) * Math.min(1, t * 1.6), neck[1] - drop, neck[2] + (hips.at[2] - neck[2]) * Math.min(1, t * 1.6)], hips.out, -2.8 - t * t * (5 + k.drag * 7));
+        const side = t < 0.3 ? chest.side : hips.side;
+        const w = [6, 14.6, 17, 17.4, 17.8, 18.6, 19.6][Math.round([0, 0.1, 0.22, 0.4, 0.6, 0.8, 1].indexOf(t))];
+        return { at, side: mul(side, w), out: mul(t < 0.3 ? chest.out : hips.out, 5.4 + Math.min(1, t * 10) * 4.4 + t * 5), v: t, box: 2.2 };
+      });
+      const hang = (inside: boolean): Cloth => (d, a, v, s, c) => {
+        // Open in front, a little more for every step down.
+        const gap = 0.42 + v * 0.34;
+        if (c > 0 && Math.abs(s) < gap + 0.05) { d.gone = true; return; }
+        d.mat = inside || (c > 0 && Math.abs(s) < gap + 0.16) ? lining : out;
+        d.tone += Math.sin(a * 44) * 1.1 * Math.min(1, v * 3) + (v > 0.975 ? -1 : 0);
+        if (inside) d.tone -= 1.2;
+      };
+      k.r.tube(rings.map((r) => ({ ...r, side: mul(r.side, 0.95), out: mul(r.out, 0.93) })), hang(true), PART.extra);
+      k.r.tube(rings, hang(false), PART.skirt);
+      // A collar that stands up for him, or for her, or for whoever it is.
+      const top = mixed(neck, head.at, 0.5);
+      const up = (r: number, h: number, v: number) => ({ at: add(add(mixed(neck, top, v), chest.up, h), chest.out, -2.4), side: mul(chest.side, r), out: mul(chest.out, r * 0.86), v });
+      for (const inside of [false, true]) k.r.tube([up(8, 3, 0), up(11, 8, 0.5), up(14, 14, 1)].map((r) => (inside ? { ...r, side: mul(r.side, 0.93), out: mul(r.out, 0.93) } : r)), (d, _a, v, s, c) => { if (c > 0.2 - v * 0.3 || v > 0.72 + 0.28 * Math.abs(s)) { d.gone = true; return; } d.mat = inside ? lining : out; if (inside) d.tone += 0.6; }, PART.extra);
+      const at = k.onChest(0, 0.15, false, 2);
+      const red = k.plain(C.red, 1);
+      for (const d of [-1, 1]) k.rope([at, add(at, chest.side, d * 3), add(at, chest.side, d * 5.6)], [0.8, 2, 2.6], red, PART.extra, 0.5, chest.out);
+      k.lump(at, [1.2, 1.4, 1], red, PART.extra);
+    },
+  },
+  velvet: {
+    top: '#4c4a70', legs: { color: C.white, wide: [5.6, 4.2, 3.2] }, sleeve: { color: '#4c4a70', to: 0.97, wide: [5.4, 4.4, 4], paint: (d, k, _s, _c, v) => { if (v > 0.84) { set(d, k, C.bone, Math.sin(v * 150) > 0 ? 0.5 : -0.7); } } }, shoe: { kind: 'shoe', color: C.black },
+    hem: { color: '#4c4a70', drop: 24, flare: 8.5, folds: 6, paint: (d, k, _s, _c, v, a) => { const lace = 0.86 - 0.02 * Math.abs(Math.sin(a * 44)); if (v > lace) { set(d, k, C.bone, Math.sin(a * 190) > 0.5 ? -1 : 0.4); } else if (near(v, 0.76, 0.02)) set(d, k, C.black); else if (chance(Math.floor(a * 60), Math.floor(v * 9), 4) > 0.9) d.tone += 0.9; } },
+    chest: (d, k, s, c, v) => {
+      if (near(v, 0.86, 0.065)) return set(d, k, C.black, near(v, 0.82, 0.02) ? 1 : 0);
+      if (c > 0 && near(Math.abs(s), 0.3 - v * 0.14, 0.03) && v > 0.2) d.tone -= 1.3;
+      if (c > 0 && near(s, 0, 0.05) && near((v * 7) % 1, 0.5, 0.17) && v > 0.24 && v < 0.78) set(d, k, C.bone, 0.5);
+    },
+    more: (k) => {
+      const { neck, chest, hips } = k.b;
+      const lace = (r: number, h: number, v: number) => ({ at: add(add(neck, chest.up, h), chest.out, -0.4), side: mul(chest.side, r * 1.16), out: mul(chest.out, r), v });
+      k.r.tube([lace(4.6, 4.6, 0), lace(7.4, 3, 0.4), lace(10.4, -1.6, 0.8), lace(11, -4.6, 1)], (d, a, v) => { if (v > 0.9 && Math.sin(a * 75) < -0.3) { d.gone = true; return; } d.mat = k.mat(C.bone); d.tone += v > 0.8 ? (Math.sin(a * 150) > 0 ? 0.4 : -0.9) : 0.6; }, PART.extra);
+      k.lump(k.onChest(0, 0.2, false, 2.6), [1.7, 2.1, 0.9], k.plain(C.red, 0), PART.extra);
+      // Tied behind, by somebody else.
+      const at = add(k.onChest(0, 0.86, true, 1), chest.out, -0.5);
+      const band = k.plain(C.black, 2, 3);
+      for (const d of [-1, 1]) { k.rope([at, add(add(at, hips.side, d * 4.6), hips.up, 2.6), add(add(at, hips.side, d * 8.4), hips.up, 0.6)], [1, 3.2, 2.2], band, PART.extra, 0.45, hips.out); k.rope([at, add(add(at, hips.side, d * 2.4), hips.up, -8), add(add(add(at, hips.side, d * 3.8), hips.up, -15), hips.out, -3.5 - k.drag)], [0.8, 1.6, 1.8], band, PART.extra, 0.3, hips.out); }
+    },
+  },
+  trenchcoat: {
+    top: C.khaki, legs: { color: C.slate, wide: [6.4, 5, 4.4] }, sleeve: { color: C.khaki, to: 1.02, wide: [6.2, 6, 5.8], paint: (d, k, _s, _c, v) => { if (near(v, 0.86, 0.022)) set(d, k, C.brown); else if (v > 0.95) d.tone -= 0.7; } }, shoe: { kind: 'shoe', color: C.black }, girth: 1.2,
+    hem: { color: C.khaki, drop: 31, flare: 7, folds: 3, paint: (d, k, s, c, v) => { if (c > 0) { if (near(s, 0.16 + v * 0.05, 0.035)) d.tone -= 2; if (near(Math.abs(s), 0.58, 0.16) && near(v, 0.24, 0.05)) d.tone += near(v, 0.22, 0.02) ? -1.7 : 0.6; if (near(s, -0.1, 0.05) && near(v, 0.2, 0.04)) set(d, k, C.brown); } else if (near(s, 0, 0.03) && v > 0.3) d.tone -= 2; if (v > 0.97) d.tone -= 0.8; } },
+    chest: (d, k, s, c, v) => {
+      if (near(v, 0.86, 0.05)) { set(d, k, C.brown, near(v, 0.82, 0.015) ? 1 : 0); if (c > 0 && near(s, 0.08, 0.15) && !near(s, 0.08, 0.07)) set(d, k, C.gold, 1); return; }
+      if (c > 0) {
+        const open = 0.3 * (1 - v / 0.56);
+        const lapel = open + 0.4 * Math.min(1, (0.7 - v) * 2.4);
+        if (v < 0.56 && Math.abs(s) < open) return set(d, k, C.ink);
+        if (v < 0.66 && Math.abs(s) < lapel) { d.tone += 0.9; if (Math.abs(s) > lapel - 0.09) d.tone -= 2.8; }
+        if (near(s, 0.16, 0.035) && v > 0.56) d.tone -= 1.8;
+        for (const x of [-0.16, 0.42]) if (near(s, x, 0.055) && (near(v, 0.58, 0.028) || near(v, 0.73, 0.028))) set(d, k, C.brown, 0.8);
+      } else if (v < 0.36 && near(v, 0.36 - Math.abs(s) ** 3 * 0.2, 0.03)) d.tone -= 2;
+    },
+    collar: { color: C.khaki, deep: 4 },
+    more: (k) => { const { arms, chest } = k.b; for (const i of [0, 1] as const) { const d = i ? -1 : 1; k.lump(add(add(arms[i].a, chest.up, 5), chest.side, -d * 2.4), [4, 0.9, 2], k.plain('#98803f', 0.3), PART.extra); } },
+  },
+  suit: {
+    top: C.slate, legs: { color: C.slate, wide: [6.6, 5.4, 4.9], paint: (d, _k, _s, c, v) => { if (near(c, 1, 0.012)) d.tone += 1; if (v > 0.96) d.tone -= 0.6; } }, sleeve: { color: C.slate, to: 0.92, wide: [5, 4.5, 4.1], paint: (d, k, s, c, v) => { if (v > 0.86 && v < 0.9 && c < 0 && near(s, 0.3, 0.14)) set(d, k, C.ink, 1.4); } }, shoe: { kind: 'shoe', color: C.black }, girth: 1.06,
+    hem: { color: C.slate, drop: 8, flare: 1.4, stiff: true, paint: (d, _k, s, c, v) => { if (c > 0) { if (near(s, 0.05 - v * 0.14, 0.045)) d.tone -= 2; if (near(Math.abs(s), 0.58, 0.17) && near(v, 0.2, 0.07)) d.tone += near(v, 0.15, 0.03) ? -1.6 : 0.6; } else if (near(s, 0, 0.03)) d.tone -= 2; } },
+    chest: (d, k, s, c, v) => {
+      if (c <= 0) { if (near(s, 0, 0.025)) d.tone -= 1; return; }
+      const open = 0.5 * (1 - v / 0.78);
+      if (v < 0.78 && Math.abs(s) < open) { set(d, k, C.white, Math.abs(s) > open - 0.07 ? -1.6 : 0); if (Math.abs(s) < 0.1 + v * 0.06) set(d, k, C.ink, v < 0.1 ? 1 : 0); return; }
+      const lapel = open + 0.26 * Math.min(1, (0.84 - v) * 2.6);
+      if (v < 0.82 && Math.abs(s) < lapel) { d.tone += 0.8; if (Math.abs(s) > lapel - 0.07 || (near(v, 0.36, 0.02) && Math.abs(s) > open + 0.1)) d.tone -= 2.4; }
+      if (near(s, 0.04, 0.04) && v > 0.78) d.tone -= 1.8;
+      for (const y of [0.86]) if (near(s, -0.03, 0.055) && near(v, y, 0.028)) set(d, k, C.ink, 1);
+      if (near(s, 0.64, 0.13) && near(v, 0.4, 0.035)) set(d, k, C.white, 0.6); else if (near(s, 0.64, 0.16) && near(v, 0.45, 0.016)) d.tone -= 1.5;
+    },
+    collar: { color: C.white, deep: 1.8 },
+  },
+
+  // ---- Only for people who live there ----
+
+  apron: {
+    top: C.purple, legs: { color: C.ink, wide: [5.6, 4.4, 3.4] }, sleeve: { color: C.purple, to: 0.97, wide: [6.2, 5, 4], cuff: C.chalk }, shoe: { kind: 'shoe', color: C.black }, girth: 1.14,
+    hem: { color: C.purple, drop: 37, flare: 9, folds: 5, paint: (d, k, s, c, v) => { if (c > 0.05 && Math.abs(s) < 0.56 && v < 0.86) { set(d, k, C.white, 0.4); if (Math.abs(s) > 0.5 || v > 0.82) d.tone -= 1.2; if (near(s, -0.24, 0.16) && near(v, 0.3, 0.09)) { d.tone += near(v, 0.22, 0.014) ? -2 : near(Math.abs(s + 0.24), 0.155, 0.02) ? -1.2 : 0; } if (Math.hypot((s - 0.2) * 9, (v - 0.55) * 8) < 0.8) set(d, k, '#a8683c', 1.6); } else if (v > 0.96) d.tone -= 1; else if (near(v, 0.9, 0.02)) set(d, k, C.lilac, -0.6); } },
+    chest: (d, k, s, c, v) => {
+      if (near(v, 0.86, 0.05)) return set(d, k, C.white, Math.sin(s * 30) > 0.4 ? -1 : 0);
+      if (c > 0 && v > 0.2 && Math.abs(s) < 0.46 + v * 0.1) { set(d, k, C.white, 0.2); if (v < 0.24 || Math.abs(s) > 0.41 + v * 0.1) d.tone -= 1.1; return; }
+      if (near(Math.abs(s), c > 0 ? 0.46 : 0.4, 0.08) && v <= 0.86) return set(d, k, C.white);
+      if (chance(Math.floor(s * 9 + 20), Math.floor(v * 11), 5) > 0.8) set(d, k, C.lilac, -0.4);
+    },
+    collar: { color: C.chalk, deep: 3 },
+    more: (k) => {
+      k.lump(k.onChest(0, 0.16, false, 1.4), [1.7, 1.7, 0.9], k.plain(C.red, 0), PART.extra);
+      const { hips, chest } = k.b;
+      const at = add(k.onChest(0, 0.86, true, 1), chest.out, -0.5);
+      const w = k.plain(C.white, 1.6, 3);
+      for (const d of [-1, 1]) { k.rope([at, add(add(at, hips.side, d * 4), hips.up, 2.4), add(add(at, hips.side, d * 7), hips.up, 0)], [0.8, 2.6, 1.8], w, PART.extra, 0.4, hips.out); k.rope([at, add(add(at, hips.side, d * 2), hips.up, -10), add(add(add(at, hips.side, d * 3), hips.up, -19), hips.out, -3 - k.drag)], [0.7, 1.3, 1.5], w, PART.extra, 0.3, hips.out); }
+    },
+  },
+  jumper: {
+    top: '#3f7a46', legs: { color: C.brown, wide: [6.6, 5.2, 4.6] }, sleeve: { color: '#3f7a46', to: 0.97, wide: [5.6, 5, 4.5], cuff: '#2c5c3c', paint: (d, k, s, c, v) => { cable(d, k, s, c, v * 2); if (c < -0.1 && near(v, 0.5, 0.07) && Math.abs(s) < 0.7) set(d, k, '#8a5a34', 0.4); } }, shoe: { kind: 'shoe', color: C.brown }, girth: 1.22,
+    chest: (d, k, s, c, v) => {
+      if (v > 0.94) return set(d, k, '#2c5c3c', Math.sin(s * 44) > 0 ? 0.4 : -0.7);
+      if (c > 0 && v < 0.44 && Math.abs(s) < 0.4 * (1 - v / 0.46)) { set(d, k, C.white); if (near(s, 0, 0.06)) set(d, k, '#8c2c38', 0.5); return; }
+      if (c > 0 && v < 0.5 && Math.abs(s) < 0.4 * (1 - v / 0.46) + 0.12) return set(d, k, '#2c5c3c', 0.5);
+      cable(d, k, s, c, v);
+    },
+    collar: { color: C.white, deep: 2.6 },
+  },
+  bells: {
+    top: C.cyan, legs: { color: '#3a5a9c', to: 0.95, wide: [7.4, 6.2, 5.4], paint: (d, k, s, c, v, i) => { jeans(d, k, s, c, v); if (i === 0 && c > 0.3 && near(v, 0.5, 0.05) && Math.abs(s) < 0.6) set(d, k, C.orange, Math.sin(s * 20) > 0 ? 0.4 : -0.4); } }, sleeve: { color: C.cyan, to: 0.92, wide: [5.4, 5.2, 4.8], cuff: C.yellow, paint: (d, k, _s, _c, v) => { if ((v * 7) % 1 < 0.34) set(d, k, C.yellow); } }, shoe: { kind: 'sneaker', color: C.red, sole: C.white }, girth: 1.08,
+    chest: (d, k, s, c, v) => {
+      if (near(Math.abs(s), c > 0 ? 0.42 : 0.42 - v * 0.36, 0.11)) { set(d, k, C.red, 0.3); if (c > 0 && near(v, 0.8, 0.03)) set(d, k, C.gold, 1.4); return; }
+      if (v > 0.93) return set(d, k, v > 0.99 ? '#3a5a9c' : C.cyan, Math.sin(s * 44) > 0 ? 0 : -0.7);
+      if ((v * 5.4) % 1 < 0.34) set(d, k, C.yellow); if (c > 0 && near(s, 0, 0.3)) d.tone += Math.sin(s * 40 + v * 30) > 0.5 ? -0.6 : 0;
+    },
+    collar: { color: C.white, deep: 2.6 },
+    more: (k) => {
+      const { chest } = k.b;
+      const gold = k.plain(C.gold, 0);
+      // A bell for every shoulder strap, and one spare.
+      for (const [s, v] of [[0.42, 0.34], [-0.42, 0.34], [0.42, 0.56], [-0.42, 0.56], [0.42, 0.78]] as const) { const at = k.onChest(s, v, false, 2.2); const swing = Math.sin(k.t * 9 + s * 5 + v * 9) * 0.3 - k.drag * 0.4; k.r.tube([{ at, side: mul(chest.side, 0.6), out: mul(chest.out, 0.6), v: 0 }, { at: add(add(at, chest.up, -1.6), chest.side, swing), side: mul(chest.side, 1.9), out: mul(chest.out, 1.9), v: 0.6 }, { at: add(add(at, chest.up, -3.6), chest.side, swing * 2), side: mul(chest.side, 2.7), out: mul(chest.out, 2.7), v: 1 }], (d, a, x, y, z) => { gold(d, a, x, y, z); d.tone += x > 0.85 ? -1.4 : y > 0.1 ? 1 : 0; }, PART.extra); }
+      const at = k.onChest(0, 0.14, false, 2.2);
+      const red = k.plain(C.red, 1);
+      for (const d of [-1, 1]) k.rope([at, add(at, chest.side, d * 3.4), add(at, chest.side, d * 6)], [0.9, 2.2, 3], red, PART.extra, 0.5, chest.out);
+      k.lump(at, [1.3, 1.5, 1], k.plain(C.gold, 0), PART.extra);
+    },
+  },
 };
 
 function jeans(d: Dab, _k: Kit, s: number, c: number, v: number): void {
@@ -367,6 +526,8 @@ function dog(d: Dab, k: Kit, s: number, c: number, v: number): void {
     if (near(s, wave, 0.12)) set(d, k, C.yellow, near(s, wave - 0.04, 0.05) ? 1 : 0); else if (near(s, wave + 0.06, 0.13)) d.tone -= 1.2;
   } else if (Math.abs(s) < 0.66) d.tone -= 1.4; else if (Math.abs(s) < 0.76) d.tone += 1.2;
 }
+function stripes(d: Dab, k: Kit, x: number): void { const u = ((x % 1) + 1) % 1; if (u > 0.5) set(d, k, C.white); if (near(u, 0.5, 0.06)) d.tone -= 0.6; }
+function cable(d: Dab, _k: Kit, s: number, _c: number, v: number): void { const u = ((s * 3.2 + 9) % 1) - 0.5; d.tone += near(Math.abs(u), 0.24 + Math.sin(v * 26) * 0.1, 0.07) ? 1 : Math.abs(u) < 0.3 ? -0.3 : Math.sin(v * 60) > 0.3 ? -0.8 : 0; }
 function knit(d: Dab, _k: Kit, s: number, _c: number, _v: number): void { if (Math.sin(s * 22) > 0.5) d.tone -= 0.7; }
 
 // ---- Getting dressed ----

@@ -1,8 +1,9 @@
-/** Every place in the Drive-In, by the id of its room. */
+/** Every place that has been repainted, by scenario and by the id of its room. */
 import { Paint, S } from '../paint.ts';
 import type { Art } from './art.ts';
 import { behind } from './behind.ts';
 import { boothArt } from './booth.ts';
+import * as house from './dredge/index.ts';
 import { bedroom, dark, eyes, glare, highway, kitchen, ride, white } from './endings.ts';
 import { gate } from './gate.ts';
 import { lot } from './lot.ts';
@@ -12,10 +13,15 @@ import { snackBar } from './snackbar.ts';
 import { title } from './title.ts';
 import { tomb } from './tomb.ts';
 
-export const arts: Record<string, Art> = {
+const driveIn: Record<string, Art> = {
   lot, gate, snackBar, restroom, booth: boothArt, playground, behind, tomb, title,
   dark, white, eyes, ride, bedroom, highway, kitchen, glare1: glare(0.12), glare2: glare(0.35), glare3: glare(0.6), glare4: glare(0.85),
 };
+const all: Record<string, Record<string, Art>> = { drivein: driveIn, dredge: house.rooms };
+/** The games that have been remastered, by id. */
+export const remastered = Object.keys(all);
+/** The places of a game, by id. */
+export const artsOf = (game: string): Record<string, Art> => all[game] ?? {};
 
 /** How much room an object's painting gets around its box. */
 const ROUND = 26;
@@ -30,8 +36,8 @@ export function painted(art: Art, near: Paint, id: string, state: number, [x, y,
 }
 
 /** A whole place as one picture, seen from some point: for tests and previews. */
-export function composed(id: string, from = 0, wide = 320, states: Record<string, number> = {}, width = 320): { w: number; h: number; data: Uint8ClampedArray } {
-  const art = arts[id];
+export function composed(game: string, id: string, from = 0, wide = 320, states: Record<string, number> = {}, width = 320): { w: number; h: number; data: Uint8ClampedArray } {
+  const art = artsOf(game)[id];
   const [w, h] = [wide * S, 136 * S];
   const data = new Uint8ClampedArray(w * h * 4);
   const lay = (p: Paint, x: number, y: number) => {

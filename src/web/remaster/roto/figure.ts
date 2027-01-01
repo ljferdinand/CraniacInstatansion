@@ -18,7 +18,7 @@ export interface Look {
   /** Only this much of them shows above whatever they're behind, in room units from the feet. */
   above?: number;
   /** Something no kid has. */
-  extra?: 'whiskers' | 'spectacles';
+  extra?: 'whiskers' | 'spectacles' | 'both';
   grown?: boolean;
 }
 

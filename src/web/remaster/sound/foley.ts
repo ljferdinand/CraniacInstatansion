@@ -67,7 +67,7 @@ const stone = over(0.26, (rate, roll) => {
 });
 
 /** What the ground is made of, by place. */
-export const feet: Record<string, Made> = { outdoors: gravel, snackBar: tile, restroom: tile, booth: boards, behind: grass, tomb: stone, house: boards, car: grass };
+export const feet: Record<string, Made> = { outdoors: gravel, snackBar: tile, restroom: tile, booth: boards, behind: grass, tomb: stone, house: boards, car: grass, scullery: tile, attic: boards, cellar: stone };
 
 // ---- What just happened ----
 
@@ -178,6 +178,11 @@ export const effects: Record<Effect, Made> = {
     let x = 0;
     for (const [at, loud] of [[0, 1], [0.13, 0.6], [0.21, 0.4], [0.26, 0.28], [0.295, 0.2]]) for (const [hz, l] of [[4186, 1], [6920, 0.6], [9680, 0.3]]) x += Math.sin(TAU * hz * t) * hit(t, at, 0.075) * l * loud;
     return x * 0.24;
+  }),
+  ring: over(1.3, () => (t) => {
+    let x = 0;
+    for (const [at, loud] of [[0, 1], [0.16, 0.7], [0.33, 0.85]]) for (const [hz, l, gone] of [[1320, 1, 0.3], [2640, 0.5, 0.2], [3590, 0.35, 0.12], [5420, 0.2, 0.06]]) x += Math.sin(TAU * hz * t) * hit(t, at, gone) * l * loud;
+    return x * 0.26;
   }),
   rattle: over(0.5, (rate, roll) => {
     const f = [filter('band', 3100, 1.3, rate), filter('band', 1500, 1.8, rate)];
@@ -295,6 +300,17 @@ const creak: Made = over(1.2, (rate, roll) => {
 });
 const ember: Made = over(0.3, (rate, roll) => { const f = filter('high', 900, 0.7, rate); let k = 0; return (t) => { if (roll() < 0.0009) k = 1; k *= 0.94; return f(hiss(roll) * k) * Math.exp(-t * 6); }; });
 
+const boiler = over(7, (rate, roll) => {
+  const [f, fire] = [filter('low', 150, 0.9, rate), filter('band', 520, 0.7, rate)];
+  return (t) => { const n = hiss(roll); const breath = 0.6 + 0.4 * Math.sin((TAU * t) / 3); return f(n) * 0.9 * breath + fire(n) * 0.06 * breath + Math.sin(TAU * 50 * t) * 0.05; };
+});
+const pipe: Made = over(1.4, (rate, roll) => {
+  const f = filter('band', 900, 4, rate);
+  const hz = 210 + roll() * 190;
+  const taps = [0, 0.22 + roll() * 0.08, 0.5 + roll() * 0.2];
+  return (t) => { let x = 0; for (const at of taps) x += (Math.sin(TAU * hz * t) + 0.5 * Math.sin(TAU * hz * 2.7 * t) + 0.3 * Math.sin(TAU * hz * 5.2 * t)) * hit(t, at, 0.11) * 0.4 + f(hiss(roll)) * hit(t, at, 0.008); return x; };
+});
+
 export const places: Record<string, Place> = {
   /** The screen is a very large wall a long way off, and gives every loud noise back once. */
   outdoors: { bed: round(crickets, 6), loud: 0.5, wet: 0.12, echo: { seconds: 0.9, dark: 0.55, before: 0.03, slaps: [[0.17, 0.5], [0.34, 0.16]] }, strays: [{ make: owl, every: [22, 55], loud: 0.13 }, { make: car, every: [14, 40], loud: 0.22 }] },
@@ -305,4 +321,8 @@ export const places: Record<string, Place> = {
   tomb: { bed: round(wind(170, 1.2), 8), loud: 0.45, wet: 0.42, echo: { seconds: 3.2, dark: 0.45, before: 0.024 }, strays: [{ make: ember, every: [0.3, 1.4], loud: 0.2 }, { make: drip, every: [7, 19], loud: 0.15 }] },
   car: { bed: round(crickets, 6), loud: 0.14, wet: 0.08, echo: { seconds: 0.12, dark: 0.6, before: 0.002 } },
   house: { bed: round(icebox, 4), loud: 0.18, wet: 0.14, echo: { seconds: 0.45, dark: 0.5, before: 0.005 }, strays: [{ make: tock, every: [1, 1], loud: 0.1 }] },
+  scullery: { bed: round(icebox, 4), loud: 0.34, wet: 0.2, echo: { seconds: 0.6, dark: 0.15, before: 0.006 }, strays: [{ make: drip, every: [2, 6], loud: 0.16 }, { make: pipe, every: [14, 40], loud: 0.1 }] },
+  /** The wind has been trying to get in since it was built. */
+  attic: { bed: round(wind(260, 0.8), 8), loud: 0.34, wet: 0.16, echo: { seconds: 0.5, dark: 0.55, before: 0.006 }, strays: [{ make: creak, every: [5, 16], loud: 0.24 }] },
+  cellar: { bed: round(boiler, 6), loud: 0.45, wet: 0.34, echo: { seconds: 1.7, dark: 0.35, before: 0.014 }, strays: [{ make: drip, every: [1.4, 5], loud: 0.24 }, { make: pipe, every: [8, 24], loud: 0.2 }] },
 };

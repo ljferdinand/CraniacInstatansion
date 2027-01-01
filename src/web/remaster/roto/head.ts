@@ -325,6 +325,36 @@ export const cuts: Record<string, (s: Skull) => void> = {
     cap(s, TINT.set, { fringe: 20, sides: 11, nape: 5 }, 1.6, 1, c);
     for (const [x, h, z] of [[0, 27, 2], [5, 26, 2], [-5, 26, 2], [2.6, 23.6, 7], [-2.6, 23.6, 7], [7.6, 22, 4.4], [-7.6, 22, 4.4], [10.2, 18.4, 0], [-10.2, 18.4, 0], [10.8, 12.8, -2.6], [-10.8, 12.8, -2.6], [9.6, 7.6, -4.6], [-9.6, 7.6, -4.6], [0, 26.4, -5], [6, 24, -6], [-6, 24, -6], [3, 20, -11], [-3, 20, -11], [7.6, 15, -9.6], [-7.6, 15, -9.6], [0, 13.6, -12.4], [4.4, 8, -10.6], [-4.4, 8, -10.6]]) s.ball(x, h, z, 3.9, c);
   },
+  knot(s) {
+    // Pulled back so tight that it helps.
+    const c = combed(s.k, TINT.gray, 23, { streaks: 24 });
+    cap(s, TINT.gray, { fringe: 20.4, sides: 12, nape: 6, rag: 0.4 }, 1.3, 23, c);
+    s.ball(0, 28, -4.4, [5.6, 4.8, 5.4], (d, a, v, sn, cc) => { c(d, a, v, sn, cc); d.tone += Math.sin(a * 20 + v * 9) > 0.3 ? 0.7 : -0.8; });
+    s.lock([[-7, 27.4, -6], [0, 28.6, -2.6], [7.4, 29.6, -5]], [0.45, 0.45, 0.45], s.k.plain(DYE.gold, 0), 1, s.f.out, PART.extra);
+    for (const d of [-1, 1]) s.lock([[d * 8.6, 17, 3], [d * 9.8, 12, 2.6], [d * 9.2, 8, 3.4]], [1.1, 0.8, 0.2], c, 0.6);
+  },
+  beard(s) {
+    cuts.bald(s);
+    const w = combed(s.k, '#e4e0ea', 27, { streaks: 26, shine: 0 });
+    // The rest of his hair went here.
+    s.shell((d, a, v, sn, c) => { const t = Math.abs(a) * 360; if (v > (t < 20 ? 3.4 : t < 46 ? 4.6 + (t - 20) * 0.16 : 12) || t > 96) { d.gone = true; return; } w(d, a, v, sn, c); if (v > 3 && t < 20) d.tone -= 1; }, { grow: 1.7, from: -2, to: 13 });
+    for (const [x, h, z, r] of [[0, -2, 6, 3.6], [-4, -0.6, 5, 3.2], [4, -0.6, 5, 3.2], [0, -5, 5.4, 2.6], [-2.4, -3.8, 5.4, 2.4], [2.4, -3.8, 5.4, 2.4]]) s.ball(x, h, z, [r, r * 1.15, r * 0.8], (d, a, v, sn, c) => { w(d, a, v, sn, c); d.tone += Math.sin(sn * 9 + x) * 0.7; });
+  },
+  shock(s) {
+    // Every bell in the house is loose, and so is this.
+    const c = combed(s.k, TINT.chestnut, 29, { streaks: 14, along: 2, shine: 0.5 });
+    cap(s, TINT.chestnut, { fringe: 20, sides: 11, nape: 4 }, 1.8, 29);
+    for (let n = 0; n < 30; n++) {
+      const a = n * 2.39996;
+      const up = 1 - (n + 0.5) / 30 * 1.15;
+      const r = Math.sqrt(Math.max(0, 1 - up * up));
+      const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+      if (z > 0.35 && up < 0.45) continue;
+      const long = 5.4 + chance(n, 1, 8) * 5 + Math.max(0, up) * 2;
+      const b = (k: number, lift: number) => [x * (8 + k), 15 + up * (9 + k) + lift, -1.6 + z * (8.6 + k) - s.k.drag * k * 0.12];
+      s.lock([b(0, 0), b(long * 0.55, 0.6), b(long, 1.4 + chance(n, 2, 8) * 3)], [2.9, 2.1, 0.3], c, 0.9);
+    }
+  },
   paperhat(s) {
     cap(s, TINT.black, { fringe: 18.6, sides: 11, nape: 5 }, 1, 19);
     const { f, k } = s;
