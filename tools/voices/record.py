@@ -22,7 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('game'); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--who'); ap.add_argument('--named', action='store_true')
 ap.add_argument('--batch', type=int, default=16); ap.add_argument('--limit', type=int)
 ap.add_argument('--model', default='Qwen/Qwen3-TTS-12Hz-1.7B-Base'); ap.add_argument('--ears', default='vendor/parakeet')
-ap.add_argument('--out', default='recordings')
+ap.add_argument('--out', default='recordings'); ap.add_argument('--recut', action='store_true', help='only check where long lines were cut')
 
 def mood(text):
     loud = len(re.findall(r"\b[A-Z][A-Z']{2,}\b", text)) + text.count('!')
@@ -98,6 +98,39 @@ def trim(y):
     t, _ = librosa.effects.trim(y, top_db=42)
     return t if len(t) > RATE // 20 else y
 
+def save(f, y):
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    y = y.copy(); n = min(120, len(y) // 4); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n)
+    sf.write(f + '.part', y, RATE, format='FLAC'); os.replace(f + '.part', f)
+
+def recut(lines, path, ears):
+    """Listens to both sides of every page turn. Where a word landed on the wrong side, tries the other quiet moments nearby."""
+    todo = []
+    for l in lines:
+        for p, q in zip(l['pages'], l['pages'][1:]):
+            pair = [(path(l['who'], x['name']), words(spoken(re.sub(r'\*[^*]*\*', ' ', x['text'])))) for x in (p, q) if x['name']]
+            if len(pair) == 2 and all(w and os.path.exists(f) for f, w in pair): todo.append(pair)
+    def wrong(pairs, clips):
+        heard = ears.hear([np.concatenate([np.zeros(RATE // 5, np.float32), c, np.zeros(RATE // 5, np.float32)]) for two in clips for c in two])
+        return [sum(align(w, [x for x, _ in h])[0] for (_, w), h in zip(pair, heard[2 * i:])) for i, pair in enumerate(pairs)]
+    read = lambda f: sf.read(f, dtype='float32')[0]
+    off = moved = 0
+    for i in range(0, len(todo), 16):
+        pairs = todo[i:i + 16]; clips = [[read(f) for f, _ in pair] for pair in pairs]
+        for pair, (x, y), was in zip(pairs, clips, wrong(pairs, clips)):
+            if not was: continue
+            off += 1; both = np.concatenate([x, y]); h = RATE // 100; reach = int(0.7 * RATE)
+            e = np.convolve(both ** 2, np.ones(3 * h), 'same')[::h]
+            lo, hi = max(1, (len(x) - reach) // h), min(len(e) - 1, (len(x) + reach) // h)
+            dips = sorted((j for j in range(lo, hi) if e[j] <= e[j - 1] and e[j] <= e[j + 1]), key=lambda j: e[j])[:10]
+            if not dips: continue
+            tries = [[both[:j * h], both[j * h:]] for j in dips]
+            scores = wrong([pair] * len(tries), tries); best = int(np.argmin(scores))
+            if scores[best] < was:
+                moved += 1
+                for (f, _), c in zip(pair, tries[best]): save(f, trim(c))
+    print(f'{len(todo)} page turns checked, {off} sounded off, {moved} moved', flush=True)
+
 def main():
     a = ap.parse_args(); t0 = time.time()
     device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
@@ -106,6 +139,7 @@ def main():
     lines = json.load(open(f'build/sheets/{a.game}/lines.json'))
     path = lambda who, name: f'{a.out}/{a.game}/{who}/{name}.flac'
     who = a.who and a.who.split(',')
+    if a.recut: return recut([l for l in lines if not who or l['who'] in who], path, Ears(a.ears, torch.get_num_threads()))
     todo = [l for l in lines if (a.named or not l['named']) and (not who or l['who'] in who) and any(p['name'] and not os.path.exists(path(l['who'], p['name'])) for p in l['pages'])]
     todo = [l for l in todo if words(spoken(' '.join(p['text'] for p in l['pages'])))]
     if a.limit: todo = todo[:a.limit]
@@ -143,13 +177,12 @@ def main():
                 ends = [0] + cut(y, [p['text'] for p in pages], want, h, at) + [len(y)]
                 for p, s, e in zip(pages, ends, ends[1:]):
                     if not p['name'] or not words(re.sub(r'\*[^*]*\*', ' ', p['text'])): continue
-                    f = path(l['who'], p['name']); os.makedirs(os.path.dirname(f), exist_ok=True)
-                    piece = y[s:max(e, s + 480)].copy(); n = min(120, len(piece) // 4); piece[:n] *= np.linspace(0, 1, n); piece[-n:] *= np.linspace(1, 0, n)
-                    sf.write(f + '.part', piece, RATE, format='FLAC'); os.replace(f + '.part', f)
+                    save(path(l['who'], p['name']), y[s:max(e, s + 480)])
                 if score > max(1, len(want) * 0.12): open(f'{a.out}/{a.game}/check.txt', 'a').write(f"{l['who']} | {l['text']} | {' '.join(w for w, _ in h)}\n")
                 l['best'] = None; done += 1
             queue = sorted(queue + again, key=lambda l: len(l['say']))
             spent = time.time() - t0
             print(f'{done}/{len(todo)}  {made / 60:.1f} min of speech in {spent / 60:.1f}', flush=True)
+    recut(todo, path, ears)
 
 if __name__ == '__main__': main()
