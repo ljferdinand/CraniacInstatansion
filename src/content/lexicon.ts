@@ -73,6 +73,11 @@ export const spelled: Lexicon = {
   hankie: 'HH AE1 NG K IY0', kink: 'K IH1 NG K', kssht: 'K S SH T', merriment: 'M EH1 R IH0 M AH0 N T', mmm: 'M M M', "nana'd": 'N AE1 N AH0 D', plonk: 'P L AA1 NG K', scuse: 'S K Y UW1 Z',
   slippy: 'S L IH1 P IY0', snowsuit: 'S N OW1 S UW2 T', "somebody'll": 'S AH1 M B AA2 D IY0 AH0 L', southest: 'S AW1 TH AH0 S T', stretchy: 'S T R EH1 CH IY0', sulky: 'S AH1 L K IY0',
   summery: 'S AH1 M ER0 IY0', tink: 'T IH1 NG K', tinks: 'T IH1 NG K S', toasty: 'T OW1 S T IY0', tocka: 'T AA1 K AH0', whisking: 'W IH1 S K IH0 NG', zingiest: 'Z IH1 NG IY0 AH0 S T', zwip: 'Z W IH1 P',
+  // Tender Machines.
+  beanbags: 'B IY1 N B AE2 G Z', blinker: 'B L IH1 NG K ER0', booped: 'B UW1 P T', chalky: 'CH AO1 K IY0', crouches: 'K R AW1 CH IH0 Z', deviled: 'D EH1 V AH0 L D', dongle: 'D AO1 NG G AH0 L', dongles: 'D AO1 NG G AH0 L Z',
+  doomy: 'D UW1 M IY0', fwip: 'F W IH1 P', geust: 'JH UW1 S T', hnnngh: 'HH AH1 N N NG', hoodie: 'HH UH1 D IY0', hoodies: 'HH UH1 D IY0 Z', hotdesk: 'HH AA1 T D EH2 S K', kickstand: 'K IH1 K S T AE2 N D',
+  middles: 'M IH1 D AH0 L Z', mixtape: 'M IH1 K S T EY2 P', sliders: 'S L AY1 D ER0 Z', smoothie: 'S M UW1 DH IY0', spottable: 'S P AA1 T AH0 B AH0 L', tbd: 'T IY1 B IY1 D IY1',
+  thumbprint: 'TH AH1 M P R IH2 N T', trapdoor: 'T R AE1 P D AO2 R', whiteboard: 'W AY1 T B AO2 R D',
   // The trailer, played backward.
   ylno: 'IH0 L N OW1', hserf: 'HH S ER1 F', gnipparw: 'N IH1 P AH0 R AW2', nac: 'N AE1 K', dnes: 'D N EH1 Z', mih: 'M IH1', kcab: 'K AE1 B',
   // Spelled one way and said two. This is the one we use more.

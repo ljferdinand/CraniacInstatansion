@@ -15,6 +15,8 @@ There are five scenarios to choose from:
 - **Station Zero**: eleven people work at the bottom of the world, and tonight the cook laid twelve plates. Eight places and a
   whodunit: three clues say who the extra one is, a fourth says whether it's a nice one, and then somebody has to say so.
 
+The computer that lists them says `READY.` underneath. It's polite to say something back.
+
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. Nearly every night also has
 another way to win, and now and then something stranger. It also casts three different kids from 16 heads, 5 skin
@@ -40,7 +42,8 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | Pick a verb, then a thing | Left click or tap, or the keys `QWERT` / `ASDFG` / `ZXCVB`, laid out like the verbs |
 | What is (look) | Right click |
 | Switch kids | The verb New kid |
-| Turn music off, or make people speak, babble or keep quiet | The buttons under the game (browser only) |
+| Turn music off, or make people speak, babble or keep quiet | The buttons under the game, or **Settings** (browser only) |
+| Switch the Drive-In between Original and Remastered | **Settings**: the gear, or `Esc` (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
 Look at another kid (What is) to hear what they've seen, and heckle one to find out how they take it. Friends remember.
@@ -48,6 +51,15 @@ Look at another kid (What is) to hear what they've seen, and heckle one to find 
 **Watch a demo** makes the game play itself, at double speed: a full win, a win with a kid missing, then every way to lose a kid, every way to ruin a night, and every
 bad ending. Pick any of them from the list. Your own game waits, and nothing in a demo is saved or counts. After changing the
 catalog, run `npm run build:demos` to work the demos out again, or `npm run build:demos -- dredge` for one scenario. Demos are for the browser only.
+
+## Drive-In Remastered
+
+The Drive-In can also be played as a hand-inked cartoon: every place and person redrawn, word balloons, a band instead of a sound chip, voices with a
+modeled throat, footsteps and weather. It is the same game underneath, so the nights, puzzles, lines, endings and saves are the same too. Pick it on the
+cover, or switch in **Settings** at any moment: the night carries on from exactly where it was. It is for the browser only.
+
+Everything in it is drawn or worked out by code in `src/web/remaster`, apart from its lettering: Mali, Boogaloo, Oleo Script, Bungee and Creepster, all under
+the SIL Open Font License, from [Fontsource](https://fontsource.org).
 
 ## Rewrite what they say
 
@@ -98,13 +110,14 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
+| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is Drive-In Remastered: `rooms/`, `people/` and `sound/` |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
-| `src/web` | The browser page |
 | `src/scumm` | The ScummVM exporter |
 
 ## Credits
 
 - Font: [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper, public domain.
 - Pronunciations: the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), Carnegie Mellon University. Its license is in `src/content/lexicon.ts`.
+- 3D drawing in the browser: [three.js](https://threejs.org) (MIT). Fonts: Creepster by Font Diner (SIL Open Font License) and Special Elite by Astigmatic (Apache License 2.0).
 - ScummVM games are compiled with [ScummC](https://github.com/AlbanBedel/scummc) by Alban Bedel (GPL). It is
   downloaded as a separate tool and is not part of this repository.

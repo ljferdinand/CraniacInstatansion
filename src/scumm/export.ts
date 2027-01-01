@@ -254,7 +254,8 @@ ${talks.map(talkScript).join('\n')}` : '';
       if (kids.includes(s.place)) facing.set(s.place, { room: s.room, to: ANGLE[s.at.face] });
       return [
         `putActorAt(${thing(s.place)}, ${s.at.x}, ${s.at.y}, ${r(s.room)});`,
-        `setCurrentActor(${thing(s.place)});`, `setActorDirection(${ANGLE[s.at.face]});`,
+        // Somebody out of sight keeps the picture they last had. Putting the costume on again makes ScummVM draw them the way they face now.
+        `setCurrentActor(${thing(s.place)});`, `setActorDirection(${ANGLE[s.at.face]});`, `setActorCostume(c_${s.place});`,
       ];
     }
     if ('cut' in s) {

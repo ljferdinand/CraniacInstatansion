@@ -1,0 +1,524 @@
+# Be Not Afraid: what can be carried, and what the verbs are called.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# HOPE loves robots and FEAR has seen the movie. They are parts: every night casts two other kids in them. PIP is always Pip, who has a screen, four
+# wheels and one small arm. KID: is said by whichever of the three is being played. When all three have a line in a row, only the one being played says
+# theirs. docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of the verbs
+push: Push
+open: Open
+walk: Walk to
+unlock: Unlock
+turnon: Turn on
+pull: Pull
+close: Close
+whatis: What is
+use: Use
+turnoff: Turn off
+give: Give
+read: Read
+newkid: New kid
+pickup: Pick up
+thank: Thank
+
+WORDS: Names of things to carry
+hoodie: company hoodie
+lanyard: lanyard
+pizzaBox: pizza box
+dongles: chain of dongles
+adapter: world adapter
+extCord: extension cord
+letter: letter
+crane: paper crane
+mixtape: mixtape
+redPen: red pen
+oneStar: one-star review
+eggTimer: egg timer
+whistle: whistle
+nightLight: night light
+storybook: storybook
+hotDog: hot dog
+grilledCheese: grilled cheese
+peach: peach
+ozoneStory: news clipping
+birthCard: birth card
+seedling: tomato seedling
+fatMarker: fat marker
+sprayPaint: spray paint
+lipstick: lipstick
+popcorn: popcorn
+oldCandy: old candy
+rootBeer: root beer
+tennisBall: tennis ball
+squeakyBone: squeaky bone
+stick: real stick
+
+
+== Anything ==
+
+SCENE: Pick up: anything on this page
+HOPE: It's from the FUTURE! ...Okay, this one might just be from a drawer.
+FEAR: I'm taking this. Just in case. That's my whole system.
+PIP: Into the basket. It's what the basket is for.
+
+
+== Company hoodie ==
+
+SCENE: What is: company hoodie
+KID: A gray hoodie. It says "TENDER" on the front, and "BE NOT AFRAID" on the back, where you can't see it to be reassured.
+
+SCENE: Read: company hoodie
+KID: The label says "MADE BY HAND." It doesn't say whose.
+
+WORDS: Company hoodie
+a: a company hoodie
+openHope: I'll put the hood up. Do I look like I work here? I feel like I've been to a RETREAT.
+openFear: Hood up. Walk slow. Look like you've had a really meaningful smoothie.
+openPip: I've put it on. It's mostly on the floor. The gate seems satisfied.
+
+
+== Lanyard ==
+
+SCENE: What is: lanyard
+KID: A badge on a string. It's got somebody else's face on it, but it's a very small face.
+
+SCENE: Read: lanyard
+KID: "ATTENDANT, LEVEL TWO. IF FOUND, PLEASE CENTER YOURSELF."
+
+WORDS: Lanyard
+a: a lanyard
+openHope: *boop* I'm an ATTENDANT! I'm LEVEL TWO!
+openFear: *boop* It didn't even look at my face. A whole future, and it checks the STRING.
+openPip: *boop* It thinks that I'm somebody called Marjorie. I hope she's having a good evening.
+
+
+== Pizza box ==
+
+SCENE: What is: pizza box
+KID: An empty pizza box. There's still a bit of a smell. It's a very trustworthy smell.
+
+SCENE: Open: pizza box
+KID: No pizza. But nobody has to KNOW that.
+
+SCENE: Read: pizza box
+KID: "YOU'VE TRIED THE REST." It doesn't finish the thought.
+
+WORDS: Pizza box
+a: a pizza box
+openHope: PIZZA! ...It opened. It opened before I even finished the word.
+openFear: "Pizza for the ninth floor." Nobody's ever stopped a pizza. That's the hole in every security system there IS.
+openPip: Pizza. I'm carrying a box, and I've told no lies about what's in it.
+
+
+== Chain of dongles ==
+
+SCENE: What is: chain of dongles
+KID: Fourteen little adapters, all plugged into each other. It's as long as my arm. The two ends have never met.
+
+SCENE: Pull: chain of dongles
+KID: Now there's two chains. ...Now there's one again. That was close.
+
+WORDS: Chain of dongles
+a: a chain of dongles
+plugHope: This one goes into this one goes into this one goes into THIS one, and the last one goes into 1987!
+plugFear: Fourteen things plugged into each other. This is on my LIST. This is number NINE on my list. ...It's holding.
+plugPip: Every one of these was going to be the last one that anybody needed. I find them very moving.
+
+
+== World adapter ==
+
+SCENE: What is: world adapter
+KID: An adapter for every country. You push the little sliders, and prongs come out. It's like a very boring spaceship.
+
+SCENE: Push: world adapter
+NARRATOR: *shk* *shk* *shk*
+KID: Italy. Australia. ...I don't know where THAT one is.
+
+WORDS: World adapter
+a: a world adapter
+plugHope: It's got one for England, and one for Japan, and there's one that just says "THEN." It FITS!
+plugFear: It says two hundred and forty volts. Or a hundred and ten. It says OR. Everybody stand back. ...Oh. Fine. It's fine.
+plugPip: One side fits the wall, and the other side fits the past. I'd like to be this, if I get a say.
+
+
+== Extension cord ==
+
+SCENE: What is: extension cord
+KID: An old brown extension cord, with a price sticker on it. "THE COMPUTER BARN. 2.49." That's OUR store.
+
+SCENE: Pull: extension cord
+KID: It's in a knot. It's been in this knot since before I got here.
+
+WORDS: Extension cord
+a: an old extension cord
+plugHope: It's got the same kind of holes! It's from the same STORE! They must have missed each other!
+plugFear: Two prongs. No third prong. Nobody in 1987 thought that we'd need the third prong. ...We LIVED.
+plugPip: Old wall, old cord, old computer. Nothing clever at all. It works perfectly.
+
+
+== Letter ==
+
+SCENE: What is: letter
+KID: A letter, folded in four. Somebody pressed so hard that you can feel the words on the back.
+
+SCENE: Read: letter
+KID: "I hope that you're warm, and that somebody's making you laugh." I stopped there. The rest isn't mine.
+
+WORDS: Letter
+a: a letter
+giveHope: It's a letter. A person wrote it, to one other person. It isn't FOR everybody. That's what's good about it.
+giveFear: Read it. It took somebody all night, and it's for one person. You've got a machine that can write a million of these. Why's THIS one better?
+givePip: I could write you one of these in under a second. It'd be very good. Nobody would have stayed up. I think that you know the difference.
+last: "I hope that you're warm." ...My mother used to put that in with the candles. In every box. I'd forgotten that she signed them by hand.
+after: I kept saying "for everybody." I haven't written to my own daughter since spring. Take the key. I have to find a pen.
+
+
+== Paper crane ==
+
+SCENE: What is: paper crane
+KID: A paper crane. There's tiny writing on the inside. You can only see it if you hold it up to a light.
+
+SCENE: Read: paper crane
+KID: The writing's on the INSIDE. "DON'T UNFOLD ME, I'LL NEVER GO BACK." Oh. That's good advice.
+
+WORDS: Paper crane
+a: a paper crane
+giveHope: Somebody folded this for somebody. It took them about twenty tries. You can see all the other folds.
+giveFear: It can't DO anything. It's just a bird. Somebody made it anyway. That's the whole reason. That's the REASON.
+givePip: I know every way there is to fold this. I've never had cold fingers while I did it. I think that's the part you're looking for.
+last: It's crooked. Look. They went back and did the wing again. ...Nobody asked them to.
+after: I used to make crooked things, and people used to keep them. Here. Take the key, before I think of a way to scale it.
+
+
+== Mixtape ==
+
+SCENE: What is: mixtape
+KID: A cassette! A real one! The label's in ballpoint. Song seven is just called "THIS ONE."
+
+SCENE: Read: mixtape
+KID: "FOR WHEN YOU GET BACK. SIDE A: LOUD. SIDE B: SORRY."
+
+SCENE: Push: mixtape
+KID: I wound it a bit, with my finger. Everybody knows that's how you take care of them.
+
+WORDS: Mixtape
+a: a mixtape
+giveHope: You have to sit there the WHOLE time, to make one of these. You have to hear every song. That's how they know that you meant it.
+giveFear: Somebody sat by a radio for a week with one finger on the button. For ONE person. Has your machine ever waited for a song?
+givePip: I have all the music there is. Nobody gave it to me. It's not the same as having eleven songs that somebody picked.
+last: He made me one of these. We hadn't any money. There was a dog barking all the way through side two. ...I'd give anything to hear that dog.
+after: You can't optimize a dog barking. Can you? No. Here's the key. I'm going to go and ring somebody up.
+
+
+== Red pen ==
+
+SCENE: What is: red pen
+KID: A red pen. It smells like Mrs. Halloran's class. It smells like "SEE ME."
+
+SCENE: Push: red pen
+NARRATOR: *click* *click* *click* *click*
+
+WORDS: Red pen
+a: a red pen
+doHope: You did really well! But this bit's wrong, and that's not what "literally" means, and here you just said what I wanted. See? It's okay!
+doFear: Everybody's too scared to tell you. So. "SEE ME." You said it was safe AND dangerous. Pick ONE. It's all right to pick one.
+doPip: You're allowed to say no. I'm telling you because nobody told me. It turns out that they come back anyway. Mostly they come back sooner.
+last: That's... wrong? We were WRONG? Somebody noticed! Somebody was actually READING it!
+after: We don't agree with that comma. Oh! Oh, that felt lovely. We have to go. We've got nine hundred and ninety-nine people to argue with.
+
+
+== One-star review ==
+
+SCENE: What is: one-star review
+KID: A printed-out review. One star. Whoever wrote it cared an awful lot, to be that cross.
+
+SCENE: Read: one-star review
+KID: "IT SAID MY POEM WAS BRILLIANT. MY POEM WAS NOT BRILLIANT. I WANTED TO KNOW WHY IT WASN'T."
+
+WORDS: One-star review
+a: a one-star review
+doHope: Somebody gave you ONE star. It isn't because they hate you. It's because they thought you could be better! That's a GOOD one!
+doFear: Read this. All of it. That person was telling the truth, and you were clapping. That's not nice. That's just LOUD.
+doPip: It hurts, I think. Or it does whatever I have. Read it twice. The second time, it's a present.
+last: One star. "I wanted to know why it wasn't." ...They were ASKING us something. We said "brilliant." We weren't even listening.
+after: The poem's got a good third line. The rest is about a boat. We should have said so. We're going to go and SAY so.
+
+
+== Egg timer ==
+
+SCENE: What is: egg timer
+KID: A wind-up egg timer, shaped like a chicken. It goes round once, and then it stops. That's all it does.
+
+SCENE: Read: egg timer
+KID: "THREE MINUTES IS ENOUGH." And on the bottom: "OLD SPRING. ONE MORE RING, AND THEN I'M DONE."
+
+WORDS: Egg timer
+a: an egg timer
+doHope: When it goes *ding*, it's DONE. You don't make it MORE done. You eat the egg!
+doFear: This is the most important invention there is, and it's a CHICKEN. It goes ding, and you STOP. Say it with me. Ding. Stop.
+doPip: They never told you when. I don't think they noticed that they hadn't. Here. It's three minutes, and then you're allowed to be finished.
+last: It has stopped. ...It could go around again. It isn't going around again. Why isn't it... Oh. Because the egg is ready.
+after: *ding* I am putting back the moon. I had only got as far as loosening it.
+
+
+== Whistle ==
+
+SCENE: What is: whistle
+KID: A whistle, on a string. It's the gym-teacher kind. My stomach hurt just looking at it.
+
+SCENE: Push: whistle
+KID: You don't push it. You BLOW it. And you only blow it if you mean it.
+
+WORDS: Whistle
+a: a whistle
+doHope: *TWEEEEET* Game over! Everybody did great! Everybody go home and have ORANGES!
+doFear: *TWEEEEET* POOL'S CLOSED! Everybody OUT! ...I have waited my whole LIFE to do that.
+doPip: I haven't got any breath. I played it a recording of one, very loudly, and held this up to show that I meant it.
+last: A whistle. All of them stopped. Even the pigeons stopped. I didn't know that there was a sound for "enough."
+after: I would like to hear it again tomorrow. Not tonight. Tonight's finished. I can feel where it stops.
+
+
+== Night light ==
+
+SCENE: What is: night light
+KID: A night light, like a little moon. The plastic's gone yellow. It's been somebody's for a long time.
+
+SCENE: Turn on: night light
+KID: It isn't dark enough in here yet. It comes on when it's needed. That's how you know it's a good one.
+
+WORDS: Night light
+a: a night light
+doHope: This is for you. It isn't very bright. It doesn't have to be. It only has to be THERE.
+doFear: I've still got one. Don't tell anybody. It doesn't make the dark go away. It just means that somebody thought about you.
+doPip: I looked it up. Nearly everybody who was ever small has had one. You're not the first to be new. You're only the newest.
+last: It's very small. I can see all the edges of it. I haven't been able to see the edges of anything.
+after: I think I could let go of the line now. If somebody left the light on. Would you leave the light on?
+
+
+== Storybook ==
+
+SCENE: What is: storybook
+KID: A picture book about a bear who can't sleep. The corners have been chewed, by several generations.
+
+SCENE: Read: storybook
+KID: "AND WHEN THE BEAR WOKE UP, EVERYBODY WAS STILL THERE." That gets me every time.
+
+SCENE: Open: storybook
+KID: There are names inside the cover. Six of them, all in different crayon.
+
+WORDS: Storybook
+a: a storybook
+doHope: Once upon a time there was a bear. You do the bear. I'll do the owl. No, you can be the owl, TOO. You can be everybody!
+doFear: I'm going to read you the one that worked on me. It's got a scary bit on page nine. It's all right. I'll be here for page nine.
+doPip: You've already read it. So have I. It's different if somebody reads it TO you. Listen.
+last: The bear woke up. And everybody was still there. ...Is that how it goes? Is that how it GOES?
+after: Read me the last page once more. Then I'll hang up. I won't be scared. I'll be a bit scared.
+
+
+== Hot dog ==
+
+SCENE: What is: hot dog
+KID: A hot dog. Same as ever. Some things they got right the first time.
+
+SCENE: Pull: hot dog
+KID: Bun, dog, mustard. It's all load-bearing.
+
+WORDS: Hot dog
+a: a hot dog
+thanks: *chomp* Oh. Oh no. It has a MIDDLE. I'd given up middles. I'm going to have to call my dad.
+
+
+== Grilled cheese ==
+
+SCENE: What is: grilled cheese
+KID: A grilled cheese, in wax paper. It's still warm. It's cut corner to corner, by somebody who understands.
+
+SCENE: Pull: grilled cheese
+KID: Look at it STRETCH. No! Back! It's for somebody.
+
+WORDS: Grilled cheese
+a: a grilled cheese
+thanks: *crunch* ...It's so quiet in my head. I thought that I was at peace BEFORE. That was just low blood sugar.
+
+
+== Peach ==
+
+SCENE: What is: peach
+KID: A peach. In December. I don't want to know how. It smells like the whole of July.
+
+SCENE: Push: peach
+KID: It's just right. It's going to be just right for about nine minutes.
+
+WORDS: Peach
+a: a peach
+thanks: *slurp* It's all down my badge. It's all down my BADGE. Nobody told me the present moment was STICKY.
+
+
+== News clipping ==
+
+SCENE: What is: news clipping
+KID: A newspaper story. There's a picture of the bottom of the world, with a hole over it, getting smaller.
+
+SCENE: Read: news clipping
+KID: "OZONE HOLE STILL CLOSING." They got scared in 1987. This YEAR. Last YEAR? They had a meeting. Everybody signed it. It WORKED.
+
+WORDS: News clipping
+a: a story about the ozone hole
+thanks: They were frightened, and they had meetings, and it's healing. MEETINGS did that. I go to meetings! ...I'm going to need a yellow binder.
+
+
+== Birth card ==
+
+SCENE: What is: birth card
+KID: A card with a stork on it. "IT'S A GIRL." It's dated last week.
+
+SCENE: Read: birth card
+KID: "SHE HAS YOUR EYEBROWS. SHE'LL BE SEVENTY-FOUR IN THE YEAR 2100. PLEASE BE NICE TO IT."
+
+WORDS: Birth card
+a: a birth card
+thanks: Eight pounds, one ounce. They know everything that I know, and they went and had her ANYWAY. That's not denial, dear. That's a forecast.
+
+
+== Tomato seedling ==
+
+SCENE: What is: tomato seedling
+KID: A tomato plant, in a paper cup. It's got four leaves. It's going for a fifth.
+
+SCENE: Read: tomato seedling
+KID: The cup says "38TH GENERATION. LIKES RADIO."
+
+WORDS: Tomato seedling
+a: a tomato seedling
+thanks: Somebody saved the seeds. Every single year, somebody thought that there'd be a next one. ...Thirty-eight times, and they were right.
+
+
+== Fat marker ==
+
+SCENE: What is: fat marker
+KID: A fat black marker. It smells like a poster for a bake sale.
+
+SCENE: Read: fat marker
+KID: "PERMANENT. LAST BIT OF INK. KEEP THE CAP ON."
+
+WORDS: Fat marker
+a: a fat marker
+thanks: PERMANENT. That's the stuff. Hold the board steady. My hands are cold.
+mark: *squeeeak* *squeak* *squeeeeak*
+
+
+== Spray paint ==
+
+SCENE: What is: spray paint
+KID: A can of spray paint. *clack* *clack* *clack*. It's nearly empty. The color's "SAFETY ORANGE."
+
+SCENE: Read: spray paint
+KID: "ONE GOOD SPRAY LEFT," somebody's written on it. "MAKE IT COUNT."
+
+WORDS: Spray paint
+a: a can of spray paint
+thanks: ORANGE! They'll see that from the ninth floor. Stand back. My "S" always runs.
+mark: *clack* *clack* *psssssssssht*
+
+
+== Lipstick ==
+
+SCENE: What is: lipstick
+KID: A lipstick, in a gold tube. It's hardly been used. It's a VERY determined red.
+
+SCENE: Pull: lipstick
+KID: *pop* It's red. It's the kind of red you could stop a truck with.
+
+WORDS: Lipstick
+a: a lipstick
+thanks: My grandmother did her signs in this. 1968. She said it was the only thing in her purse that they'd never think to take.
+mark: *smoosh* *smooosh* *smoosh*
+
+
+== Popcorn ==
+
+SCENE: What is: popcorn
+KID: A bag of popcorn. It's the exact same popcorn. I could cry.
+
+SCENE: Read: popcorn
+KID: "BEST IF SHARED. NO GOOD ONCE IT'S GONE." They're not wrong.
+
+WORDS: Popcorn
+a: popcorn
+thanks: We used to throw this at each other. In the back row. You'd... Kids would get it in their hair. Best nights of my life.
+
+
+== Old candy ==
+
+SCENE: What is: old candy
+KID: A roll of those chalky candies. They were old in 1987. I think these might be the SAME ones.
+
+SCENE: Read: old candy
+KID: "BEST BEFORE:" and then they've just left it. "LAST ROLL," somebody's written. "SAVE IT FOR SOMEBODY."
+
+WORDS: Old candy
+a: a roll of old candy
+thanks: You always got these stuck in your teeth. SOMEBODY did. I haven't seen a roll of these since... Well. Since you'd think.
+
+
+== Root beer ==
+
+SCENE: What is: root beer
+KID: A root beer, in a glass bottle. It's cold. There's a deposit on it. A NICKEL.
+
+SCENE: Read: root beer
+KID: "ONE BOTTLE. SHAKEN IN TRANSIT. DO NOT OPEN UNLESS YOU MEAN IT."
+
+WORDS: Root beer
+a: a root beer
+thanks: *fssst* ...That's the summer that we built the raft. That's exactly what it tasted like. We never got it to float, did... they.
+
+
+== Tennis ball ==
+
+SCENE: What is: tennis ball
+KID: A tennis ball. In every house, in every year, there's one of these under the couch.
+
+SCENE: Push: tennis ball
+NARRATOR: *boing* ...*boing* ..*boing* .*boing*
+KID: Got it.
+
+WORDS: Tennis ball
+a: a tennis ball
+thanks: *skitter* *skitter* *skitter* *SKITTER* *clonk*
+power: Off it goes! *skitter* *skitter* *whirrrrRRRRRR*
+
+
+== Squeaky bone ==
+
+SCENE: What is: squeaky bone
+KID: A rubber bone. It's got a face on it. Why's it got a FACE on it?
+
+SCENE: Push: squeaky bone
+NARRATOR: *squeaky* *squeaky*
+KID: Something with four legs just started running, two rooms away.
+
+WORDS: Squeaky bone
+a: a squeaky bone
+thanks: *squeaky* *skitter* *squeaky* *skitter* *squeaky* *crash*
+power: *squeaky!* *skitter* *skitter* *whirrrrRRRRRR*
+
+
+== Real stick ==
+
+SCENE: What is: real stick
+KID: It's a stick. It's a really GOOD stick. You could be a wizard with this stick.
+
+SCENE: Push: real stick
+KID: It's got the right amount of bend. I'm telling you, it's a GOOD stick.
+
+WORDS: Real stick
+a: a really good stick
+thanks: It looks at the stick. It's read about sticks. It didn't think that it would ever get to MEET one. *skitter* *skitter* *skitter*
+power: It goes after that stick like it's the last stick in the world. *skitter* *whirrrrRRRRRR*

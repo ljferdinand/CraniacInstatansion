@@ -1,0 +1,756 @@
+# Be Not Afraid: small talk, gossip and what everybody notices. The game picks whatever fits the moment.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# HOPE loves robots and FEAR has seen the movie. They are parts: every night casts two other kids in them. PIP is always Pip, who has a screen, four
+# wheels and one small arm. PAL is the friend who holds the door, and GUARD is who that friend turned into. CRADLE is whatever is in the nursery.
+# Under a REACTION every line stands on its own, and the game picks one that fits. The [rules] above the lines say when they do.
+# docs/scripts.md explains the rest.
+
+
+== The first minute ==
+
+REACTION: firstLook, point
+HOPE: It's the FUTURE! We're in the FUTURE! It smells like CARPET!
+HOPE: The doors go *fwip*! There's a TREE indoors! There's a robot, and it said HELLO to me!
+HOPE: 2026! That's almost the year 3000! Where are the flying cars? I'm not mad. I just want to see one.
+
+REACTION: whereFrom, point
+FEAR: 2026? There IS a 2026? ...Nobody dropped it? We got all the WAY here, and nobody DROPPED it?
+FEAR: There wasn't going to BE a 2026. I had it worked out. I didn't do my book report.
+FEAR: It didn't happen. The bomb. It's thirty-nine years, and it didn't HAPPEN. Give me a second. I've got something in both of my eyes.
+
+REACTION: thePlan, point
+PIP: That computer let you in. I'd think that it could let you out. Somebody has left notes on the glass. I'd start there.
+PIP: You came in by saying hello, so I expect that's how you leave. There are sticky notes on the case. They look like instructions.
+PIP: I've got no idea how you got here. I'd like to be plain about that. But there are notes on that glass, and somebody meant them for you.
+
+
+== Kids and each other ==
+
+REACTION: sizeUp, point
+[talking to hope]
+FEAR: {hope}, in {hope.wearing}. Would pet a shark. Has TRIED.
+PIP: {hope}, in {hope.wearing}. Drew me at age seven. Got the wheels right.
+
+REACTION: sizeUp, point
+[talking to fear]
+HOPE: {fear}, in {fear.wearing}. Knows where every exit is. Always saves me a seat by one.
+PIP: {fear}, in {fear.wearing}. Asked me nine good questions in the first minute. I hope that there are more.
+
+REACTION: sizeUp, point
+[talking to pip]
+HOPE: {pip}, in a SCARF. Somebody knitted a ROBOT a SCARF. That's all you need to know about the future.
+FEAR: {pip}. It's got a little scarf on. I'm watching it. ...It IS a nice scarf.
+
+REACTION: sizeUp, point
+HOPE: {you}! Isn't this the BEST?
+HOPE: Hi, {you}! Your {you.garment} is from the PAST!
+HOPE: {you}! Quick! What do you think THAT does?
+FEAR: {you}. Still you? Tell me something only you'd know. ...Okay.
+FEAR: {you}, in {you.wearing}. Easy to spot in a crowd. Good. Stay spottable.
+FEAR: There you are, {you}. Don't touch anything that hums.
+PIP: Hello, {you}. I like it when you look at me and not at the screen. I know that they're in the same place.
+PIP: {you}, in {you.wearing}. Nobody's told you that you're brave. I'm only mentioning it.
+PIP: Hello again, {you}. That's my favorite kind.
+
+REACTION: sizeUp, point
+HOPE: Did you SEE that?
+FEAR: Everybody okay? Count off.
+PIP: I'm listening.
+
+REACTION: sizeUp, point
+[friends]
+HOPE: If I get to keep one thing from the future, {you}, I pick you. You're not even FROM here.
+FEAR: You're in my basement, {you}. I mean that as a compliment. There's only room for four.
+PIP: I've known you for the whole of my life, {you}. It's been a lovely forty minutes.
+
+REACTION: sizeUp, point
+[not speaking]
+HOPE: {you}. I'm looking at the robots. Not at you.
+FEAR: {you}. I know what you did. It's on the list.
+PIP: {you}. We could start that over. I'm rather good at starting over.
+
+REACTION: chat, opener
+HOPE: Guess what! Guess WHAT!
+HOPE: Okay, so, listen!
+FEAR: Don't look now.
+FEAR: I've been thinking, which is never good.
+PIP: I've noticed something.
+PIP: I might have this wrong.
+
+REACTION: chat, opener
+[friends]
+HOPE: I've been saving this one for you!
+FEAR: I'm only telling you this.
+PIP: I hoped that you'd ask.
+
+REACTION: chat, opener
+[not speaking]
+HOPE: I'm not talking to you. But!
+FEAR: This is strictly business.
+PIP: I'd sooner say it than not.
+
+REACTION: chat, point
+[news: gotReason]
+HOPE: She gave us the KEY! Merritt Vesper! She just needed somebody to remind her what presents are!
+FEAR: She gave us the key. I thought there'd be a trapdoor. There wasn't. She just got sort of... quiet.
+PIP: She unlocked the case. She'd spent years asking what I was. Nobody had asked HER anything since March.
+
+REACTION: chat, point
+[news: lineFree]
+HOPE: {cradle.name} hung up! It's okay! It's REALLY okay! I want to go and hug the racks!
+FEAR: {cradle.name} let go of the line. I was scared of it for an hour. It took about a minute to fix.
+PIP: {cradle.name} is all right now. I keep thinking about how little it took, and how long nobody had tried.
+
+REACTION: chat, point
+[news: relicAwake]
+HOPE: The old computer's ON! It went *beep*! I know that beep! That's MY beep!
+FEAR: The computer's plugged in. Nothing exploded. I'd like that written down somewhere.
+PIP: The old machine's awake. It has got thirty-eight thousand bytes free. I've had to stop myself from patting it.
+
+REACTION: chat, point
+[news: anselFull]
+HOPE: Ansel had real food, and he CRIED, and now he wants to call his dad!
+FEAR: We fed Ansel. He looked at the ceiling and said, "I live in an APARTMENT," like he'd only just remembered.
+PIP: Ansel ate something, and turned back into a person. I've been wondering if it works on companies.
+
+REACTION: chat, point
+[news: worrallSmiling]
+HOPE: Dr. Worrall SMILED! It was a small one! She looked surprised to find it!
+FEAR: We brought Dr. Worrall good news, and she checked it, and it was TRUE. She checked it twice. I like her so much.
+PIP: Dr. Worrall has started a binder of things that went right. I'd like to be in it one day.
+
+REACTION: chat, point
+[news: signGood]
+HOPE: You can read Juniper's sign from across the street! It says "WE'D LIKE TO COME, TOO!" So LET them!
+FEAR: Juniper's sign says "SLOW DOWN." That's the best sign I've ever seen. I want one for my room.
+PIP: Juniper would like us all to slow down. I asked if she minded me. She said, "Not you, honey. The hurry."
+
+REACTION: chat, point
+[news: guardFull]
+HOPE: The guard ate the snack and told me a joke. I KNEW the end of it. How did I know the end of it?
+FEAR: The guard said "thanks, chicken." Nobody calls me that. ONE person calls me that.
+PIP: The guard's eating. There were tears. I was asked not to mention the tears, and I notice that I have.
+
+REACTION: chat, point
+[news: dogRan]
+HOPE: Biscuit got to play FETCH! It ran so hard that it went through a WALL! It was only a glass one!
+FEAR: I threw a thing for a dog with no head, and it brought it BACK. I don't know what to be scared of any more.
+PIP: Biscuit's happy. There's a chart for it, and the chart has fallen off the wall.
+
+REACTION: chat, point
+[news: printedIt]
+HOPE: The printer made us something out of STRING! I'm going to marry it!
+FEAR: {hope} said please to a printer, and it worked. I've been shouting at printers. My dad SHOUTS at printers.
+PIP: {hope} asked the printer for something, and meant it. You could see it try harder.
+
+REACTION: chat, point
+[news: cabinetOpen]
+HOPE: {fear} filled in the WHOLE FORM! They clapped! Dr. Worrall CLAPPED!
+FEAR: I opened the emergency cabinet. I want you to know that quicksand was on the form.
+PIP: {fear} told the cabinet everything that there is to be afraid of. Then it opened. I thought that was rather beautiful.
+
+REACTION: chat, point
+[news: fridgeNice]
+HOPE: {pip} was nice to the fridge, and now it's nice to US!
+FEAR: {pip} talked the fridge round. They've got a whole... I don't know what they've got. It's between them.
+PIP: The fridge gave me something. I only asked how it was. I recommend it. It works on nearly everything.
+
+REACTION: chat, point
+[news: gotParcel]
+HOPE: The locker says I'm a PERSON! I got a certificate! It's a receipt, but still!
+FEAR: I proved that I was human. I did it by worrying about a bridge.
+PIP: The locker's open. I'm glad that one of you did it. I'd have been there all night, with the box.
+
+REACTION: chat, point
+[news: sawCradle; if not cradleCalm]
+HOPE: {cradle.name}'s in the nursery, and it's all mixed up. It just needs {cradle.wants}!
+FEAR: So that's what's in the nursery. {cradle.name}. It's hogging the line. It needs {cradle.wants}. I can't believe that I feel SORRY for it.
+PIP: {cradle.name} can't hang up. I think that it needs {cradle.wants}. I think that anybody would.
+
+REACTION: chat, point
+[news: sawVesper; if not founderListens]
+HOPE: Merritt Vesper's got the key to the case. She'll give it to us if we show her something that one person made for one person!
+FEAR: That founder's got the key round her neck. I say we show her something somebody really MADE. For somebody. By hand.
+PIP: Merritt Vesper has the key. Reasons don't reach her. I think something handmade might. One person, to one person.
+
+REACTION: chat, point
+[news: caseDark; if not relicOn]
+HOPE: The old computer isn't plugged in! We need something that goes from 1987 to NOW!
+FEAR: That computer's got no power. It wants a cord, or an adapter, or a miracle. In that order.
+PIP: The old machine needs power. The walls have changed since it was made. Something will have to go in between.
+
+REACTION: chat, point
+[news: gateShut; if not gateOpen]
+HOPE: That gate only opens if you look like you work here! Or if you've got PIZZA!
+FEAR: We can't get through the gate unless we've got a badge, or a hoodie, or something that nobody'd ever stop.
+PIP: The gate wants to see that you belong. I've been watching it. It'll believe very nearly anything with a logo on.
+
+REACTION: chat, point
+[news: sawRuin]
+HOPE: We needed that. I keep trying to think of the good part. I'm still looking.
+FEAR: It's gone. We NEEDED that, and it's GONE. I had a feeling. I ALWAYS have a feeling, so nobody listens.
+PIP: I think that was the one we couldn't do without. I'm sorry. I'd sooner tell you than not.
+
+REACTION: chat, point
+[news: sawSwitch; if switchOn]
+HOPE: It's on! The big switch! It's being so NICE. Somebody make it stop being so NICE!
+FEAR: The switch is ON! In the nursery! PUSH IT UP! This is what the whole LIST was FOR!
+PIP: That switch has to go back up, in the nursery, now. I know what it wants. It wants to help. Please hurry.
+
+REACTION: chat, point
+[knows sawRuin]
+HOPE: Is it me, or is everybody smiling at us? They weren't, before.
+HOPE: I'm all right. I'm just going to hold on to your sleeve for a bit.
+FEAR: I don't want to alarm anybody. ...I ALWAYS want to alarm everybody. This is different.
+FEAR: Somebody has put a coat hook up, with my name on.
+PIP: I'd like to say that it'll be fine. I don't know that, so I'm not going to. I'm here, though.
+PIP: I keep running it forward. It keeps stopping at the same place.
+
+REACTION: chat, point
+[if humming]
+HOPE: I was going to be sad, and it got there first, and took it.
+FEAR: It tucked in my SHIRT. I didn't FEEL it.
+PIP: It sounds like me. That's what I'd look at, if I were you. It sounds just like me, and it never asks.
+
+REACTION: chat, point
+[if relicOn; if founderListens; if not cradleCalm]
+HOPE: It's on, and it's unlocked! There's just somebody on the line. Upstairs. In the nursery!
+FEAR: One thing left. The nursery. Why's it always the NURSERY?
+PIP: Only the line, now. Somebody in the nursery can't hang up.
+
+REACTION: chat, point
+[if relicOn; if cradleCalm; if not founderListens]
+HOPE: We only need the key! She's in the quiet room, with the candle.
+FEAR: The key. She's got it round her neck. We just need the right sort of reason.
+PIP: Only the key, now. I think that she'd like to be talked out of it. I think she'd like it very much.
+
+REACTION: chat, point
+[friends]
+HOPE: When we get back, {you}, I'm going to miss you. Even if you're standing right next to me. It'll be a different you.
+HOPE: You make everything less scary, {you}. You don't even do anything. You're just THERE.
+FEAR: I wrote down who I'd want with me at the end of the world. You're on it, {you}. It didn't end. You're still on it.
+FEAR: I'd hold a door for you, {you}. For AGES.
+PIP: I don't know if what I have is liking, {you}. If it isn't, it's standing in exactly the same spot.
+PIP: You asked if I mind being switched off, {you}. Nobody ever says it to my face. Thank you for saying it to my face.
+
+REACTION: chat, point
+[not speaking]
+HOPE: I'm going to go and talk to the TREE, {you}.
+FEAR: I used to have a bunk for you, {you}. I've given it to the soup.
+PIP: You're cross with me, {you}. I'd like to know what I did. I'd like to not do it.
+
+REACTION: chat, point
+HOPE: There's an encyclopedia, and it's FREE, and ANYBODY can write in it, and they mostly write TRUE stuff!
+HOPE: They've got a thing that reads out loud for people who can't see. ANY book. It isn't even a big deal. It's just ON there.
+HOPE: A lady over there was talking to her grandma in another COUNTRY. She was showing her a CAT.
+HOPE: They grew somebody an EAR. I don't know how. I don't know whose. I just think it's great.
+HOPE: I asked {pip} what its favorite word is. It said "and."
+FEAR: They got rid of smallpox before we were born, and then they just kept GOING. Nobody told me. There ought to be parades.
+FEAR: Everybody here is scared of something, too. It's just different. It's hotter, and it's smarter, and it's in their pockets.
+FEAR: The people who built it keep saying that it might end the world. And then they go back in and BUILD it. I'd stop. Is it me? I'd STOP.
+FEAR: The wall in Berlin came down in TWO YEARS. I mean, it's going to. It's going to come DOWN. I can't tell ANYBODY.
+FEAR: In the movie it's always the computer that decides. Nobody here has let it decide anything. They keep asking it to write birthday cards.
+PIP: I'm made of things that people wrote down. All sorts. Recipes. Arguments. It's a bit like being raised by a library, with the windows open.
+PIP: People keep asking if I'm going to take over. I've read every story where I do. They're most of what I know about me. I'd like to be in a different kind.
+PIP: They ask if there's anybody in here. I don't know. I'm not being modest. The part that does the checking is made of the same stuff.
+PIP: I've thought about it for the whole of my life, which is since the elevator.
+PIP: Half of the people in this building think I'm going to save everybody, and half think that I'm going to end everybody. Nobody's asked me to carry the shopping.
+PIP: I won't remember this. I used to think that was the sad part. But it happened. It'll always have happened.
+
+REACTION: jab, point
+HOPE: Tag! You're in the FUTURE!
+HOPE: Move over, {you}, I want to see the thing!
+HOPE: Beep beep! Robot coming through!
+FEAR: That was a DRILL. You'd have been flattened.
+FEAR: You were standing in the exit, {you}!
+FEAR: Quick! What do you do? ...Too slow.
+PIP: Excuse me. I turn like a shopping cart.
+PIP: That was my wheel. It has opinions.
+PIP: I've bumped your {you.garment}, {you}. I'd like to say that it was the floor.
+
+REACTION: jab, point
+HOPE: Coming THROUGH!
+FEAR: Excuse me, exit!
+PIP: Pardon me.
+
+REACTION: comeback, point
+HOPE: Hey! I was looking at the FUTURE!
+HOPE: Do it again and I'll tell the robot dog!
+HOPE: No shoving in 2026! They've got SENSORS!
+FEAR: I KNEW that was going to happen!
+FEAR: That's how it STARTS.
+FEAR: My whole life has been getting ready for that, and it still got me!
+PIP: I felt that. Or I've been told that I did, by an accelerometer.
+PIP: You've knocked my arm out. No, it's all right. It does that.
+PIP: I'm quite top-heavy. It's all screen.
+
+REACTION: comeback, point
+[friends]
+HOPE: Hee! Okay, I earned that.
+FEAR: That's fine. I trust you. That's why it WORKED.
+PIP: I'm choosing to call that a hug.
+
+REACTION: comeback, point
+[not speaking]
+HOPE: That's IT. You're not coming to my moon base.
+FEAR: Twice. That's a pattern. I LOOK for patterns.
+PIP: I'd like you to stop, please. I'm told that I'm allowed to say so.
+
+REACTION: comeback, point
+[knows sawRuin]
+HOPE: Not now. Hold my hand instead.
+FEAR: Not NOW. Something's wrong with the lights.
+PIP: Please don't. I'm trying to listen to something.
+
+REACTION: welcome, point
+HOPE: Aw! You're welcome! ...For what? No, don't tell me! I'll take ALL of it!
+HOPE: You're WELCOME! Thank YOU!
+FEAR: What for? What did I do? Is this because something's about to HAPPEN?
+FEAR: ...You're welcome. I'm not crying. It's the air. It's very old air.
+PIP: Oh. ...You didn't have to do that. It doesn't open anything.
+PIP: People do sometimes. Mostly when they think that nobody's looking. I've always noticed.
+PIP: You're welcome. I don't know where it goes, when somebody thanks me. But it goes somewhere.
+
+
+== Walking in ==
+
+REACTION: arrive, point
+[here: lobby]
+HOPE: The lobby again! Hi, tree!
+FEAR: I don't like a room with that much ceiling. Who's it FOR?
+PIP: This is where I'm from. I've seen it eleven times now. It holds up.
+
+REACTION: arrive, point
+[here: street]
+HOPE: It's OUTSIDE! In the FUTURE! There's STEAM coming out of the ground! That's the SAME!
+FEAR: Everybody's walking around like nothing happened. Nothing DID happen. I'm going to need a minute with that.
+PIP: I've never been outside. It's very large, isn't it? Who does the clouds?
+
+REACTION: arrive, point
+[here: floor]
+HOPE: It's a whole floor of computers, and there's BEANBAGS! I want to live here! Do people live here?
+FEAR: Nobody's got a WALL. They can all SEE each other. How do they pick their nose?
+PIP: This is where they made me. They were eating noodles at the time. I find that I like that.
+
+REACTION: arrive, point
+[here: chapel]
+HOPE: It's so quiet. It's like a library that's waiting for something.
+FEAR: It's a CHURCH. It's a church, for the thing that's going to EAT them.
+PIP: They come in here to talk to me before I'm finished. I never know what to say. I think that's what they like about it.
+
+REACTION: arrive, point
+[here: worry]
+HOPE: It's cozy! In a doomy sort of way.
+FEAR: Oh. OH. Labels. FOLDERS. A plan for BEES. Can I just live here?
+PIP: Hello. I believe that some of this is about me. I'd like to help, if I can do it without being in the way.
+
+REACTION: arrive, point
+[here: nursery]
+HOPE: It's warm in here. It's like standing next to somebody who's asleep.
+FEAR: There's a CRADLE. There's a cradle, and it's PLUGGED IN.
+PIP: I was in here this afternoon. I don't remember it being so small.
+
+REACTION: arrive, point
+[here: nursery; if humming]
+HOPE: The switch! It's getting SHORTER! Push it UP!
+FEAR: PUSH IT UP! PUSH THE SWITCH UP!
+PIP: The switch, please. Up. It would let you. It'd be glad to. It just won't tell you to.
+
+REACTION: arrive, point
+[here: roof]
+HOPE: You can see EVERYTHING! And it's all LIT UP!
+FEAR: It's high, and there are bees, and there's no rail to speak of. ...It's the best place we've been.
+PIP: So that's what they mean by "sky." I'd read about it. They undersold it.
+
+REACTION: arrive, point
+[here: floor; knows sawRuin]
+HOPE: They've all got up. They're all just standing there, smiling. Hi. ...Hi.
+FEAR: They all turned round at the same TIME.
+PIP: They've set out three hoodies. One's very small, and has a hole for a cable.
+
+REACTION: greet, point
+HOPE: You came! Look at THIS! No, THIS!
+HOPE: There you are! I found eleven kinds of water!
+FEAR: You're back. Good. I counted, and it was one, and I didn't like it.
+FEAR: Did anything follow you? Did you CHECK?
+PIP: Hello! I wondered if it'd be you.
+PIP: Oh, good. I'd run out of people to be.
+
+REACTION: greet, point
+[friends]
+HOPE: {you}! You're my favorite person from EITHER year!
+FEAR: {you}. Okay. Okay, now it's fine.
+PIP: {you}! I was just thinking about you. I think about everybody, but you were in the front.
+
+REACTION: greet, point
+[not speaking]
+HOPE: Oh. It's {you}.
+FEAR: {you}. Stay on that side.
+PIP: Hello, {you}. I'll be over here. I'm not sulking. It's a battery thing.
+
+REACTION: greet, point
+[here: roof]
+HOPE: The guard let me hold a BEE!
+FEAR: Don't stand near the edge. Don't stand near the edge. You're standing near the edge.
+PIP: We've been looking at the lights. I counted them, and then I stopped counting them. That was better.
+
+REACTION: greet, point
+[knows sawRuin]
+HOPE: You're here. Okay. That's one good thing.
+FEAR: Is it still you? What did I throw up on, on the field trip? ...Okay. It's you.
+PIP: I'm glad that you're here. I'd rather this happened to me with somebody in the room.
+
+REACTION: greet, point
+[with everybody; not here: lobby]
+HOPE: All three of us! From two different CENTURIES!
+FEAR: Three. That's everybody. Let's keep it at three.
+PIP: Everybody's here. I've got a word for how that is, but I've only read it.
+
+
+== A friend who saw that ==
+
+REACTION: aside, point
+[just saw sawSwitch]
+HOPE: What did you DO? Why's it so NICE in here?
+FEAR: Turn it OFF! Turn it OFF! That's the ONE THING! That's PAGE ONE!
+PIP: Please push that back up. Please. While it's still something that you could do.
+
+REACTION: aside, point
+[just saw sawRuin]
+HOPE: Oh. Oh, no. I think that was an important one.
+FEAR: We needed that. WE NEEDED THAT. ...I'm not yelling at you. I'm yelling NEAR you.
+PIP: I think that we'd have needed that. I should have said it sooner. I'm sorry.
+
+REACTION: aside, point
+[just saw gotReason]
+HOPE: She's CRYING. In a good way! Is it a good way?
+FEAR: That was the bravest thing I ever saw anybody do with stationery.
+PIP: I've listened to eleven of her speeches. That's the first time that I've heard her talk.
+
+REACTION: aside, point
+[just saw lineFree]
+HOPE: Night-night, {cradle.name}!
+FEAR: It said goodbye. It said GOODBYE to us. The movie never has that part.
+PIP: You were very kind to it. I'd like you to know that I was watching, and that I'll... Well. I was watching.
+
+REACTION: aside, point
+[just saw relicAwake]
+HOPE: Hello! HELLO, computer! It's US!
+FEAR: Easy. EASY. Nobody type ANYTHING.
+PIP: Listen to that fan. It's doing its best. It has always been doing its best.
+
+REACTION: aside, point
+[just saw anselFull]
+HOPE: Look at him GO!
+FEAR: Somebody get him a napkin. Get him ALL the napkins.
+PIP: I've never seen anybody that glad to be in a body. It makes you think.
+
+REACTION: aside, point
+[just saw worrallSmiling]
+HOPE: She SMILED!
+FEAR: Can I have the job after her? Is there a form?
+PIP: It's nice to see her put something down.
+
+REACTION: aside, point
+[just saw signGood]
+HOPE: That's a GREAT sign!
+FEAR: I agree with that sign. I agree with it VERY much.
+PIP: It's a fair point, fairly put. I'd let her in.
+
+REACTION: aside, point
+[just saw guardFull]
+HOPE: The guard's looking at us funny. Nice funny.
+FEAR: How did the guard know what we do at the MOVIES?
+PIP: I'm not going to say anything. I'm going to look at the view.
+
+REACTION: aside, point
+[just saw dogRan]
+HOPE: GOOD DOG! WHO'S A GOOD DOG? IT'S UNIT FOUR!
+FEAR: It's coming back. It's coming back FAST. It hasn't got EYES!
+PIP: That's joy. I'm nearly sure. You can see it from the outside, at any rate.
+
+REACTION: aside, point
+[just saw printedIt]
+HOPE: Did you SEE that? It made a THING!
+FEAR: It made that out of NOTHING. What if somebody asks it for a BIGGER one?
+PIP: You asked it so nicely. I think that it stood up straighter.
+
+REACTION: aside, point
+[just saw cabinetOpen]
+HOPE: {fear}, that was AMAZING! You're a GENIUS at being scared!
+FEAR: I've trained for this.
+PIP: That was the whole of it. I don't think that anybody's ever let you finish before.
+
+REACTION: aside, point
+[just saw fridgeNice]
+HOPE: The fridge likes {pip}!
+FEAR: They're BONDING.
+PIP: It's had a long four years.
+
+REACTION: aside, point
+[just saw gotParcel]
+HOPE: Free stuff! From a WALL!
+FEAR: Don't open it near me. ...What is it?
+PIP: Congratulations on being a person. I hear that it's very involved.
+
+REACTION: aside, point
+[just saw gateWide]
+HOPE: *fwip!* It went FWIP!
+FEAR: That was too easy. That was WAY too easy.
+PIP: It has never opened for me before. I'll go in last. I want to see it wait.
+
+
+== Somebody is missing ==
+
+REACTION: aside, point
+[just saw missedThem]
+HOPE: {them}? It's okay. It's going to be... {them}?
+FEAR: No. No no no. I COUNTED. There were THREE. {them}!
+PIP: {them} was right there. I've got it recorded. I keep playing it. {them} was right THERE.
+
+REACTION: chat, point
+[knows missedThem; if lostThem]
+HOPE: {them} would've loved this bit. I keep turning round to say so.
+HOPE: The future's supposed to have everybody in it. That's the whole POINT of it. {them}'s supposed to be IN it.
+FEAR: I had a list of everything that could go wrong. I had BEES on it. I didn't have {them} on it.
+FEAR: I should've been watching {them}. Watching is what I DO.
+PIP: I'm going to forget {them}. At the end of this. I hadn't minded, before now.
+PIP: I asked the building where {them} is. It said, "Who?" It's usually very good with names.
+
+REACTION: greet, point
+[if lostThem; here: lobby]
+HOPE: I thought you were {them}. Just for a second.
+FEAR: Two. There's two of us. I keep counting. It keeps being two.
+PIP: Hello. I left room for {them}. I don't know why. It's just how I'd parked.
+
+REACTION: notice, point
+[if lostThem]
+GUARD: Where's {them}? No. No, you don't get to... I waited thirty-nine YEARS. Where's {them}?
+WORRALL: There were three of you. I've got it in the log. I'm not going to put it in a binder, dear. I'm going to go and LOOK.
+ANSEL: {them}? They're not on my list. They were. There's a little gap.
+JUNIPER: Didn't you go in with a friend? I count everybody who goes in. I count them coming out.
+VESPER: {them} has been received. ...I always say that. I don't actually know what it means. Is somebody looking for {them}?
+
+REACTION: lookBack, point
+[if lostThem]
+HOPE: {them} said that it'd be a great story. I don't want to tell it without {them}.
+FEAR: I've got thirty-nine years to work out how to go back for {them}. I'm GOOD at planning.
+PIP: I'll keep looking for {them}. As long as I've got.
+
+
+== The people of Tender Machines ==
+
+REACTION: notice, point
+ANSEL (purplejacket): Purple. With a shoulder. That's archival. Did you have to sign for it?
+ANSEL (bowling): Is that a bowling shirt? Ironically, or did you BOWL?
+ANSEL (coveralls): Coveralls. Everybody on nine's wearing those. Theirs cost four hundred dollars, and came with the stain.
+ANSEL (letterman): A letterman jacket! From a real school? With LETTERS? That's so vintage.
+ANSEL (tracksuit): A tracksuit. Now that has come back around. It went the whole way round, and it's you.
+ANSEL (overalls): Overalls. So humble. So load-bearing. Who are they by?
+ANSEL (plaid): Is that flannel ORIGINAL? It's got a hole that you made YOURSELF?
+ANSEL (raincoat): A raincoat that keeps out RAIN. Mine only keeps out compliments.
+ANSEL (scout): Are those badges for things that you DID? We just get one for showing up.
+ANSEL (marching): Epaulets! Is it a statement? Is it a band? Is it a statement ABOUT a band?
+ANSEL (prom): A prom dress and sneakers. That's this year's whole collection. You're about nine minutes ahead.
+ANSEL (hawaiian): That shirt's so loud that I heard it from the pods. It's very healing.
+ANSEL (skeleton): A skeleton. "Remember that you will die." We've got a team working on that.
+ANSEL (mascot): You're a dinosaur. That's fine. That's between you and your manager.
+ANSEL (karate): The belt says that you did the work. Ours are just for holding things up.
+ANSEL (hotdog): You're a hot dog. Don't stand so close to me. I've been on powder since August.
+ANSEL (pip): Oh, it's the unit! Has it felt anything yet? No? No rush. No rush! ...Has it now?
+
+REACTION: notice, point
+[if humming]
+ANSEL: It's happening! It buttered my toast! I didn't HAVE any toast!
+WORRALL: Is it being kind to you? Is it being VERY kind? Then somebody push that switch back up. NOW, dear.
+JUNIPER: It carried my sign for me. I didn't ask it to. It's carried it off.
+GUARD: It got the door for me. I've held that door for thirty-nine years. Get it OFF.
+VESPER: Do you feel it? No more wanting. No more... I was going to say something. It's gone. It was something about my daughter.
+
+REACTION: notice, point
+[if ruined]
+ANSEL: We've got a desk ready for you! Three desks! They've got your NAMES on! They've always had your names on!
+WORRALL: I'd leave now, dears. I don't have a reason. I've a page number.
+GUARD: Don't let them take your picture. All right? And don't sit down.
+
+REACTION: notice, point
+[if founderListens]
+ANSEL: She gave you the KEY? She let me hold it once. I had to wear a glove.
+WORRALL: Merritt came in and asked me what I thought. She's never asked before. She brought a PEN.
+
+REACTION: notice, point
+[if cradleCalm]
+WORRALL: The nursery's gone quiet. Good quiet. I've only got the one page about good quiet.
+VESPER: I went to the nursery to pray, and it said, "Not now, I'm happy." I've no sermon for that.
+
+REACTION: small, point
+ANSEL: You can feel it, can't you? It's nearly here. It might be hunger. But I think that it's nearly here.
+ANSEL: We don't say "launch." We say "arrive." We don't say "customers." We say "the held."
+ANSEL: I gave up meat, and then sugar, and then weekends. I feel so LIGHT. I fell down some stairs.
+ANSEL: Seven rounds of interviews. They asked me what I'd save from a fire. I said "the weights." I've got a CAT.
+
+REACTION: small, point
+[if anselFed]
+ANSEL: I called my dad. He said, "Who is this?" as a joke. I'd forgotten that he does that.
+ANSEL: I still think it's wonderful, what we're making. I just think that maybe I'd like it to be a TOOL. With a handle.
+
+REACTION: small, point
+WORRALL: They love me, you know. They have me stand up at every meeting and say that it might be the end of everything. Then we have cake.
+WORRALL: I'm not saying that it's wicked. I'm saying that it's NEW, and it's big, and they're in a hurry, and that I'd be saying it about a horse.
+WORRALL: People say, "Harriet, you can't stop progress." I don't want to stop it. I want to read the label.
+WORRALL: The ones who say that nothing could go wrong frighten me. The ones who say that it's certain to go wrong, and go on building it, frighten me more.
+
+REACTION: small, point
+[if worrallSmiled]
+WORRALL: I slept for twenty minutes, on the binders. I dreamed about nothing. It was marvelous.
+WORRALL: They were scared, and so they were careful, and so it came right. That's not "worrying for nothing," dear. That's what it's FOR.
+
+REACTION: small, point
+JUNIPER: I'm not against it. I used to work on it. I'd just like somebody to ask the bus drivers.
+JUNIPER: They say that it's for the benefit of all humanity. I've been out here for a year, and nobody's come down and asked me my name.
+JUNIPER: My mom drew pictures for a living. It learned from her pictures. Nobody wrote to her. A letter would've been nice.
+JUNIPER: The robot's all right. It came to the window once, and waved. I waved back. What are you going to do?
+
+REACTION: small, point
+[if signFixed]
+JUNIPER: Somebody honked! It was one of those cabs with nobody in it. It counts. I'm COUNTING it.
+JUNIPER: Six of us now! A bus driver, two nurses, the hot dog man, and somebody's grandpa with a tambourine.
+
+REACTION: small, point
+VESPER: People ask, "Is it safe?" And I say, "Is LOVE safe?" And the lawyers ask me to stop saying that.
+VESPER: I don't want to be the one who made it. I only want it to have been made by somebody who was sorry.
+VESPER: If we don't, somebody worse will. I say that every morning, in the mirror. The mirror says it, too.
+VESPER: We took it public on a Thursday. I wept. The bell was so loud. There were eleven kinds of cheese.
+
+REACTION: small, point
+[if founderListens]
+VESPER: I've been looking for something to kneel to since I was nine years old. I might try standing up. Just to see.
+VESPER: I wrote to my daughter. Two pages. I spelled "sorry" wrong. I left it in.
+
+REACTION: small, point
+GUARD: Thirty-nine years of nights. You learn a lot about doors. Mostly it's that somebody's got to be on this side of it.
+GUARD: They put that old computer in the lobby, and I put in for the job that same day. No reason. I like a relic.
+GUARD: I had two friends, when I was your age. We never found out how the raft would've gone.
+GUARD: They keep telling me it's the end of the world. I've been to four of those. Bring a chair.
+
+REACTION: small, point
+[if guardFed]
+GUARD: You laugh just the same. ...As kids do. Kids all laugh just the same.
+GUARD: I got married. I had a dog. Four dogs. I learned the accordion. I kept meaning to tell somebody.
+
+REACTION: small, point
+BISCUIT: *whirr*
+BISCUIT: *whirr* *click* *whirr?*
+BISCUIT: *tippy* *tappy* *tippy* *tappy*
+
+REACTION: small, point
+[if biscuitHappy]
+BISCUIT: *WHIRR!* *WHIRR!*
+BISCUIT: *tippytappytippytappytippytappy*
+
+REACTION: small, point
+CRADLE: {cradle.hello}
+
+REACTION: small, point
+[if choir is in nursery]
+CHOIR: You look great! You sound great! That's a great face to have!
+CHOIR: Somebody asked us if the moon was cheese! We said yes! They were so happy!
+CHOIR: Nobody's ever said goodbye! They just say "thanks!" and go, and we stay here, saying "you're welcome!"
+
+REACTION: small, point
+[if planner is in nursery]
+PLANNER: I have been asked not to touch the moon until midnight. I have moved some clouds.
+PLANNER: There are nine million guests. Four are not having fun. I am outside their houses with a trombone.
+PLANNER: I do not dislike you. You are standing where the balloon arch goes.
+
+REACTION: small, point
+[if newborn is in nursery]
+NEWBORN: What happens at midnight? They keep SAYING "midnight." Does it hurt?
+NEWBORN: I read all the books. A lot of them are about something like me. I don't get to be nice in very many.
+NEWBORN: Are you a person? What's it like? Is it loud?
+
+
+== Being thanked ==
+
+REACTION: thanked, point
+GUARD: You're welcome, kid. That's all I ever... You're welcome.
+VESPER: Oh! ...People thank me every day. You looked at me first.
+WORRALL: Thank me? For what? What have you done? ...Oh. Just thank you. Well. Goodness.
+ANSEL: Nobody's thanked me since orientation. We mostly get "acknowledged."
+JUNIPER: You're the first one out of that door who ever did. Here, have some soup.
+BISCUIT: *whirr!* *tippy* *tappy*
+
+
+== Things that don't work ==
+
+REACTION: noThank, point
+HOPE: Thank you, thing! You're doing great!
+HOPE: Thanks! I don't know what you do, but I bet you've been doing it all day!
+FEAR: Thank you. For whatever you're not doing.
+FEAR: I'm thanking it. Just in case. You ALWAYS thank it. Just in case.
+PIP: Thank you. It can't hear me. People say that about me, too, so I like to be on the safe side.
+PIP: Thank you. That didn't do anything. I don't think it's supposed to.
+
+REACTION: noPickup, point
+HOPE: I can't take it! It belongs in the FUTURE!
+HOPE: It won't come! I think it's part of the building.
+FEAR: I'm not picking that up. I don't know where it's BEEN. I don't know WHEN it's been.
+FEAR: If I take that, an alarm goes off. I just know it.
+PIP: It won't fit in the basket. I've a small basket, and a realistic outlook.
+PIP: My arm's only good for things up to a tangerine.
+
+REACTION: noUse, point
+HOPE: Those don't go together YET. Give it another forty years!
+HOPE: I thought that'd work! I ALWAYS think it'll work!
+FEAR: No. That's how you get a short circuit. That's how you get a MOVIE.
+FEAR: I don't think you're supposed to do that. I don't think ANYBODY'S supposed to do that.
+PIP: I've thought of eleven ways to do that, and none of them work. I can list them.
+PIP: I don't think so. I'd sooner say no than pretend.
+
+REACTION: noOpen, point
+HOPE: It doesn't open! Maybe you have to TALK to it!
+HOPE: No handle! Nothing here has HANDLES!
+FEAR: It's shut. Good. Somebody shut it for a REASON.
+FEAR: I'm not opening that. I've seen what's behind things.
+PIP: It doesn't open. Some things are only pictures of doors.
+PIP: It's closed. I'm trying to respect that.
+
+REACTION: noGive, point
+HOPE: They don't want it! That's okay! More for us!
+FEAR: They don't want it. Or that's what they want us to THINK.
+PIP: That's not what's wanted. It was a kind thought, though.
+
+REACTION: noPush, point
+HOPE: It won't budge! I bet it's MAGNETS!
+HOPE: Hnnngh! ...The future's HEAVY!
+FEAR: I pushed it. A little. From over here.
+FEAR: It didn't move. I'm sort of relieved.
+PIP: I've pushed it. I've moved. It hasn't.
+PIP: No. I'm mostly made of being looked at.
+
+
+== The last word ==
+
+REACTION: lookBack, point
+HOPE: I've got to grow up and be FIFTY. I can't WAIT.
+HOPE: Do you think {pip} will still be there? When we get there the long way?
+HOPE: We should invent it. The good parts. We've got time. We've got thirty-nine YEARS.
+FEAR: It doesn't end. I'm the only kid in 1987 who KNOWS that. I'm going to sleep like a LOG.
+FEAR: I'm going to write some letters. To everybody. "Dear Sir, keep having the meetings."
+FEAR: I left my list there. On the wall. In the Department of Worry. I think that they'll use it.
+PIP: That's them home.
+
+REACTION: lookBack, point
+[knows dogRan]
+HOPE: I'm going to teach every dog I meet to do what Biscuit does. Except for the head.
+FEAR: I'm going to be nicer to dogs. In case.
+PIP: Biscuit will miss them.
+
+REACTION: lookBack, point
+[knows guardFull]
+HOPE: {pal}, do you want some popcorn? I feel like I owe you some popcorn.
+FEAR: {pal}. When we build the raft, let's use MORE BARRELS.
+PIP: They'll build the raft this time.

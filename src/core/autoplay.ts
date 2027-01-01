@@ -9,8 +9,8 @@ export interface Click {
   y: number;
 }
 
-/** Frames before giving up on something finishing: two minutes of play. */
-const PATIENCE = 1800;
+/** Frames before giving up on something finishing: three minutes of play. */
+const PATIENCE = 2700;
 
 /** Waits until the game has come to rest. Like everything here that yields, it needs the world to tick once for each time it does. */
 function* settling(world: World): Generator<void> {
