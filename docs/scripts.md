@@ -14,6 +14,8 @@ text editor, and you can't break a puzzle by doing it.
 
 They are in `src/content/drivein/script`, `src/content/dredge/script`, `src/content/lowtide/script`, `src/content/chiaroscuro/script`, `src/content/station/script` and `src/content/afraid/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
 
+What makes a good line is in [writing.md](writing.md).
+
 ## Words are free, brackets are rules
 
 ```

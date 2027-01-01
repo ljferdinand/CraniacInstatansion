@@ -49,168 +49,168 @@ musicBox: music box
 == Anything ==
 
 SCENE: Take: anything on this page
-PRISM: It bends the candlelight as I lift it.
-CHORD: It hums softly against my palm.
-VEIL: I tuck it safely inside the folds of my cloak.
+PRISM: Look at that. It's got a bit of green in it, when you turn it.
+CHORD: It hums a little. Here, feel.
+VEIL: Come on. You'll be safe in here.
 
 
 == Star key ==
 
 SCENE: What is: star key
-KID: A slender brass key pierced like a midnight constellation.
+KID: It's a little brass key, with holes all through it. If you hold it up to the lamp, it throws stars on the wall.
 
 SCENE: Read: star key
-KID: "FOR THE GATE BELOW THE ROSE."
+KID: "FOR THE GATE BELOW THE ROSE." Under the rose window, then.
 
 
 == Wax signet ==
 
 SCENE: What is: wax signet
-KID: Warm crimson wax stamped with seven shining panes.
+KID: It's a seal made of red wax. There's the rose window on it, all seven panes. It'd fit in the palm of an iron star.
 
 SCENE: Read: wax signet
-KID: "WHO BEARS THE SEAL PASSES UNCHALLENGED."
+KID: "WHO BEARS THE SEAL MAY PASS." So it opens something.
 
 
 == Sun candle ==
 
 SCENE: What is: sun candle
-KID: Beeswax steeped in summer noon. It smells of dry grass and gold.
+KID: A candle. They make these at midsummer. It smells just like the hill behind my house.
 
 SCENE: Kindle: sun candle
-KID: Not here. Save its flame for the dark beneath the nave.
+KID: I don't want to waste it up here. It's darker down below.
 
 
 == Ember lamp ==
 
 SCENE: What is: ember lamp
-KID: A caged brass lamp holding one patient coal.
+KID: It's a brass lamp with one coal in it. Somebody's kept that coal going a long time.
 
 SCENE: Kindle: ember lamp
-KID: Wait for the Sanctum. The wind here would waste it.
+KID: There's only the one coal. I'll save it for where it's really dark.
 
 
 == Chime bell ==
 
 SCENE: What is: chime bell
-KID: A little silver bell that rings in a quiet fifth.
+KID: It's a small silver bell. It goes on ringing long after you'd think it had stopped.
 
 SCENE: Use: chime bell
-KID: Save its note for the Living Light.
+KID: Not up here. I think there's somebody down there who ought to hear it.
 
 
 == Reed flute ==
 
 SCENE: What is: reed flute
-KID: A pale marsh reed notched by hand for a single true chord.
+KID: Somebody made this from one of the reeds in the garden. It only plays one note. It's a good one.
 
 SCENE: Use: reed flute
-KID: One breath here and the whole Abbey would listen. Wait for the Sanctum.
+KID: I only breathed on it, and the whole room turned to look. I'll wait until we're down there.
 
 
 == Gold thread ==
 
 SCENE: What is: gold thread
-KID: Fine woven gold, warm to the touch, light as spider silk.
+KID: It's gold thread, real gold. It's warm, like something that's been in the sun. You could mend anything with that.
 
 
 == Moon silk ==
 
 SCENE: What is: moon silk
-KID: Cool indigo silk spooled from the shadow of a willow leaf.
+KID: It's silk, so dark that it's nearly not there. It's stronger than it looks. I couldn't break it.
 
 
 == Camphor box ==
 
 WORDS: Camphor box
 a: a camphor box
-after: The velvet wings fold slowly in the sharp, clean scent of camphor.
+after: The Velvet Moth breathes in, and shivers. One by one, all the silver eyes close.
 
 SCENE: What is: camphor box
-KID: A carved cedar box filled with pale bitter camphor.
+KID: It's a little box of camphor. It makes my eyes water. We had this at home, to keep moths off the blankets.
 
 
 == Lantern silk ==
 
 WORDS: Lantern silk
 a: a fold of lantern silk
-after: The moth settles beneath the cool silk shroud, quiet at last.
+after: The silk comes down over the Velvet Moth like evening. There is a sigh, and nothing else.
 
 SCENE: What is: lantern silk
-KID: A heavy weave meant to dim a hungry flame to sleep.
+KID: It's the cloth you throw over a lamp, when you want everybody to go to sleep.
 
 
 == Tuning fork ==
 
 WORDS: Tuning fork
 a: a tuning fork
-after: One silver stroke answers their discord, and the masks fall still.
+after: The fork rings out, once. The masks falter, and find it, and for one breath they are in tune. Then they can stop.
 
 SCENE: What is: tuning fork
-KID: Cold steel tuned to the Abbey's true dawn-note.
+KID: A tuning fork. It's the one they tune the whole Abbey by. It's never wrong, they say.
 
 
 == Mute wax ==
 
 WORDS: Mute wax
 a: a plug of mute wax
-after: The hollow voices soften into hush, then silence.
+after: The wax goes gently over each glass mouth. The last of them says something very like "thank you."
 
 SCENE: What is: mute wax
-KID: Soft gray beeswax used by the choir to rest between vigils.
+KID: It's gray wax, quite soft. The choir puts it in when they've sung all night, and can't stop hearing it.
 
 
 == Sun shard ==
 
 WORDS: Sun shard
 a: a sun shard
-after: Dawn glass cuts the dark disc wide open, and reflection returns.
+after: The shard goes into the dark like a lit window. All the faces it had swallowed come back to the glass.
 
 SCENE: What is: sun shard
-KID: A sliver of morning amber that refuses to mirror shadow.
+KID: It's a splinter of yellow glass, and there's sunlight in it. Real sunlight. I'd forgotten what color it was.
 
 
 == True mirror ==
 
 WORDS: True mirror
 a: a true mirror
-after: Shown its own face, the eclipse folds back into plain silver glass.
+after: It looks for a long time. "Oh," it says. "I thought that I was nothing." And there is only a mirror.
 
 SCENE: What is: true mirror
-KID: Unclouded silver glass that shows only what stands before it.
+KID: It's a hand mirror. It doesn't make you look any better than you are. That's unusual, here.
 
 
 == Amber drop ==
 
 SCENE: What is: amber drop
-KID: Golden tree-tear resin, glowing faintly from within.
+KID: It's amber. There's a gnat in it, from some summer a thousand years ago. It's still lit.
 
 
 == Cedar incense ==
 
 SCENE: What is: cedar incense
-KID: A cone of pressed cedar and dry moss, ready for a quiet trade.
+KID: It's cedar incense. It smells like the inside of a church, and a little like a pencil.
 
 
 == Moon petal ==
 
 SCENE: What is: moon petal
-KID: A pale glass-thin blossom that opens only after dusk.
+KID: A petal from one of those white flowers that open at night. I'm afraid to breathe on it.
 
 
 == Hymn leaf ==
 
 SCENE: What is: hymn leaf
-KID: A torn vellum page inked with four notes in indigo.
+KID: It's a page torn out of a hymn book. There are four notes on it. Somebody has drawn a bird in the margin.
 
 SCENE: Read: hymn leaf
-KID: "RE, FA, LA, RE. DO NOT SOUND THE BROKEN NOTE."
+KID: "RE, FA, LA, RE. SUNG AT FIRST LIGHT." I think I know this one. I think everybody did, once.
 
 
 == Glass drop ==
 
 SCENE: What is: glass drop
-KID: A clear teardrop chime that sighs when the air moves.
+KID: It's a little glass drop on a thread. It rings if you so much as sigh.
 
 
 == Dew jar ==
@@ -220,7 +220,7 @@ a: a dew jar
 kind: The dew in the jar takes the light and holds it, drop by drop.
 
 SCENE: What is: dew jar
-KID: A round glass jar with one morning's dew at the bottom. It is very old dew.
+KID: It's a jar with some dew in it. The label says it's from the last morning there was.
 
 
 == Paper lantern ==
@@ -230,7 +230,7 @@ a: a paper lantern
 kind: The paper ribs unfold like a waking moth, and glow.
 
 SCENE: What is: paper lantern
-KID: A lantern folded flat, with no candle in it. It seems to be waiting for something kinder.
+KID: It's a paper lantern, folded up flat. There's no candle. It looks as if it's been waiting for something to carry.
 
 
 == Whorled shell ==
@@ -240,10 +240,10 @@ a: a whorled shell
 kind: The shell gives up one long note it has been keeping since the sea was young.
 
 SCENE: What is: whorled shell
-KID: A pale spiral shell. There is a sound in it, and it is not the sea.
+KID: It's a shell with a sound in it. It isn't the sea. It's somebody singing, a long way in.
 
 SCENE: Use: whorled shell
-KID: It hums against my ear. It wants somewhere deeper to say it.
+KID: It's so faint. I think you'd have to play it to something that echoes.
 
 
 == Music box ==
@@ -253,10 +253,10 @@ a: a small music box
 kind: The music box plays four notes, and stops, as if it had just remembered something.
 
 SCENE: What is: music box
-KID: A walnut box no bigger than a plum, with a silver comb inside.
+KID: It's a music box. It's no bigger than a plum.
 
 SCENE: Open: music box
-KID: Four small notes. A room this wide only swallows them. It wants water and stone.
+KID: Four little notes. They get lost in here. I'd like to hear them somewhere with water, and stone.
 
 
 == Word lists ==

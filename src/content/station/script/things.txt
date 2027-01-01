@@ -64,314 +64,314 @@ pillow: pillow
 == Anything ==
 
 SCENE: Pick up: anything on this page
-CLUE: I'll take that. It's evidence.
-RECORD: MINE! Fastest pickup in Antarctica!
-NANA: Come along. Nana says that you never know.
+CLUE: I'm taking that. It might be evidence. Everything might be.
+RECORD: MINE! I saw it first!
+NANA: In the bag you go. Nana never goes home with empty pockets.
 
 
 == Fan belt ==
 
 SCENE: What is: fan belt
-KID: A fan belt. It's a rubber loop. It's what makes one thing go round when another thing does.
+KID: It's a fan belt. It goes round two wheels, and when one goes, so does the other one.
 
 SCENE: Pull: fan belt
 NARRATOR: *boinnnng*
-KID: It's got plenty of life in it.
+KID: It's really strong. It nearly got me in the eye.
 
 WORDS: Fan belt
 a: the fan belt
-fixClue: The belt goes round the wheels. *tocka* *tocka* Somebody took the old one off. That's a CLUE.
-fixRecord: On! Pull! GO! *tocka* *tocka* Fastest repair at the South Pole! I'm calling it!
-fixNana: Round the big one, round the little one, and tuck it in. *tocka* *tocka* It's just like knitting.
+fixClue: Round that wheel, and round this one. *tocka* *tocka* It works! So why'd somebody take the old one off? They knew what was behind that door.
+fixRecord: Get ON! Get ON there! *tocka* *tocka* It's GOING! Look at it GO!
+fixNana: Round the big one, round the little one, and tuck it in. *tocka* *tocka* There. Nana does her knitting machine like that.
 
 
 == Suspenders ==
 
 SCENE: What is: suspenders
-KID: Suspenders. Red ones. They've been holding things up for years.
+KID: They're suspenders. Big red stretchy ones. Somebody's trousers must be falling down.
 
 SCENE: Pull: suspenders
 NARRATOR: *THWAP*
-KID: Ow. Everybody has to do that once.
+KID: Ow! Why does everybody do that? I KNEW it'd do that.
 
 WORDS: Suspenders
 a: a pair of suspenders
-fixClue: A generator needs a belt. Suspenders are what you wear instead of a belt. *tocka* *tocka* I rest my case.
-fixRecord: STRETCH it round! *twang* *tocka* *tocka* It's DANCING! The generator's DANCING!
-fixNana: There. *tocka* *tocka* Nana says belt AND suspenders, but we've only got the one.
+fixClue: So a belt holds your pants up. And so do suspenders. So... *tocka* *tocka* HA! I only thought of it just now!
+fixRecord: S-T-R-E-T-C-H it round! *twang* *tocka* *tocka* It's DANCING! Look at it, it's DANCING!
+fixNana: If I hook that end there... *tocka* *tocka* Oh, good. Grandpa wears both, a belt AND suspenders. Nana says he was let down once.
 
 
 == Jump rope ==
 
 SCENE: What is: jump rope
-KID: A jump rope. With nowhere flat to use it.
+KID: It's a jump rope. I'm really bad at this.
 
 SCENE: Pull: jump rope
-KID: I got one jump. My boots stayed where they were.
+KID: I did one jump. My boots were stuck to the floor, so I sort of jumped out of them.
 
 WORDS: Jump rope
 a: a jump rope
-fixClue: Tie the ends, loop it round. *tocka* *tocka* I've read about this. In the book, it was for tying up the butler.
-fixRecord: The generator's SKIPPING! *tocka* *tocka* Eight! Nine! TEN! It's beaten SPARKS!
-fixNana: A nice reef knot, and round it goes. *tocka* *tocka* Nana taught me that one for boats.
+fixClue: You tie the ends, and loop it round. *tocka* *tocka* I know a lot of knots. In the books, somebody's always been tied up.
+fixRecord: It's doing SKIPPING! The generator's SKIPPING! *tocka* *tocka* Eight! Nine! TEN! That's better than SPARKS did!
+fixNana: A nice flat knot, and round it goes. *tocka* *tocka* Nana taught me that one for boats. We haven't got a boat.
 
 
 == Hair dryer ==
 
 SCENE: What is: hair dryer
-KID: A hair dryer. It runs on batteries. It's the warmest thing I've held all day.
+KID: It's a hair dryer, the sort with batteries. I had it on my feet for a minute. It was the best minute I've had here.
 
 SCENE: Read: hair dryer
 KID: "TURBO."
 
 WORDS: Hair dryer
 a: a hair dryer
-meltClue: *whirrrr* It's melting. Whoever froze this shut wasn't expecting anybody with NICE HAIR.
-meltRecord: *WHIRRRRR* TURBO! TURBO! It's melting! It's a RIVER! ...The battery's dead. It was WORTH it!
-meltNana: *whirrrr* Nice and slow, from the edges in. There. Now it's got a lovely shine to it.
+meltClue: *whirrrr* It's going! It's all running down the wall! What's that behind it? Is that a footprint?
+meltRecord: *WHIRRRRRR* TURBO! TURBO! It's MELTING! My SOCKS are wet! ...Aw. The battery's gone.
+meltNana: *whirrrr* Nice and slow, from the edges in. It's how Nana does the icebox. There. Mind the puddle.
 
 
 == Bag of salt ==
 
 SCENE: What is: bag of salt
-KID: A bag of road salt. It melts ice. There's quite a lot of ice about.
+KID: It's that big salt they put on roads. It melts the ice. It ought to be busy here.
 
 SCENE: Read: bag of salt
-KID: "ROAD SALT. NOT FOR SOUP."
+KID: "ROAD SALT. NOT FOR SOUP." Did somebody put it in the SOUP?
 
 WORDS: Bag of salt
 a: a bag of salt
-meltClue: Salt makes ice melt. *hisssss* It also makes people talk. No, that's lamps.
-meltRecord: I'm using ALL of it! *hisssss* That's the biggest pinch of salt in the WORLD!
-meltNana: A little sprinkle, the way Nana does the front step. *hisssss* Mind how you go, everybody.
+meltClue: They put this on our street, and it eats right through. *hisssss* See? Somebody was in a hurry to get out of here.
+meltRecord: I'm going to use ALL of it! *hisssss* It's FIZZING! Listen! It's like SODA!
+meltNana: A little sprinkle, the way Nana does the front step. *hisssss* There we go. Walk flat, everybody, like penguins.
 
 
 == Ice pick ==
 
 SCENE: What is: ice pick
-KID: An ice pick. It's an awfully small one. There's an awful lot of ice.
+KID: It's an ice pick. It's only little. There's a lot of ice here. I don't know where you'd start.
 
 SCENE: Push: ice pick
-KID: It's pointy. I took somebody's word for it.
+KID: Ow. It's sharp. I don't know what I thought was going to happen.
 
 WORDS: Ice pick
 a: an ice pick
-meltClue: *tink* *tink* There's always a weak spot. *tink* *CRACK* You only have to ask it the right question.
-meltRecord: *tinktinktinktink* A HUNDRED TINKS A MINUTE! *CRACK* And it's THROUGH!
-meltNana: *tink* *tink* You just keep tapping. Nana says that's how you get through anything. *CRACK* There.
+meltClue: *tink* *tink* If you tap it, you can hear where it's thin. *tink* ...There. *CRACK* Did you hear something on the other side, when I did that?
+meltRecord: *tinktinktinktink* My ARM hurts! I'm NOT STOPPING! *tinktinktink* *CRACK* I'm THROUGH!
+meltNana: *tink* *tink* You just keep on tapping. Nana got a whole stump out like this. It took her until Easter. *CRACK* Oh! That was quick.
 
 
 == Coat hanger ==
 
 SCENE: What is: coat hanger
-KID: A wire coat hanger. You could bend it into nearly anything. It'd still look like a coat hanger.
+KID: It's a wire coat hanger. We use one to get the door open when Mom locks her keys in the car.
 
 SCENE: Pull: coat hanger
-KID: I bent it. I bent it back. It's got a kink in it now. I'd better stop.
+KID: I bent it, and then I couldn't get it straight again. It's got a kink in it.
 
 WORDS: Coat hanger
 a: a coat hanger
-tuneClue: Bend it, twist it, stick it in. That's an aerial. It's also how they got into the car in "Death Takes a Taxi."
-tuneRecord: Up! Higher! HIGHER! It's getting something! I'm the tallest RADIO in the world!
-tuneNana: Nana's television has got one of these. You have to say something nice to it. ...There.
+tuneClue: You untwist it, and stand it up like that. They got into the car with one of these in "Death Takes a Taxi." ...It's picking something up!
+tuneRecord: Hold it UP! Higher! No, LEFT! No, I heard something! Everybody STAND STILL!
+tuneNana: Nana's television's got one of these on the back. She has to stand on one leg, or the picture goes. ...There! Nobody move.
 
 
 == Broken umbrella ==
 
 SCENE: What is: broken umbrella
-KID: An umbrella that's gone inside out. It's all spokes. It looks like a very sad satellite.
+KID: It's an umbrella. It's blown inside out, so it's mostly wires now. It looks like a satellite dish.
 
 SCENE: Open: broken umbrella
-KID: It opened the wrong way. It's only got the wrong way.
+KID: It only opens the wrong way.
 
 WORDS: Broken umbrella
 a: a broken umbrella
-tuneClue: It's inside out. So it isn't keeping things off now. It's catching them. Like signals.
-tuneRecord: It's a GIANT DISH! Point it at the MOON! ...I'm getting VOICES! The moon says HELLO!
-tuneNana: It's bad luck, indoors. But Nana says that a thing with a job to do is never bad luck. Up it goes.
+tuneClue: It's the same shape as those big dishes, isn't it? So if we point it at the sky... Shh. That's somebody talking.
+tuneRecord: It's a GIANT DISH! Point it at the MOON! ...I'm getting VOICES! Is that the MOON?
+tuneNana: You shouldn't put one up indoors. Nana'd have a fit. Just this once, though. Up it goes.
 
 
 == Egg whisk ==
 
 SCENE: What is: egg whisk
-KID: An egg whisk. It's just wire, going round in circles. A lot of radio's like that.
+KID: It's an egg whisk. The kind with a handle that you turn. It's all wire, at the end.
 
 SCENE: Turn on: egg whisk
-KID: You have to turn the handle. *whirra* *whirra* That's a bit of wind, whisked.
+KID: *whirra* *whirra* I used to drive these at my cousin.
 
 WORDS: Egg whisk
 a: an egg whisk
-tuneClue: Metal, pointy, and nobody will suspect it. There. Nobody ever suspects the whisk.
-tuneRecord: Turn the HANDLE! Faster! We're WHISKING the AIRWAVES!
-tuneNana: You want to fold the static in gently. ...There. Now it's nice and smooth.
+tuneClue: It's metal, and it's pointy, and it fits in the hole. I can't believe that worked. Don't tell anybody it was a whisk.
+tuneRecord: Turn the HANDLE! Faster! It gets LOUDER when you go FASTER!
+tuneNana: You have to go gently, or it goes lumpy. ...Oh! There's a voice! I've got it just right. Don't stop stirring.
 
 
 == Locker key ==
 
 SCENE: What is: locker key
-KID: A little locker key. The tag's so cold that it sticks to my mitten.
+KID: It's a little key, like for a gym locker. It's so cold that it stuck to my mitten.
 
 SCENE: Read: locker key
-KID: "SPARE." Somebody's scratched out the "S," to make "PARE." I don't think it knows many words.
+KID: "SPARE." So it's for the spare locker. There's a bite out of the tag.
 
 WORDS: Locker key
 a: the locker key
-openClue: The spare key to the spare locker. *click* Now, let's see what a nobody keeps.
-openRecord: *click* FIRST TRY! ...It was the right key. It still counts!
-openNana: *click* We're only looking. We won't touch. Well. We'll touch.
+openClue: It's the spare key to the spare locker. *click* Okay. Stand back a bit. I don't know why. Just stand back.
+openRecord: *click* It OPENED! What's in it? What's IN it? Is it GROSS?
+openNana: *click* I feel like we should have knocked. Hello? ...No. There's nobody in.
 
 
 == Hairpin ==
 
 SCENE: What is: hairpin
-KID: A hairpin. In a book, that would open anything.
+KID: It's a hairpin. In books they can open anything with one of these. I've tried it on my diary, and it takes ages.
 
 SCENE: Read: hairpin
-KID: It's too small to have anything written on it. I looked at both sides. There are hardly two sides.
+KID: It's a hairpin. There isn't room to write on it.
 
 WORDS: Hairpin
 a: a hairpin
-openClue: I have waited my whole life to do this. *tick* *tick* *click* I may need to sit down.
-openRecord: *tick* *tick* It took THREE SECONDS! I'd be a GREAT burglar! I'd be the LOUDEST one!
-openNana: Nana locks herself out every Sunday. *tick* *tick* *click* You get quite good at it.
+openClue: I've read about this SO many times. You feel for the little... *tick* *tick* *click* It worked! It really WORKS! Did everybody see that?
+openRecord: *tick* *tick* I'm a BURGLAR! I'm a REALLY GOOD BURGLAR! *click* Should I be quieter?
+openNana: Nana locks herself out every Sunday, so I get a lot of practice. *tick* *tick* *click* She times me.
 
 
 == Can opener ==
 
 SCENE: What is: can opener
-KID: A can opener. When you think about it, a locker's a very tall can.
+KID: It's a can opener. You know, that locker's only tin. It's sort of a big can.
 
 SCENE: Push: can opener
 KID: It needs something made of tin.
 
 WORDS: Can opener
 a: a can opener
-openClue: A locker's only a can with a name on. *crrk* *crrk* *crrk* And this one hasn't even got a name.
-openRecord: *crrk* *crrk* *crrk* I'm opening the BIGGEST CAN IN THE WORLD!
-openNana: *crrk* *crrk* *crrk* Mind the edge, now. It'll be sharp. Nana always says to mind the edge.
+openClue: *crrk* *crrk* *crrk* This is going to leave a hole. I hope whoever it is doesn't come back while I'm... *crrk* ...There.
+openRecord: *crrk* *crrk* *crrk* It's the BIGGEST CAN I've ever opened! What if it's BEANS?
+openNana: *crrk* *crrk* *crrk* Mind the edge, now, it's sharp. Nana's got a scar from a can of peaches. She'll show you, if you ask.
 
 
 == Slice of cake ==
 
 SCENE: What is: slice of cake
-KID: A slice of cake. It's got half of somebody's name on it. "HAPPY BIRTH." "ELEV."
+KID: It's a slice of birthday cake. There's a bit of the writing on it. "HAPPY BIRTH." "ELEV."
 
 SCENE: Read: slice of cake
-KID: Somebody has iced on it "THE LAST CAKE."
+KID: It says "THE LAST CAKE," in icing.
 
 WORDS: Slice of cake
 a: a slice of cake
-leaveClue: One slice of cake, by the hatch. It's called bait. Everybody turn round. Act natural.
-leaveRecord: CAKE DELIVERY! Set a new record! Eat it REALLY FAST!
-leaveNana: There's a bit of cake for you, dear. We won't look. Everybody turn round.
+leaveClue: I'll put it just there, by the hatch. In the books, they call it bait. Now don't look. Look at the wall.
+leaveRecord: There's CAKE out here! It's the good kind! I didn't even lick it! ...I licked it a bit!
+leaveNana: There's a bit of cake for you, dear. We're not going to look. Turn round, everybody. Some people don't like to be watched eating.
 
 
 == Marshmallows ==
 
 SCENE: What is: marshmallows
-KID: Marshmallows. In here, they've gone as hard as golf balls. I'd still eat one.
+KID: They're marshmallows. They've gone hard as rocks. I'd still eat one.
 
 SCENE: Read: marshmallows
-KID: "SOFT!" Not since April.
+KID: "SOFT!" They were, in April.
 
 WORDS: Marshmallows
 a: the marshmallows
-leaveClue: I'm leaving a trail of them. If it follows the trail, we'll know that it can follow a trail.
-leaveRecord: I bet it can't fit them ALL in! The record's NINE! It's MY record!
-leaveNana: They're best warm, dear, but these will have to do. Turn round, everybody. Don't stare.
+leaveClue: If I put them in a line, it'll have to come out for the next one. And the next one. I got a squirrel like this once. It bit me.
+leaveRecord: I can get NINE in my mouth! I bet YOU can't! ...I think that's how you make friends with things!
+leaveNana: They're a bit hard, dear. You'll have to suck them. Turn round, everybody. Don't stare.
 
 
 == Candy bar ==
 
 SCENE: What is: candy bar
-KID: A candy bar. Real chocolate. I'd forgotten that there was any other color than white.
+KID: It's a candy bar! Real chocolate! I've had nothing but beans since we got here.
 
 SCENE: Read: candy bar
-KID: "BEST BEFORE MAY." May was AGES ago. It was the best, though. You can tell.
+KID: "BEST BEFORE MAY." I'd risk it.
 
 WORDS: Candy bar
 a: a candy bar
-leaveClue: Nobody can resist chocolate. It's in all the books. Now we wait. Face the wall.
-leaveRecord: Here goes the BRAVEST thing I've ever done! I'm giving away a WHOLE CANDY BAR!
-leaveNana: I've had it in my mitten, so it'll be nice and soft. There you are, dear. Take your time.
+leaveClue: I really want to eat this. So if it's anything like us, it will, too. Okay. Everybody face the wall.
+leaveRecord: I'm giving you my WHOLE CANDY BAR! I want you to know that I'm being really NICE about it!
+leaveNana: I've had it in my mitten, so it should be soft by now. There you are, dear. Take your time.
 
 
 == Hot sauce ==
 
 SCENE: What is: hot sauce
-KID: Hot sauce. There's a picture of a volcano on the label. The volcano's sweating.
+KID: It's hot sauce. There's a volcano on the label, and the volcano's crying.
 
 SCENE: Read: hot sauce
-KID: "SORRY." That's the name of it. "SORRY BRAND HOT SAUCE."
+KID: "SORRY." That's what it's called. "SORRY BRAND HOT SAUCE."
 
 WORDS: Hot sauce
 a: a bottle of hot sauce
-kind: One drop goes in the pot. The pot backs away.
-thanks: HA! HOO! I can feel my EARS! I haven't felt my ears since APRIL!
+kind: One drop goes in the pot. The whole pot goes quiet, and then it goes red.
+thanks: HA! HOO! Oh, that's HOT! I can feel my EARS! I thought they'd come OFF!
 
 
 == Jar of pickles ==
 
 SCENE: What is: jar of pickles
-KID: A jar of pickles. They're looking out at me. It's green in there. It's the only green for nine hundred miles.
+KID: It's a jar of pickles. I'd forgotten about green.
 
 SCENE: Open: jar of pickles
-KID: It's frozen shut. I got a tiny sniff of it. My whole face moved.
+KID: I can't get the lid off. I got a little sniff of it, though. My eyes are watering.
 
 WORDS: Jar of pickles
 a: a jar of pickles
-kind: *crunch* It echoes. All down the hall, doors open. Noses come out.
-thanks: SOUR! Oh, that's SOUR! My face went INSIDE! That's the best thing that's happened all winter!
+kind: *crunch* You can hear it all down the hall. Doors start to open.
+thanks: SOUR! Oh, that's SOUR! Give me another one! I'd forgotten food could HURT!
 
 
 == Toothpaste ==
 
 SCENE: What is: toothpaste
-KID: Toothpaste. It's extra minty. It's got zing. It's nearly all zing.
+KID: It's extra strong mint toothpaste. It makes your whole face cold. I know that's not what you'd want here.
 
 SCENE: Read: toothpaste
-KID: "NOT TO BE EATEN." I'd say that depends how long you've been here.
+KID: "NOT TO BE EATEN." My little cousin eats it. He says it tingles.
 
 WORDS: Toothpaste
 a: a tube of toothpaste
-kind: He puts a long white stripe down the middle of the stew. It foams a bit.
-thanks: Mmm! MINTY! It's stew, and you don't have to brush after! I'm a GENIUS!
+kind: He squeezes a long white stripe down the middle of the stew, and stirs. It foams a bit.
+thanks: Mmm! Oh, it's MINTY! It's like stew with a window open! Why didn't I ever think of this?
 
 
 == Music box ==
 
 SCENE: What is: music box
-KID: A music box, with a tiny skater on the lid. She's the only one here who's enjoying the ice.
+KID: It's a music box. There's a tiny skater on top, and she goes round when you open it.
 
 SCENE: Open: music box
 NARRATOR: *plink* *plinka* *plink* ...*plonk*
-KID: It's the "plonk" that makes it.
+KID: It always gets stuck on that last one.
 
 WORDS: Music box
 a: a music box
 kind: *plink* *plinka* *plink* ...*plonk*
-thanks: It's a SONG! It's got a beginning, and a middle, and a PLONK!
+thanks: That's a SONG! It's got a TUNE! It does the same bit TWICE! Don't shut it! Don't shut it!
 
 
 == Kazoo ==
 
 SCENE: What is: kazoo
-KID: A kazoo. It's the easiest instrument in the world to play. It's much harder to stop.
+KID: It's a kazoo. You just hum in it. My teacher took mine away.
 
 SCENE: Turn on: kazoo
 NARRATOR: *bzzzz-bzz-BZZZZZ*
-KID: Everybody in the room looked at me. Then they all looked at the door.
+KID: Everybody stopped talking. I'll save it.
 
 WORDS: Kazoo
 a: a kazoo
 kind: *bzzzz-bzz-BZZZZZ* *bzz* *bzz*
-thanks: That's AWFUL! It's BEAUTIFUL! Do it again! Do it for eight MONTHS!
+thanks: Oh, that's AWFUL! Do it again! Do that bit at the end again! Oh, it's so BAD!
 
 
 == Tape ==
 
 SCENE: What is: tape
-KID: A tape, with somebody's best songs on it. There's a heart over one of the "i"s.
+KID: It's a tape that somebody made, with the songs written on in pen. They've done a heart over one of the "i"s.
 
 SCENE: Read: tape
 KID: "SIDE A: SONGS. SIDE B: SAME SONGS, BUT I'M SINGING."
@@ -379,131 +379,131 @@ KID: "SIDE A: SONGS. SIDE B: SAME SONGS, BUT I'M SINGING."
 WORDS: Tape
 a: a tape of songs
 kind: *click* *boop-a-doo* *boop-a-doo* It's side B.
-thanks: Somebody's SINGING! They're so BAD! Oh, I've missed people being bad at things!
+thanks: Somebody's SINGING! They don't know the WORDS! They're just going "doo"! Turn it UP!
 
 
 == Sock puppet ==
 
 SCENE: What is: sock puppet
-KID: A sock puppet with button eyes. He looks as if he knows how this ends.
+KID: It's a sock puppet. One of his eyes is a coat button. He's got a worried sort of face.
 
 SCENE: Push: sock puppet
-KID: *in a squeaky voice* "Trust nobody. Not even the hand."
+KID: *in a squeaky voice* "Help! Help! There's a hand in me!"
 
 WORDS: Sock puppet
 a: a sock puppet
-kind: On it goes. The puppet looks round. It looks at Gasket. It nods.
-thanks: He's WARM! He's holding my hand! ...I'M holding my hand! We're going to be great friends!
+kind: On he goes, all the way up to the elbow. Gasket makes him look round, and then makes him nod.
+thanks: He's WARM! Oh, he's so warm! Look, he's talking! What's that? He says he's called KEVIN!
 
 
 == Oven mitt ==
 
 SCENE: What is: oven mitt
-KID: An oven mitt. It's meant to keep your hand cool. Out here, it could work the other way round.
+KID: It's an oven mitt. It's really thick. It's for hot things, but I bet it'd work the other way round.
 
 SCENE: Read: oven mitt
-KID: "KISS THE COOK." It's been crossed out by the cook.
+KID: "KISS THE COOK." Cookie's crossed it out.
 
 WORDS: Oven mitt
 a: an oven mitt
-kind: On it goes. It's still a bit toasty, from some long-ago pie.
-thanks: Ohhh, that's TOASTY! It smells of PIE! My hand's never been so HAPPY!
+kind: On it goes. There are still crumbs in the thumb, from some old pie.
+thanks: Ohhh, it's like putting your hand in BREAD! It still smells of PIE! Nobody talk to me for a minute!
 
 
 == Tea cozy ==
 
 SCENE: What is: tea cozy
-KID: A tea cozy. It's a sweater for a teapot. There's a hole in it for the spout, and a hole for the handle.
+KID: It's a tea cozy. It's like a little sweater for a teapot. My aunt's got one with a chicken on.
 
 SCENE: Pull: tea cozy
-KID: It'd go on nearly anything. It'd like to.
+KID: It's stretchy. You could get it on all kinds of things. I tried it on my head.
 
 WORDS: Tea cozy
 a: a tea cozy
-kind: On it goes. The thumb comes out where the spout would be. It fits perfectly.
-thanks: I'm a little TEAPOT! Oh, that's the stuff! Look! My thumb's got its own DOOR!
+kind: On it goes. Gasket's thumb comes out of the hole for the spout.
+thanks: Look! My thumb's got its own DOOR! Hello, thumb! I can FEEL you! I can feel you in THERE!
 
 
 == Plastic flamingo ==
 
 SCENE: What is: plastic flamingo
-KID: A plastic flamingo. It's the pinkest thing on the whole continent. I can hardly look at it.
+KID: It's a plastic flamingo, like people have on their lawns. Who'd bring that HERE?
 
 SCENE: Read: plastic flamingo
-KID: "FOR LAWNS." That's a kind of carpet that they have outdoors in other places.
+KID: "FOR LAWNS."
 
 WORDS: Plastic flamingo
 a: a plastic flamingo
-kind: It stands on one leg in the white room. The room goes a bit pink.
-thanks: PINK! I remember PINK! There were LAWNS! There were people with HOSES!
+kind: Dr. Vesper stands it up on the bench, on its one leg, and steps back, and looks at it for a long time.
+thanks: We had a LAWN! I'd forgotten! There was a sprinkler! You had to run through it, and it was always COLDER than you thought!
 
 
 == Beach ball ==
 
 SCENE: What is: beach ball
-KID: A beach ball. Red, yellow and blue. It hasn't got a single bit of white on it. I like it already.
+KID: It's a beach ball. It's red, and yellow, and blue. I didn't know I was missing yellow.
 
 SCENE: Read: beach ball
-KID: "KEEP AWAY FROM ICE." It doesn't say how.
+KID: "KEEP AWAY FROM SHARP ICE." There isn't any other kind.
 
 WORDS: Beach ball
 a: a beach ball
-kind: *boing* *boing* ...*boing* It rolls to a stop. It looks a little surprised.
-thanks: A ball! For the BEACH! It's a place where water is WARM, and you lie next to it on PURPOSE!
+kind: *boing* *boing* ...*boing* It rolls under the bench. Dr. Vesper crawls in after it.
+thanks: The BEACH! You lie down, outdoors, with hardly anything on! On PURPOSE! And somebody always kicks sand in the sandwiches!
 
 
 == Paper palm tree ==
 
 SCENE: What is: paper palm tree
-KID: A paper palm tree, for hanging in a car. It smells like the idea of a coconut.
+KID: It's one of those paper trees that you hang up in a car. It's supposed to smell like coconut.
 
 SCENE: Read: paper palm tree
-KID: "TROPICAL BREEZE." You're meant to pull the string a bit at a time. Somebody's saved it all up.
+KID: "TROPICAL BREEZE." They haven't even opened it all the way. They must've been saving it.
 
 WORDS: Paper palm tree
 a: a paper palm tree
-kind: It swings on its string. For about four seconds the whole lab smells of vacation.
-thanks: *sniff* Coconut. *sniff* Sunburn. *sniff* Somebody else's radio. Oh, it's all still THERE!
+kind: It swings on its string. For about four seconds, the whole lab smells of somebody's vacation.
+thanks: *sniff* Coconut. *sniff* Oh, and the hot seats in the car, and your legs stick to them. *sniff* I'd forgotten that. I'd forgotten ALL of that.
 
 
 == Earmuffs ==
 
 SCENE: What is: earmuffs
-KID: Earmuffs. They're like a hat that only cares about two things.
+KID: They're earmuffs. Big fluffy ones. You can't hear a thing in them.
 
 SCENE: Pull: earmuffs
 NARRATOR: *flump*
-KID: I let go too soon. It was like being hugged by two hamsters.
+KID: I let go too soon, and they got me on both sides.
 
 WORDS: Earmuffs
 a: a pair of earmuffs
-kind: They go on, over the hard hat. He looks like a very calm mouse.
-thanks: WHAT? NO, IT'S LOVELY! IT'S LIKE BEING INSIDE A MITTEN!
+kind: They go on, over the hard hat. He stops frowning. It takes his face a minute to work out what to do instead.
+thanks: WHAT? NO, IT'S LOVELY! I CAN'T HEAR A THING! ...WHAT?
 
 
 == Cotton balls ==
 
 SCENE: What is: cotton balls
-KID: Cotton balls. They look exactly like snow, and they're not even cold. It's confusing to hold.
+KID: They're cotton balls. I thought they were snow, and I picked one up, and it wasn't cold. It gave me a shock.
 
 SCENE: Read: cotton balls
 KID: "100 SOFT USES." It only lists four.
 
 WORDS: Cotton balls
 a: a bag of cotton balls
-kind: One in each ear. Then two in each ear. Then he puts the bag down his shirt, for later.
-thanks: Oh, that's nice. That's like snow, before you find out about it.
+kind: He puts one in each ear. Then he puts in another one. Then he puts the bag down his shirt, for later.
+thanks: Oh, that's nice. That's like the first morning it snows, and there's no school.
 
 
 == Pillow ==
 
 SCENE: What is: pillow
-KID: A pillow. It's got a face-shaped dent in it. It isn't any of our faces.
+KID: It's a pillow. There's a dent in it, from somebody's head.
 
 SCENE: Push: pillow
-KID: *poof* I put my own dent in it. The other dent came back.
+KID: *poof* I punched it flat. The dent came back. It was in the same place.
 
 WORDS: Pillow
 a: a pillow
-kind: He ties it round his head, with a bow on top. He leans on the drill, and he sighs.
-thanks: Shhh. Listen. ...Nothing. Nothing. Oh, listen to all that lovely nothing.
+kind: He folds it round his head and ties it on with a bootlace. Then he leans back on the drill, and he sighs.
+thanks: Shhh. Listen. ...No, you can't hear it either, can you? Oh, that's good. That's so good.
