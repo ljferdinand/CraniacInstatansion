@@ -109,7 +109,8 @@ def recut(lines, path, ears):
     for l in lines:
         for p, q in zip(l['pages'], l['pages'][1:]):
             pair = [(path(l['who'], x['name']), words(spoken(re.sub(r'\*[^*]*\*', ' ', x['text'])))) for x in (p, q) if x['name']]
-            if len(pair) == 2 and all(w and os.path.exists(f) for f, w in pair): todo.append(pair)
+            # Halves that weren't saved together are from different takes, because another line has one of them too. Those can't be joined.
+            if len(pair) == 2 and all(w and os.path.exists(f) for f, w in pair) and abs(os.path.getmtime(pair[0][0]) - os.path.getmtime(pair[1][0])) < 2: todo.append(pair)
     def wrong(pairs, clips):
         heard = ears.hear([np.concatenate([np.zeros(RATE // 5, np.float32), c, np.zeros(RATE // 5, np.float32)]) for two in clips for c in two])
         return [sum(align(w, [x for x, _ in h])[0] for (_, w), h in zip(pair, heard[2 * i:])) for i, pair in enumerate(pairs)]
@@ -191,7 +192,6 @@ def main():
             queue = sorted(queue + again, key=lambda l: len(l['say']))
             spent = time.time() - t0
             print(f'{done}/{len(todo)}  {made / 60:.1f} min of speech in {spent / 60:.1f}', flush=True)
-    # Lines with names share most of their pages, and halves of two performances can't be joined.
-    if not a.named: recut(todo, path, ears)
+    recut(todo, path, ears)
 
 if __name__ == '__main__': main()
