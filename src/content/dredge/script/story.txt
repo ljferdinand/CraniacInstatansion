@@ -117,11 +117,12 @@ NARRATOR: Meanwhile, under the house...
 BOSS: {boss.order}
 AUNT: Yes, dear. Three more places. Will they be staying long?
 BOSS: {boss.always}
-PAL IN: Excuse me! Is it still Tuesday?
+PAL IN: Hello? HELLO? Is it still Tuesday?
 AUNT: No, dear.
 
 SCENE: The opening
-NARRATOR: {pal} only went up there to use the phone. That was Tuesday.
+NARRATOR: On Tuesday {pal} got a flat tire, and went up to the big house to ask if they had a phone.
+NARRATOR: It's Saturday now. The bike is still lying at the bottom of the hill.
 
 
 == Getting out ==
@@ -129,121 +130,121 @@ NARRATOR: {pal} only went up there to use the phone. That was Tuesday.
 SCENE: The good ending
 NARRATOR: *click* ...*rrrring* ...*rrrring*
 PAL: Hello? It's me. ...Yes. Since Tuesday.
-PAL: No, they FED me. They would not STOP feeding me.
-PAL: I'm on my way. I brought some friends. Or they brought me.
+PAL: No, no, they FED me. They wouldn't STOP feeding me.
+PAL: I'm coming home right now. My friends came and got me.
 [Aunt Verity appears; a pause]
 AUNT: {boss.quiet}
-AUNT: Nobody has said what happens next. I believe I'll sit down. The last time was 1957.
+AUNT: Nobody has told me what to do next. I think I'll sit down. I haven't sat down since 1957.
 NARRATOR: {occasion.end}
 [BADGE says something from the "lookBack" reactions; DARE says something from the "lookBack" reactions; if that kid is gone; a pause]
-NARRATOR: Three walk back down the hill. That is as many as came up it.
-NARRATOR: It isn't the same three.
+NARRATOR: Three of you walk back down the hill. Three of you came up it.
+NARRATOR: It isn't the same three. {pal} keeps looking back at the house.
 ENDING: THE END. {boss.end} {them} is still in there.
 [either way]
 ENDING: THE END. {boss.end}
 
 SCENE: Up from the cellar
-PAL: It's stopped. ...I'm going upstairs. I'm going to use that PHONE.
+PAL: It's stopped. It really stopped. ...I'm going upstairs, and I'm going to use that PHONE.
 [unless telephone working]
-PAL: It's DEAD. There's no cord on it. Four days, and there's no CORD on it!
+PAL: It's DEAD! There's no cord on it! I've been here four DAYS, and there wasn't even a CORD on it!
 [back to the kids]
-BADGE: One thing left to fix. That phone.
-TAPE: So that is the last thing. The phone needs a cord.
-DARE: ONE more thing! We fix that phone and we are GONE!
+BADGE: We've just got to fix the phone. Then we can call somebody's mom.
+TAPE: So that's all that's left. It's the phone, and the phone needs a cord.
+DARE: ONE more thing! We fix that phone, and we are OUT of here!
 
 SCENE: Walk to: cellar door, once the cellar is open
-KID: It's pitch dark past the third step. We need a light down here.
+KID: I can't see past the third step. We need some kind of light to take down there.
 
 SCENE: Walk to: cellar door
 VOICE: *rattle* From behind it, far down: "Hello? HELLO? Is somebody UP there?"
-BADGE: That's {pal}! It's locked!
-TAPE: That voice is {pal}. The door is locked.
+BADGE: That's {pal}! {pal}, it's us! It's locked!
+TAPE: Shh. Listen. That's {pal}. The door's locked, though.
 DARE: {pal}! HANG ON! ...It's LOCKED!
 
 SCENE: Walk to: way home
-BADGE: We don't leave anybody behind. There's a badge for that.
-TAPE: Not without {pal}. I'd have to erase the whole tape.
-DARE: Go HOME? We only just got to the GOOD part!
+BADGE: We can't go home without {pal}. What would we even say?
+TAPE: Not without {pal}.
+DARE: Go HOME? We haven't even been in the SCARY part yet!
 
 SCENE: Walk to: third door
-KID: I'd have to open it first. I don't like how much I want to.
+KID: It's shut. I've got a feeling I should leave it shut.
 
 SCENE: Open: front door
-KID: It isn't locked. That's worse, somehow.
+KID: It isn't locked. Who doesn't lock their front door up here?
 
 SCENE: Close: front door
-KID: It closes itself. It has been waiting to.
+KID: It shut by itself. I didn't touch it.
 
 SCENE: What is: front door
-BADGE: A front door. The wreath on it is made of keys.
-TAPE: The front door. The hinges are in B flat.
-DARE: The front door! It's not even locked! What kind of a haunted house IS this?
+BADGE: The front door. That's a wreath, but it's all made of keys. Whose keys are those?
+TAPE: The front door. There's music or something behind it. No. It's just one note.
+DARE: The front door! It's not even LOCKED! Come ON!
 
 SCENE: Push: front door
 NARRATOR: *creeeeeeak*
-KID: I should walk in, then.
+KID: That was so loud. Well, they know we're here now.
 
 SCENE: What is: way home
-KID: The way home. Down the hill, left at the light.
+KID: That goes back down the hill. I can see my street from here.
 
 SCENE: Read: way home
-KID: "HO." The "ME" fell off.
+KID: It says "HO." I think the "ME" fell off.
 
 SCENE: What is: garden gate
-KID: A gate to the back yard.
+KID: That gate goes round to the back yard.
 
 SCENE: What is: cellar door, once the cellar is open
-KID: The cellar door. Open, and breathing a little.
+KID: The cellar door's open. It's really cold on this side of the hall.
 
 SCENE: What is: cellar door
-KID: The cellar door. Three bolts, a chain and a big old lock. Something hums behind it.
+KID: The cellar door. There's three bolts and a chain and a huge lock. What do they keep down there?
 
 SCENE: Open: cellar door, once the cellar is open
-KID: It's open. Down we go.
+KID: It's open. I guess we go down.
 
 SCENE: Open: cellar door
-KID: Locked. It takes a key. Or something shaped like one.
+KID: It's locked. It wants a key. Or something else you could stick in there and turn.
 
 SCENE: Push / Pull: cellar door
 NARRATOR: *rattle*
-KID: It pushes back.
+KID: I pushed it, and something pushed back.
 
 SCENE: Read: cellar door
-KID: "DOWN." Not very inviting.
+KID: "DOWN." That's all it says.
 
 SCENE: Unlock: cellar door with anything, once the cellar is open
-KID: It's unlocked. I'd like to keep it that way.
+KID: I just got it UNlocked!
 
 SCENE: Unlock: cellar door with anything
-KID: That doesn't fit. It has to go in, and it has to turn.
+KID: It won't go in. It's got to go in the hole, and then it's got to turn.
 
 SCENE: Use: anything with cellar door
-KID: That won't open it.
+KID: That's not going to open it.
 
 SCENE: What is: door with bells
-KID: A door covered in little bells. Whoever lives here wants a warning.
+KID: That door's got little bells all over it. Who lives in there?
 
 SCENE: Push / Pull: door with bells
 NARRATOR: *jingle* *jangle* *bong*
 
 SCENE: What is: study
-KID: A door with a sign.
+KID: A door with a sign on it.
 
 SCENE: Read: study
 NARRATOR: "SH."
-KID: It ran out of room to finish. I get it, though.
+KID: Just "SH"? I think they ran out of sign.
 
 SCENE: What is: attic ladder
-KID: A ladder to the attic.
+KID: There's a ladder up to the attic.
 
 SCENE: Read: any way out
-KID: It says which way to go. More or less.
+KID: It just says which way to go.
 
 SCENE: What is: any way out
-KID: That's the way to somewhere else.
+KID: That goes out.
 
 SCENE: Open: any way out
-KID: It's open.
+KID: It's open already.
 
 
 == Outside ==
@@ -251,802 +252,802 @@ KID: It's open.
 SCENE: Push / Use: doorbell
 NARRATOR: *DING* ...*dong*
 [we see the kitchen]
-AUNT: It is not a visiting day. If we do not answer, they go away.
+AUNT: It isn't a visiting day. If we stand very still, they go away.
 [back to the kids]
-KID: She isn't coming. We could just walk in, though.
+KID: I heard somebody in there. They aren't coming, though. Should we just walk in?
 
 SCENE: What is: doorbell
-BADGE: A doorbell. Polished, too.
-TAPE: A doorbell. Two notes. The second one is tired.
-DARE: A doorbell! I'm gonna push it. Can I push it?
+BADGE: It's a doorbell. Somebody's been polishing it. Does that mean they get a lot of visitors?
+TAPE: A doorbell. Let me get this. I don't have a good doorbell.
+DARE: A DOORBELL! I'm going to push it. Can I push it? I'm pushing it.
 
 SCENE: Read: doorbell
 NARRATOR: "PRESS."
-KID: Bossy.
+KID: It doesn't say please.
 
 SCENE: Pull: doorbell
-KID: It goes the other way.
+KID: I think you push it.
 
 SCENE: What is: alarm
-KID: A red alarm. It has a little bell on it, and a list.
+KID: It's some kind of alarm. There's a little bell on it, and a list of names.
 
 SCENE: Read: alarm
 NARRATOR: "IN CASE OF GUESTS."
 
 SCENE: Push / Pull / Use / Turn on: alarm
-KID: In case of guests? We ARE the guests.
+KID: In case of guests? That's us. We're the guests.
 
 SCENE: What is: doormat
-KID: A doormat. It says "NO."
+KID: The doormat says "NO."
 
 SCENE: Read: doormat
 NARRATOR: "NO."
-KID: I have been in friendlier dentists.
+KID: They don't want us to come in. And they've got {pal}.
 
 SCENE: Pick up: doormat
-KID: No key under it. There is a smaller doormat.
+KID: I thought there'd be a key under it. There's just another doormat.
 NARRATOR: "STILL NO."
 
 SCENE: Pull: doormat
-KID: No key under it. There is a smaller doormat.
+KID: I thought there'd be a key under it. There's just another doormat.
 NARRATOR: "STILL NO."
 
 SCENE: What is: lit window
-BADGE: Somebody is setting a table in there. That's a lot of plates.
-TAPE: Somebody's setting a table. I counted eight plates. I can hear eight.
-DARE: Somebody's setting the table! Is that for US?
+BADGE: There's a lady in there setting the table. That's a lot of plates. Is somebody having a party?
+TAPE: Somebody's setting a table in there. I can hear the forks. Six. Seven. Eight.
+DARE: There's FOOD in there! She's setting the table! Is that for US?
 
 SCENE: Open: lit window
-KID: Painted shut. Twice.
+KID: It's been painted shut. Somebody really didn't want this open.
 
 SCENE: What is: dark window
-KID: It's dark in there. Something moved the curtain, and there is no curtain.
+KID: It's dark in there. The curtain just moved. I don't think that's a curtain.
 
 SCENE: Open: mailbox, mailbox shut
-KID: Empty. Not even a bill.
+KID: It's empty. I thought there'd at least be a bill.
 
 SCENE: What is: mailbox
-KID: A mailbox. The flag is up.
+KID: The mailbox. The little flag's up, so they're still getting mail.
 
 SCENE: Read: mailbox
-KID: "DREDGE." Under that: "NO CATALOGS."
+KID: "DREDGE." And then "NO CATALOGS."
 
 SCENE: What is: tree
-BADGE: A tree. It's pointing at the way home.
-TAPE: A tree. It creaks even when there is no wind.
-DARE: A tree. I could climb that. I could ABSOLUTELY climb that.
+BADGE: It's just a tree. It's a really creepy tree.
+TAPE: It keeps creaking, and there isn't any wind. I'm going to get a minute of that.
+DARE: I could climb that. I could ABSOLUTELY climb that. Time me!
 
 SCENE: Use: tree
-KID: It leaned away from me.
+KID: I'd like to climb it, but the branches all go the wrong way.
 
 SCENE: What is: moon
-KID: The moon. Full. Naturally.
+KID: It's a full moon. Great.
 
 SCENE: Pick up: moon
-KID: I can cover it with my thumb. That's nearly the same thing.
+KID: I can cover it up with my thumb, if I shut one eye.
 
 SCENE: What is: house
-BADGE: The Dredge house. {pal} came up here on Tuesday to use the phone.
-TAPE: The Dredge house. It hums. All of it, one note.
-DARE: The Dredge house! Everybody at school says NOBODY goes in there! Come on!
+BADGE: That's the Dredge house. We sell them cookies every year, and nobody ever comes to the door. And {pal} just walked UP there.
+TAPE: The Dredge house. Do you hear that? It's humming. The whole house.
+DARE: The Dredge house! NOBODY goes in there! Everybody at school says so! Come ON!
 
 SCENE: Push: house
-KID: It leaned back.
+KID: I don't know what I thought would happen.
 
 SCENE: What is: well
-BADGE: A well. The sign on it says "ASK."
-TAPE: A well. The echo comes back in a different voice.
-DARE: A well! I can't see the bottom! I LOVE it!
+BADGE: A well. There's a sign on it that says "ASK."
+TAPE: A well. Hello? ...It said hello back. That wasn't me, though.
+DARE: A WELL! I can't even see the bottom! I LOVE it!
 
 SCENE: Read: well
 NARRATOR: "ASK."
-KID: Ask what?
+KID: Ask what? Ask who?
 
 SCENE: Pull: well
 NARRATOR: *squeak* *squeak* *squeak*
-KID: A bucket of water. And a very old frog, who seems annoyed.
+KID: It's just water. And a frog. Sorry, frog.
 
 SCENE: Push: well
 NARRATOR: *squeak* *squeak* ...*sploosh*
-KID: And back down it goes.
+KID: I let go of the handle. Oops.
 
 SCENE: Use: well
-KID: I'm not thirsty enough for that.
+KID: I'm not drinking that. There's a frog in it.
 
 SCENE: What is: washing
-BADGE: Two sheets, a red vest and a very small towel. It has been waving at us.
-TAPE: Washing. It's flapping, and there isn't any wind.
-DARE: Laundry. One of those sheets has eyeholes. They're not even HIDING it.
+BADGE: There's two sheets, and a red vest, and one tiny towel. How many people LIVE here?
+TAPE: It's all flapping, and I can't feel any wind. Can you?
+DARE: Hey, one of those sheets has got eyeholes in it! They're not even HIDING it!
 
 SCENE: Pick up / Pull: washing
-KID: It's still wet. It says it's been out since Sunday. It doesn't say which.
+KID: It's still wet, and it's freezing. I don't want it.
 
 SCENE: What is: Sly Hullabaloo
-BADGE: Sly. A sandworm in sunglasses. At night.
-TAPE: Sly. That's the loudest whisper I've ever heard.
-DARE: It's SLY! Sly is a WORM! This is the best yard in the WORLD!
+BADGE: That's a worm. That's a giant worm, in sunglasses. Should we say something?
+TAPE: That's Sly. Sly's whispering. You can hear it from the road.
+DARE: It's a WORM! It's a GIANT WORM! It's got SUNGLASSES on! Hi! HI!
 
 SCENE: Give: anything to Sly Hullabaloo
-SLY: Not here! Somebody might see me. They'd see YOU, handing something to nobody.
+SLY: Not here! Somebody could be watching! What's it going to look like, you handing something to nobody?
 
 SCENE: Use: anything with Sly Hullabaloo
-SLY: Ow! How did you know where I was?
+SLY: Ow! How'd you know where I was?
 
 SCENE: Push: Sly Hullabaloo
-SLY: You just bumped into thin air. That's all that was.
-KID: The air is a bit rubbery.
+SLY: You just bumped into the air there, pal. That's all that was.
+KID: The air's kind of rubbery.
 
 SCENE: Pull: Sly Hullabaloo
 NARRATOR: *stretch* ...*boing*
-SLY: Nobody's here. Quit pulling nobody.
+SLY: There's nobody here! Quit pulling on nobody!
 
 SCENE: Pick up: Sly Hullabaloo
-KID: There's a lot more of Sly down there than there is sandbox.
+KID: I got my arms round the top part. I don't think I want to know how much more there is.
 
 SCENE: What is: sandbox
-KID: A sandbox. It's eight inches deep. Sly is not eight inches long. I don't want to think about it.
+KID: It's just a regular sandbox. So how does all of Sly fit in there?
 
 SCENE: Read: sandbox
-NARRATOR: "SAND." Under it, in very small letters: "NO WORM IN HERE."
-KID: That is just what a worm would write.
+NARRATOR: "SAND." Under it, in tiny letters: "NO WORM IN HERE. HONEST."
+KID: I think Sly wrote that.
 
 SCENE: Push / Use: sandbox
 NARRATOR: *thump*
 SLY: Nobody's home!
 
 SCENE: Pick up / Pull / Open: sandbox
-KID: I got a handful of sand. It wriggled, so I put it back.
+KID: I picked up some sand, and it wriggled. I put it back.
 
 SCENE: Use: anything with sandbox
-SLY: No littering in the desert.
+SLY: Hey! No littering in the desert!
 
 SCENE: Give: anything to sandbox
-SLY: No littering in the desert.
+SLY: Hey! No littering in the desert!
 
 SCENE: What is: hills
-KID: Hills. Behind them, more hills, and then people who have never heard of this place. Lucky them.
+KID: Just hills. My house is behind that one.
 
 
 == Downstairs ==
 
 SCENE: What is: house rules
-KID: The house rules, in a frame.
+KID: Somebody's framed the house rules. There's a lot of them.
 
 SCENE: Read: house rules
-NARRATOR: "1. Wipe your feet. 2. Clean your plate. 3. Do as it says." The rest is smaller.
-NARRATOR: "9. Guests go home after dinner. 10. Dinner is not over."
-NARRATOR: "11. It can not give orders to two at once. Never go down there by yourself."
-BADGE: Rule three. As WHAT says?
-TAPE: Do as WHAT says? Hang on. I want that on tape.
-DARE: There are RULES? Which one do we break first?
+NARRATOR: "1. Wipe your feet. 2. Clean your plate. 3. Do as it says." They get smaller after that.
+NARRATOR: "9. Guests go home after dinner. 10. Dinner isn't over yet."
+NARRATOR: "11. It can't give orders to two people at once. Never go down there by yourself."
+BADGE: "Do as it says." As WHAT says? They don't say what.
+TAPE: "Do as it says." Huh. So there's an it.
+DARE: That's a lot of rules! Which one do we break first?
 
 SCENE: Pick up / Pull: house rules
-KID: It's screwed to the wall. Under the frame there's another frame.
+KID: It's screwed to the wall. Somebody must have tried that before.
 
 SCENE: What is: telephone, telephone working
-KID: The telephone, with a cord on it. More or less.
+KID: The phone's got a cord on it now. It looks kind of funny, but it's a cord.
 
 SCENE: What is: telephone
-BADGE: A telephone. The cord's been cut, and somebody dusted the end.
-TAPE: A telephone. No dial tone. The cord stops at the edge of the table.
+BADGE: That's the phone. Oh no, look, somebody's cut the cord off. {pal} never had a chance.
+TAPE: There's no dial tone. The cord just stops at the edge of the table. That was scissors.
 DARE: The PHONE! That's the one {pal} came for! ...Where's the rest of the cord?
 
 SCENE: Use: telephone, telephone working
-KID: It works. This call is {pal}'s, though. {pal} has been waiting since Tuesday.
+KID: It works! I think {pal} should get to go first, though.
 
 SCENE: Use / Turn on: telephone
-KID: Nothing. It isn't connected to anything. It needs a new cord.
+KID: Nothing. It's not hooked up to anything. It needs a new cord.
 
 SCENE: Pick up: telephone
 NARRATOR: ...
-KID: Not even a hum. It's got no cord.
+KID: It's dead. There's no cord on it.
 
 SCENE: Read: telephone
-KID: There's a number on it. It's 1.
+KID: It's so old that there's just one number on it. It's a 1.
 
 SCENE: Fix: telephone with anything, telephone working
-KID: It's fixed. I'm not touching it again.
+KID: It works. I don't want to touch it in case it stops.
 
 SCENE: Fix: telephone with anything
-KID: That won't carry a voice. It needs something long and thin, that a voice could run down.
+KID: I don't think you could talk through that. It's got to be long, and sort of like a wire.
 
 SCENE: Use: anything with telephone
-KID: That won't carry a voice. It needs something long and thin, that a voice could run down.
+KID: I don't think you could talk through that. It's got to be long, and sort of like a wire.
 
 SCENE: Push: tall clock, tall clock at five past one
-KID: I'd be meddling with the time. ...It's behind anyway. It can stay there.
+KID: I don't want to mess with somebody's clock. It's wrong already, anyway.
 
 SCENE: What is: tall clock
-BADGE: A tall clock. It is five past something.
-TAPE: A clock. It ticks, and then something in the cellar ticks back.
-DARE: A big clock. I bet I could fit inside. I bet I could fit inside for a WEEK.
+BADGE: That clock says five past one. My watch says it's a quarter to seven.
+TAPE: A big old clock. It ticks, and then something downstairs ticks. Did you hear that?
+DARE: I bet I could fit inside that! I bet I could stay in there for a WEEK!
 
 SCENE: Read: tall clock
-KID: It says it's five past one. It's lying.
+KID: It says five past one. That's not right.
 
 SCENE: Open: tall clock
-KID: Gears, a pendulum and a sandwich from another time.
+KID: There's just clock in there. And half a sandwich.
 
 SCENE: Pull: tall clock
 NARRATOR: *tick*
-KID: It would rather not.
+KID: It won't go back. Maybe it only goes forward.
 
 SCENE: What is: guest book
-KID: A guest book. The pen is wet.
+KID: It's a guest book. The ink's still wet.
 
 SCENE: Read: guest book
-NARRATOR: Forty names, in forty hands. After each one, in the SAME hand: "stayed."
-NARRATOR: The last one is {pal}.
-KID: And then an empty line.
+NARRATOR: There are forty names in it, all in different handwriting. Somebody has come along after and written "stayed" next to every one.
+NARRATOR: The last one is {pal}. "Stayed."
+KID: And there's three lines ruled under it, all ready.
 
 SCENE: What is: hall lamp
-KID: A lamp. It gets a little brighter when we talk about leaving.
+KID: Just a lamp. Did it get brighter when I said "home"? Home. Home. ...Weird.
 
 SCENE: What is: cupboard
-KID: A small door under the stairs, with a slot in it. The slot is looking at me.
+KID: There's a little door under the stairs, with a slot in it. I think somebody's looking at me.
 
 SCENE: Open / Pull / Push: cupboard
-LODGER: Occupied.
+LODGER: There's somebody in here!
 
 SCENE: Read: cupboard
 NARRATOR: "LODGER. PAID UP TO 1994."
 
 SCENE: What is: the Lodger
-KID: The Lodger. All I have ever seen is the eyes.
-LODGER: And all I have ever seen is knees.
+KID: That's the Lodger. I've only ever seen the eyes.
+LODGER: I've only ever seen your knees. We're even.
 
 SCENE: Give: anything to the Lodger
-LODGER: It won't fit through the slot, and I don't want it.
+LODGER: It won't fit through the slot. And I don't want it.
 
 SCENE: Use: anything with the Lodger
-LODGER: Please do not post things.
+LODGER: Please don't put things through the slot.
 
 SCENE: Give: anything to cupboard
-LODGER: It won't fit through the slot, and I don't want it.
+LODGER: It won't fit through the slot. And I don't want it.
 
 SCENE: Open: icebox, icebox shut
-KID: Everything in here has a label. They all say "NOT YET."
+KID: Everything's got a label on it. They all say "NOT YET."
 
 SCENE: What is: icebox
-BADGE: An icebox with a list on it.
-TAPE: An icebox. It hums the same note as the rest of the house.
-DARE: A fridge! Dare me to eat something out of it?
+BADGE: An icebox. My grandma had one. There's a list stuck on it.
+TAPE: The icebox. It's making the same hum as everything else. It's all the same NOTE.
+DARE: A fridge! Dare me to eat something out of it? I don't even care what!
 
 SCENE: Read: icebox
-NARRATOR: "TO DO: Dust. Polish. Three more places. Ask about the hum. DO NOT ask about the hum."
+NARRATOR: "TO DO: Dust. Polish. Three more places. Ask about the hum. NO, DON'T ask about the hum."
 
 SCENE: What is: stove
-BADGE: The stove. It's on. There is one pot, and it is watching us boil.
-TAPE: The stove. It bubbles in four-four time.
-DARE: The stove. I touched it. It's HOT. I'm fine.
+BADGE: There's something boiling in there, and it's only eight o'clock in the... I don't want to know what it is.
+TAPE: The stove. That pot's bubbling in four-four time. I'm not kidding, listen.
+DARE: I touched it. It's HOT. I'm fine! I'm totally fine.
 
 SCENE: Read: stove
 KID: "HIGH. HIGHER. SUNDAY."
 
 SCENE: Turn off: stove
-KID: There's no OFF on it. There's a scratch where OFF was.
+KID: There isn't an OFF. Somebody scratched it off.
 
 SCENE: Turn on: stove
-KID: It's never been anything else.
+KID: It's already on. I don't think it ever gets turned off.
 
 SCENE: Open: stove
-KID: Bread, I think. It said "shut the door."
+KID: I think it's bread. I shut the door again quick, she was looking.
 
 SCENE: What is: hook board, Aunt Verity in the kitchen
-KID: A board with a hook on it. Whatever hangs there is hers.
+KID: There's a hook board, and something of hers on it. She's standing right in front of it.
 
 SCENE: What is: hook board
-KID: An empty hook.
+KID: It's just an empty hook now.
 
 SCENE: Read: hook board
 NARRATOR: "HANDS OFF."
 
 SCENE: Pick up: hook board
-KID: There's nothing on it I could take.
+KID: There's nothing on it.
 
 SCENE: Pull / Use: rope
 NARRATOR: *squeak* *squeak*
-KID: The dumbwaiter comes up. Empty. It goes back down, disappointed.
+KID: The little elevator came up. There's nothing in it.
 
 SCENE: What is: rope
-KID: A rope, for the dumbwaiter.
+KID: That's the rope for the dumbwaiter.
 
 SCENE: Pull / Use: dumbwaiter
-KID: It goes by the rope.
+KID: I think you have to pull the rope.
 
 SCENE: What is: dumbwaiter
-BADGE: A dumbwaiter. A tiny elevator for lunch.
-TAPE: A dumbwaiter. The shaft has a lovely echo.
-DARE: It's an elevator for FOOD. I'd fit. I'd fit if I held my breath.
+BADGE: That's a dumbwaiter. It's like a little elevator, so you don't have to carry the plates. Where's it go down to?
+TAPE: A dumbwaiter. Hello! ...Wow, that goes down a LONG way.
+DARE: It's an elevator for FOOD! I'd fit in that! If I held my breath!
 
 SCENE: Open: dumbwaiter
-KID: It stops wherever it likes. Try the rope.
+KID: It's not at this floor. Maybe if I pulled the rope?
 
 SCENE: What is: kitchen lamp
-KID: A kitchen lamp. There is a dead fly in it, wearing a tiny napkin.
+KID: There's a dead fly in the lamp, and somebody's tucked a little napkin on it.
 
 SCENE: What is: table
-BADGE: Eight places. Each one has a card, and I am not going to read the cards.
-TAPE: Eight plates, eight forks. Somebody has tuned the glasses.
-DARE: The table is SET. There are cards with our NAMES on them!
+BADGE: There's eight places, and they've all got a name card. I can see mine from here. I don't like that.
+TAPE: Eight plates, eight glasses. They've even got the same amount of water in them. *ting* See?
+DARE: The table's all SET! They've got cards with our NAMES on them! How do they know our NAMES?
 
 SCENE: Read: table
-NARRATOR: The cards say "{badge}", "{tape}" and "{dare}." The ink has faded, as if they were written years ago.
+NARRATOR: The cards say "{badge}," "{tape}" and "{dare}." The ink has gone brown, like it was done years ago.
 
 SCENE: What is: empty chair
-KID: An empty chair, pulled out. Just the right height for me.
+KID: Somebody's pulled that chair out. It's just my size.
 
 SCENE: Use: empty chair
-KID: If I sit down, somebody's going to bring soup.
+KID: If I sit down, I think that lady's going to bring me soup.
 
 SCENE: Push / Pull: empty chair
 NARRATOR: *scrape*
-KID: It scraped itself back out.
+KID: It slid right back out.
 
 SCENE: What is: armchair
-KID: A big purple armchair. It looks very comfortable. It looks like it practices.
+KID: A big purple armchair. It looks really comfortable. I'm kind of tired, actually.
 
 SCENE: Use: armchair
-KID: It's warm. Nobody has been sitting in it. I'm getting up now.
+KID: It's warm. Who was sitting in it? I'm getting up now.
 
 SCENE: What is: small painting
-KID: A painting of a pot roast. It looks tired.
+KID: It's a painting of a pot roast.
 
 SCENE: What is: large painting
-KID: A bigger painting of a bigger roast. There is a pattern here.
+KID: That's another pot roast. A bigger one. Somebody really liked that pot roast.
 
 SCENE: What is: fish tank
-BADGE: A fish tank. The fish has eyebrows. It is using them.
-TAPE: A fish tank. It bubbles once a minute. I timed it.
-DARE: A fish tank! What IS that? It's looking at me like I owe it MONEY!
+BADGE: That fish has eyebrows. He's doing something with them. I think he's mad.
+TAPE: The fish tank goes *blup* once a minute. Wait for it. ...Wait for it.
+DARE: What IS that? Is that a FISH? He's looking at me like I took his LUNCH!
 
 SCENE: Read: fish tank
-NARRATOR: "HAROLD. DO NOT NAME HIM."
+NARRATOR: "HAROLD. PLEASE DON'T NAME HIM. YOU'LL ONLY GET ATTACHED."
 
 SCENE: Open / Use / Pick up: fish tank
-KID: There's only gravel in there, and Harold.
+KID: It's just gravel in there. And Harold.
 
 SCENE: Give: anything to fish tank
-KID: Harold looked at it, and then at me. I have never felt so judged.
+KID: Harold had a look at it. He didn't want it. I don't think he likes me.
 
 SCENE: Use: anything with fish tank
 KID: It'd only get wet.
 
 SCENE: What is: piano
-BADGE: A piano. The sheet music only says 'AGAIN.'
-TAPE: An upright. It's a quarter tone flat, and it's not sorry.
-DARE: A piano! I know one song! It goes DUN DUN DUNNN!
+BADGE: A piano. There's only one word on the sheet music. It says "AGAIN."
+TAPE: That's about a quarter tone flat. All of it. That'd take me a week.
+DARE: A PIANO! I know one song! It goes DUN DUN DUNNN!
 
 SCENE: Read: piano
 KID: "AGAIN."
 
 SCENE: Use / Push: piano
 NARRATOR: *plink* *plonk* *CLUNK*
-KID: Somewhere upstairs, somebody clapped once.
+KID: I think somebody upstairs just clapped.
 
 SCENE: Open: piano
-KID: Hammers, strings and one very surprised moth.
+KID: There's all these little hammers in there. Oh! And a moth. Sorry, moth.
 
 SCENE: What is: metronome
-KID: A metronome. It stopped when I looked at it.
+KID: It was ticking, and then I looked at it, and it stopped.
 
 SCENE: Push / Turn on / Use: metronome
 NARRATOR: *tock* ...*tock* ...*tick*
-KID: It lost its place.
+KID: It can't keep time. Isn't that the only thing they do?
 
 
 == Upstairs ==
 
 SCENE: Fix / Push / Pull: picture frame / Great-Grandmother, while crooked
 NARRATOR: *scrape* *scrape*
-PORTRAIT: Up. Down. THERE. Thirty years, and it took a child.
+PORTRAIT: Up. Down. THERE. I have been crooked for thirty years. Thirty years!
 
 SCENE: Fix / Push / Pull: picture frame / Great-Grandmother
-PORTRAIT: Leave it. LEAVE it. It is perfect.
+PORTRAIT: Leave it. LEAVE it. It's perfect.
 
 SCENE: What is: picture frame, while crooked
-KID: A picture frame, hanging crooked. She's leaning to stay upright.
+KID: It's a big old painting, and it's hanging crooked. She's sort of leaning.
 
 SCENE: What is: picture frame
-KID: A picture frame, perfectly straight.
+KID: It's nice and straight now.
 
 SCENE: Read: picture frame
 NARRATOR: "GREAT-GRANDMOTHER. SHE STARTED IT."
 KID: Started WHAT?
 
 SCENE: What is: Great-Grandmother
-KID: Great-Grandmother Dredge. She's painted, and she's not happy about it.
+KID: That's Great-Grandmother Dredge. Her eyes go wherever you go.
 
 SCENE: Give: anything to Great-Grandmother
-PORTRAIT: And where would I PUT it? I have no hands. He ran out of canvas.
+PORTRAIT: And where would I PUT it? He ran out of canvas before he got to the hands.
 
 SCENE: Use: anything with Great-Grandmother
-PORTRAIT: Do not touch the varnish.
+PORTRAIT: Don't touch the varnish!
 
 SCENE: Pick up: Great-Grandmother
-PORTRAIT: Unhand me.
+PORTRAIT: Put me DOWN!
 
 SCENE: What is: laundry chute
-KID: A laundry chute. It smells of soap and long distances.
+KID: It's a laundry chute. It smells like soap. Hellooo! ...I don't think it has a bottom.
 
 SCENE: Read: laundry chute
 NARRATOR: "DIRT."
 
 SCENE: Use / Push / Open: laundry chute
-KID: It's a straight drop. That's for socks.
+KID: I'm not a sock. I'm not going down there.
 
 SCENE: Use: anything with laundry chute
-KID: I'd never see it again. I can hear how far down it goes.
+KID: I'd never get it back. Listen to how far down that goes.
 
 SCENE: What is: linen closet
-KID: The linen closet. It has very good posture, for a closet.
+KID: That's where they keep the sheets. It's really shut. It's kind of standing up straight.
 
 SCENE: Open / Pull / Use: linen closet
-KID: Sheets, pillowcases and a hot water bottle in a tiny bed. Nothing we need.
+KID: Sheets, pillowcases, and a hot water bottle somebody's put to bed. I don't think we need any of it.
 
 SCENE: Read: linen closet
-KID: "LINEN." I believe it.
+KID: "LINEN." Is that just sheets?
 
 SCENE: What is: third door
-KID: Another door. It's narrower than the others. It wasn't there from outside.
+KID: There's another door. It's skinnier than the other ones. How come I didn't see it from outside?
 
 SCENE: Read: third door
-KID: No sign. Only scratches, at about my height.
+KID: There's no sign on it. There's some scratches, about as high as me.
 
 SCENE: Open: third door
-KID: It's painted on. ...It wasn't painted on a minute ago.
+KID: It's just painted on the wall. ...It had a handle a second ago. It did, right?
 
 SCENE: What is: landing lamp
-KID: A lamp. It flickers in Morse code. It says "GO HOME."
+KID: The lamp keeps flickering. Short, short, long... I think it's Morse code. I think it says "GO HOME."
 
 SCENE: What is: collection
-BADGE: Fourteen doorbells, each with a little card saying whose it was.
-TAPE: Fourteen doorbells. That's two octaves and a buzzer.
-DARE: Doorbells! From other HOUSES! That is so BAD! Can I push them?
+BADGE: Fourteen doorbells, and they've all got a card that says whose they were. That's STEALING.
+TAPE: Fourteen doorbells. Oh, wow. That's two whole octaves. Can I touch them?
+DARE: DOORBELLS! Off other people's HOUSES! That's so BAD! Can I push them? I'm pushing them!
 
 SCENE: Read: collection
 NARRATOR: "MRS. PLUNK, 1981. THE DENTIST, 1983. SOME CHURCH, 1984."
 
 SCENE: Push / Use: collection
 NARRATOR: *DING* *bzzzt* *bong* *ding-a-ling*
-WICK: That's Mrs. Plunk! And that's the dentist! Oh, do it AGAIN!
+WICK: That one's Mrs. Plunk! And that's the dentist! Do it AGAIN!
 
 SCENE: Pick up: collection
-WICK: Those are ALPHABETICAL.
+WICK: No, don't, they're in ORDER!
 
 SCENE: What is: Cousin Wick's sign
-KID: A sign. "DO."
+KID: There's a sign on the door. "DO."
 
 SCENE: Read: Cousin Wick's sign
 NARRATOR: "DO DISTURB."
 
 SCENE: What is: Cousin Wick's window
-KID: You can see every porch in the valley. That explains the collection.
+KID: You can see everybody's front porch from up here. Oh. OH. That's how he picks.
 
 SCENE: What is: bed
-KID: A bed. The blanket has nine colors, and they have never met.
+KID: That blanket's got about nine colors in it, and they're all awful.
 
 SCENE: Use: bed
 NARRATOR: *jingle*
-KID: Even the bed has bells on it.
+KID: There's bells on the bed, too. How does anybody sleep in here?
 
 SCENE: What is: Cousin Wick's lamp
-KID: A lamp. It's the only thing in here that doesn't ring.
+KID: Just a lamp. It's the only thing in here that doesn't ring.
 
 SCENE: What is: Cousin Wick
-BADGE: Cousin Wick. Collects doorbells. Leaves a card where each one was.
-TAPE: Cousin Wick. The only person I know who likes sound more than I do.
-DARE: Cousin Wick! Steals DOORBELLS! I've never been so impressed!
+BADGE: That's Cousin Wick. He's the one who took the doorbells. He left a thank-you card at our house.
+TAPE: Cousin Wick. I've never met anybody who likes noises as much as me. I kind of want to stay.
+DARE: It's Cousin Wick! Who steals DOORBELLS! That's the best thing I ever HEARD!
 
 SCENE: Give: anything to Cousin Wick
-WICK: That's lovely, but does it RING?
+WICK: That's really nice. Does it RING?
 
 SCENE: Use: anything with Cousin Wick
-WICK: That's lovely, but does it RING?
+WICK: That's really nice. Does it RING?
 
 SCENE: What is: Uncle Orrin
-KID: Uncle Orrin. He writes down whatever the tube says.
+KID: Uncle Orrin. Something talks to him out of that tube, and he writes it all down.
 
 SCENE: Give: anything to Uncle Orrin
-UNCLE: Put it on the pile. Everything goes on the pile.
+UNCLE: Put it on the pile. It all goes on the pile.
 
 SCENE: Use: anything with Uncle Orrin
-UNCLE: Put it on the pile. Everything goes on the pile.
+UNCLE: Put it on the pile. It all goes on the pile.
 
 SCENE: What is: speaking tube
-KID: A brass speaking tube. It goes down through the floor. A long way down.
+KID: It's one of those tubes you talk into, like on a ship. It goes right down through the floor.
 
 SCENE: Use: speaking tube
 NARRATOR: "{boss.tube}"
-KID: ...I did not like that. It knew I was here.
+KID: ...It knew I was here. I didn't even say anything.
 
 SCENE: Read: speaking tube
-KID: "SPEAK UP." It means us. I think it is telling us to listen.
+KID: "SPEAK UP." I don't think I want to.
 
 SCENE: What is: blackboard
-KID: Orders. Every inch of it is orders.
+KID: It's a whole blackboard full of chores. Who gives somebody that many chores?
 
 SCENE: Read: blackboard
-NARRATOR: "MONDAY: DUST. TUESDAY: A GUEST. WEDNESDAY: KEEP THE GUEST. THURSDAY: MORE."
+NARRATOR: "MONDAY: DUST. TUESDAY: A GUEST. WEDNESDAY: KEEP THE GUEST. THURSDAY: MORE GUESTS."
 NARRATOR: "{boss.board}"
-KID: Something down there doesn't like {boss.fears}.
+KID: Tuesday. That was {pal}. ...Somebody down there doesn't like {boss.fears}, either.
 
 SCENE: What is: shelf of minutes
-KID: Thirty years of minutes. Every volume is called "More."
+KID: He writes down everything it says, and then he puts it in a book. There's thirty years of them.
 
 SCENE: Read: shelf of minutes
-NARRATOR: "3:14 a.m. It wants the furnace dusted. 3:15. It wants the furnace left ALONE. 3:16. It is humming."
+NARRATOR: "3:14 a.m. It wants the furnace dusted. 3:15. It wants the furnace left ALONE. 3:16. It's humming again."
 
 SCENE: Pick up: shelf of minutes
-KID: They're glued together. So is 1968.
+KID: They're all stuck together. Somebody spilled something in 1968.
 
 SCENE: What is: papers
-KID: Tonight's orders. He's behind.
+KID: That's tonight's. He's way behind.
 
 SCENE: Read: papers
-NARRATOR: "Dear Sir or Madam," it says, and then only "no no no no no no."
+NARRATOR: "Dear Sir or Madam, I regret to say that I won't be able to continue as," it says, and then "no no no no no."
 
 SCENE: What is: desk
-KID: A desk. There is a dent in it the shape of a forehead.
+KID: It's a nice desk. There's a dent in it about the size of a forehead.
 
 SCENE: Open: desk
-KID: Pencils. Four hundred short ones.
+KID: It's just pencils. They're all worn down to about an inch.
 
 SCENE: What is: desk lamp
-KID: A green lamp. It has seen things.
+KID: A green lamp, like in a bank.
 
 SCENE: Turn off / Push / Pull: desk lamp
 UNCLE: Leave it ON. It likes it on.
 
 SCENE: What is: telescope
-KID: A telescope, pointed at the floor. He isn't looking at stars.
+KID: He's got a telescope, and he's pointed it at the floor.
 
 SCENE: Use: telescope
-KID: Floorboards. Then more floorboards. Then an eye. I'm done with the telescope.
+KID: That's the floor. That's more floor. That's... an eye. Okay. I'm done with the telescope.
 
 SCENE: What is: study window
-KID: Stars. He has his back to them.
+KID: You can see all the stars from up here. His chair's turned the other way.
 
 SCENE: Open: trunk, trunk shut
-KID: It opened before I touched the latch.
+KID: It popped open before I even touched it.
 
 SCENE: What is: trunk
-KID: An old trunk. There are stickers on it from places that closed.
+KID: An old trunk. There's stickers all over it. I don't think half of these hotels are still there.
 
 SCENE: Read: trunk
-KID: "RETURN TO SENDER." The sender moved.
+KID: "RETURN TO SENDER." And somebody did, I guess.
 
 SCENE: What is: dollhouse
-KID: A dollhouse. It is THIS house, down to the mailbox. The lights are on.
+KID: It's a dollhouse of THIS house. They even did the mailbox. Somebody's left the lights on.
 
 SCENE: Read: dollhouse
-KID: "DREDGE", in letters you would need tweezers for.
+KID: It says "DREDGE" over the door. You need to get really close.
 
 SCENE: Open / Use / Push / Pull: dollhouse
-KID: It's stuck shut. I can hear a very small clock.
+KID: It won't open. I can hear a teeny little clock in there.
 
 SCENE: What is: wardrobe
-KID: A wardrobe. It's locked, and it's humming to itself.
+KID: It's a wardrobe. It's locked, and it's humming, too. Everything hums in this house.
 
 SCENE: Open: wardrobe
-KID: Locked. Something in there said 'occupied' in a coat's voice.
+KID: It's locked. Somebody in there said "occupied." In, like, a coat sort of voice.
 
 SCENE: Read: wardrobe
-KID: "COATS." I have some doubts.
+KID: "COATS." I hope it's coats.
 
 SCENE: Unlock: wardrobe with anything
-KID: No. The wardrobe and I both know that would be a mistake.
+KID: You know what? I don't want to know.
 
 SCENE: Use: anything with wardrobe
-KID: No. The wardrobe and I both know that would be a mistake.
+KID: You know what? I don't want to know.
 
 SCENE: What is: dress form
-KID: A dress form. It has a tape measure around its neck. It's about my size.
+KID: It's one of those dummies for making dresses. It's about my size.
 
 SCENE: Push: dress form
-KID: It wobbled. Then it curtsied.
+KID: It wobbled. Then it sort of curtsied. Did you see that?
 
 SCENE: What is: can of paint
-KID: A can of green paint. It says "WET" on it, and it still is.
+KID: Green paint. It says "WET" on the can, and it's still wet.
 
 SCENE: Open: can of paint
-KID: It's glued shut with paint. Paint is like that.
+KID: It's stuck shut. With paint.
 
 SCENE: What is: round window
-KID: The moon's in it. It takes up the whole window, like it's leaning in to look.
+KID: You can see the moon through there. It fills up the whole window.
 
 SCENE: Open: round window
-KID: It's round. I wouldn't know where to start.
+KID: I don't think round ones open.
 
 SCENE: What is: cobweb
-KID: A cobweb. Somebody has labeled it: "KEEP."
+KID: There's a label on that cobweb. It says "KEEP."
 
 
 == Aunt Verity ==
 
 SCENE: What is: Aunt Verity
-BADGE: Aunt Verity. She's everybody's aunt. I don't think anybody checked.
-TAPE: Aunt Verity. She talks like a doorbell: two notes, both polite.
-DARE: Aunt Verity! She said "wipe your feet" and I did it before I DECIDED to!
+BADGE: That's Aunt Verity. She's very polite. She hasn't asked us what we're doing here, though.
+TAPE: Aunt Verity. She says everything in the same two notes. You'll hear it. "Yes, dear." See?
+DARE: That's Aunt Verity! She told me to wipe my feet, and I did it before I even THOUGHT about it!
 
 SCENE: Give: anything to Aunt Verity
-AUNT: How kind. Put it back exactly where you found it.
+AUNT: How kind. Now put it back exactly where you found it.
 
 SCENE: Use: anything with Aunt Verity
-AUNT: We do not poke, dear.
+AUNT: We don't poke, dear.
 
 SCENE: Push / Pull: Aunt Verity
-AUNT: House rule number six, dear. We do not shove.
+AUNT: House rule number six, dear. We don't shove.
 
 
 == The cellar ==
 
 SCENE: What is: dark corner, in the dark
-KID: Dark. Really dark. Something over there is breathing, and something else is asking what day it is.
+KID: I can't see anything. I can hear somebody breathing, though. And somebody else is asking what day it is. That's {pal}!
 
 SCENE: What is: dark corner
-KID: It's only a corner now. That's what a light does.
+KID: It's just a corner, now that you can see it.
 
 SCENE: Walk to: dark corner, in the dark
-KID: I can't see my own feet. We need a light first.
+KID: I can't see my own feet. We need a light down here first.
 
 SCENE: Use: anything with dark corner, in the dark
-KID: That isn't going to shine.
+KID: That doesn't light up.
 
 SCENE: Turn on: dark corner, in the dark
-KID: If only. It needs a light, and there's only a hook.
+KID: There isn't a switch. There's just a hook up there, where I guess a light used to be.
 
 SCENE: What is: hook, hook holding a light
-KID: Our light, on a hook. It was a good hook.
+KID: That's our light up there.
 
 SCENE: What is: hook
-KID: A hook in the ceiling, where a light used to be. Something could hang there.
+KID: There's a hook in the ceiling. There used to be a light on it, you can see the black spot.
 
 SCENE: Pick up: hook, hook holding a light
-KID: And be down here in the dark with THAT? No.
+KID: And then it's DARK, and I'm down here with THAT. No.
 
 SCENE: Turn off: hook, hook holding a light
-KID: And be down here in the dark with THAT? No.
+KID: And then it's DARK, and I'm down here with THAT. No.
 
 SCENE: Use: anything with hook
-KID: It'd hang there. It wouldn't help.
+KID: I could hang it up there. I don't see how that'd help.
 
 SCENE: What is: furnace
-BADGE: A furnace, as big as a bus. It is stone cold.
-TAPE: A furnace. It's cold, and it's still humming.
+BADGE: That's a furnace. It's as big as a bus. So how come it's so cold down here?
+TAPE: The furnace. It's stone cold, and it's STILL humming.
 DARE: That's the biggest furnace I've EVER seen! Is there a button? There's a KNOB!
 
 SCENE: Read: furnace
 NARRATOR: "NO."
 
 SCENE: Open: furnace
-KID: Ashes. They moved over to make room.
+KID: It's just ashes.
 
 SCENE: What is: the gauge
-KID: A gauge. It says COLD.
+KID: There's a gauge on the furnace. It says COLD.
 
 SCENE: What is: bit of carpet
-KID: A bit of old carpet, worn through in two spots the shape of Aunt Verity's shoes.
+KID: There's a bit of carpet with two worn-out places in it. They're shaped like shoes. She must stand here every night.
 
 SCENE: Pick up / Pull: bit of carpet
-KID: There's nothing under it but floor. The floor looks relieved.
+KID: There's just floor under it.
 
 SCENE: What is: guest room door, guest room door open
-KID: The guest room. Nice lamp. Nice wallpaper. Never again.
+KID: The guest room. There's a mint on the pillow. There's about forty mints on the pillow.
 
 SCENE: What is: guest room door
-KID: A guest room door, in two halves. The top is open. The bottom is stuck fast.
-PAL IN: The hinges are all rust. I've pushed. I've pushed since TUESDAY.
+KID: It's a door in two halves, like for a horse. The top's open. {pal}'s in there! The bottom's stuck.
+PAL IN: It's the hinges! They're all rusted up! I've been pushing it since TUESDAY!
 
 SCENE: Open: guest room door, guest room door open
-KID: It's open. Nobody is ever closing it again.
+KID: It's open. Don't anybody shut it.
 
 SCENE: Open / Push / Pull / Unlock / Fix: guest room door, guest room door stuck
 NARRATOR: *creak* *CREAK*
-KID: Stuck. Those hinges need something slippery.
+KID: It won't move! These hinges are solid rust. We need something slippery to put on them.
 
 SCENE: Close: guest room door, guest room door stuck
-PAL IN: WHAT? No! OPEN it!
+PAL IN: WHAT? No! Open it! OPEN IT!
 
 SCENE: Use: anything with guest room door
-KID: That won't shift it. The hinges need something slippery.
+KID: That's not helping. The hinges are all rusty. They need something slippery.
 
 SCENE: Read: guest room door
-NARRATOR: "GUESTS." Under it, scratched from the inside: "still here. still here."
+NARRATOR: "GUESTS." Somebody has scratched "still here" under it, from the inside. They've done it more than once.
 
 SCENE: What is: the friend, locked in
-BADGE: {pal}, in {pal.wearing}! We FOUND you!
-TAPE: It's {pal}, in {pal.wearing}. Alive, and annoyed.
-DARE: {pal}! We came to RESCUE you! You look FINE! You look kind of BORED!
+BADGE: It's {pal}! And still in {pal.wearing}! Are you okay? We came to get you!
+TAPE: It's {pal}, in {pal.wearing}. Sounds okay. Sounds really mad.
+DARE: {pal}! We came to RESCUE you! Are you hurt? You don't look hurt! You look BORED!
 
 SCENE: Give: anything to the friend, locked in
-PAL IN: Thanks, but I've got a lamp and a mint. What I need is OUT.
+PAL IN: That's nice, but I've got a lamp and a mint. I've got SO many mints. I want to get OUT.
 
 SCENE: Use: anything with the friend, locked in
-PAL IN: Not me! The DOOR! Do the hinges!
+PAL IN: Not me! Do the DOOR! Do the hinges!
 
 SCENE: Open / Pull / Pick up: the friend, locked in
-PAL IN: Ow. OW. It's the DOOR that's stuck, not me!
+PAL IN: Ow! OW! It's the DOOR that's stuck, not me!
 
 SCENE: What is: the friend, once the friend is upstairs
-KID: {pal}, in {pal.wearing}, holding a dead phone and staring at it.
-PAL: It just needs a CORD. How hard is it to have a CORD?
+KID: {pal}'s holding the phone and just sort of staring at it.
+PAL: It only needs a CORD! Who cuts the CORD off a phone?
 
 SCENE: What is: the friend
-KID: {pal}, in {pal.wearing}. Out of the room, and not one step farther.
-PAL: I'm not walking past THAT. Every time I try, it tells me to sit, and I SIT.
+KID: {pal}'s out of there. But it's like there's a line on the floor or something.
+PAL: I can't get past that thing! Every time I try, it tells me to sit, and I SIT!
 
 SCENE: Give: anything to the friend
 PAL: I don't want a present. I want to go HOME.
 
 SCENE: Use: anything with the friend
-PAL: Please. No more house games.
+PAL: No more games, okay? They made me play so many games.
 
 
 == Kids ==
 
 SCENE: Give: something carried to a friend
-BADGE: Here. Two hands. That's how you hold things.
-TAPE: Here. Try not to rattle it.
+BADGE: Here, take this. Use two hands.
+TAPE: Here. Try not to rattle it, I'm taping.
 DARE: Here! CATCH! ...Okay, just take it.
 
 SCENE: Use: something carried with a friend
 KID: Here. You use it.
 
 SCENE: Pull: a friend
-BADGE: Come on. We've got work to do.
-TAPE: This way. Quietly.
+BADGE: Come on, we should stick together.
+TAPE: This way. Shh.
 DARE: COME ON!
 
 SCENE: What is: anything
-KID: Exactly what it looks like.
+KID: I don't know. It's just a regular one.
 
 SCENE: Push / Pull: something carried
-KID: It's in my pocket. That's far enough.
+KID: It's in my pocket.
 
 SCENE: Push / Pull: a person
-KID: My hands are staying right here.
+KID: I'm not going to shove anybody.
 
 SCENE: Pick up: a person
-KID: We're not on those terms.
+KID: I can't just pick somebody up!
 
 SCENE: Pick up: something carried
 KID: I already have it.
 
 SCENE: Open: a person
-KID: People do not have a lid.
+KID: I don't think people open.
 
 SCENE: Close: anything
-KID: It's as closed as it gets.
+KID: It's shut already.
 
 SCENE: Read: anything
-BADGE: Nothing on it. I checked the back, too.
-TAPE: Nothing to read. I'd have to make something up.
-DARE: No writing. That's fine. I skip the instructions anyway.
+BADGE: There's nothing on it. I looked on the back, too.
+TAPE: It doesn't say anything.
+DARE: No writing. Good! I hate instructions.
 
 SCENE: Unlock: anything
-KID: No keyhole. I looked.
+KID: There's no keyhole.
 
 SCENE: Unlock: anything with anything
 KID: It doesn't fit.
 
 SCENE: Fix: a person
-KID: That's not my place to say.
+KID: I wouldn't know where to start.
 
 SCENE: Fix: anything with anything
-KID: That wouldn't fix it.
+KID: I don't think that'd fix it.
 
 SCENE: Turn on: a person
-KID: There is no switch. I am not going to look for one.
+KID: I don't think people have a switch.
 
 SCENE: Turn on: anything
-KID: No switch.
+KID: There isn't a switch.
 
 SCENE: Turn off: anything
-KID: It's as off as it's going to be.
+KID: It's off.
 
 SCENE: Give: anything
-KID: That isn't mine to give.
+KID: It isn't mine.
 
 SCENE: Use: anything
 KID: Use it how?
@@ -1063,7 +1064,7 @@ BADGE: {cellar.openBadge}
 TAPE: {cellar.openTape}
 DARE: {cellar.openDare}
 [if in the dark]
-NARRATOR: Cold air comes up the stairs. It smells of coal and mints. It is very dark.
+NARRATOR: Cold air comes up the stairs. It smells like coal and mints, and you can't see a thing.
 
 SCENE: Hanging the light
 BADGE: {light.hangBadge}
@@ -1071,7 +1072,7 @@ TAPE: {light.hangTape}
 DARE: {light.hangDare}
 [a pause]
 BOSS: {boss.hello}
-PAL IN: It gives the ORDERS! They all just DO what it says! Make it STOP!
+PAL IN: That's IT! That's who gives the ORDERS! They all just DO whatever it says! Make it STOP!
 BADGE: {boss.seenBadge}
 TAPE: {boss.seenTape}
 DARE: {boss.seenDare}
@@ -1082,23 +1083,23 @@ TAPE: {loosen.oilTape}
 DARE: {loosen.oilDare}
 NARRATOR: One pushes. One pulls. *skreeeeEEEEE*
 [the friend, locked in goes; the friend appears]
-PAL: I'm OUT! ...Do you have any idea how many MINTS there are in there?
+PAL: I'm OUT! Oh, I'm out! ...I never want to see another mint.
 [unless the boss is quiet; the friend walks]
 BOSS: {boss.sit}
 [the friend walks]
-PAL: ...See? I SAT. I didn't even want to! I can't get past it until it shuts UP!
+PAL: See? I SAT! I didn't even want to! You've got to make it shut UP, or I'll never get out of here!
 
 SCENE: Mending the telephone
 BADGE: {cord.fixBadge}
 TAPE: {cord.fixTape}
 DARE: {cord.fixDare}
 [if the friend is upstairs]
-PAL: Is that... is that a DIAL TONE? MOVE!
+PAL: Is that... is that a DIAL TONE? Let me through! MOVE!
 [the friend calls home; otherwise]
-KID: The phone works. Now for whoever wants to use it.
+KID: We fixed the phone! Now we've just got to get {pal} up here.
 
 SCENE: The cord, with only one kid left
-KID: It takes somebody at each end to hold it. ...There used to be somebody.
+KID: You need somebody on the other end. ...I keep forgetting there's only me.
 
 SCENE: Shutting up the boss
 BADGE: {goal.doBadge}
@@ -1106,23 +1107,23 @@ TAPE: {goal.doTape}
 DARE: {goal.doDare}
 BOSS: {goal.last}
 [a pause]
-NARRATOR: The whole house lets out a breath. Upstairs, somebody drops a spoon.
+NARRATOR: The whole house goes quiet. Upstairs, somebody drops a spoon.
 KID: {goal.after}
 [unless the friend is out]
-PAL IN: It stopped! It STOPPED! ...I'm still in here, you know!
+PAL IN: It stopped! It STOPPED! ...Hey, I'm still in here, you know!
 
 SCENE: Use / Give: what the boss hates, once only one kid is left
 BOSS: {boss.sit}
-KID: I... I sat down. There's nobody here to tell me not to listen.
+KID: I... I sat down. Why'd I sit down? There's nobody here to tell me not to.
 
 SCENE: Fix: guest room door with the slippery thing, once only one kid is left
-KID: It takes one to push and one to pull. I can only do the one.
+KID: Somebody's got to push while somebody pulls. I can't do both.
 
 SCENE: Use / Give: the slippery thing with guest room door, once only one kid is left
-KID: It takes one to push and one to pull. I can only do the one.
+KID: Somebody's got to push while somebody pulls. I can't do both.
 
 SCENE: Use / Give: the slippery thing with the friend, locked in
-PAL IN: Not ME! The HINGES!
+PAL IN: Not on ME! On the HINGES!
 
 WORDS: When there is light already
-thanks: Somebody should turn that cellar light off. Not me.
+thanks: Did anybody turn that cellar light off? I'm not going back down there.

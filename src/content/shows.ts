@@ -61,12 +61,12 @@ export const shows: Show[] = [
   },
   {
     scenario: chiaroscuro, smallTalk: chiaroscuroTalk, demos: chiaroscuroDemos as Demo[],
-    blurb: 'Twilight has forgotten how to end above the Abbey of Seven Panes. Weave the Living Light back into dawn.',
+    blurb: 'It has been evening at the Abbey of Seven Panes for nine days. Somebody has to go down and mend the morning.',
     curtain: 'Tuning the glass...',
   },
   {
     scenario: station, smallTalk: stationTalk, demos: stationDemos as Demo[],
-    blurb: 'Eleven people work at the bottom of the world. Tonight there are twelve plates. Find out who, and whether they are nice.',
+    blurb: 'Eleven people live at the bottom of the world. Tonight the cook has laid twelve plates. Who is the extra one, and is it nice?',
     curtain: 'Counting the plates...',
   },
   {

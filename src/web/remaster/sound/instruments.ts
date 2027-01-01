@@ -1,5 +1,5 @@
 /** The band. Every instrument is worked out one note at a time, from how the real one makes its sound. */
-import { chance } from '../brush.ts';
+import { chance } from './chance.ts';
 
 export interface Played {
   hz: number;
@@ -125,6 +125,13 @@ export const electric: Instrument = (n) => {
 export const lute: Instrument = (n) => {
   const s = string(n, { ring: 0.9, dull: 0.3, at: 0.09, pick: 0.85, damp: 0.14 });
   return shaped(s, filter('peak', 420, 2, n.rate, 8), filter('peak', 2900, 1.5, n.rate, 5), filter('high', 160, 0.7, n.rate), (x) => x * 0.5);
+};
+/** Quills on wire, two strings to a key, and no way to play it softly. */
+export const harpsichord: Instrument = (n) => {
+  const s = string(n, { ring: 0.96, dull: 0.1, at: 0.07, pick: 0.95, damp: 0.1 });
+  const high = string({ ...n, hz: n.hz * 2.003, seed: n.seed + 5 }, { ring: 0.9, dull: 0.12, at: 0.1, pick: 0.95, damp: 0.1 });
+  for (let i = 0; i < s.length && i < high.length; i++) s[i] += high[i] * 0.4;
+  return shaped(s, filter('high', 170, 0.7, n.rate), filter('peak', 3300, 1.2, n.rate, 5), (x) => Math.tanh(x * 0.5));
 };
 /** Violins, plucked by people trying not to be heard. */
 export const pizzicato: Instrument = (n) => {
@@ -260,6 +267,21 @@ export const organ: Instrument = (n) => {
     let x = 0;
     for (const [k, loud] of bars) if (n.hz * k < 7000) x += loud * Math.sin(TAU * n.hz * k * t + k * 0.11 * round);
     out[i] = Math.tanh((x * 0.24 + (roll() - 0.5) * 0.5 * Math.exp(-t * 400)) * (1 + 0.12 * round)) * swell(t, 0.004, n.seconds, 0.05) * 0.8;
+  }
+  return out;
+};
+/** Pipes, some of them in the walls. Each one takes a breath before it speaks, and they don't all agree on the note. */
+export const pipes: Instrument = (n) => {
+  const out = room(n, 0.3);
+  const roll = chance(n.seed);
+  const air = filter('band', Math.min(5000, n.hz * 3), 1.2, n.rate);
+  const ranks: [number, number, number][] = [[0.5, 0.5, 0.09], [1, 1, 0.05], [1.004, 0.6, 0.06], [2, 0.5, 0.035], [2.994, 0.22, 0.03], [4.01, 0.24, 0.02], [6, 0.08, 0.02]];
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    const shake = 1 + 0.06 * Math.sin(TAU * 5.3 * t);
+    let x = 0;
+    for (const [k, loud, late] of ranks) if (n.hz * k < 7000) { const p = TAU * n.hz * k * t; x += loud * Math.min(1, t / late) * (Math.sin(p) + 0.24 * Math.sin(2 * p) + 0.12 * Math.sin(3 * p)); }
+    out[i] = Math.tanh((x * 0.25 * shake + air(roll() * 2 - 1) * (0.03 + 0.3 * Math.exp(-t * 40)))) * swell(t, 0.02, n.seconds, 0.2) * 0.8;
   }
   return out;
 };
@@ -406,3 +428,10 @@ export const parade: Kit = { ...garage, dum: skin(64, 0.25, 0.3, 0.9), snare: wi
 export const toys: Kit = { ...lounge, kick: skin(120, 0.2, 0.05, 0.6), tek: wood(1900, 0.012, 0.5) };
 export const claws: Kit = { ...lounge, tek: wood(2600, 0.005, 0.7), hat: wood(3300, 0.004, 0.5) };
 export const loose: Kit = { ...garage, hat: spark(0.8), tek: spark(1.2) };
+/** A clock in a hall: one side of the swing, and then the other. */
+export const clock: Kit = { ...lounge, tek: wood(1500, 0.011, 0.55), hat: wood(1980, 0.008, 0.45) };
+export const pots: Kit = { ...lounge, tek: metal(0.05, 2600, 0.4, 0.01), hat: wood(2500, 0.006, 0.5) };
+/** Fists, and then the plumbing. */
+export const cellar: Kit = { ...garage, kick: skin(74, 0.9, 0.16, 1.1), dum: skin(48, 0.5, 0.4, 0.3), tek: metal(0.12, 1500, 0.35, 0.02) };
+/** Two of them, and one never looks up. */
+export const typists: Kit = { ...lounge, tek: wood(2900, 0.005, 1.1), snare: jingle(0.5) };

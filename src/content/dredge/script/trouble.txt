@@ -53,84 +53,84 @@ pilotLight: The Pilot Light
 == Losing a kid ==
 
 SCENE: When nobody is left to come looking
-KID: No. There's nobody left to come looking for me.
+KID: There isn't anybody left to come and look for me.
 
 SCENE: After a kid is gone
-NARRATOR: Whatever {them} was carrying is in your pockets now. Nobody handed it to you.
+NARRATOR: All of {them}'s things are in your pockets now. Nobody handed them to you.
 [if that leaves only one]
-KID: ...Hello? Anybody? It's just me, isn't it.
+KID: ...Hello? Guys? ...It's only me, isn't it.
 [otherwise]
-KID: ...{them}? {them}! That isn't funny!
+KID: ...{them}? {them}! Quit it, that's not funny!
 
 SCENE: Down the laundry chute
-NARRATOR: "DIRT." And scratched underneath: "I have been falling since lunch."
-KID: ...Which lunch?
+NARRATOR: "DIRT." Somebody has scratched under it: "I have been falling since lunch."
+KID: Which lunch? Like, today's lunch?
 [a moment later]
-KID: I could fit. ...I can't hear a bottom. I'm not going to fit.
+KID: I think I'd fit. ...I can't hear a bottom, though. Maybe I don't fit.
 [a moment later]
-BADGE: Feet first, arms crossed. That is how the handbook does it.
-TAPE: I'll tape the echo. It'll be GREAT.
-DARE: It is a SLIDE! It is an INDOOR SLIDE! WHEEEEE...
+BADGE: Feet first, and cross your arms. That's how you do it at the pool.
+TAPE: If I yell on the way down, I'll get the echo. Ready?
+DARE: It's a SLIDE! They've got a SLIDE in their HOUSE! WHEEEEE...
 [a moment later]
 NARRATOR: *fwump* *whoooooosh*
 [a pause]
-NARRATOR: Two floors and a cellar. That should take about three seconds.
+NARRATOR: It goes down two floors and a cellar. That ought to take about three seconds.
 [a pause]
 NARRATOR: *...whoooooosh*
 [a pause]
-NARRATOR: Out in the yard, there is one more shirt on the washing line. Nobody has been out there to hang it.
+NARRATOR: Out in the yard there's one more shirt on the washing line. Nobody has been out there.
 
 SCENE: The third door
-NARRATOR: Scratches, low down: "it is only a door from this side."
-KID: What is it from the other side?
+NARRATOR: There are scratches low down, in kid's handwriting. "it is only a door from this side."
+KID: What is it from the other side, then?
 [a moment later]
-KID: There's a light on in there, and somebody is saying my name. In MY voice. I'm going to close this very gently.
+KID: There's a light on in there. Somebody's saying my name, and it's MY voice. Nope. Shutting it. Shutting it really quietly.
 [a moment later]
-BADGE: One quick look. I will be right back. I am always right back.
-TAPE: That's my own voice in there. I have to hear what I'm saying.
+BADGE: I'll just take a quick look. I'll be right back. Count to ten.
+TAPE: That's me. That's my voice in there. What am I saying?
 DARE: I DARE me!
 [a moment later]
 NARRATOR: *click*
 [a pause]
-NARRATOR: It takes a moment to see what is wrong with the third door.
+NARRATOR: It takes a second to see what's wrong with the third door.
 [a pause]
-NARRATOR: It is painted on the wall. The paint is old. It has been there for years.
+NARRATOR: It's painted on the wall. The paint is old and cracked. It's been there for years.
 [a pause]
-NARRATOR: There is a light painted in the keyhole, and somebody small in front of it.
+NARRATOR: There's a light painted in the keyhole, and somebody small in front of it.
 
 SCENE: The dollhouse
-NARRATOR: A sign in tiny letters, over a tiny door: "ROOM FOR ONE MORE."
+NARRATOR: There's a tiny sign over the tiny door. "ROOM FOR ONE MORE."
 KID: One more what?
 [a moment later]
-KID: Three little kids, standing in a little attic, looking at a little dollhouse. ...One of them just looked up. I am closing it.
+KID: There's three little kids in there. They're in a little attic, and they're looking in a little dollhouse. ...One of them just looked up. I'm shutting it.
 [a moment later]
-BADGE: Somebody left the front open. I will just tuck it back...
-TAPE: There is a tiny tape playing in there. If I put my ear right up to it...
+BADGE: Somebody left the front open. It'll get dusty. Hang on, I'll just...
+TAPE: There's a tiny tape playing in there. If I put my ear right up against it...
 DARE: I bet I can get my whole HEAD in there!
 [a moment later]
 NARRATOR: *tick* ...*tick* ...*tick*
 [a pause]
-NARRATOR: The dollhouse is shut. In the smallest window, a light goes on.
+NARRATOR: The dollhouse is shut. A light goes on in the smallest window.
 [a pause]
-NARRATOR: Somebody the size of a thumb is standing in it, in {them.wearing}, both hands on the glass.
+NARRATOR: There's somebody in it about the size of your thumb, in {them.wearing}, with both hands on the glass.
 [a pause]
 NARRATOR: The light goes off.
 
 SCENE: The armchair
-NARRATOR: A tag, under the cushion: "HOLDS ONE. KEEPS ONE."
-KID: Keeps?
+NARRATOR: There's a tag under the cushion. "HOLDS ONE. KEEPS ONE."
+KID: Keeps one what?
 [a moment later]
-KID: Oh, that is soft. That is very... It is getting deeper. UP. I am getting UP.
+KID: Oh, that's so soft. I could just... hey. It's getting deeper. I'm sinking. Help me UP, help me up!
 [a moment later]
-BADGE: Two minutes. I have been on my feet all night.
-TAPE: It sighs when you sit in it. Hear that? One more time...
-DARE: This is the best chair in the WORLD! It's giving me a HUG!
+BADGE: I'm just going to sit for two minutes. My feet are killing me.
+TAPE: It sighs when you sit in it. Did you hear that? Let me do it again.
+DARE: This is the best chair in the WORLD! You guys, it's giving me a HUG!
 [a moment later]
 NARRATOR: *pffffffff*
 [a pause]
-NARRATOR: It is a very comfortable chair. It looks fuller than it did.
+NARRATOR: It's a very comfortable chair. It looks fuller than it did before.
 [a pause]
-NARRATOR: The cushion goes slowly up. And slowly down.
+NARRATOR: The cushion goes up, slowly, and then down.
 [a pause]
 NARRATOR: *burp*
 
@@ -138,16 +138,16 @@ NARRATOR: *burp*
 == Eating it on a dare ==
 
 SCENE: Open: it, as DARE, holding it
-KID: I dare me to finish it in ONE GO!
+KID: I dare me to do it in ONE GO!
 [a pause]
 NARRATOR: *glug* *gulp* *gulp*
 [and it is wasted]
-KID: ...I WIN! ...Why is everybody looking at me like that?
+KID: DONE! I WIN! ...What? Why are you guys looking at me like that?
 
 SCENE: What is: it
-BADGE: {item.Name}. Keep {dare} away from it. All it takes is one dare.
-TAPE: {item.Name}. If {dare} opens that, it will be gone in one gulp. On tape.
-DARE: {item.Name}. If I open that, I'll have to finish it. Those are the RULES.
+BADGE: {item.Name}. Don't let {dare} see it. Somebody'll say "I dare you," and then we won't have it.
+TAPE: {item.Name}. If {dare} opens that, it's going to be gone in one gulp. I've got three other tapes of that happening.
+DARE: {item.Name}. I can't open it. If I open it, I've got to finish it, that's the rule.
 
 
 == Dropping it down the chute ==
@@ -155,10 +155,10 @@ DARE: {item.Name}. If I open that, I'll have to finish it. Those are the RULES.
 SCENE: Use / Give: it with laundry chute
 NARRATOR: *fwump* *whoooooosh*
 [and it is wasted; a pause]
-KID: I'm still listening for it to land. I don't think it's going to.
+KID: I'm still waiting for it to hit the bottom. ...Should it have hit the bottom?
 
 SCENE: What is: laundry chute
-KID: A laundry chute. Nothing that goes down there ever comes out. Aunt Verity has been missing the same sock since 1957.
+KID: A laundry chute. Aunt Verity says nothing ever comes back out. She dropped a sock down there in 1957, and she's still upset.
 
 
 == Putting it on the stove ==
@@ -166,11 +166,11 @@ KID: A laundry chute. Nothing that goes down there ever comes out. Aunt Verity h
 SCENE: Use / Give: it with stove
 NARRATOR: *fssssssssss*
 [and it is wasted]
-KID: That was fast. That was {item.a}, and now it is a smell.
+KID: Oh no. That was so fast. That was {item.a}, and now it's just a smell.
 
 SCENE: Read: stove
-NARRATOR: "HIGH. HIGHER. SUNDAY." And underneath: "WHATEVER YOU PUT ON ME IS SOUP."
-KID: No thanks, then.
+NARRATOR: "HIGH. HIGHER. SUNDAY." And underneath that, "WHATEVER YOU PUT ON ME IS SOUP."
+KID: Okay. So let's keep our stuff away from it.
 
 
 == Trying it on the wardrobe ==
@@ -178,7 +178,7 @@ KID: No thanks, then.
 SCENE: Trying it on the wardrobe, wasted
 NARRATOR: *click* ...*gulp*
 [and it is wasted]
-KID: It swallowed it. The wardrobe SWALLOWED it. It just licked its hinges.
+KID: It ate it! It just went right in! That wasn't a keyhole, that was a MOUTH!
 
 SCENE: Read: wardrobe
 NARRATOR: "COATS. DO NOT UNLOCK. IT EATS WHATEVER YOU PUT IN THE KEYHOLE."
@@ -187,10 +187,10 @@ NARRATOR: "COATS. DO NOT UNLOCK. IT EATS WHATEVER YOU PUT IN THE KEYHOLE."
 == Pulling the lights ==
 
 SCENE: Pull: string of lights
-KID: It only wants one little tug...
+KID: I'll just get this one little knot out...
 NARRATOR: *zip* *zzzzip* *ZZZZZIP*
 [and it is wasted]
-KID: It's a ball. It's one solid ball. It knotted itself out of SPITE.
+KID: It's all one big ball. I only pulled it once! How are we supposed to use it now?
 
 
 == Pulling the piano wire ==
@@ -198,7 +198,7 @@ KID: It's a ball. It's one solid ball. It knotted itself out of SPITE.
 SCENE: Pull: piano wire
 NARRATOR: *creeeeak* ...*TWANG*
 [and it is wasted]
-KID: Two wires. Two short, useless wires. We still have our eyebrows, though.
+KID: It broke. Now it's two short ones, and short ones are no good. It almost got me in the eye.
 
 
 == Giving it to the fish ==
@@ -207,19 +207,19 @@ SCENE: Use / Give: it with fish tank
 NARRATOR: *plip*
 [and it is wasted]
 NARRATOR: Harold looks at it. Harold sits on it.
-KID: I'm not getting that back. That's Harold's now.
+KID: I'm not getting that back, am I? He's sitting on it.
 
 SCENE: Read: fish tank
-NARRATOR: "HAROLD. WHAT GOES IN IS HIS. HE HAS A LAWYER."
+NARRATOR: "HAROLD. WHAT GOES IN IS HIS. WE HAVE ASKED."
 
 
 == Using up the light ==
 
 SCENE: Turn on: it
-KID: Just to see if it works.
+KID: I'm just going to see if it works.
 NARRATOR: *fwip* ...*fzzzt*
 [and it is wasted]
-KID: It works. It WORKED. It had one shine in it, and we spent it on my shoes.
+KID: Well, it works. I mean, it did. It only had the one go in it, and I shined it on my shoes.
 
 
 == Giving the portrait a beard ==
@@ -227,9 +227,9 @@ KID: It works. It WORKED. It had one shine in it, and we spent it on my shoes.
 SCENE: Use / Give: hair tonic with Great-Grandmother / picture frame
 NARRATOR: *splish* ...*fwoomp*
 [and it is wasted]
-PORTRAIT: What have you... Is this a BEARD?
+PORTRAIT: What have you... is that... have I got a BEARD?
 [a pause]
-PORTRAIT: ...Leave it.
+PORTRAIT: ...Leave it a minute. Let me see.
 
 SCENE: Read: hair tonic
 NARRATOR: "SLICKS DOWN ANYTHING. WORKS ONCE. NOT FOR OIL PAINTINGS. THEY SOAK IT ALL UP."
@@ -238,13 +238,13 @@ NARRATOR: "SLICKS DOWN ANYTHING. WORKS ONCE. NOT FOR OIL PAINTINGS. THEY SOAK IT
 == Handing it to Aunt Verity ==
 
 SCENE: Use / Give: it with Aunt Verity
-AUNT: Why, THERE it is! I shall put it somewhere safe.
+AUNT: Why, THERE it is! I'd been looking everywhere. I'll put it somewhere safe.
 [and it is wasted]
-NARRATOR: She puts it in her apron pocket. The pocket has a lock on it.
-KID: We needed that.
+NARRATOR: She drops it in her apron pocket and turns a little key. The pocket has a lock on it.
+KID: That wasn't even hers. We needed that.
 
 SCENE: Read: hook board
-NARRATOR: "HANDS OFF. WHAT IS HANDED TO ME STAYS HANDED TO ME. -V.D."
+NARRATOR: "HANDS OFF. ANYTHING HANDED TO ME STAYS HANDED TO ME. -V.D."
 
 
 == Sticking the sign on the wrong thing ==
@@ -252,10 +252,10 @@ NARRATOR: "HANDS OFF. WHAT IS HANDED TO ME STAYS HANDED TO ME. -V.D."
 SCENE: Use / Give: cardboard sign with telephone / stove / tall clock
 NARRATOR: *riiip* *pat* *pat*
 [and it is wasted]
-KID: Well, it's TRUE. ...It won't come off again. It sticks once. It did say.
+KID: Well, it's TRUE. ...Uh-oh. It won't come off. It said it only sticks once, didn't it?
 
 SCENE: Read: cardboard sign
-NARRATOR: "OUT OF ORDER." Small print: "STICKS ONCE. ONCE. CHOOSE WISELY."
+NARRATOR: "OUT OF ORDER." And there's small print. "STICKS ONCE. SO THINK ABOUT IT."
 
 
 == Opening the oil can ==
@@ -263,7 +263,7 @@ NARRATOR: "OUT OF ORDER." Small print: "STICKS ONCE. ONCE. CHOOSE WISELY."
 SCENE: Open: oil can
 NARRATOR: *pop* *glug* *glug* *glug*
 [and it is wasted]
-KID: It was full. Now the FLOOR is full.
+KID: That was all the oil we had. I'm standing in it.
 
 
 == Dropping it in the well ==
@@ -272,71 +272,71 @@ SCENE: Use / Give: it with well
 NARRATOR: *sploosh*
 [and it is wasted; a pause]
 VOICE: "Thank you," says the well.
-KID: ...I would like it back now. ...Hello?
+KID: You're welcome. ...Can I have it back, though? ...Hello?
 
 SCENE: Read: well
-NARRATOR: "ASK." And under the moss: "THE WELL KEEPS WHAT IT IS GIVEN."
+NARRATOR: "ASK." And under the moss, "THE WELL KEEPS WHAT IT'S GIVEN."
 
 
 == Feeding it to Sly ==
 
 SCENE: Use / Give: it with Sly Hullabaloo
-SLY: For ME?
+SLY: For me? Aw, you shouldn't have.
 NARRATOR: *gulp*
 [and it is wasted; a pause]
-SLY: Delicious. What was it?
-KID: We needed that.
-SLY: It's a long way down. You don't want to wait.
+SLY: That was great. What was it?
+KID: That was ours! We needed that! Can you... is it coming back up?
+SLY: It's a long way down, pal. I wouldn't wait around.
 
 SCENE: Read: sandbox
-NARRATOR: "SAND." Under it, on a card: "DO NOT FEED. IT DOES NOT COME BACK UP."
+NARRATOR: "SAND." There's a card stuck in it. "PLEASE DO NOT FEED. IT DOESN'T COME BACK UP."
 
 
 == Family Portrait ==
 
 SCENE: Read: empty chair
-NARRATOR: Carved into the back: "SIT, AND BE COUNTED."
+NARRATOR: Somebody's carved something on the back. "SIT, AND BE COUNTED."
 KID: Counted as what?
 
 SCENE: Family Portrait
-KID: My feet hurt. I'm only going to sit for a second.
+KID: My feet hurt. I'm just going to sit for a second.
 [the music stops]
 NARRATOR: *scrape* The chair pulls itself in.
 [we see the dining room; a pause]
 NARRATOR: "There," says Aunt Verity, from somewhere behind you. "Hold still, dear."
 [a pause; we see the gallery; music: supper]
-NARRATOR: There is a picture of the family over the stairs. Three of them, at a table.
+NARRATOR: There's a picture of the family over the stairs. Three of them, sitting at a table.
 [a pause]
 NARRATOR: Then somebody turns on the lamp.
 [the family changes; a pause]
-NARRATOR: It is a big family. They all have such nice posture.
+NARRATOR: It's a big family. They all sit up so straight.
 [a moment later]
 NARRATOR: One of the new ones looks a lot like {them}. Nobody has painted the mouth yet.
 [a moment later]
-NARRATOR: The new ones are not finished yet. Somebody has only painted the eyes.
+NARRATOR: The new ones aren't finished. Somebody has only painted the eyes.
 [a pause]
-NARRATOR: The eyes would like you to go home.
+NARRATOR: The eyes want you to go home.
 [a pause]
-ENDING: FAMILY PORTRAIT. Please do not touch. It is still wet.
+ENDING: FAMILY PORTRAIT. Please do not touch. It's still wet.
 
 
 == Please Hold ==
 
 SCENE: Read: telephone
-NARRATOR: There is a card in the dial: "THIS TELEPHONE DOES NOT CALL OUT. IT CALLS IN. DO NOT LISTEN TO IT."
-KID: ...In where?
+NARRATOR: There's a card in the dial. "THIS TELEPHONE DOESN'T CALL OUT. IT CALLS IN. DON'T LISTEN TO IT."
+KID: It calls in where?
 
 SCENE: Please Hold
-KID: I'm only going to listen for a dial tone.
+KID: I'm just going to see if there's a dial tone.
 [the music stops; a pause]
-NARRATOR: There is no dial tone. There is somebody breathing in, about to speak.
+NARRATOR: There isn't a dial tone. There's somebody taking a breath, like they're about to talk.
 [a pause]
 VOICE: "Hello?" says the telephone, in your voice. "Is anybody there? I only came up here to use the phone."
 [a pause]
-KID: That is what {pal} would say. That is what... who IS this?
-VOICE: "Oh, good," says your voice. "Somebody picked up. Hold this for me."
+KID: That's what {pal} said. That's just what... who IS this?
+VOICE: "Oh, good," says your voice. "Somebody picked up. Hold this for me, would you?"
 [we see only the dark; a pause; music: ringing]
-NARRATOR: It is small in here. There is one little round window, with holes in it.
+NARRATOR: It's small in here. There's one little round window, with holes in it.
 [a pause]
 VOICE: "You get used to it," says {them}, on another line.
 [a moment later]
@@ -350,22 +350,22 @@ ENDING: PLEASE HOLD. Your call is important to somebody else.
 == Be Careful What You Ask ==
 
 SCENE: What is: well
-BADGE: A well. Everybody knows about this one. Ask it anything, and it asks you to come closer.
-TAPE: A well. The echo comes back in a different voice, and it says 'come closer.' I'm not going to.
-DARE: A well! They say if you ask it something it says COME CLOSER! That's the BEST thing I ever heard!
+BADGE: It's that well. My cousin says if you ask it a question, it tells you to come closer. So don't ask it a question.
+TAPE: A well. Hello? ...It didn't say hello back. It said "come closer." I'm good right here.
+DARE: It's THE well! If you ask it something, it says COME CLOSER! Everybody at school KNOWS about it!
 
 SCENE: Be Careful What You Ask
 KID: Hello down there! How do we get {pal} home?
 [the music stops; a pause]
-VOICE: "I know that one," says the well. "Come closer."
+VOICE: "Oh, I know that one," says the well. "Come closer."
 [a pause]
 VOICE: "Closer."
 [we see the well; a pause; music: nobody]
-NARRATOR: It is quite nice down here. You can see one little circle of stars.
+NARRATOR: It's quite nice down here. You can see one little circle of stars.
 [a pause; a face above changes]
-NARRATOR: Somebody looks over the edge. They are wearing your face, a little crooked.
+NARRATOR: Somebody looks over the edge. They've got your face on, a little crooked.
 [a pause]
-VOICE: "Thank you," they say. "I have been asking for years."
+VOICE: "Thank you," they say. "I've been asking for years."
 [a pause; a face above changes]
 NARRATOR: It does tell you the answer, after that. It was the telephone.
 [a pause]
@@ -376,41 +376,41 @@ ENDING: BE CAREFUL WHAT YOU ASK. The echo has your voice now.
 
 SCENE: Read: alarm
 NARRATOR: "IN CASE OF GUESTS, PUSH. THE POLICE WILL COME AND FIND OUT WHO DID IT."
-KID: I would rather they did not.
+KID: Who did what? We haven't done anything. Have we?
 
 SCENE: House Arrest
 NARRATOR: *WEEEOOOWEEEOOOWEEEOOO*
 [the music stops]
-VOICE: "All right," says a voice through a megaphone. "Nobody move. We have had complaints about this house for thirty years."
+VOICE: "All right," says a voice through a megaphone. "Nobody move. We've been getting complaints about this house for thirty years."
 [a pause]
 VOICE: "Come out with your shutters where we can see them."
 [a pause; we see the police station; music: booked]
 VOICE: "Take your time," says the officer. "Which one of them did it?"
 [a pause]
-NARRATOR: It was number two. It was always number two.
-NARRATOR: The house got two to five, with time off for good insulation.
+NARRATOR: It was number two.
+NARRATOR: The judge gave the house two to five years. It gets out early if it keeps its gutters clean.
 [a pause]
-NARRATOR: {pal} is still in the cellar. {pal} gets a visit every second Sunday.
+NARRATOR: {pal} is still in the cellar. You can visit every second Sunday.
 [a pause]
-ENDING: HOUSE ARREST. It was a porch job.
+ENDING: HOUSE ARREST. You were only there as witnesses.
 
 
 == Dictation ==
 
 SCENE: Read: speaking tube
 NARRATOR: "LISTEN ONCE AND YOU WORK HERE."
-KID: That is a terrible interview.
+KID: My brother got a job at the car wash kind of like that.
 
 SCENE: Dictation
-KID: I'll only listen for a second.
+KID: I'll just listen for a second.
 [the music stops; a pause]
 VOICE: "Take this down," says the tube.
 [a pause]
-KID: With what? ...Where did I get this pen?
+KID: With what? ...Where'd I get this pen?
 [we see the study; music: dread; a pause]
 NARRATOR: There are two desks in the study. There have always been two desks in the study.
 [a pause]
-NARRATOR: It says things, and you write them down. It is easier than thinking.
+NARRATOR: It says things, and you write them down. After a while it's easier than thinking.
 [we see only the dark; a pause]
 VOICE: One evening it says, "Do you remember {them}?" You write that down, too.
 [a moment later]
@@ -419,92 +419,92 @@ NARRATOR: One evening three kids come up the hill, looking for you. You write it
 VOICE: "Set three more places," says the tube.
 NARRATOR: You have lovely handwriting.
 [a pause]
-ENDING: DICTATION. Read that back to me.
+ENDING: DICTATION. Read that back to me, please.
 
 
 == Signed In ==
 
 SCENE: Read: guest book
-NARRATOR: Forty names, in forty hands. After each one, in the SAME hand: "stayed."
-NARRATOR: The last one is {pal}. Then an empty line. DO NOT SIGN, somebody has written, very small, in the margin.
+NARRATOR: There are forty names, in forty different hands. After each one, in the SAME hand, it says "stayed."
+NARRATOR: The last one is {pal}. Then there's an empty line. Somebody has written DO NOT SIGN in the margin, as small as they could.
 
 SCENE: Signed In
-BADGE: I should sign it. It is only polite.
-TAPE: I'll write my name very quietly.
-DARE: I sign EVERYTHING!
+BADGE: I should sign it. It's rude not to, isn't it?
+TAPE: I'll just put my name. It's a nice scratchy pen.
+DARE: A guest book! I sign EVERYTHING!
 [the music stops; a pause]
 KID: ...There's something on that line already. It's my name.
 [a pause]
-KID: It's my handwriting. The ink is dry.
+KID: That's my handwriting. But it's dry. The ink's all dry.
 [we see the front hall; a pause]
-NARRATOR: The date next to it is a Tuesday. It was a long time ago.
+NARRATOR: The date next to it is a Tuesday, a long time ago.
 [music: dread; a pause]
 NARRATOR: You remember now. You only came up here to use the phone.
 [we see only the dark; a pause]
-NARRATOR: The others came looking for {them}, in the end. They were very brave. They are on the next page.
+NARRATOR: The others came looking for {them}, in the end. They were very brave. They're on the next page.
 [a pause]
-NARRATOR: There is always a next page.
+NARRATOR: There's always a next page.
 [a pause]
-ENDING: SIGNED IN. Checkout is at noon. Noon is a room upstairs.
+ENDING: SIGNED IN. Checkout is at noon. They don't have a noon.
 
 
 == Mother's Day ==
 
 SCENE: What is: hills
-KID: Hills. I would have said there were four. There are three.
-SLY: Don't stare. And whatever you do, don't KNOCK on my box. Knocking wakes up Mom.
+KID: Some hills. That's funny, I thought there were four. I only count three.
+SLY: Hey, don't stare. And don't KNOCK on my box, okay? Mom's asleep, and she hates knocking.
 
 SCENE: Mother's Day
 KID: Knock, knock! Anybody home?
 [the music stops]
 NARRATOR: *thump* ...*thump* ...*thump*
 [a pause]
-SLY: ...You KNOCKED.
+SLY: ...You didn't. Tell me you didn't KNOCK.
 [a pause; Sly Hullabaloo goes]
-NARRATOR: Sly is gone. For once, you really did not see it happen.
+NARRATOR: Sly is gone. This time nobody saw Sly go.
 [a pause]
-NARRATOR: It is very quiet. Even the washing has stopped waving.
+NARRATOR: It's very quiet. Even the washing has stopped flapping.
 [we see the back yard; a pause]
-NARRATOR: It takes you a moment to see what is wrong with the view.
+NARRATOR: It takes you a second to see what's wrong with the view.
 [a pause]
-NARRATOR: There are no hills. There were hills.
+NARRATOR: There aren't any hills. There were hills.
 [a pause; music: rumble; something rising changes]
-NARRATOR: Behind the house, something stands up. It goes on standing up.
+NARRATOR: Behind the house, something stands up. It keeps on standing up.
 [something rising changes; a pause]
-VOICE: "WHO KNOCKED?" It is not a loud voice. It is only everywhere.
+VOICE: "WHO KNOCKED?" It isn't even loud. It's just everywhere.
 [a pause]
-NARRATOR: Two hands go up. It is only polite.
+NARRATOR: You both put your hands up, like you're in school.
 [a moment later]
-NARRATOR: Three hands go up. It is only polite.
+NARRATOR: All three of you put your hands up, like you're in school.
 [we see only the dark; the music stops; a pause]
-VOICE: "You must be the little friends," says the dark. "Stay for supper."
+VOICE: "You must be the little friends," says the dark. "You'll stay for supper."
 [a pause]
-ENDING: MOTHER'S DAY. Next time, just leave a card.
+ENDING: MOTHER'S DAY. She'd been having such a nice nap.
 
 
 == Second Helping ==
 
 SCENE: Read: ham
-NARRATOR: A small flag on a toothpick: "DO NOT EAT. WHOEVER EATS IT IS NEXT."
-HAM: EYES on your own plate.
+NARRATOR: There's a small flag on a toothpick. "DO NOT EAT. WHOEVER EATS IT IS NEXT."
+HAM: Eyes on your OWN plate.
 
 SCENE: Second Helping
-KID: One slice. What is it going to do, TELL on me?
+KID: I'm STARVING. I'm just having one slice. What's it going to do, TELL on me?
 [the music stops]
 NARRATOR: *munch* *munch*
 [a pause]
-HAM: Oh. Oh, THANK you. Is it my turn to sit down? It has been so LONG.
+HAM: Oh. Oh, THANK you. Is it my turn to sit down? It's been so LONG.
 [a pause]
-KID: It's delicious. It's honey glazed. It... SIT UP STRAIGHT, all of you.
+KID: Mmf. It's really good, you guys. It's got honey on it. It's... SIT UP STRAIGHT, all of you.
 [a pause]
-KID: ...I did not say that. Did I say that? NAPKINS.
+KID: ...I didn't say that. Did I say that? NAPKINS.
 [we see only the dark; music: supper; a pause]
-NARRATOR: It is warm on the plate, and somebody has put a little flag in you.
-NARRATOR: They all look so hungry. They all look so lost. They only want to be told.
+NARRATOR: It's warm on the plate, and somebody has put a little flag in you.
+NARRATOR: They all look so hungry. They look so lost. They only want somebody to tell them what to do.
 [a pause]
-NARRATOR: "MORE GUESTS," you say. "A table looks so EMPTY without guests."
+NARRATOR: "MORE GUESTS," you say. "The table looks so EMPTY."
 [a pause]
-ENDING: SECOND HELPING. Honey glazed, since 1987.
+ENDING: SECOND HELPING. There's plenty of you to go around.
 
 
 == Exact Change ==
@@ -514,21 +514,21 @@ NARRATOR: "B4: PRETZELS. B5: MINTS. DO NOT PUSH B6. B6 IS YOU."
 MACHINE: THANK YOU FOR READING.
 
 SCENE: Exact Change
-KID: What does B6 do?
+KID: What's B6?
 [the music stops]
 NARRATOR: *beep* *whirrrrrrr* *clunk*
 [a pause]
 MACHINE: THANK YOU. PLEASE STEP INSIDE.
 [we see Slot A2; a pause; music: sales]
-NARRATOR: It is clean, and bright, and there is a spring behind you.
+NARRATOR: It's clean and bright in here. There's a spring behind you.
 [a pause]
-NARRATOR: Years go by like this. Pretzels come and go.
+NARRATOR: Years go by. The pretzels come and go.
 [a pause; a hand changes]
 NARRATOR: Then one day somebody has exact change.
 [a pause]
 NARRATOR: *whirrrrr* The one next to you starts to turn.
 [a pause; the music stops]
-NARRATOR: It stops, one inch short. They kick the glass. They go away.
+NARRATOR: It stops one inch short. They kick the glass. They go away.
 [a pause]
 ENDING: EXACT CHANGE. Best before: see bottom of kid.
 
@@ -537,42 +537,42 @@ ENDING: EXACT CHANGE. Best before: see bottom of kid.
 
 SCENE: Read: chess
 NARRATOR: "TOUCH A PIECE, PLAY THE PIECE."
-CHESS: It is the only rule that matters.
+CHESS: It's the only rule we're strict about.
 
 SCENE: Your Move
-KID: I'll just move this little one. Nobody will notice.
+KID: I'm just going to move this little one. They won't even notice.
 [the music stops]
 CHESS: You touched it.
 [a pause]
-CHESS: Then you must play it.
+CHESS: Then you'll have to play it.
 [we see the board; a pause; music: dread]
-NARRATOR: It is cold on the squares. You can go forward, one at a time. That is all.
+NARRATOR: The squares are cold. You can go forward, one at a time. You can't do anything else.
 [a pause]
-NARRATOR: {them} was on the square to your left. Was.
+NARRATOR: {them} was on the square to your left. That square's empty now.
 [a moment later]
-NARRATOR: {badge} is on your left, and {dare} is on your right. Nobody can turn to look.
+NARRATOR: {badge} is on your left, and {dare} is on your right. Nobody can turn their head to look.
 [a pause]
-NARRATOR: Across the board, five of them are waiting. They have done this before.
+NARRATOR: There are five of them waiting on the other side of the board. They've done this before.
 [a pause]
-NARRATOR: A very large hand comes down out of the dark, and thinks.
+NARRATOR: A very large hand comes down out of the dark, and stops, and thinks.
 [a pause]
 NARRATOR: It picks you.
 [a pause]
-ENDING: YOUR MOVE. You are only a pawn. It has plenty.
+ENDING: YOUR MOVE. You're only a pawn. It has plenty.
 
 
 == Dinner Time ==
 
 SCENE: Dinner Time
-VOICE: *GONNNNNG* Aunt Verity's voice, from nowhere: "Dinner in ten minutes, dears!"
+VOICE: *GONNNNNG* It's Aunt Verity's voice, from nowhere. "Dinner in ten minutes, dears!"
 [a while later]
 NARRATOR: *GONNNNNG* "Five minutes, dears! Wash your hands!" Your hands are already wet.
 [a while later; the music stops]
-NARRATOR: "One minute, dears." You are holding a fork. Everybody is holding a fork.
+NARRATOR: "One minute, dears." You're holding a fork. Everybody's holding a fork.
 [a while later; the music stops; Aunt Verity goes; BADGE appears; TAPE appears; DARE appears; we see the dining room; a pause]
 NARRATOR: *GONNNNNG*
 [music: supper; a pause]
-NARRATOR: Nobody remembers coming in. Nobody remembers sitting down.
+NARRATOR: Nobody remembers coming in, or sitting down.
 NARRATOR: There is soup. You finish it. There is soup.
 [a pause]
 VOICE: "There is a pudding," says somebody, "for anyone who cleans their plate."
@@ -581,21 +581,21 @@ NARRATOR: You look down. There is soup.
 [a pause; we see only the dark; the music stops]
 NARRATOR: *clink* ...*clink* ...*clink*
 [a pause]
-ENDING: DINNER TIME. It is not over.
+ENDING: DINNER TIME. It isn't over.
 
 
 == Visiting Hours ==
 
 SCENE: Visiting Hours
-NARRATOR: There is a draft, and then there is not. Somewhere downstairs, a window has decided to be a wall.
+NARRATOR: There was a draft coming from downstairs. It stops. There used to be a window there, and now it's just wall.
 [a while later]
-NARRATOR: Your shoes know which boards creak. You have only been here for an hour.
+NARRATOR: You know which boards creak. You've only been here an hour, but your feet step right over them.
 [a while later; the music stops]
-NARRATOR: You hear yourself humming. It is one long note. Everybody is humming it.
+NARRATOR: You hear yourself humming. It's one long note. Everybody's humming it.
 [a while later; the music stops; Aunt Verity goes; BADGE appears; TAPE appears; DARE appears; we see the front hall; a pause]
 NARRATOR: *DING* ...*dong*
 [a pause]
-NARRATOR: The front door creaks open. Two kids look in, with a flashlight. You do not know them.
+NARRATOR: The front door creaks open. Two kids look in with a flashlight. You don't know them.
 [a pause]
 DARE (only): HEY! Get OUT of here! RUN!
 [a pause]
@@ -603,7 +603,7 @@ VOICE: "Did you hear something?" says one. "Just the house," says the other.
 [a pause]
 VOICE: "We just need to use the phone."
 [we see only the dark; music: nobody; a pause]
-NARRATOR: It is a very old house. It is nice to have the company.
+NARRATOR: It's a very old house. It's nice to have some company.
 [a pause]
 ENDING: VISITING HOURS. Wipe your feet.
 
@@ -611,66 +611,66 @@ ENDING: VISITING HOURS. Wipe your feet.
 == The big one ==
 
 SCENE: Too late to do anything else
-KID: The metal's too hot to touch. Everything is. We have to get OUT of here!
+KID: It's too hot! I can't even touch it! We've got to get OUT of here!
 
 
 == The Pilot Light ==
 
 SCENE: Read: furnace
 NARRATOR: "OUT SINCE 1957. LEAVE IT OUT. LEAVE IT OUT. LEAVE IT OUT."
-KID: Somebody has gone over it so many times, the letters are holes.
+KID: They've gone over the letters so many times, the pen went through.
 
 SCENE: Turn off: furnace, once the knob broke
-KID: The knob is a puddle. There's nothing left to turn.
+KID: The knob melted. It's just a puddle. There's nothing to turn!
 
 SCENE: Turn off: furnace, once lit
 NARRATOR: *squeak* *squeak* ...*fwp* ...*tick* ...*tick*
-KID: It's out. The whole house just breathed in. Nobody touch that knob again.
+KID: It's out. Did you feel that? It's like the whole house breathed in. Nobody touch that knob again, okay?
 
 SCENE: Turn on: furnace, once lit
-KID: It is ON. That's the problem.
+KID: It's ON! I want it OFF!
 
 SCENE: Open: furnace, once lit
-KID: I can feel my eyebrows from here.
+KID: I'm not opening that. I can feel it in my eyebrows from here.
 
 SCENE: Use: anything with furnace, once lit
-KID: I'm not going near that.
+KID: I'm not going anywhere near that.
 
 SCENE: What is: furnace, once the knob broke
-KID: There's no coal in it. There never was. I don't know what's burning.
+KID: There isn't any coal in it. I don't think there ever was. So what's burning?
 
 SCENE: What is: furnace, once lit
-KID: It's lit, and there's no coal in it. It can still be turned off. I think it can.
+KID: It's lit, and there isn't any coal in it. The knob still turns. I think we can still turn it off.
 
 SCENE: Turn on / Push / Use: furnace
-KID: It's freezing in here. How bad could it be?
+KID: It's freezing down here. Can't we turn the heat on?
 NARRATOR: *squeak* ...*fwoomp*
 [a pause]
 BOSS: {boss.sit}
 [a pause]
-KID: ...There's no coal in there. What is it burning?
+KID: Um. There isn't any coal in there. What's it burning?
 
 SCENE: What is: the gauge, the gauge at WARM
-KID: The gauge says WARM. It said COLD a minute ago.
+KID: It says WARM now. It said COLD a minute ago.
 
 SCENE: What is: the gauge, the gauge at HOT
-KID: The gauge says HOT. I should turn that furnace off.
+KID: It's up to HOT. Somebody's got to turn that furnace off.
 
 SCENE: What is: the gauge, the gauge at GO
-KID: The gauge says GO. It doesn't say where.
+KID: It says GO. Go where?
 
 SCENE: What is: the gauge, the gauge all the way around
-KID: The needle has gone all the way around, and it's still going.
+KID: The needle went all the way around, and it's still going!
 
 SCENE: Read: the gauge
-KID: "COLD. WARM. HOT. GO."
+KID: It goes "COLD. WARM. HOT. GO."
 
 SCENE: The Pilot Light
-NARRATOR: *tick* *tick* All over the house, thirty years of cold pipes begin to stretch.
+NARRATOR: *tick* *tick* All over the house, pipes that have been cold for thirty years begin to stretch.
 [a while later; the gauge: at HOT]
-NARRATOR: Every candle in the house leans toward the cellar. Down there, a needle moves to HOT.
+NARRATOR: Every candle in the house leans toward the cellar. Down there, the needle moves to HOT.
 [a while later; music: knocking]
-NARRATOR: All over the house, the pipes knock ten times. Somebody should turn that furnace off. Now.
+NARRATOR: All over the house, the pipes knock ten times. Somebody should turn that furnace off now.
 [a while later]
 NARRATOR: The pipes knock nine times.
 [a while later; we see the cellar; the gauge: at GO; a pause]
@@ -679,26 +679,26 @@ NARRATOR: The furnace's knob drops off, glowing, and runs across the floor like 
 [a while later; music: pounding]
 NARRATOR: Seven. Six. Every door swings open at once. The house wants you to run.
 [a while later; we see the cellar; the gauge: all the way around; a pause]
-NARRATOR: There is no fire in the furnace now. There is only light.
+NARRATOR: There isn't any fire in the furnace now. It's only light.
 [a while later]
 NARRATOR: Three.
 [a while later; the music stops]
-NARRATOR: The pipes knock once, very politely. They do not knock again.
-NARRATOR: You have never run this fast. You did not know you could.
+NARRATOR: The pipes knock once, very softly. They don't knock again.
+NARRATOR: You've never run this fast. You didn't know you could.
 [a while later; the music stops; we see Scenic view; BADGE appears; TAPE appears; DARE appears; a pause]
-NARRATOR: You run until the road does. It is two miles. It feels like enough.
+NARRATOR: You run until the road stops. It's two miles. It feels like it ought to be enough.
 [a pause; the cloud changes]
 NARRATOR: On the hill, the windows get brighter. Then the walls do.
 [the cloud changes; a pause]
 DARE (only): ...It's a mushroom.
-TAPE (only): I'm recording. There isn't any sound. Why isn't there any SOUND?
+TAPE (only): I'm recording. I'm not getting anything. Why isn't there any SOUND?
 [a pause]
-NARRATOR: It works like thunder. You count until you hear it. Five seconds is a mile.
+NARRATOR: It's like thunder. You count until you hear it. Five seconds is a mile.
 NARRATOR: One. ...Two. ...Three. ...Four.
 [the cloud changes; a pause]
-NARRATOR: In the valley the town goes dark, one street at a time. It is coming this way.
+NARRATOR: In the valley the town goes dark, one street at a time. It's coming this way.
 BADGE (only): Everybody hold on to somebody.
 [the cloud changes; a pause]
 NARRATOR: Eight. ...Nine.
 [a pause; we see only the dark; music: rumble]
-ENDING: THE PILOT LIGHT. It had been out for a reason.
+ENDING: THE PILOT LIGHT. They had put it out for a reason.

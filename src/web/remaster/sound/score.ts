@@ -1,15 +1,16 @@
 /**
- * What Drive-In Remastered sounds like. The night still says which tune plays and who says what, and this plays it with a band, a throat for
+ * What the remastered nights sound like. The night still says which tune plays and who says what, and this plays it with a band, a throat for
  * everybody, a room around them, and feet.
  */
 import { lexicon } from '../../../content/lexicon.ts';
+import { voices as dredge } from '../../../content/dredge/voices.ts';
 import { voices } from '../../../content/drivein/voices.ts';
 import { NOBODY, speakerOf } from '../../../core/speech.ts';
 import { POSE_MS, type Pose, type Speaker } from '../../../core/phonetics.ts';
 import type { Voice } from '../../../format/types.ts';
 import { Sound } from '../../sound.ts';
 import type { Effect } from '../effects.ts';
-import type { Talking } from '../people/walker.ts';
+import type { Talking } from '../roto/walker.ts';
 import { Performance, echo } from './band.ts';
 import { effects, feet, places } from './foley.ts';
 import { type Throat, VOICE_RATE, lips, say } from './voice.ts';
@@ -24,6 +25,25 @@ const throats = new Map<Voice, Throat>([
   [voices.clerk, { soft: 0.5, rough: 0.5, shake: [0.04, 4] }],
   // Behind a door.
   [voices.stallMan, { soft: 0.4, rough: 0.7, muffled: 1500 }],
+
+  [dredge.badge, { soft: 0.3, rough: 0.2, bright: 0.3 }],
+  [dredge.tape, { soft: 0.45, rough: 0.3 }],
+  [dredge.dare, { soft: 0.2, rough: 0.35, bright: 0.25 }],
+  [dredge.pal, { soft: 0.45, rough: 0.3, shake: [0.1, 5] }],
+  [dredge.aunt, { soft: 0.4, rough: 0.4, bright: 0.2, shake: [0.2, 5.4] }],
+  // Seventy years of pipe smoke and no sleep.
+  [dredge.uncle, { soft: 0.6, rough: 1, growl: 0.2, shake: [0.18, 4.2] }],
+  [dredge.wick, { soft: 0.2, rough: 0.5, bright: 0.35, shake: [0.5, 7] }],
+  // Through a slot, and a scarf.
+  [dredge.lodger, { soft: 0.7, rough: 0.7, muffled: 1400 }],
+  // She sang, once. There's varnish over it now.
+  [dredge.portrait, { soft: 0.45, rough: 0.25, muffled: 3200, shake: [0.45, 5.8] }],
+  // Whispers, at full volume, with sand in it.
+  [dredge.sly, { soft: 0.95, rough: 1.2, bright: 0.2 }],
+  [dredge.ham, { soft: 0.15, rough: 0.9, growl: 0.45 }],
+  // A speaker the size of a coin slot.
+  [dredge.machine, { soft: 0.05, rough: 0.05, thin: 420, bright: 0.3 }],
+  [dredge.chess, { soft: 0.1, rough: 0, thin: 260, muffled: 2600 }],
 ]);
 /** Whatever it is that nobody can see: close, breathy, and coming out of something small. */
 const unseen: Throat = { soft: 0.8, rough: 0.8, thin: 240 };

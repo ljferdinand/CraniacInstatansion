@@ -95,8 +95,9 @@ function frames(outfit: Outfit, picture: Drawn) {
 }
 
 /** What each costume was made from, for views that draw people their own way. */
-const made = new WeakMap<object, Omit<Parts, 'name'>>();
-export const partsOf = (costume: object): Omit<Parts, 'name'> | undefined => made.get(costume);
+type Made = Omit<Parts, 'name'> & { rows?: number };
+const made = new WeakMap<object, Made>();
+export const partsOf = (costume: object): Made | undefined => made.get(costume);
 export const costume = (parts: Omit<Parts, 'name'>) => {
   const drawn = frames(parts.outfit, (...how) => draw(parts, ...how));
   made.set(drawn, parts);
@@ -202,9 +203,13 @@ export function fill(game: Game, casting: Cast): Game {
 }
 
 /** Only the top of somebody, facing front. */
-function cropped({ S }: Actor['costume'], rows: number): Actor['costume'] {
+function cropped(whole: Actor['costume'], rows: number): Actor['costume'] {
+  const { S } = whole;
   const top = (img: Image) => img.slice(0, rows);
-  return { S: { stand: top(S.stand), walk: [top(S.stand)], talk: top(S.talk) } };
+  const drawn = { S: { stand: top(S.stand), walk: [top(S.stand)], talk: top(S.talk) } };
+  const parts = made.get(whole);
+  if (parts) made.set(drawn, { ...parts, rows });
+  return drawn;
 }
 
 /** A game with a cast rolled from a seed and dressed for the scenario: the kids first, then anybody else who is cast. */

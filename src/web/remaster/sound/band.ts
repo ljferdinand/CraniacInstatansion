@@ -1,7 +1,7 @@
 /** Plays the game's own tunes, note for note, with a band instead of a sound chip. */
 import type { Tune } from '../../../format/types.ts';
 import { type Note, readNotes } from '../../../core/synth.ts';
-import { chance } from '../brush.ts';
+import { chance } from './chance.ts';
 import * as I from './instruments.ts';
 
 interface Player {
@@ -54,7 +54,77 @@ const cursed: Player[] = [
   { part: 3, kit: I.garage, loud: 0.6, wet: 0.14 },
 ];
 
+/** Everybody the house on Dredge Hill ever gave a music lesson to. */
+const ballroom: Player[] = [
+  { part: 0, play: I.pipes, loud: 0.4, pan: -0.1, wet: 0.45 },
+  { part: 0, play: I.violins, loud: 0.16, pan: 0.4, wet: 0.5 },
+  { part: 1, play: I.harpsichord, loud: 0.34, pan: 0.3, wet: 0.3, strum: 0.02 },
+  { part: 2, play: I.cellos, loud: 0.42, pan: -0.3, wet: 0.35 },
+  { part: 2, play: I.upright, loud: 0.4, wet: 0.15 },
+  { part: 3, kit: I.lounge, loud: 0.5, pan: 0.1, wet: 0.3 },
+];
+const pipework = (level: number): Arrangement => ({ level, echo: 'hall', players: [
+  { part: 0, kit: I.cellar, loud: 0.9, wet: 0.5 },
+  { part: 1, play: I.bell, loud: 0.3, pan: 0.35, wet: 0.5 },
+  { part: 2, play: I.cellos, loud: 0.4, pan: -0.2, wet: 0.6 },
+  { part: 2, play: I.ground, loud: 0.4, wet: 0.2 },
+] });
+
 export const arrangements: Record<string, Arrangement> = {
+  dredge: { level: 0.56, echo: 'hall', players: ballroom },
+  hill: { level: 0.57, echo: 'hall', players: [
+    { part: 0, kit: I.claws, loud: 0.16, pan: 0.5, wet: 0.5 },
+    { part: 1, play: I.musicBox, loud: 0.4, pan: -0.25, wet: 0.9 },
+    { part: 1, play: I.theremin, loud: 0.12, pan: 0.3, wet: 0.9, slides: true },
+    { part: 2, play: I.shivers, loud: 0.5, wet: 0.5 },
+    { part: 2, play: I.choir, loud: 0.16, up: 1, pan: 0.2, wet: 0.8 },
+  ] },
+  parlor: { level: 1.26, echo: 'hall', players: [
+    { part: 0, play: I.harpsichord, loud: 0.5, pan: -0.25, wet: 0.35 },
+    { part: 0, play: I.pizzicato, loud: 0.3, pan: 0.35, wet: 0.35 },
+    { part: 1, play: I.upright, loud: 0.6, wet: 0.15 },
+    { part: 1, play: I.reed, loud: 0.1, up: 1, pan: 0.2, wet: 0.5 },
+    { part: 2, kit: I.clock, loud: 0.6, pan: 0.45, wet: 0.3 },
+  ] },
+  pantry: { level: 0.73, echo: 'hall', players: [
+    { part: 0, play: I.toyPiano, loud: 0.5, pan: -0.15, wet: 0.2 },
+    { part: 0, play: I.calliope, loud: 0.12, pan: 0.3, wet: 0.3 },
+    { part: 1, play: I.harpsichord, loud: 0.2, pan: 0.4, wet: 0.2, strum: 0.015 },
+    { part: 2, play: I.tuba, loud: 0.36, pan: -0.2, wet: 0.15 },
+    { part: 3, kit: I.pots, loud: 0.5, pan: 0.15, wet: 0.2 },
+  ] },
+  upstairs: { level: 0.78, echo: 'hall', players: [
+    { part: 0, play: I.musicBox, loud: 0.5, pan: 0.15, wet: 0.4 },
+    { part: 0, play: I.choir, loud: 0.1, up: -1, pan: -0.3, wet: 0.8 },
+    { part: 1, play: I.cellos, loud: 0.26, pan: -0.2, wet: 0.5 },
+  ] },
+  below: { level: 0.65, echo: 'hall', players: [
+    { part: 0, play: I.ground, loud: 0.5, wet: 0.2 },
+    { part: 0, play: I.shivers, loud: 0.5, up: 1, pan: 0.2, wet: 0.5 },
+    { part: 1, play: I.pipes, loud: 0.34, pan: -0.3, wet: 0.6 },
+    { part: 2, kit: I.cellar, loud: 0.8, pan: 0.2, wet: 0.6 },
+  ] },
+  goingHome: { level: 0.53, echo: 'hall', players: [
+    ...ballroom.filter((p) => !p.kit),
+    { part: 0, play: I.glockenspiel, loud: 0.12, pan: 0.45, wet: 0.4 },
+    { part: 0, play: I.brass, loud: 0.2, pan: -0.4, up: -1, wet: 0.3 },
+    { part: 3, kit: I.parade, loud: 0.5, wet: 0.2 },
+  ] },
+  supper: { level: 0.65, echo: 'hall', through: 'wall', players: [
+    { part: 0, play: I.violins, loud: 0.5, wet: 0.5 },
+    { part: 1, play: I.harpsichord, loud: 0.5, wet: 0.3, strum: 0.03 },
+    { part: 2, play: I.cellos, loud: 0.5, wet: 0.3 },
+  ] },
+  knocking: pipework(0.53),
+  pounding: pipework(0.43),
+  ringing: { level: 0.77, echo: 'hall', through: 'far', players: [{ part: 0, play: I.glockenspiel, loud: 0.5, wet: 0.5 }, { part: 1, play: I.shivers, loud: 0.5, wet: 0.4 }] },
+  sales: { level: 0.6, echo: 'spring', through: 'radio', players: [{ part: 0, play: I.toyPiano, loud: 0.5, wet: 0.3 }, { part: 1, play: I.organ, loud: 0.16, pan: 0.3, wet: 0.3 }] },
+  booked: { level: 0.94, echo: 'spring', players: [
+    { part: 0, play: I.electric, loud: 0.5, wet: 0.1 },
+    { part: 1, play: I.brass, loud: 0.3, pan: -0.3, wet: 0.4, slides: true },
+    { part: 1, play: I.reed, loud: 0.16, pan: 0.35, up: -1, wet: 0.3 },
+    { part: 2, kit: I.typists, loud: 0.6, pan: 0.2, wet: 0.2 },
+  ] },
   curse: { level: 0.51, echo: 'spring', players: cursed },
   night: { level: 0.58, echo: 'spring', players: surfers },
   muzak: { level: 0.5, echo: 'hall', players: lounge },
