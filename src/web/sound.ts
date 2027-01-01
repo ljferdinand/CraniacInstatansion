@@ -18,7 +18,7 @@ export class Sound {
   /** What the player wants to hear. */
   music = true;
   talking: Talking = 'speech';
-  private game: Game;
+  protected game: Game | null;
   protected context: AudioContext | null = null;
   protected volume: Record<Kind, GainNode> | null = null;
   private readonly rounds = new Map<string, { samples: Uint8Array[]; length: number }>();
@@ -29,7 +29,7 @@ export class Sound {
   private line: AudioBufferSourceNode | null = null;
   private playing: { tune: string; source: AudioBufferSourceNode } | null = null;
 
-  constructor(game: Game) {
+  constructor(game: Game | null = null) {
     this.game = game;
     try {
       // Before there was speech, voices were only on or off.
@@ -93,7 +93,7 @@ export class Sound {
   }
 
   /** Music makes room for speech. */
-  private balance(): void {
+  protected balance(): void {
     this.volume?.music.gain.setTargetAtTime(!this.music ? 0 : this.line ? UNDER_SPEECH : 1, this.context!.currentTime, DUCK);
   }
 
@@ -107,14 +107,18 @@ export class Sound {
     this.hush();
     if (!this.context || (!voice && who !== 'narrator')) return 0;
     const samples = renderSpeech(text, voice ? speakerOf(voice) : NOBODY, lexicon);
-    if (!samples.length) return 0;
-    const line = this.start(this.buffer(samples), 'voices');
+    return samples.length ? this.voiced(this.buffer(samples)) : 0;
+  }
+
+  /** Makes this the line being spoken, and tells how many sixtieths of a second it takes. */
+  protected voiced(buffer: AudioBuffer): number {
+    const line = this.start(buffer, 'voices');
     line.onended = () => {
       if (this.line === line) this.hush();
     };
     this.line = line;
     this.balance();
-    return (samples.length / RATE) * 60;
+    return buffer.duration * 60;
   }
 
   /** Stops whoever is speaking. */
@@ -152,8 +156,8 @@ export class Sound {
   }
 
   /** Works out one tune at a time while the page waits to be clicked, so that changing rooms never stutters. */
-  private prepare(): void {
-    const next = this.game.tunes?.find((t) => !this.rounds.has(t.id));
+  protected prepare(): void {
+    const next = this.game?.tunes?.find((t) => !this.rounds.has(t.id));
     if (!next) return;
     this.round(next.id);
     setTimeout(() => this.prepare());
@@ -161,7 +165,7 @@ export class Sound {
 
   private round(id: string): { samples: Uint8Array[]; length: number } {
     let round = this.rounds.get(id);
-    if (!round) this.rounds.set(id, (round = renderTune(this.game.tunes!.find((t) => t.id === id)!)));
+    if (!round) this.rounds.set(id, (round = renderTune(this.game!.tunes!.find((t) => t.id === id)!)));
     return round;
   }
 
