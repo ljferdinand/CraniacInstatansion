@@ -46,8 +46,8 @@ export interface Build {
   upper: number;
   fore: number;
 }
-export const KID: Build = { thigh: 22, shin: 21.5, spine: 34, shoulders: 10.6, hips: 4.5, upper: 16.5, fore: 14.5 };
-export const GROWN: Build = { thigh: 22.6, shin: 22, spine: 38, shoulders: 12, hips: 5.4, upper: 18, fore: 16 };
+export const KID: Build = { thigh: 20.6, shin: 20, spine: 23, shoulders: 10.6, hips: 4.5, upper: 16.5, fore: 14.5 };
+export const GROWN: Build = { thigh: 21.2, shin: 20.6, spine: 25.5, shoulders: 12, hips: 5.4, upper: 18, fore: 16 };
 
 /** A place and which way is left, up and forward there. */
 export interface Frame { at: V3; side: V3; up: V3; out: V3 }
@@ -93,7 +93,7 @@ export function bones(p: Points, b: Build, x: Extra = {}): Bones {
   const across = unit(sub(p[AT.leg[0]], p[AT.leg[1]]));
   const middle = mul(add(p[AT.leg[0]], p[AT.leg[1]]), 0.5);
   const hips = framed([0, 0, 0], across, sub(p[AT.neck], middle));
-  const chest = framed([0, 0, 0], sub(p[AT.shoulder[0]], p[AT.shoulder[1]]), sub(p[AT.neck], p[AT.belly]));
+  const chest = framed([0, 0, 0], sub(p[AT.shoulder[0]], p[AT.shoulder[1]]), p[AT.neck].some((v, i) => v !== p[AT.belly][i]) ? sub(p[AT.neck], p[AT.belly]) : sub(p[AT.neck], middle));
   const spine = unit(sub(p[AT.neck], middle));
   const low = unit(sub(p[AT.belly], middle));
   // Two thirds of a back bends at the waist.

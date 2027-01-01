@@ -204,7 +204,7 @@ export function caption(g: CanvasRenderingContext2D, text: string, age: number, 
 }
 
 /** Where the last words go, in rooms with something at the end that nobody should miss. Everywhere else they're in the middle. */
-const ASIDE: Record<string, 'top' | 'bottom'> = { lot: 'bottom', ride: 'bottom', behind: 'bottom', bedroom: 'bottom', highway: 'top' };
+const ASIDE: Record<string, 'top' | 'bottom'> = { lot: 'bottom', ride: 'bottom', behind: 'bottom', bedroom: 'bottom', highway: 'top', hall: 'top', gallery: 'bottom', slot: 'bottom', wellUp: 'bottom', lineUp: 'bottom', overlook: 'bottom' };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
 /** The last words of a night. */

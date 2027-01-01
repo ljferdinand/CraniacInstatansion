@@ -17,6 +17,7 @@ const FONTS = { big: ['jersey-15', 400, 27], say: ['jersey-10', 400, 18.7], tiny
 const SIGNS = {
   driveIn: ['Drive-In', 'oleo-script', 700, 92], ofThe: ['of the', 'oleo-script', 700, 32], damned: ['DAMNED', 'creepster', 400, 118], snackBar: ['Snack Bar', 'oleo-script', 700, 28], tickets: ['Tickets', 'oleo-script', 700, 21],
   nowShowing: ['Now Showing', 'oleo-script', 700, 18], theEnd: ['The End', 'oleo-script', 700, 70], pop: ['Pop!', 'oleo-script', 700, 17], sno: ['Sno', 'oleo-script', 700, 15], ply: ['New! 2-Ply', 'oleo-script', 700, 19],
+  houseOn: ['The House on', 'new-rocker', 400, 46], dredge: ['Dredge', 'new-rocker', 400, 124], hill: ['Hill', 'new-rocker', 400, 124],
 } as const;
 
 const roots = [process.cwd(), execSync('npm root -g').toString().trim()];

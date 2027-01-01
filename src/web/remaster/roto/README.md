@@ -1,6 +1,6 @@
 # Rotoscoping
 
-Everybody in Drive-In Remastered moves the way a real person once did.
+Everybody in the remastered games moves the way a real person once did.
 
 `motion.ts` is made by `tools/build-roto.ts` from the Carnegie Mellon University Motion Capture Database, by way of the BVH conversion Bruce Hahne made and
 gives away. CMU puts no restrictions on the use of the data, and asks for this:
@@ -14,5 +14,7 @@ What happens to a recording:
 3. `figure.ts` builds clothes, hair and a face around the bones (`wear.ts`, `head.ts`, `face.ts`), turns them to the camera, and sets the result in pixels: a few
    hand-picked colors per material, an outline, and light from wherever the room has a lamp.
 4. `walker.ts` picks the recording that fits what the game says somebody is doing, and moves it on by exactly as far as they walked.
+
+Capes aren't traced. `drape.ts` hangs them from the shoulders as a net of small weights, so they trail, swing and settle by themselves.
 
 A new outfit needs an entry in `wear.ts`, a haircut one in `head.ts`, and a way of walking one in `tools/build-roto.ts`. `tests/remaster.test.ts` says which are missing.

@@ -1,4 +1,4 @@
-/** Who plays whom: everybody in the Drive-In, as somebody to draw. */
+/** Who plays whom: everybody in the remastered games, as somebody to draw. */
 import { partsOf } from '../../../cast/cast.ts';
 import { type Head, heads } from '../../../cast/heads.ts';
 import type { GaitName } from '../../../cast/gaits.ts';
@@ -21,6 +21,8 @@ const FIRST: Record<string, [look: Look, walk: Clip]> = {
   gus: [{ head: head('snacker'), skin: 'pale', hair: 'ballcap', wear: 'bowling' }, 'amble'],
   dee: [{ head: head('fixer'), skin: 'brown', hair: 'buns', wear: 'coveralls' }, 'hike'],
 };
+// Before anybody is cast, they stand in at the house too.
+Object.assign(FIRST, { badge: FIRST.roxy, tape: FIRST.gus, dare: FIRST.dee, pal: FIRST.dee, palIn: [{ ...FIRST.dee[0], above: 36 }, FIRST.dee[1]] });
 const adult = (h: Partial<Head>): Head => ({ id: 'grownup', label: '', shape: 'round', eyes: 'dots', nose: 'button', mouth: 'flat', ...h });
 const crumb: Look = { head: adult({ shape: 'pear', brows: 'worried', nose: 'wide', mouth: 'frown' }), skin: 'peach', hair: 'bald', wear: 'manager', extra: 'whiskers', grown: true };
 const bandages = (how: 'grimy' | 'clean'): Look => ({ head: adult({}), skin: 'pale', hair: 'bald', wear: 'manager', bandages: how });
@@ -33,6 +35,14 @@ export const GROWN: Record<string, Role> = {
   clerk: { look: { head: adult({ shape: 'long', eyes: 'sleepy', nose: 'long' }), skin: 'tan', hair: 'paperhat', wear: 'counter', above: 27, grown: true }, walk: 'slouch', lively: 0.15 },
 };
 
+/** Dredge Hill's own. The uncle hasn't been out from behind that desk since the spring. */
+const aunt: Look = { head: adult({ shape: 'heart', brows: 'thin', mouth: 'lips' }), skin: 'peach', hair: 'knot', wear: 'apron', grown: true };
+Object.assign(GROWN, {
+  aunt: { look: aunt, walk: 'plain', lively: 0.6 },
+  uncle: { look: { head: adult({ eyes: 'sleepy', brows: 'thick', nose: 'wide' }), skin: 'pale', hair: 'beard', wear: 'jumper', extra: 'both', above: 31, grown: true }, walk: 'plain', lively: 0.35 },
+  wick: { look: { head: adult({ shape: 'long', brows: 'worried', nose: 'long', mouth: 'grin' }), skin: 'tan', hair: 'shock', wear: 'bells', grown: true }, walk: 'bounce', lively: 1 },
+} satisfies Record<string, Role>);
+
 /** Ways of walking that other scenarios' outfits have, for a kid who got lost. */
 const WALK: Partial<Record<GaitName, Clip>> = { roll: 'swagger', wade: 'march', scuttle: 'rattle', glide: 'plain', toll: 'bowl', tread: 'plain', scurry: 'jog' };
 
@@ -42,13 +52,13 @@ export function roleOf(actor: Actor): Role | null {
   const parts = partsOf(actor.costume);
   if (!parts) {
     const first = FIRST[actor.id];
-    if (first && actor.kid) return { look: first[0], walk: first[1], lively: 1 };
+    if (first) return { look: first[0], walk: first[1], lively: 1 };
     return GROWN[actor.id] ?? null;
   }
   let role = kids.get(actor.costume);
   if (!role) {
     const { gait } = parts.outfit;
-    role = { look: { head: parts.head, skin: parts.skin, hair: parts.hair.id, wear: parts.outfit.id }, walk: WALK[gait] ?? (gait as Clip), lively: 1 };
+    role = { look: { head: parts.head, skin: parts.skin, hair: parts.hair.id, wear: parts.outfit.id, ...(parts.rows ? { above: parts.rows } : {}) }, walk: WALK[gait] ?? (gait as Clip), lively: 1 };
     kids.set(actor.costume, role);
   }
   return role;
