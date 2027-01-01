@@ -67,6 +67,17 @@ It lives in `src/web/remaster`:
   says where the recordings come from.
 - `sound/` has the band, the voices and the feet.
 
+### Recorded voices
+
+The remasters can play recordings of the lines, from an actor or from anything else that talks. Lines without one are still spoken by the modeled throat.
+
+1. `npm run voices -- sheet drivein` writes a sheet for each character to `build/sheets/drivein`: every line, and what to call its recording.
+2. Put recordings in `recordings/drivein/<character>/`, as `.wav`, `.mp3`, `.flac` or another usual kind.
+3. After `npm run build`, `npm run voices -- pack drivein` compresses them, evens out how loud they are, and puts them next to the page. It needs ffmpeg.
+
+A recording belongs to the exact words of a line. Change the line, and it goes back to the modeled voice until somebody records it again. Run `sheet` again to
+see how many are done. Browsers only let a page fetch its recordings from a server, so a page opened from disk plays without them.
+
 The lettering was turned into dots by `tools/build-letters.ts` from Jersey 10, Jersey 15, Tiny5, Creepster, Oleo Script and New Rocker, all under the SIL Open Font
 License, from [Fontsource](https://fontsource.org).
 

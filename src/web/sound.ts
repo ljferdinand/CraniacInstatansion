@@ -97,7 +97,7 @@ export class Sound {
 
   /** Music makes room for speech. */
   protected balance(): void {
-    this.volume?.music.gain.setTargetAtTime(!this.music ? 0 : this.line ? UNDER_SPEECH : 1, this.context!.currentTime, DUCK);
+    this.volume?.music.gain.setTargetAtTime(!this.music ? 0 : this.speaking ? UNDER_SPEECH : 1, this.context!.currentTime, DUCK);
   }
 
   /** Somebody is speaking, so nobody has to babble. */

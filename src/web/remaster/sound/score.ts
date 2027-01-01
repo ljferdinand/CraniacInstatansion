@@ -6,13 +6,14 @@ import { lexicon } from '../../../content/lexicon.ts';
 import { voices as dredge } from '../../../content/dredge/voices.ts';
 import { voices } from '../../../content/drivein/voices.ts';
 import { NOBODY, speakerOf } from '../../../core/speech.ts';
-import { POSE_MS, type Pose, type Speaker } from '../../../core/phonetics.ts';
-import type { Voice } from '../../../format/types.ts';
+import { POSE_MS, type Speaker } from '../../../core/phonetics.ts';
+import type { Game, Voice } from '../../../format/types.ts';
 import { Sound } from '../../sound.ts';
 import type { Effect } from '../effects.ts';
 import type { Talking } from '../roto/walker.ts';
 import { Performance, echo } from './band.ts';
 import { effects, feet, places } from './foley.ts';
+import { LIPS_MS, type Take, Takes, follow } from './takes.ts';
 import { type Throat, VOICE_RATE, lips, say } from './voice.ts';
 
 const throats = new Map<Voice, Throat>([
@@ -49,6 +50,8 @@ const throats = new Map<Voice, Throat>([
 const unseen: Throat = { soft: 0.8, rough: 0.8, thin: 240 };
 /** What babbling is made of, for players who'd rather have that than words. */
 const SYLLABLES = ['bah', 'doe', 'may', 'wuh'];
+/** Milliseconds a recording may take to get going. */
+const LATE = 200;
 /** Seconds of notes handed over ahead of time, so that a busy moment on the page can't be heard. */
 const AHEAD = 0.45;
 
@@ -61,7 +64,10 @@ export class Score extends Sound {
   private springs: { spring: AudioBuffer; hall: AudioBuffer } | null = null;
   private wanted: string | undefined;
   private timer = 0;
-  private spoken: { poses: Pose[]; at: number; size: number } | null = null;
+  private spoken: { lips: Talking[]; every: number; at: number } | null = null;
+  private takes: Takes | null = null;
+  /** The recording that's about to be heard. */
+  private coming: Take | null = null;
   private readonly made = new Map<string, AudioBuffer>();
   private air: string | undefined;
   private here: { gain: GainNode; dry: GainNode; send: GainNode; bed?: AudioBufferSourceNode; strays: number[] } | null = null;
@@ -130,14 +136,39 @@ export class Score extends Sound {
     this.hush();
     const { context } = this;
     if (!context || (!voice && who !== 'narrator')) return 0;
+    const take = this.takes?.find(who, text);
+    if (take) return this.replay(take);
     const speaker: Speaker = voice ? speakerOf(voice) : NOBODY;
     const said = say(text, speaker, lexicon, voice ? throats.get(voice) : unseen);
     if (!said) return 0;
-    this.spoken = { poses: said.poses, at: context.currentTime, size: speaker.size };
+    this.spoken = { lips: said.poses.map((p) => lips(p, speaker.size)), every: POSE_MS, at: context.currentTime };
     return this.voiced(this.keep(said.samples, VOICE_RATE));
   }
+  /** Plays what somebody recorded, as soon as it's here, and tells how many sixtieths of a second to leave for it. */
+  private replay(take: Take): number {
+    const context = this.context!;
+    this.coming = take;
+    this.balance();
+    void take.sound.then((file) => file && context.decodeAudioData(file)).catch(() => null).then((buffer) => {
+      // Skipped while it was on its way.
+      if (this.coming !== take) return;
+      this.coming = null;
+      // The words are still there to read.
+      if (!buffer) return this.balance();
+      this.spoken = { lips: follow(buffer.getChannelData(0), buffer.sampleRate), every: LIPS_MS, at: context.currentTime };
+      this.voiced(buffer);
+    });
+    return ((take.ms + LATE) * 60) / 1000;
+  }
+  override get speaking(): boolean {
+    return super.speaking || !!this.coming;
+  }
+  override perform(game: Game): void {
+    if (game !== this.game) this.takes = new Takes(game.id);
+    super.perform(game);
+  }
   override hush(): void {
-    this.spoken = null;
+    this.spoken = this.coming = null;
     super.hush();
   }
   override say(voice: Voice, which: number): void {
@@ -156,8 +187,7 @@ export class Score extends Sound {
     if (!spoken || !context) return null;
     // What was sent off a moment ago is only now coming out of the speaker.
     const late = context.outputLatency || context.baseLatency || 0;
-    const pose = spoken.poses[Math.floor(((context.currentTime - late - spoken.at) * 1000) / POSE_MS)];
-    return pose ? lips(pose, spoken.size) : { open: 0, wide: 0 };
+    return spoken.lips[Math.floor(((context.currentTime - late - spoken.at) * 1000) / spoken.every)] ?? { open: 0, wide: 0 };
   }
   /** Voices are in the room too. */
   protected override start(buffer: AudioBuffer, kind: 'music' | 'voices'): AudioBufferSourceNode {
