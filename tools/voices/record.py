@@ -42,7 +42,7 @@ def spoken(text):
 
 NUM = {w: str(i) for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve'.split())}
 def words(text):
-    got = re.findall(r"[a-z\d]+", text.lower().replace("'", ''))
+    got = re.findall(r"[a-z\d]+", re.sub(r'\bgotta\b', 'got to', text.lower().replace("'", '')))
     return [SAID.get(NUM.get(w, w), NUM.get(w, w)) for w in got]
 
 def align(want, got):
@@ -160,11 +160,14 @@ def main():
         queue = sorted(group, key=lambda l: len(l['say']))
         while queue:
             if (time.time() - t0) / 60 > a.minutes: print(f'out of time: {done} recorded', flush=True); return
-            b, queue = queue[:a.batch], queue[a.batch:]
+            # Long lines take more memory, so fewer of them go at once.
+            n = max(1, min(a.batch, a.batch * 80 // len(queue[min(a.batch, len(queue)) - 1]['say'])))
+            b, queue = queue[:n], queue[n:]
             longest = max(len(l['say']) for l in b)
             torch.manual_seed(int(time.time() * 10) % 2**31)
             clips, _ = model.generate_voice_clone(text=[l['say'] for l in b], language=['English'] * len(b), voice_clone_prompt=[prompt(casting[l['who']]['as'], l['mood']) for l in b], max_new_tokens=int(40 + longest * 1.5))
             clips = [trim(np.asarray(y, dtype=np.float32)) for y in clips]
+            if device == 'mps': torch.mps.empty_cache()
             again = []
             for l, y, h in zip(b, clips, ears.hear(clips)):
                 want = words(l['say']); wrong, at = align(want, [w for w, _ in h]); made += len(y) / RATE
