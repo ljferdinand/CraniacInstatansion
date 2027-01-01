@@ -9,7 +9,7 @@ export interface Pose { yaw?: number; mood?: Partial<Mood>; clip?: Clip; at?: nu
 /** The green light of a street with the sea over it. */
 export const SUNK: Light = { tint: '#c0f0e0', shade: '#4c80b0', rim: '#e0fff0', from: -1 };
 /** Stands somebody with their feet at a point. */
-export function person(p: Paint, look: Look, x: number, y: number, { yaw = 0.2, mood = {}, clip = 'waitIdle', at = 6, light = SUNK, within }: Pose = {}): void {
+export function person(p: Paint, look: Look, x: number, y: number, { yaw = 0.2, mood = {}, clip = 'waitIdle', at = 6, light = SUNK, within = [-1e4, -1e4, 2e4, 2e4] }: Pose = {}): void {
   const all = new Uint32Array(SHEET.w * SHEET.h);
   new Figure().draw(all, { ...look, above: undefined }, frame(clip, at), yaw, { ...CALM, ...mood }, light);
   p.paste(all, SHEET.w, x - SHEET.x / S, y - SHEET.y / S, within);

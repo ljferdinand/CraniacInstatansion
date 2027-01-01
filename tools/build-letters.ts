@@ -20,6 +20,7 @@ const SIGNS = {
   houseOn: ['The House on', 'new-rocker', 400, 46], dredge: ['Dredge', 'new-rocker', 400, 124], hill: ['Hill', 'new-rocker', 400, 124],
   low: ['LOW', 'piedra', 400, 138], tide: ['TIDE', 'piedra', 400, 138], slack: ['Slack', 'oleo-script', 700, 34], harbor: ['Harbor', 'oleo-script', 700, 34], ferry: ['FERRY', 'black-ops-one', 400, 21],
   chowder: ['Chowder House', 'oleo-script', 700, 21], office: ['HARBOR OFFICE', 'cinzel-decorative', 700, 15], gifts: ['Gifts of', 'oleo-script', 700, 22], theSea: ['the Sea', 'oleo-script', 700, 22], arcade: ['ARCADE', 'black-ops-one', 400, 18],
+  slackBig: ['Slack', 'oleo-script', 700, 62], harborBig: ['Harbor', 'oleo-script', 700, 62],
   perseverance: ['PERSEVERANCE', 'cinzel-decorative', 700, 25], hope: ['HOPE', 'cinzel-decorative', 700, 17],
 } as const;
 
