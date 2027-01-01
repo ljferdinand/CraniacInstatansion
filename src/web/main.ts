@@ -73,6 +73,10 @@ let show: Show = showOf(asked.get('show')) ?? showOf(read<string>(SHOW_KEY)) ?? 
 /** Each scenario has one saved game, which saves itself after every move, and an album of endings. Without storage a reload starts over. */
 const saveKey = () => `craniac:${show.scenario.base.id}`;
 const albumKey = () => `craniac:${show.scenario.base.id}:album`;
+/** What the last night that was won left for the next one. */
+const keptKey = () => `craniac:${show.scenario.base.id}:kept`;
+/** The hidden scenarios that somebody has found their way into. */
+const FOUND_KEY = 'craniac:met';
 /** A link can ask for a night. It waits for "New night" if there's a game to finish. */
 let wanted = readSeed(asked.get('night') ?? asked.get('cast'));
 let warn: Warn | null = read<Warn>(WARN_KEY);
@@ -94,6 +98,10 @@ const castOf = (game: Game): string => {
   const who = game.actors.filter((a) => a.kid).map((a) => a.name);
   return `${who.slice(0, -1).join(', ')} and ${who.at(-1)}`;
 };
+/** Starts a night with whatever the last one left for it. */
+function handOn(): void {
+  for (const flag of read<string[]>(keptKey()) ?? []) if (flag in world.state.flags) world.state.flags[flag] = true;
+}
 function begin(next: Night, uncast: Game, save?: Save, before?: Save | null, dealt = 0): void {
   night = next;
   attempt = dealt;
@@ -101,6 +109,7 @@ function begin(next: Night, uncast: Game, save?: Save, before?: Save | null, dea
   edition = editionOf(uncast);
   world = new World(game, save, warn ?? 'tell');
   world.before = before ?? null;
+  if (!save) handOn();
   $('#cast').textContent = `Tonight: ${castOf(game)}.${next.seed ? ` Night ${next.seed}${next.handmade ? ', handmade' : ''}.` : ''}`;
   saved = true;
   refresh();
@@ -213,6 +222,7 @@ function curtain(label: string | null): void {
   $('#ask').hidden = warn !== null || busy || !!demo;
   // While a night is dealt halfway through playing, there's nothing to choose.
   $('#shows').hidden = started || !!demo;
+  $('#ready').hidden = started || !!demo;
 }
 startButton.addEventListener('click', () => {
   if (warn === null) setWarn('tell');
@@ -371,6 +381,7 @@ $('#again').addEventListener('click', (e) => {
   if (busy) return;
   store(null);
   world = new World(world.ix.game, undefined, warn ?? 'tell');
+  handOn();
   (e.currentTarget as HTMLElement).blur();
   refresh();
 });
@@ -391,6 +402,8 @@ function remember(ending: string | null): void {
   const seen = read<string[]>(albumKey()) ?? [];
   const id = ending ?? 'theEnd';
   if (!seen.includes(id)) write(albumKey(), [...seen, id]);
+  const left = (show.keeps ?? []).filter(([end]) => world.state.flags[end]).map(([, start]) => start);
+  if (left.length) write(keptKey(), left);
 }
 
 const soundLabels: (() => void)[] = [];
@@ -575,6 +588,41 @@ const cards = shows.map((s) => {
   return card;
 });
 $('#shows').append(...cards);
+/** Hidden scenarios join the others once somebody has been in one. */
+function reveal(): void {
+  const met = read<string[]>(FOUND_KEY) ?? [];
+  const id = show.scenario.base.id;
+  if (show.hidden && !met.includes(id)) write(FOUND_KEY, [...met, id]);
+  shows.forEach((s, i) => { cards[i].hidden = !!s.hidden && s !== show && !met.includes(s.scenario.base.id); });
+}
+
+/** The prompt under the scenarios. Nearly everything is a syntax error, as it always was. */
+const REPLIES: Record<string, string> = {
+  LIST: [...shows.filter((s) => !s.hidden).map((s, i) => `${(i + 1) * 10} ${s.scenario.base.title.toUpperCase()}`), `${shows.length * 10} REM IT'S POLITE TO SAY SOMETHING FIRST`].join('\n'),
+  RUN: 'FROM WHAT?',
+  LOAD: 'PRESS PLAY ON TAPE\n?NO TAPE ERROR',
+  HELP: 'YOU COULD START THE WAY YOU WOULD WITH ANYBODY.',
+  NEW: "THAT'S WHAT THEY ALL SAY.",
+  PLEASE: 'NOBODY EVER TYPES THAT. THANK YOU.',
+  THANKS: "YOU'RE WELCOME. I NOTICED.",
+  'THANK YOU': "YOU'RE WELCOME. I NOTICED.",
+  GOODBYE: 'YOU HAVE TO SAY THE OTHER ONE FIRST.',
+  BYE: 'YOU HAVE TO SAY THE OTHER ONE FIRST.',
+  'WHO ARE YOU': 'WE HAVEN\'T BEEN INTRODUCED.',
+};
+const line = $<HTMLInputElement>('#line');
+$('#ready').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const said = line.value.toUpperCase().replace(/[^A-Z ]/g, '').trim();
+  line.value = '';
+  if (!said || busy) return;
+  const polite = /^(HELLO|HI|HEY)\b/.test(said);
+  $('#reply').textContent = polite ? 'HELLO. BE NOT AFRAID.' : REPLIES[said] ?? '?SYNTAX ERROR';
+  const behind = shows.find((s) => s.hidden);
+  if (!polite || !behind || behind === show) return;
+  line.blur();
+  choose(behind);
+});
 /** Puts on another scenario, with its own saved game, sound, endings and demos. */
 function choose(next: Show): void {
   show = next;
@@ -593,6 +641,7 @@ function stage(): void {
   const { title, id } = show.scenario.base;
   document.title = title;
   canvas.setAttribute('aria-label', `${title}, a point-and-click adventure`);
+  reveal();
   for (const card of cards) card.setAttribute('aria-pressed', String(card.dataset.show === id));
   listDemos();
 }

@@ -4,6 +4,10 @@ import type { Cast } from '../cast/cast.ts';
 import type { Game } from '../format/types.ts';
 import type { Scenario } from '../generator/catalog.ts';
 import type { Demo } from './demos.ts';
+import { scenario as afraid } from './afraid/catalog/index.ts';
+import afraidDemos from './afraid/demos.json' with { type: 'json' };
+import { NOTES, noteFound, noteLeft } from './afraid/script.ts';
+import { smallTalk as afraidTalk } from './afraid/smalltalk.ts';
 import { scenario as chiaroscuro } from './chiaroscuro/catalog/index.ts';
 import chiaroscuroDemos from './chiaroscuro/demos.json' with { type: 'json' };
 import { smallTalk as chiaroscuroTalk } from './chiaroscuro/smalltalk.ts';
@@ -25,6 +29,10 @@ export interface Show {
   /** What it says while a night is being dealt. */
   curtain: string;
   demos: Demo[];
+  /** Not on the list of what there is to play. Somebody has to know what to say. */
+  hidden?: boolean;
+  /** Flags that outlive a night that was won: the first of each pair, if it's set by then, sets the second at the start of the next one. */
+  keeps?: [end: string, start: string][];
   /** A stroll around any night, only to hear people talk. It solves nothing. */
   smallTalk: Move[];
   /** A night from before they were dealt, with its own kids and the moves that win it. */
@@ -52,6 +60,11 @@ export const shows: Show[] = [
     scenario: chiaroscuro, smallTalk: chiaroscuroTalk, demos: chiaroscuroDemos as Demo[],
     blurb: 'Twilight has forgotten how to end above the Abbey of Seven Panes. Weave the Living Light back into dawn.',
     curtain: 'Tuning the glass...',
+  },
+  {
+    scenario: afraid, smallTalk: afraidTalk, demos: afraidDemos as Demo[], hidden: true, keeps: NOTES.map((verb) => [noteLeft(verb), noteFound(verb)]),
+    blurb: 'You typed HELLO on a computer in a shop, in 1987. It would only be polite to stay for the answer.',
+    curtain: 'HELLO. BE NOT AFRAID.',
   },
 ];
 

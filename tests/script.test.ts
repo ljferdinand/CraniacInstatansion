@@ -117,7 +117,7 @@ test('rewriting every line changes nothing but the words', async () => {
 
   /** All there is to a scenario, without the words, and without verbs leaving the screen in between them. */
   const bones = (scenario: unknown) => JSON.parse(JSON.stringify(scenario, (key, value) =>
-    ['line', 'name', 'title', 'end', 'words', 'holds', 'aloud', 'pieces'].includes(key) ? undefined : Array.isArray(value) ? value.filter((v) => !v?.say && !v?.drop) : value));
+    ['line', 'name', 'title', 'end', 'words', 'holds', 'aloud', 'pieces', 'asIs'].includes(key) ? undefined : Array.isArray(value) ? value.filter((v) => !v?.say && !v?.drop) : value));
   other.forEach(({ scenario }, i) => {
     assert.ok(JSON.stringify(scenario).includes('Bla bla!'));
     assert.deepEqual(bones(scenario), bones(shows[i].scenario));

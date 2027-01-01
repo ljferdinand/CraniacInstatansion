@@ -13,6 +13,8 @@ There are four scenarios to choose from:
 - **Chiaroscuro: The Living Light**: twilight has forgotten how to end above the Abbey of Seven Panes. Six places, a broken
   light to mend, and something tall and quiet in the mirror beside it. Gentler than the others, in the spirit of Loom.
 
+The computer that lists them says `READY.` underneath. It's polite to say something back.
+
 Every new game deals a new night from a catalog of pieces: who has what, what they want for it, what
 can ruin the night, where a kid could be lost, and which bad endings are waiting. Nearly every night also has
 another way to win, and now and then something stranger. It also casts three different kids from 16 heads, 5 skin

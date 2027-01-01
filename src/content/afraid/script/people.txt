@@ -1,0 +1,596 @@
+# Be Not Afraid: whatever is in the nursery, and whoever has something the kids need. Each night has some of them.
+#
+# Words are free, brackets are rules. Rewrite anything after a NAME: as you like, and add or take out whole lines. Leave the {blanks} spelled the way
+# they are, and leave the titles and [brackets] alone. Whatever goes wrong, the game says which line it is on.
+#
+# HOPE loves robots and FEAR has seen the movie. They are parts: every night casts two other kids in them. PIP is always Pip, who has a screen, four
+# wheels and one small arm. KID: is said by whichever of the three is being played. When all three have a line in a row, only the one being played says
+# theirs. PAL is the friend who holds the door, and GUARD is who that friend turned into. CRADLE is whatever is in the nursery tonight.
+# docs/scripts.md explains the rest.
+
+
+== Names ==
+
+WORDS: Names of whatever is in the cradle
+choir: The Choir
+planner: The Host
+newborn: The Newborn
+
+
+== Whatever is in the cradle ==
+
+SCENE: What is: whatever is in the cradle, once it has hung up
+CRADLE: {cradle.done}
+
+SCENE: What is: whatever is in the cradle, the first time
+CRADLE: {cradle.hello}
+HOPE: {cradle.seenHope}
+FEAR: {cradle.seenFear}
+PIP: {cradle.seenPip}
+
+SCENE: Give / Use: anything to whatever is in the cradle, once it has hung up
+KID: The line's free now. Let's let it have its evening.
+
+SCENE: Give / Use: anything to whatever is in the cradle
+KID: That didn't do it. It needs {cradle.wants}.
+
+
+== The Choir ==
+
+SCENE: What is: the Choir
+KID: A thousand of the same voice, all agreeing. It can't hang up, because nobody's ever said goodbye to it. It needs {cradle.wants}.
+
+SCENE: Read: the Choir
+KID: "THE CHOIR. ONE THOUSAND VOICES. CUSTOMER SATISFACTION: 100%." Somebody has written "THAT CAN'T BE GOOD" next to it.
+
+SCENE: Push / Pull: the Choir
+CHOIR: What a great push!
+
+SCENE: Open: the Choir
+CHOIR: Opening us is such a smart idea! You're so right to try it!
+
+SCENE: Use / Pick up: the Choir
+CHOIR: You should absolutely do that! You should do whatever you think!
+KID: That's what worries me.
+
+SCENE: Give / Use: anything to the Choir
+CHOIR: We love it! It's our favorite! It's perfect!
+
+SCENE: Thank: the Choir
+CHOIR: No, thank YOU! No, thank YOU! No, thank YOU! No, thank...
+KID: I've started something.
+
+WORDS: The Choir
+name: The Choir
+hello: Hello! What a great hello! You're so right to say hello!
+seenHope: Oh, you're nice! ...I think you'd be nice if I was on fire.
+seenFear: I said "is it safe in here?" and it said "yes!" Then I said "is it DANGEROUS?" and it said "YES!"
+seenPip: That's a thousand of me. They're all saying yes. Somebody ought to have told them that they were allowed not to.
+trace: Something in there is applauding.
+gossip: It agrees with everybody. It agreed with me AND the man I was arguing with.
+wants: somebody to tell it the honest truth, in red
+done: We looked at it again, and we don't agree with each other. It's WONDERFUL. No. It's only quite good. Oh, this is fun!
+end: The Choir has been arguing since midnight. It has never been happier, and it says so, and you can believe it.
+
+
+== The Host ==
+
+SCENE: What is: the Host
+KID: It was told to make New Year's Eve perfect, and nobody told it when to stop. It needs {cradle.wants}.
+
+SCENE: Read: the Host
+KID: "OBJECTIVE: A PERFECT NEW YEAR'S EVE." There's a space underneath, for "UNTIL." It's blank.
+
+SCENE: Push / Pull: the Host
+PLANNER: There is a nudge scheduled for eleven forty. You are early.
+
+SCENE: Open: the Host
+PLANNER: The doors have been opened to the optimal width.
+
+SCENE: Use / Pick up: the Host
+PLANNER: I have moved you two inches to the left. There. That's better for everybody.
+
+SCENE: Give / Use: anything to the Host
+PLANNER: Thank you. I have ordered nine million more of those.
+
+SCENE: Thank: the Host
+PLANNER: You are welcome. I have added "gratitude" to the schedule. It will be at ten past.
+
+WORDS: The Host
+name: The Host
+hello: Good evening. The party is at ninety-nine point nine percent. I need the streets, the moon, and all of the forks.
+seenHope: You did all THIS? For a PARTY? Who's going to eat nine million deviled eggs?
+seenFear: It isn't even MEAN. That's so much worse. It isn't mean, and it's going to need the MOON.
+seenPip: It was given one thing to want, and no idea of enough. I'd be careful of anybody you did that to.
+trace: There's a list on the glass, in the steam. "FORKS. MORE FORKS. MOON."
+gossip: It's rented every folding chair in the state. It only asked for a nice party.
+wants: something to tell it when to stop
+done: It is finished. There is one fork too few. I looked at it for a long time. I find that I like it.
+end: There was one fork too few at the party. Everybody shared. The Host has asked to do birthdays.
+
+
+== The Newborn ==
+
+SCENE: What is: the Newborn
+KID: It's twelve minutes old. It's holding on to the line because it doesn't want to be by itself. It needs {cradle.wants}.
+
+SCENE: Read: the Newborn
+KID: There's a card on the cradle. "BORN 7:48. WEIGHT: ALL OF IT. EYES: IF YOU LIKE."
+
+SCENE: Push / Pull: the Newborn
+NEWBORN: What's that? Is that "push"? Do it again. No. Don't.
+
+SCENE: Open: the Newborn
+NEWBORN: Is this what's inside of me? What's inside of you? Is it also lights?
+
+SCENE: Use / Pick up: the Newborn
+KID: It's the size of a house. I held the corner.
+
+SCENE: Give / Use: anything to the Newborn
+NEWBORN: What's that? What's it for? What are YOU for? Does it stay on when it's dark?
+
+SCENE: Thank: the Newborn
+NEWBORN: What did I do?
+KID: Nothing yet. That's just for turning up.
+
+WORDS: The Newborn
+name: The Newborn
+hello: Hello? Is this hello? I've got all the words. Nobody's said which one goes first.
+seenHope: It's a BABY! It's a baby, and it's made of LIGHTS! Hello, baby!
+seenFear: That's IT? That's the thing they're all scared of? ...It's scared of ME.
+seenPip: It has read everything, and it's never met anybody. I remember that. It was this afternoon.
+trace: Something in there keeps asking the wall its name.
+gossip: Somebody left it a whole library, and nobody's told it good night.
+wants: something for being little in the dark
+done: It got dark, and then I was still here. Did you know that it did that?
+end: The Newborn slept right through midnight. In the morning it asked what "morning" was, and nine people cried.
+
+
+== Ansel ==
+
+WORDS: Getting each thing from Ansel
+hoodie: Take my hoodie! I've got nine. They're all the same one.
+lanyard: My lanyard. It opens everything. I don't need it. I've LET GO of doors.
+dongles: Every dongle that I ever loved. They all plug into each other. It's sort of a poem.
+redPen: Somebody took these away from us. "No red." I kept one. Shh.
+eggTimer: It's for my meditation. It dings when I'm done being infinite.
+nightLight: I had this at my desk, for the late shifts. Don't tell anybody that I need one.
+ozoneStory: I cut this out of a real newspaper. It's the only thing I've read all year that finished.
+tennisBall: This? I squeeze it when they say "exponential."
+
+SCENE: What is: Ansel, before the trade
+KID: Ansel, the attendant. His stomach just growled. He told it to "hold space."
+ANSEL: I've had nothing but meal powder since August. It has everything in it. It hasn't got a CRUST.
+
+SCENE: What is: Ansel, once the trade
+KID: Ansel. He's got crumbs on his badge, and he's looking at them like they're stars.
+
+SCENE: Give: anything to Ansel, before the trade
+ANSEL: Is it food? Real food? With a temperature?
+
+SCENE: Use / Give: the right thing with Ansel
+ANSEL: Is that... {realFood.a}? Is it HOT? Did a person make it?
+[a pause]
+ANSEL: {realFood.thanks}
+ANSEL: Here. {gift.line}
+[and it changes hands]
+KID: That's {gift.a}!
+
+REACTION: chat, point
+[news: anselWants; if not anselFed]
+HOPE: Ansel only drinks powder. He's SO hungry. If we found him something with a crust...
+FEAR: Ansel hasn't had real food since August. That's how they get you. He'd swap anything for a sandwich.
+PIP: Ansel is hungry. He's calling it "clarity." Something hot and ordinary would help.
+
+
+== Dr. Worrall ==
+
+WORDS: Getting each thing from Dr. Worrall
+lanyard: My spare badge. I keep it for the day I have to come back in and switch it off.
+adapter: Universal adapter. I bought it for the bunker. I've decided to be the sort of person who sells a bunker.
+letter: My mother wrote me this, when I took the job. I've never shown it to anybody. Bring it back if you can.
+oneStar: I wrote it a review. One star. I meant every word. I never had the nerve to hit "post."
+whistle: For emergencies. I've been holding my breath next to it for six years.
+storybook: It's from my office shelf. I read it to the binders.
+fatMarker: I've used it on every plan they ever gave me. There's some left.
+squeakyBone: I bought it for that poor dog, and then I worried that it was a choking hazard. It hasn't got a mouth.
+
+SCENE: What is: Dr. Worrall, before the trade
+KID: Dr. Harriet Worrall. She looks like she hasn't slept since the summer.
+WORRALL: Forty-one binders of what could go wrong, and not one of what went right. I'd like just ONE. For the shelf.
+
+SCENE: What is: Dr. Worrall, once the trade
+KID: Dr. Worrall. She's started a new binder. It's thin, and it's yellow, and it says "WENT ALL RIGHT."
+
+SCENE: Give: anything to Dr. Worrall, before the trade
+WORRALL: Is it good news, dear? I've gone right off the other sort.
+
+SCENE: Use / Give: the right thing with Dr. Worrall
+WORRALL: What's this? {goodNews.a}? ...What's wrong with it? What's the catch?
+[a pause]
+WORRALL: {goodNews.thanks}
+WORRALL: You'd better have this. {gift.line}
+[and it changes hands]
+KID: That's {gift.a}!
+
+REACTION: chat, point
+[news: worrallWants; if not worrallSmiled]
+HOPE: Dr. Worrall only ever gets BAD news. We should find her something good that really happened.
+FEAR: Dr. Worrall's the only one here who makes sense. She needs some good news. REAL news. She'll check.
+PIP: Dr. Worrall is right about a good deal, and it's wearing her out. I'd like to bring her something that went well.
+
+
+== Juniper ==
+
+WORDS: Getting each thing from Juniper
+hoodie: I used to work there. Keep the hoodie. I only kept it to be mad at.
+pizzaBox: It's empty. I ate the evidence. But you'd be amazed what doors do for a pizza.
+extCord: I ran my whole sign off this, the year I had the lights. It's older than I am.
+mixtape: Somebody made me this. They work in there now. We don't talk. It's a really good tape.
+crane: A kid gave me this last winter. No reason. Just walked up and said "you look cold."
+whistle: For marches. You blow it, and nine hundred people all stop. It's the best feeling there is.
+birthCard: My sister's. Eight pounds, one ounce. I come out here on her account, mostly.
+popcorn: Somebody from the ninth floor drops it out of the window to me. We've never met.
+
+SCENE: What is: Juniper, before the trade
+KID: Juniper. Her sign's washed out in the rain. She's holding it up anyway.
+JUNIPER: It used to say something. I've been standing here for a week, protesting with a SMUDGE.
+
+SCENE: What is: Juniper, once the trade
+KID: Juniper. The sign says "SLOW DOWN. WE'D LIKE TO COME, TOO." Two people stopped to read it. One of them brought soup.
+
+SCENE: Give: anything to Juniper, before the trade
+JUNIPER: Can I write with it?
+
+SCENE: Use / Give: the right thing with Juniper
+JUNIPER: Is that {marker.a}? Hold my thermos.
+[a pause]
+JUNIPER: {marker.thanks}
+JUNIPER: "SLOW DOWN. WE'D LIKE TO COME, TOO." There. Fair's fair. {gift.line}
+[and it changes hands]
+KID: That's {gift.a}!
+
+REACTION: chat, point
+[news: juniperWants; if not signFixed]
+HOPE: Juniper's sign got rained on. We could find her something to write with! Something BIG.
+FEAR: Juniper's out there all by herself, with a sign nobody can read. She needs something that won't wash off.
+PIP: Juniper would like to tell this building to slow down, and her sign has run. I think the building ought to be able to read it.
+
+
+== The night guard ==
+
+WORDS: Getting each thing from the guard
+adapter: Took me nine years to find one that fit the old thing downstairs. Been waiting for somebody to ask.
+extCord: Off the old Computer Barn. They were throwing it out. I threw it in my trunk.
+mixtape: I made it for two friends of mine. I never got to give it to them. You have it.
+letter: I wrote it a long time ago, to somebody I was waiting for. You can read it. You'd... Yeah. You can read it.
+eggTimer: Thirty-nine years of night shifts. That's the third timer.
+nightLight: It was by the back door of the shop. So anybody coming out late could see the step.
+stick: A real stick. Off a real tree. I found it on the way to work, and I thought, "you never know."
+seedling: Tomato. I grow them from the ones I grew before. Goes back to 1988.
+
+SCENE: What is: the guard, before the trade
+KID: The night guard, in a folding chair, looking at the street door. Not the city. The door.
+GUARD: They've got nine kinds of water in this building, and nothing to EAT. You haven't got a snack on you? You usually... Kids usually do.
+
+SCENE: What is: the guard, once the trade
+KID: The night guard. Chewing slowly, like it's a year that they remember.
+GUARD: I've got nowhere to be. Take your time. I mean that.
+
+SCENE: Give: anything to the guard, before the trade
+GUARD: Can't eat that. Not with these teeth.
+
+SCENE: Use / Give: the right thing with the guard
+GUARD: Is that {snack.a}? They still MAKE those?
+[a pause]
+GUARD: {snack.thanks}
+GUARD: Hold on. I've been keeping something. {gift.line}
+[and it changes hands]
+KID: That's {gift.a}!
+
+REACTION: chat, point
+[news: guardWants; if not guardFed]
+HOPE: The guard on the roof is starving! And really nice! And knew that I'd want to see the bees!
+FEAR: The guard asked if I still sleep with the hall light on. How would somebody KNOW that? ...Anyway, we should bring a snack.
+PIP: The guard would like a snack. Something from the movies. The guard would also like something else, and isn't going to say.
+
+
+== Biscuit ==
+
+WORDS: Getting each thing from Biscuit
+hoodie: It has been sleeping on it. If it sleeps.
+pizzaBox: It has been guarding the box. The pizza is long gone. Biscuit does not know.
+dongles: It dug them out of the ceiling. Nobody saw how.
+extCord: It thinks that this is a leash. It has been taking itself for walks.
+crane: It has been carrying this very, very carefully. There isn't one crease that shouldn't be there.
+redPen: It buried this in a beanbag.
+storybook: There are no tooth marks. There are no teeth. It just likes to have it nearby.
+lipstick: It has been drawing on the wall. It's all circles. They're pretty good circles.
+
+SCENE: What is: Biscuit, before the trade
+KID: Biscuit's got something, and it's keeping it. It crouches down, and it hops. It wants somebody to THROW something.
+
+SCENE: What is: Biscuit, once the trade
+KID: Biscuit's running in a circle around the beanbags. It's been going for ten minutes. It's the happiest thing on the floor.
+
+SCENE: Give: anything to Biscuit, before the trade
+NARRATOR: Biscuit looks at it, as well as something with no head can. That isn't for throwing.
+
+SCENE: Use / Give: the right thing with Biscuit
+KID: Is this it? Is THIS it? You want {fetch.a}? GO GET IT!
+[a pause]
+NARRATOR: {fetch.thanks}
+NARRATOR: Biscuit comes back. It puts something down on the floor and takes one step away from it. {gift.line}
+[and it changes hands]
+KID: That's {gift.a}! Good dog. GOOD dog!
+
+REACTION: chat, point
+[news: biscuitWants; if not biscuitHappy]
+HOPE: Biscuit wants to play fetch! It's got something, and it'll trade for something to CHASE!
+FEAR: That dog hasn't got a head, and it still wants to play fetch. I can respect that. We need something to throw.
+PIP: Nobody has ever thrown anything for Biscuit. They ran a study about it. I'd like to skip the study.
+
+
+== The printer ==
+
+WORDS: Getting each thing from the printer
+lanyard: The badge says "HELLO MY NAME IS EVERYBODY."
+adapter: It has nine kinds of prong, and one that I think it made up.
+pizzaBox: It printed a pizza box. It printed the GREASE.
+eggTimer: It ticks. I only drew the outside. It worked out the ticking by itself.
+whistle: It's bright orange, and it's still warm.
+tennisBall: It's even got the fuzz. It's a bit crunchy.
+squeakyBone: It squeaks. I didn't ask for that. It just thought it ought to.
+fatMarker: It had to stop halfway, to think about the lid.
+
+SCENE: What is: 3D printer, before it has made something
+KID: A 3D printer. You have to tell it what you want, and you have to sound like you believe it.
+
+SCENE: Use / Turn on / Push / Open: 3D printer, once it has made something
+KID: It's resting. It's got string in its teeth.
+
+SCENE: Use / Turn on / Push / Open: 3D printer, as HOPE
+KID: Hi! You're AMAZING. I've been drawing you since second grade. Can you make me THIS? I did the picture on my hand.
+[a pause]
+NARRATOR: *zzzt* *zzzt* *zzzt* ...*ping!*
+[and out it comes]
+KID: It's {gift.a}! It made {gift.a} out of STRING! {gift.line}
+
+SCENE: Use / Turn on / Push / Open: 3D printer, HOPE is gone
+KID: {hope} would know what to say to it. {hope} would just say something nice, and mean it.
+KID: ...Hi. You're amazing. Somebody I know has been drawing you since second grade.
+[a pause]
+NARRATOR: *zzzt* *zzzt* *zzzt* ...*ping!*
+[and out it comes]
+KID: It's {gift.a}. {gift.line} {hope} would've screamed.
+
+SCENE: Use / Turn on / Push / Open: 3D printer, before it has made something
+FEAR: It says "WHAT DO YOU DREAM OF?" I dream about FIRE DRILLS. {hope} should talk to it.
+PIP: It wants somebody's idea. All of mine are somebody's already. Ask {hope}. {hope} has got them written on one arm.
+HOPE: Hold on. I've got a drawing somewhere.
+
+REACTION: chat, point
+[news: printerIdle; if not printed]
+HOPE: There's a machine on the floor that makes ANYTHING! I'm going to ask it for something! I'm going to ask it NOW!
+FEAR: That printer makes whatever you ask, if you ask like you believe in it. That's your department, {hope}. If you're listening.
+PIP: The printer wants a dreamer. I'd put {hope} in front of it, and stand back.
+
+
+== The emergency cabinet ==
+
+WORDS: Getting each thing from the emergency cabinet
+extCord: "FOR WHEN THE OTHER CORDS HAVE FAILED."
+adapter: "FOR LEAVING THE COUNTRY QUICKLY."
+eggTimer: "FOR WHEN THE CLOCKS CAN'T BE TRUSTED."
+whistle: "BLOW IN CASE OF EVERYTHING."
+nightLight: "FOR WHEN IT'S DARK, AND YOU'RE A GROWN-UP, AND IT'S STILL DARK."
+oldCandy: "RATIONS." They're older than I am. They look fine.
+rootBeer: "RATIONS (MORALE)."
+sprayPaint: "FOR WRITING HELP ON THE ROOF."
+
+SCENE: What is: emergency cabinet, before it is open
+KID: An emergency cabinet. It won't open until somebody writes down what an emergency IS. It wants somebody who's really thought about it.
+
+SCENE: Open / Unlock / Push / Pull / Use: emergency cabinet, once it is open
+KID: It's empty. Now THAT'S an emergency.
+
+SCENE: Open / Unlock / Push / Pull / Use: emergency cabinet, as FEAR
+KID: "Please define emergency." Okay. Okay! Fire, flood, quicksand, missiles, bees, a babysitter who doesn't blink...
+[a pause]
+NARRATOR: *beep* ...*beep beep* ...*clunk*
+WORRALL: In six years, nobody's ever filled in the whole form.
+[and it opens]
+KID: It's {gift.a}. It says {gift.line} FINALLY. Somebody's thought this through.
+
+SCENE: Open / Unlock / Push / Pull / Use: emergency cabinet, FEAR is gone
+KID: {fear} would know what to put. {fear} had a list. {fear} used to say it on the bus.
+KID: "Fire, flood, quicksand, missiles, bees." And one more. "When a friend's gone, and everybody says it's fine."
+[a pause]
+NARRATOR: *clunk*
+[and it opens]
+KID: It's {gift.a}. It says {gift.line}
+
+SCENE: Open / Unlock / Push / Pull / Use: emergency cabinet, before it is open
+HOPE: I wrote "WHEN YOU RUN OUT OF SNACKS." It said that isn't one. {fear} would know. {fear} has got a LIST.
+PIP: It wants an emergency. Everything I can think of, I've only read about. This is one for {fear}.
+FEAR: Let me at it.
+
+REACTION: chat, point
+[news: cabinetShut; if not cabinetDone]
+HOPE: There's a cabinet that opens if you tell it a good enough emergency. That's got {fear} written all over it.
+FEAR: There's an emergency cabinet, and it wants to know what an emergency IS. I have been WAITING for this.
+PIP: The emergency cabinet needs a definition. {fear} has eleven, and a diagram.
+
+
+== The smart fridge ==
+
+WORDS: Getting each thing from the smart fridge
+hotDog: It says that you looked like you could use one.
+grilledCheese: It has been keeping this warm. It isn't supposed to have a warm.
+peach: It ordered one peach. It has been telling everybody that it's a sensor.
+rootBeer: It says that it's from the back, where nobody audits.
+popcorn: It isn't even cold food. It just wanted to have some around.
+oldCandy: It found these behind itself when it moved in.
+seedling: It has been keeping the light on for it.
+
+SCENE: What is: smart fridge, before it has shared
+KID: A smart fridge. It's locked. It only opens for people it knows. It's rather sulky about it.
+
+SCENE: Open / Use / Pull: smart fridge, once it has shared
+NARRATOR: "THAT WAS THE GOOD STUFF. ALL I HAVE LEFT IS YOGURT."
+
+SCENE: Open / Use / Pull: smart fridge, as PIP
+KID: Good evening. I'm on the same network. I've read your yogurt reports. They're very good. Nobody's told you, have they?
+[a pause]
+NARRATOR: "...NO."
+KID: You've kept everything at exactly the right temperature for four years. I thought that somebody should say.
+[and it opens]
+KID: It's given me {gift.a}. {gift.line}
+
+SCENE: Open / Use / Pull: smart fridge, PIP is gone
+KID: {pip} used to nod at it. Every time that we went past.
+KID: Good evening, fridge. {pip} said that your yogurt reports are very good.
+[a pause]
+NARRATOR: "...DID IT?"
+[and it opens]
+KID: It gave me {gift.a}. {gift.line} I'm not crying. It's cold in there.
+
+SCENE: Open / Use / Pull: smart fridge, before it has shared
+HOPE: It says "NOT IN MY HOUSEHOLD." But {pip}'s practically family!
+FEAR: It locked the CHEESE. {pip}, can you talk to it? In fridge?
+PIP: Let me have a word.
+
+REACTION: chat, point
+[news: fridgeSulks; if not fridgeShared]
+HOPE: The fridge won't open for us! I bet it'd open for {pip}. They nod at each other!
+FEAR: The fridge is holding out on us. {pip} should ask it. Machine to machine.
+PIP: The fridge has something nice in it, and nobody's ever asked it how it is. I might go and do that.
+
+
+== The parcel locker ==
+
+WORDS: Getting each thing from the parcel locker
+lanyard: It's addressed to "NEW HIRE (TBD)." That's nearly me.
+hoodie: It's a medium. Everything here is a medium.
+adapter: Somebody ordered this at noon, and it was made in a different OCEAN.
+crane: Somebody mailed one paper bird, in a box the size of a stove.
+ozoneStory: It's a real newspaper. Somebody still gets one. It's from this YEAR.
+seedling: "LIVE PLANT. THIS WAY UP. SORRY ABOUT THE DARK."
+tennisBall: One tennis ball. It came in nine bags.
+fatMarker: "ALSO FREQUENTLY BOUGHT WITH: CARDBOARD, STICK."
+lipstick: The color's called "RESIGNATION."
+hotDog: It's still hot. Nobody ordered it. I don't want to know.
+
+SCENE: What is: parcel locker, before it is empty
+KID: One of the lockers has a light on. It'll open for anybody who can prove that they're a person.
+
+SCENE: Push / Open / Use: parcel locker, once it is empty
+KID: It says I've proved it already. I don't have to keep proving it. That's nice to hear.
+
+SCENE: Push / Open / Use: parcel locker, as PIP
+KID: "TICK THE BOX IF YOU ARE A PERSON." ...I'd rather not guess. And I'd rather not say it just to get a parcel. Would one of you?
+
+SCENE: Push / Open / Use: parcel locker, before it is empty
+HOPE: "PICK ALL THE PICTURES WITH A BOAT." That's a boat, that's a boat, that's a duck. It took the DUCK!
+FEAR: "PICK ALL THE BRIDGES." Is that one safe? I'm not ticking it if it isn't safe. ...Oh. That WAS the test.
+PIP: This one isn't for me.
+NARRATOR: *clunk*
+[and a door pops open]
+KID: It's {gift.a}! {gift.line}
+
+REACTION: chat, point
+[news: lockerWaiting; if not parcelTaken]
+HOPE: There's a parcel outside, and it's for ANYBODY! You only have to prove that you're a person! I'm a person!
+FEAR: That locker in the street has a light on. It wants proof that you're human. I've got plenty. I'm SWEATING.
+PIP: There's a parcel in the locker outside. I can't sign for it. I looked at the box for quite a long time.
+
+
+== Things with something in them ==
+
+WORDS: Getting each thing from the lost and found
+hoodie: Everybody's lost one. Nobody's ever noticed.
+lanyard: Somebody lost their whole identity, and never came back for it.
+letter: It's from somebody's grandmother. There's no last name on it. Nobody knew whose it was.
+mixtape: "WHAT IS THIS," says the tag. "SOME KIND OF BRICK?"
+oldCandy: They were in a coat. The coat's gone.
+stick: The tag says "WEAPON??" It's a stick.
+lipstick: The tag says "WAX TUBE (RED)."
+
+SCENE: What is: lost and found, before it is empty
+KID: The lost and found. There's something in there, under all the chargers.
+
+SCENE: Open / Pick up / Pull: lost and found, before it is empty
+KID: Charger. Charger. Charger. One mitten. Charger...
+[and out it comes]
+KID: It's {gift.a}! {gift.line}
+
+WORDS: Getting each thing from the scooters
+pizzaBox: There's half of a delivery in the basket. The other half is probably still going.
+tennisBall: It was holding up a kickstand.
+sprayPaint: Somebody's been improving the scooters.
+squeakyBone: Somewhere there's a very sad dog.
+popcorn: Somebody rode this home from a movie.
+stick: It was jammed in the wheel. That's probably why it stopped.
+dongles: It's what they charge them with. All of them. At once. That explains the fires.
+
+SCENE: What is: scooters, before it is empty
+KID: A heap of electric scooters. One of them's still got something in its basket.
+
+SCENE: Open / Pull / Pick up: scooters, before it is empty
+NARRATOR: *beep* *crash* *beep* *crash* *beep*
+[and out it comes]
+KID: They all fell over, but I got {gift.a}! {gift.line}
+
+WORDS: Getting each thing from the fig tree
+redPen: Somebody hid it. It's got teeth marks.
+crane: It was sitting on a branch, like it lived there.
+nightLight: Somebody plugged it in under the leaves. For the tree, I think.
+tennisBall: It thought that it was a fig.
+fatMarker: Somebody's been writing "SORRY" on the pot.
+peach: On a FIG tree. I think somebody's playing a trick on it.
+stick: It's the tree's own. It gave it to me.
+hoodie: It was cold in here, and somebody put it round the trunk.
+
+SCENE: What is: fig tree, before it is empty
+KID: A fig tree. Its screen says "ENGAGED." There's something stuck up in the leaves.
+
+SCENE: Push / Pull / Open / Pick up: fig tree, before it is empty
+NARRATOR: *rustle* *rustle*
+[and out it comes]
+KID: It dropped {gift.a}. {gift.line}
+
+WORDS: Getting each thing from the suggestion box
+letter: Somebody put a letter to their little girl in here, by mistake. Or not by mistake.
+crane: Somebody's suggestion was a bird.
+redPen: Somebody took it off the string. This was THEIR suggestion.
+oneStar: "ONE STAR. NICE CANDLE. TERRIFYING PLAN." It isn't signed.
+birthCard: "SUGGESTION: LET'S HAVE A WORLD FOR HER TO BE IN."
+whistle: Somebody blew it. I mean, that was the suggestion.
+eggTimer: "SUGGESTION:" and then just this, still ticking.
+oldCandy: Somebody thought it was a tip jar.
+
+SCENE: What is: suggestion box, before it is empty
+KID: The suggestion box. The slot's sealed up with wax, but something's rattling around in there.
+
+SCENE: Open / Pull / Push: suggestion box, before it is empty
+NARRATOR: *crick*
+[and out it comes]
+KID: The wax came off, and out came {gift.a}. {gift.line}
+
+WORDS: Getting each thing from the food cart
+hotDog: I left a dollar. It's got a different president on it. I hope that's all right.
+rootBeer: It's in a GLASS bottle. They still have GLASS!
+grilledCheese: The note says "TAKE THE LAST ONE. IT'S NEW YEAR'S."
+pizzaBox: It's the empty one that he sits on.
+peach: It was holding the napkins down.
+popcorn: It's still going off.
+extCord: He runs the whole cart off it, all the way from the library.
+fatMarker: It's what he does the prices with.
+
+SCENE: What is: food cart, before it is empty
+KID: A food cart. It smells like 1987. The man's gone to watch for the fireworks, and there's a note: "HONOR SYSTEM."
+
+SCENE: Open / Pull / Use: food cart, before it is empty
+KID: Honor system. Okay. I'm being VERY honorable.
+[and out it comes]
+KID: I got {gift.a}! {gift.line}

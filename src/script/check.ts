@@ -100,7 +100,7 @@ export function check(scenario: Scenario, file: string, source: string, original
     const slotsHere = slots.get(r.section);
     for (const c of r.cues) {
       text(c, slotsHere, new Set(['you', 'them']));
-      if (c.note && !wardrobe(scenario.base.id).some((o) => o.id === c.note)) wrong(c.at, `Nobody has an outfit called "${c.note}". There's ${wardrobe(scenario.base.id).map((o) => o.id).join(', ')}.`);
+      if (c.note && !wardrobe(scenario.base.id).some((o) => o.id === c.note) && !scenario.base.actors.some((a) => a.asIs && a.id === c.note)) wrong(c.at, `Nobody has an outfit called "${c.note}". There's ${wardrobe(scenario.base.id).map((o) => o.id).join(', ')}.`);
     }
     for (const { text: rule, at } of r.rules) {
       const word = rule.split(' ').at(-1)!;
