@@ -2,6 +2,7 @@
 import { ARM, DYE, Kit, LEG, PART, type V3, letter, taper } from './kit.ts';
 import { type Cloth, type Dab, add, mixed, mul } from './raster.ts';
 import { chance, cloud } from './ramps.ts';
+import { ACROSS } from './drape.ts';
 
 const C = DYE;
 export type Shoe = { kind: 'sneaker' | 'boot' | 'shoe' | 'sandal' | 'bare' | 'foot'; color: string; sole?: string };
@@ -368,26 +369,17 @@ export const wears: Record<string, Wear> = {
     },
     collar: { color: C.white, deep: 2.4 },
     more: (k) => {
-      const { neck, chest, hips, head } = k.b;
+      const { neck, chest, head } = k.b;
       const [out, lining] = [k.mat('#37325a'), k.mat('#b02a36')];
-      // It starts at the shoulders and goes where its owner has just been.
-      const rings = [0, 0.1, 0.22, 0.4, 0.6, 0.8, 1].map((t) => {
-        const drop = t * 59;
-        const at = t < 0.22 ? add(add(neck, chest.up, 5 - drop * 0.8), chest.out, -2.2) : add([neck[0] + (hips.at[0] - neck[0]) * Math.min(1, t * 1.6), neck[1] - drop, neck[2] + (hips.at[2] - neck[2]) * Math.min(1, t * 1.6)], hips.out, -2.8 - t * t * (5 + k.drag * 7));
-        const side = t < 0.3 ? chest.side : hips.side;
-        const w = [6, 14.6, 17, 17.4, 17.8, 18.6, 19.6][Math.round([0, 0.1, 0.22, 0.4, 0.6, 0.8, 1].indexOf(t))];
-        return { at, side: mul(side, w), out: mul(t < 0.3 ? chest.out : hips.out, 5.4 + Math.min(1, t * 10) * 4.4 + t * 5), v: t, box: 2.2 };
+      // Sewn around the collar and over the shoulders. From there it hangs by itself.
+      const sew = (round: number, high: number, wide: number, deep: number) => Array.from({ length: ACROSS }, (_, i) => {
+        const a = ((i / (ACROSS - 1)) * 2 - 1) * round * Math.PI;
+        return add(add(add(add(neck, chest.up, high), chest.out, -2), chest.side, Math.sin(a) * wide), chest.out, -Math.cos(a) * deep);
       });
-      const hang = (inside: boolean): Cloth => (d, a, v, s, c) => {
-        // Open in front, a little more for every step down.
-        const gap = 0.42 + v * 0.34;
-        if (c > 0 && Math.abs(s) < gap + 0.05) { d.gone = true; return; }
-        d.mat = inside || (c > 0 && Math.abs(s) < gap + 0.16) ? lining : out;
-        d.tone += Math.sin(a * 44) * 1.1 * Math.min(1, v * 3) + (v > 0.975 ? -1 : 0);
-        if (inside) d.tone -= 1.2;
-      };
-      k.r.tube(rings.map((r) => ({ ...r, side: mul(r.side, 0.95), out: mul(r.out, 0.93) })), hang(true), PART.extra);
-      k.r.tube(rings, hang(false), PART.skirt);
+      k.cape([sew(0.82, 4, 7, 6), sew(0.62, -0.5, 16, 8.6)], { long: 60, top: 52, hem: 84 }, (d, a, v) => {
+        d.mat = d.inside || Math.abs(a) > 0.965 ? lining : out;
+        d.tone += Math.sin(a * 21) * 0.5 * Math.min(1, v * 3) + (d.inside ? 1.3 : 0) + (v > 0.975 ? -1 : 0);
+      });
       // A collar that stands up for him, or for her, or for whoever it is.
       const top = mixed(neck, head.at, 0.5);
       const up = (r: number, h: number, v: number) => ({ at: add(add(mixed(neck, top, v), chest.up, h), chest.out, -2.4), side: mul(chest.side, r), out: mul(chest.out, r * 0.86), v });

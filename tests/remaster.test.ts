@@ -20,6 +20,7 @@ import { artsOf, composed, remastered } from '../src/web/remaster/pixel/rooms/in
 import { things } from '../src/web/remaster/pixel/things.ts';
 import { lengthOf, frame } from '../src/web/remaster/roto/bones.ts';
 import { roleOf } from '../src/web/remaster/roto/cast.ts';
+import { Drape } from '../src/web/remaster/roto/drape.ts';
 import { Figure, SHEET } from '../src/web/remaster/roto/figure.ts';
 import { CALM, cuts } from '../src/web/remaster/roto/head.ts';
 import { MOTION } from '../src/web/remaster/roto/motion.ts';
@@ -77,6 +78,24 @@ test('people stand on the ground in every recording, whoever they are', () => {
     assert.ok(box[3] > SHEET.y - 12 && box[3] < SHEET.h && box[1] > 0 && box[0] > 0 && box[2] < SHEET.w, `${name}: ${box}`);
     assert.ok(mouth[1] < SHEET.y - 40, name);
   });
+});
+
+test('a cape hangs straight down, trails behind whoever walks off in it, and settles again', () => {
+  const figure = new Figure();
+  const dots = new Uint32Array(SHEET.w * SHEET.h);
+  const look = { ...roleOf(nights[2].actors.find((a) => a.kid)!)!.look, wear: 'cape' };
+  const drape = new Drape();
+  /** How far it reaches to the left of somebody on their way to the right, after some drawings at some speed. */
+  const reach = (drawings: number, speed: number): number => {
+    let box = [0, 0, 0, 0];
+    for (let n = 0; n < drawings; n++) box = figure.draw(dots, look, frame('waitIdle', 0), 1.08, CALM, { tint: '#ffffff', rim: '#ffffff', from: 1 }, { hanging: { drape, moved: { dt: 1 / 24, x: speed / 24, z: 0 } } }).box;
+    return SHEET.x - box[0];
+  };
+  const still = reach(1, 0);
+  // Kids cover about 180 dots a second.
+  const walking = reach(24, 180);
+  assert.ok(walking > still + 10, `${walking} walking, ${still} standing`);
+  assert.ok(Math.abs(reach(60, 0) - still) < 6);
 });
 
 test('there is a dot for every letter anybody says', () => {

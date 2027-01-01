@@ -15,4 +15,6 @@ What happens to a recording:
    hand-picked colors per material, an outline, and light from wherever the room has a lamp.
 4. `walker.ts` picks the recording that fits what the game says somebody is doing, and moves it on by exactly as far as they walked.
 
+Capes aren't traced. `drape.ts` hangs them from the shoulders as a net of small weights, so they trail, swing and settle by themselves.
+
 A new outfit needs an entry in `wear.ts`, a haircut one in `head.ts`, and a way of walking one in `tools/build-roto.ts`. `tests/remaster.test.ts` says which are missing.
