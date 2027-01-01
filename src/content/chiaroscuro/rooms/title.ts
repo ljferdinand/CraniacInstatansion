@@ -84,12 +84,18 @@ for (let k = 0; k < 14; k++) {
   });
 }
 b.lamp(LX, LY, 54, 42, ink(PALE), 0.9, 0.5);
-b.shape([LX, LY - 17, LX + 6, LY - 9, LX + 6, LY + 8, LX, LY + 16, LX - 6, LY + 8, LX - 6, LY - 9], (x, y) => {
-  const u = (x - LX) / 6;
-  const tip = y < LY - 9 - u * 2 || y > LY + 8 - u * 2;
-  return ramp(TEAL, CYAN, PALE, WHITE, WHITE)((u < -0.3 ? 0.66 : u < 0.4 ? 1 : 0.34) - (tip ? 0.2 : 0) + (chance(x, y, 3) - 0.5) * 0.06);
-}, ink(BLUE));
-b.limb([LX + 1, LY - 12, 1, LX - 1, LY - 5, 1, LX + 2, LY, 1, LX, LY + 6, 1, LX + 1, LY + 12, 1], () => ink(MIDNIGHT));
+for (const side of [-1, 1]) {
+  // Two halves that keep drifting apart, each still hot along the break.
+  const [cx, cy] = [LX + side * 2.5, LY + side * 1.5];
+  const ragged = [[-12, 0], [-9, 1.6], [-5, -1], [-1, 1.4], [3, -0.8], [7, 1.2], [11, 0]].map(([y, x]) => [cx + x, cy + y]);
+  const back = [[cx + side * 6, cy + 7], [cx + side * 6, cy - 8]];
+  b.shape([[cx, cy - 16], ...ragged, [cx, cy + 16], ...back].flat(), (x, y) => {
+    const at = cy + [...ragged].reduce((n, [, q]) => (Math.abs(q - y) < Math.abs(n - y) ? q : n), ragged[0][1]) - cy;
+    const broken = Math.abs(x - ragged.find(([, q]) => q === at)![0]);
+    const tip = y < cy - 8 || y > cy + 7;
+    return broken < 1.6 ? ink(WHITE) : ramp(TEAL, CYAN, PALE, WHITE)((side < 0 ? 0.72 : 0.42) - (tip ? 0.2 : 0) + (broken < 3 ? 0.14 : 0));
+  }, ink(MIDNIGHT));
+}
 
 // Seven colors laid out over the water, where the window says they should be.
 b.box(0, 66, 268, 70, (x, y) => {
