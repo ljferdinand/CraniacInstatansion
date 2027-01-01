@@ -46,6 +46,29 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | Switch the Drive-In or Dredge Hill between Original and Remastered | **Settings**: the gear, or `Esc` (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
+**With fingers** (browser only), the verbs and what you're carrying become large buttons next to the picture, in the original look and in the remasters.
+It happens by itself on a touch screen. On a Mac with one, where touches pass for clicks, turn on **Settings > Large buttons**.
+
+| Do this | With |
+| --- | --- |
+| Pick a verb, then a thing | Tap them. A tap close to something counts |
+| See what's under your finger | Press and slide. It happens when you let go, and sliding off calls it off |
+| Name everything you can touch | Hold still |
+| Open or shut something, or else look at it | Tap it twice. That never does anything that could ruin a night |
+| Use something you carry, or give it | Drag it up onto a thing, or onto a person. Pick another verb first to do that instead |
+
+**With a controller** (browser only), the left stick moves the pointer and the D-pad jumps from thing to thing. These are the names on an Xbox one. The game shows
+the ones on yours, and **Settings > Controller** changes what they do, the speed, and which stick is which.
+
+| Do this | With |
+| --- | --- |
+| Do it, or skip speech | `A` |
+| Cancel, What is, New kid | `B`, `X`, `Y` |
+| Pick a verb | Hold `RT`, choose, and let go. Or step through them with `LB` and `RB` |
+| Use something you carry | Hold `LT`, choose, and let go. `X` looks at it |
+| Name everything | Hold `View` |
+| Settings | `Menu` |
+
 Look at another kid (What is) to hear what they've seen, and heckle one to find out how they take it. Friends remember.
 
 **Watch a demo** makes the game play itself, at double speed: a full win, a win with a kid missing, then every way to lose a kid, every way to ruin a night, and every
@@ -122,6 +145,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
 | `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `script/` for every word that is said or read, `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for what happens in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. `drivein/night.ts` is the first handmade night. `chiaroscuro/easel.ts` paints that scenario from materials and lamps. Files next to them are shared by all scenarios |
+| `src/web/input` | Fingers and controllers, for every look: `layout.ts` decides where the buttons go, `glass.ts` is what lies over the picture and takes gestures, `deck.ts` has the buttons, and `pad.ts` the controller. What a fingertip means is in `src/core/reach.ts`. A view draws its own buttons with a `deck`, see `src/web/view.ts` |
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |

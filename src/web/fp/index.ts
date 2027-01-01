@@ -101,6 +101,7 @@ export class FirstPerson implements View {
       camera: (id) => { this.feed = id; this.sound.make('switch'); },
       become: (kid) => this.become(kid),
       leave: () => this.page?.leave(),
+      settings: () => this.page?.settings(),
       scares: () => { this.scares = !this.scares; try { localStorage.setItem(SCARES_KEY, String(this.scares)); } catch { /* Not remembered, then. */ } },
       picture: (id) => this.picture(id),
     });
@@ -186,6 +187,28 @@ export class FirstPerson implements View {
     return !!this.page?.open && !this.feed && !(this.fright && !this.fright.quiet);
   }
 
+  /** From a controller's stick. It counts until the next picture. */
+  turn(x: number, y: number): void { this.push = { x, y }; }
+  private push = { x: 0, y: 0 };
+  /** What's next to the thing being looked at, as they stand in the room. */
+  glance(way: -1 | 1): string | null {
+    const w = this.now;
+    if (!w || !this.open || w.locked || !this.place) return null;
+    const row = [...w.ix.game.actors.map((a) => a.id), ...w.room.objects.map((o) => o.id)].filter((id) => w.inReach(id)).flatMap((id) => {
+      const at = this.whereIs(id, this.place!);
+      return at ? [{ id, x: at.x }] : [];
+    }).sort((a, b) => a.x - b.x || (a.id < b.id ? -1 : 1));
+    if (!row.length) return null;
+    const on = row.findIndex((r) => r.id === this.aimed);
+    const ahead = row.findIndex((r) => r.x > this.head.x);
+    const next = on >= 0 ? on + way : way > 0 ? (ahead < 0 ? row.length - 1 : ahead) : (ahead < 0 ? row.length : ahead) - 1;
+    const { id } = row[(next + row.length) % row.length];
+    this.pointer = null;
+    this.goal = id;
+    this.point(id);
+    return id;
+  }
+
   // ---- Looking around ----
 
   /** Where the kid being played stands, and which way the room is. */
@@ -206,7 +229,8 @@ export class FirstPerson implements View {
   }
   private press(e: PointerEvent): void {
     e.preventDefault();
-    this.hud.canvas.setPointerCapture(e.pointerId);
+    // A controller's pointer isn't one that can be held on to.
+    if (e.isTrusted) this.hud.canvas.setPointerCapture(e.pointerId);
     this.pointer = { ...this.locate(e), hover: e.pointerType === 'mouse' };
     this.drag = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
   }
@@ -420,8 +444,9 @@ export class FirstPerson implements View {
     const push = this.page?.open && this.pointer?.hover && !this.drag ? this.pointer : null;
     const side = push && Math.abs(push.x) > 0.62 && push.y > -0.45 ? Math.sign(push.x) * ((Math.abs(push.x) - 0.62) / 0.38) ** 1.5 : 0;
     const keys = (k: string) => (this.keys.has(k) ? 1 : 0);
-    const turn = side * 2.3 + (keys('arrowright') - keys('arrowleft')) * 1.7;
-    const tilt = keys('arrowup') - keys('arrowdown');
+    const turn = side * 2.3 + (keys('arrowright') - keys('arrowleft')) * 1.7 + this.push.x * 2.6;
+    const tilt = keys('arrowup') - keys('arrowdown') - this.push.y * 1.4;
+    this.push = { x: 0, y: 0 };
     if ((turn || tilt) && !world.doing) this.goal = null;
     if (!world.doing) this.yaw -= turn * dt;
     this.pitch = clamp(this.pitch + tilt * dt, -0.75, 0.8);
