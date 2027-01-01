@@ -70,6 +70,12 @@ It lives in `src/web/remaster`:
 The lettering was turned into dots by `tools/build-letters.ts` from Jersey 10, Jersey 15, Tiny5, Creepster, Oleo Script and New Rocker, all under the SIL Open Font
 License, from [Fontsource](https://fontsource.org).
 
+## The title screens
+
+Each scenario's title is a painting in code, `rooms/title.ts`, made with `src/content/brush.ts`: it works in light rather than in colors, and only turns the finished picture into the
+game's 36 colors, dithered, at the end. The page brings the finished pictures along instead of painting them when it opens. The names were traced by `tools/build-signs.ts` from Oleo Script,
+Creepster, New Rocker, Piedra, Uncial Antiqua, Cinzel Decorative and Black Ops One, all under the SIL Open Font License. Run it again after changing a name.
+
 ## Rewrite what they say
 
 Every line in every scenario is in plain text files, laid out like a screenplay. Press **Edit the script** under the game to change them and carry on
