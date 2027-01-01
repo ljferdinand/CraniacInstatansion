@@ -18,8 +18,8 @@ export class Sound {
   music = true;
   talking: Talking = 'speech';
   private game: Game;
-  private context: AudioContext | null = null;
-  private volume: Record<Kind, GainNode> | null = null;
+  protected context: AudioContext | null = null;
+  protected volume: Record<Kind, GainNode> | null = null;
   private readonly rounds = new Map<string, { samples: Uint8Array[]; length: number }>();
   private readonly tunes = new Map<string, AudioBuffer>();
   /** Everybody's syllables, worked out when they first talk. */
@@ -43,6 +43,17 @@ export class Sound {
       if (document.hidden) void this.context?.suspend();
       else void this.context?.resume();
     });
+  }
+
+  get unlocked(): boolean {
+    return !!this.context;
+  }
+
+  /** Takes over what the player wants to hear from the sound that played until now. */
+  match({ music, talking }: Sound): void {
+    this.music = music;
+    this.talking = talking;
+    this.balance();
   }
 
   /** Call this from a click: browsers don't allow sound before one. */
@@ -135,7 +146,7 @@ export class Sound {
     this.start(sounds[which], 'voices');
   }
 
-  private start(buffer: AudioBuffer, kind: Kind): AudioBufferSourceNode {
+  protected start(buffer: AudioBuffer, kind: Kind): AudioBufferSourceNode {
     const source = this.context!.createBufferSource();
     source.buffer = buffer;
     source.connect(this.volume![kind]);
@@ -170,7 +181,7 @@ export class Sound {
     return buffer;
   }
 
-  private buffer(samples: Uint8Array): AudioBuffer {
+  protected buffer(samples: Uint8Array): AudioBuffer {
     const buffer = this.context!.createBuffer(1, samples.length, RATE);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < samples.length; i++) data[i] = (samples[i] - 128) / 128;
