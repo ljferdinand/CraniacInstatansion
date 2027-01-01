@@ -11,784 +11,784 @@
 == The first minute ==
 
 REACTION: firstLook, point
-GUS: Is he with the snack bar?
+GUS: Um. Is he with the snack bar?
 GUS: Is this the free gift?
-GUS: Did anybody else order a mummy?
-GUS: I had one hot dog. ONE. And now I'm seeing things.
-GUS: Is he staying? We only have three straws.
+GUS: Did somebody order a mummy?
+GUS: I had ONE hot dog. Is this from the hot dog?
+GUS: Is he going to sit with us? We only have three straws.
 
 REACTION: whereFrom, point
-ROXY: He climbed out of reel three! And the whole movie went dark!
-ROXY: That's the STAR! He climbed right out of reel three! It's gone dark without him!
-ROXY: Eleven times I have seen reel three. He has never climbed OUT of it before!
-ROXY: He walked out of his own movie. In reel three! Now there is no movie!
+ROXY: He climbed out! He climbed right out of reel three! And now the whole movie's gone dark!
+ROXY: That's HIM! That's the guy from the movie! He got out of reel three, and it's all gone dark up there!
+ROXY: I've seen reel three eleven times, and he's never done that! He always stays IN it! And now look, it's all dark!
+ROXY: He just walked out of his own movie! There's supposed to be a whole reel three, and now there's nothing on!
 
 REACTION: thePlan, point
-DEE: Then we fix the movie, fix the mummy and put him back.
-DEE: So: get the movie running, patch him up, put him back in. Easy.
-DEE: Movie's broken. Mummy's broken. We fix both, and one goes inside the other.
-DEE: Right. Fix the projector. Fix him. Then send him home.
+DEE: Okay. So we get the movie going again, and we get him fixed up, and he goes back in. Right?
+DEE: He can't stay out here. He's falling apart. If we got the movie running, could he just walk back in?
+DEE: The movie's broken, and he's broken. I bet if we fix them both, he can go home.
+DEE: So first the projector, then him. Then we send him home. It can't be that hard.
 
 == The mummy ==
 
 REACTION: seeMummy, opener
-ROXY: Oh, this is reel three!
-ROXY: It's really him.
-ROXY: I know that walk.
+ROXY: Oh, look, look, it's reel three!
+ROXY: It's really him. He's taller than I thought.
+ROXY: I'd know that walk anywhere.
 GUS: Whoa.
 GUS: Hey, big guy.
-GUS: Okay. Not a snack.
+GUS: Okay. So he's still here.
 DEE: Hm.
-DEE: Okay, no.
-DEE: Let's have a look at you.
+DEE: Oh boy.
+DEE: Hold still. Let me look at you.
 
 REACTION: seeMummy, opener
 [knows sawRuin]
-ROXY: He does not know yet.
-GUS: Don't tell him what happened.
+ROXY: Nobody's told him yet, have they.
+GUS: Don't tell him what happened!
 DEE: Act normal.
 
 REACTION: seeMummy, point
-ROXY: He's coming undone, and he knows it.
-ROXY: That mummy keeps tucking itself in.
-ROXY: There's more of him on the ground than there was.
-GUS: He's leaving bits of himself everywhere.
-GUS: He's unrolling like a bad burrito.
-GUS: There's a trail of him back to the screen.
-DEE: That's a man in need of a roll of something.
-DEE: The whole wrapping is shot. He needs a new one.
-DEE: One loose end, and he keeps stepping on it.
+ROXY: He's coming undone, and I think he knows it. He keeps patting himself.
+ROXY: He keeps tucking the end back in. It won't stay.
+ROXY: He's leaving a trail. There's some of him over by the convertible.
+GUS: There's bits of him all over the gravel. Should we be picking those up?
+GUS: He's unrolling, like when you don't fold the burrito right.
+GUS: You can see everywhere he's been. It goes all the way back to the screen.
+DEE: He needs a whole new wrapping. We need a big roll of something.
+DEE: That wrapping's had it. You can't patch that. He needs new.
+DEE: There's one loose end, and he keeps stepping on it.
 
 REACTION: seeMummy, kicker
-ROXY: The sequel fixes this with staples.
-ROXY: He does all his own stunts.
-ROXY: I'd still give him an award.
-GUS: Dibs on not cleaning that up.
-GUS: I'm still going to finish my popcorn.
-GUS: I feel like I should offer him a napkin.
-DEE: I respect it, but no.
-DEE: I have a clamp for that. Not with me.
-DEE: I've seen worse come in on a tow truck.
+ROXY: They do it with staples in the sequel.
+ROXY: He did all his own stunts, you know.
+ROXY: I'm going to ask for his autograph. Is that bad? Is this a bad time?
+GUS: I'm not sweeping that up.
+GUS: I don't even want the rest of my popcorn. Well, I do.
+GUS: Should we get him a napkin or something?
+DEE: I don't think tape would do it.
+DEE: I've got a clamp at home that'd be perfect.
+DEE: I've seen worse. It came in on a tow truck, though.
 
 REACTION: seeMummy, kicker
 [if beam is 0]
-ROXY: And his movie is off. No wonder he looks lost.
-GUS: I bet he misses his movie.
-DEE: His picture's out, too. That's two repairs.
+ROXY: And his movie's off. No wonder he keeps looking up there.
+GUS: I bet he wants to go home. I would.
+DEE: And the picture's out, too. So that's two things.
 
 REACTION: seeMummy, kicker
 [if beam is 1]
-ROXY: He can see his own film from here. He's not enjoying it.
+ROXY: He can see his own movie from here, with nobody in it. That's got to feel weird.
 GUS: At least his movie's back on.
-DEE: The picture's running. It's only him that's broken now.
+DEE: The picture's fine now. We just have to fix him.
 
 == Kids and each other ==
 
 REACTION: sizeUp, point
 [talking to roxy]
-GUS, DEE: {roxy}, in {roxy.wearing}. Has seen this movie eleven times, and will tell you.
+GUS, DEE: Oh good, it's {roxy}, in {roxy.wearing}. Don't tell me the ending. You already told me the ending.
 
 REACTION: sizeUp, point
 [talking to gus]
-ROXY, DEE: {gus}, in {gus.wearing}. Came for the food. Vending machines know that face.
+ROXY, DEE: {gus}, in {gus.wearing}. Did you go back to the snack bar? You went back to the snack bar.
 
 REACTION: sizeUp, point
 [talking to dee]
-ROXY, GUS: {dee}, in {dee.wearing}. Fixes cars. Fixed ours, and it was running.
+ROXY, GUS: {dee}, in {dee.wearing}. You've got grease on your nose. It was there when we got here.
 
 REACTION: sizeUp, point
-ROXY: {you}! Report!
-ROXY: It's {you}, still in {you.wearing}.
-ROXY: {you}! Any plot developments?
-GUS: Hey, {you}. Got any food?
-GUS: It's {you}. I'd know {you.wearing} anywhere.
-GUS: {you}! What did I miss?
-DEE: {you}. Still in one piece. Good.
-DEE: {you}, in {you.wearing}. Practical? No. Brave? Yes.
-DEE: How's it going, {you}?
+ROXY: {you}! Did you find anything? Tell me everything.
+ROXY: There you are! I kept looking for {you.wearing}.
+ROXY: {you}! What'd I miss? Did I miss something good?
+GUS: Hey, {you}. You got anything to eat?
+GUS: Oh, it's {you}! I saw {you.wearing}, and I thought, that's got to be {you}.
+GUS: {you}! Where'd you go? What'd I miss?
+DEE: {you}. You okay? You still got all your fingers?
+DEE: {you}. How are you not cold in {you.wearing}?
+DEE: How's it going, {you}? Find anything?
 
 REACTION: sizeUp, point
-ROXY: You there! Report!
-GUS: Hey. What did I miss?
-DEE: How is it going?
+ROXY: There you are! Did you find anything?
+GUS: Hey. What'd I miss?
+DEE: How's it going over there?
 
 REACTION: sizeUp, point
 [friends]
-ROXY: My favorite co-star. Any news?
-GUS: My best friend, {you}. Any news? Any fries?
-DEE: {you}. If I had a spare wrench, I'd lend it to you.
+ROXY: {you}! Oh good, it's you. What's happening?
+GUS: It's {you}! I was just thinking about you. And fries. But also you!
+DEE: Hey, {you}. I was hoping it'd be you.
 
 REACTION: sizeUp, point
 [not speaking]
-ROXY: Oh. It's {you}. We're not speaking. What's new?
-GUS: {you}. I'm still mad. ...So what's happening?
-DEE: {you}. I haven't forgotten. Anything to report?
+ROXY: Oh. {you}. I'm not talking to you. ...Did anything happen?
+GUS: {you}. I'm still mad. ...So what's going on?
+DEE: {you}. Yeah, I'm still mad. What is it?
 
 REACTION: chat, opener
-ROXY: Finally, an audience.
-ROXY: Oh good, you.
+ROXY: Okay, okay, listen.
+ROXY: Oh good, somebody to talk to!
 GUS: Mmf. Hang on. Swallowing.
 GUS: Oh, hey.
-DEE: Listen.
-DEE: One thing.
+DEE: So, listen.
+DEE: Hey. You should know this.
 
 REACTION: chat, opener
 [friends]
-ROXY: For you? Anything.
-GUS: I saved you one. Then I ate it. But I SAVED it.
-DEE: Good, somebody sensible.
+ROXY: You're going to love this.
+GUS: I saved you one. Then I got nervous and ate it.
+DEE: Good, it's you. I need to tell somebody this.
 
 REACTION: chat, opener
 [not speaking]
-ROXY: Oh, so NOW we're talking.
-GUS: I'm only telling you because I'm nice.
-DEE: I'm still annoyed. But.
+ROXY: Oh, so NOW you want to talk.
+GUS: I'm only telling you because it's important.
+DEE: I'm still mad. But okay.
 
 REACTION: chat, point
 [news: reelBack]
-ROXY: We have reel three! I nearly kissed the can.
-GUS: We got the movie wheel. Number three. It's the good one.
-DEE: We have reel three. It goes on the projector.
+ROXY: We got reel three! I got to HOLD it! It's so heavy!
+GUS: We got the movie wheel! Number three! That's the one, right?
+DEE: We got reel three back. It needs to go up on the projector.
 
 REACTION: chat, point
 [news: clerkHappy]
-ROXY: The snack clerk smiled! I think it was a smile. There were teeth.
-GUS: We gave the clerk a perfectly good snack. I'm trying not to think about it.
-DEE: The clerk's sorted out. Fair trade.
+ROXY: The snack clerk smiled at us! I didn't know what it was at first!
+GUS: We gave the clerk in there a snack. I didn't even have any. I just stood there and watched.
+DEE: The snack clerk finally got something to eat. I think that's the first break all week.
 
 REACTION: chat, point
 [news: usherHappy]
-ROXY: We did business with a raccoon. He was very professional.
-GUS: The raccoon's asleep. He ate the lot. I've never been so proud.
-DEE: The raccoon took the trade. Better manners than most customers.
+ROXY: We did a trade with the raccoon! He shook on it! He's got tiny cold hands!
+GUS: The raccoon's asleep. He ate the whole thing by himself. I'm so proud of him.
+DEE: The raccoon took the deal. He was nicer about it than my uncle.
 
 REACTION: chat, point
 [news: stallCalm]
-ROXY: I told the man in the stall how it ends. He wept. I have that effect.
-GUS: That guy in the stall? He's fine now. {roxy} spoiled the movie for him.
-DEE: The stall situation is resolved. That's all I will say about it.
+ROXY: I told the man in the stall how it ends, and he CRIED. I do a really good job of that ending.
+GUS: You know that guy in the stall? He's fine now. {roxy} told him the whole movie.
+DEE: The guy in the restroom's okay now. I don't want to talk about it.
 
 REACTION: chat, point
 [news: clownDone]
-ROXY: The clown slide is a broken clown. I'm not proud of us. I'm a little proud.
-GUS: We made a slide cry. It started it.
-DEE: Somebody insulted a slide until it gave us something. Strange night.
+ROXY: We made the clown slide cough something up. It was so gross. It was kind of great.
+GUS: We were mean to a slide, and it spat at us. I feel bad. It started it, though.
+DEE: We yelled at that slide till it spat something out. I don't know. It's been a weird night.
 
 REACTION: chat, point
 [news: phoneHit]
-ROXY: {gus} hit a pay phone, and it paid. I'm rethinking my whole life.
-GUS: I got the pay phone to cough it up. It's all in the hip.
-DEE: {gus} hit the phone. It's not how I'd do it, but it worked.
+ROXY: {gus} just walked up to the pay phone and HIT it, and it paid!
+GUS: I got the pay phone to cough it up! You have to do it with your hip.
+DEE: {gus} hit the phone. I'd have taken the back off, but okay, it worked.
 
 REACTION: chat, point
 [news: bugsCaught]
-ROXY: We have hired some fireflies. They work for free. It's show business.
-GUS: We've got a jar of bugs, and nobody's allowed to eat them. I asked.
-DEE: We have fireflies in a jar. Brightest thing on the lot.
+ROXY: We've got a whole jar of fireflies! They're going to be in the movie! Sort of. Under it.
+GUS: We've got a jar of bugs, and I'm not allowed to shake it. I asked.
+DEE: We've got fireflies in a jar. You wouldn't believe how bright it is.
 
 REACTION: chat, point
 [news: reelLoaded]
-ROXY: Reel three is on the projector. I threaded it myself, or somebody did. It's beautiful.
-GUS: The movie wheel is on the movie machine. Science!
-DEE: The reel is loaded. One less thing.
+ROXY: Reel three's on the projector! It's all threaded and everything! Go look, it's so pretty!
+GUS: The movie wheel's on the movie machine! It goes round and round all these little wheels.
+DEE: The reel's on. That's one thing done.
 
 REACTION: chat, point
 [news: lampLit; if beam is 0]
-ROXY: The projector has a light in it now. A star needs a light.
-GUS: There's a light in the projector. I didn't touch it. Much.
-DEE: The lamp up in the booth is good to go.
+ROXY: There's a light in the projector now! We're getting so close!
+GUS: There's a light in the projector! I only burned one finger.
+DEE: The lamp's fixed, up in the booth. Or there's something in there that lights up, anyway.
 
 REACTION: chat, point
 [news: powerUp; if beam is 0]
-ROXY: The booth has power. I have been behind the screen, like a professional.
-GUS: The breaker box is humming. I think that's good. Is that good?
-DEE: The breaker for the booth is fine. I checked it myself.
+ROXY: There's power in the booth! Did you know you can just walk around behind the screen? Nobody stops you!
+GUS: That box behind the screen's humming now. That's good, right? Is that good?
+DEE: The booth's got power. I checked that breaker myself.
 
 REACTION: chat, point
 [news: gotWrapped]
-ROXY: Our star is out of wardrobe. He looks magnificent.
-GUS: The big guy's all wrapped up. Like a present, but he yells.
-DEE: Mummy's wrapped. It'll hold.
+ROXY: You have to come see him! He's all wrapped up! He looks just like the poster!
+GUS: The big guy's all wrapped! He looks so much happier. He's still yelling, but it's happy yelling.
+DEE: The mummy's all wrapped. I gave it a tug. It'll hold.
 
 REACTION: chat, point
 [news: lampDead; if lamp is 0]
-ROXY: The projector bulb is dead. We need something bright. Something with star quality.
-GUS: The movie machine's got no light in it. We need a bright thing.
-DEE: The projector lamp is burnt out. Anything bright enough would do.
+ROXY: The bulb in the projector's burnt out. I don't know where you even get one of those. We need something REALLY bright.
+GUS: There's no light in the movie machine. What've we got that's bright?
+DEE: The projector's bulb is dead. It doesn't have to be a bulb, though. It only has to be bright enough.
 
 REACTION: chat, point
 [news: socketEmpty; if fuseSocket is 0]
-ROXY: There's a hole in the breaker box behind the screen, marked B. It looks hungry.
-GUS: There's a box behind the screen with a doodad missing. {dee} would know.
-DEE: Behind the screen, the booth is missing its fuse. No fuse, no movie.
+ROXY: There's a box of fuses behind the screen, and there's nothing in the one that says B. What would B be?
+GUS: There's a box behind the screen with a thing missing out of it. {dee} would know what thing.
+DEE: The booth hasn't got a fuse. I looked, behind the screen. The projector's never going to run without one.
 
 REACTION: chat, point
 [news: reelGone; if reelOn is 0; if not gotReel]
-ROXY: Reel three is missing from the booth. The GOOD one. I'm trying to stay calm.
-GUS: One of the movie wheels is gone. There's a gap. It's sad.
-DEE: No reel three in the booth. Somebody's got it.
+ROXY: Somebody took reel three! It's not in the booth! Who'd take just the GOOD one?
+GUS: One of the movie wheels is gone. There's one, two, four. I counted twice.
+DEE: Reel three isn't in the booth. And it didn't walk off by itself. Well. HE did.
 
 REACTION: chat, point
 [news: sawRuin]
-ROXY: Something has gone wrong. Properly wrong. I'd rather not say it out loud.
-GUS: Don't be mad. Something got wasted. We might have needed it.
-DEE: We've lost something we needed. I've been doing the sums, and they don't work.
+ROXY: I think we messed something up. I think we really messed it up.
+GUS: Don't be mad. We kind of wasted something. I think we might've needed it.
+DEE: We lost something we needed. I've been trying to think of a way round it, and I can't.
 
 REACTION: chat, point
 [news: sawSeven; if sevenRunning]
-ROXY: There's a reel running up in the booth that's NOT a movie. Somebody turn it off!
-GUS: The movie machine is on, and it's not a movie, and I don't LIKE it.
-DEE: Something's running in the booth with no bulb and no power. Go and pull that lever. Now.
+ROXY: There's something running up in the booth, and it's NOT a movie! Somebody has to turn it off!
+GUS: The movie machine's on, and there's no movie, and I don't LIKE it.
+DEE: Something's running in the booth, and it's got no bulb and no power. Somebody needs to go pull that lever. Now!
 
 REACTION: chat, point
 [if lecturedMe; if crumbOut is in lot]
-ROXY: Help. He's doing VOICES.
-ROXY: He has a slide show. He's describing the slides.
-GUS: He won't stop. I said sorry nine times. He's counting.
-GUS: Bring me a snack. Throw it. I will catch it.
-DEE: He's explaining gravel to me. I KNOW gravel.
-DEE: Go. Do the thing. I'll keep him talking. I can't NOT.
+ROXY: Help me. He's doing all the VOICES.
+ROXY: He's got a slide show. He's telling me about the slides.
+GUS: I said sorry nine times. He keeps saying he's not finished.
+GUS: Can you bring me something to eat? Just throw it. I'll catch it.
+DEE: He's explaining gravel to me. I already KNOW about gravel.
+DEE: Go on, go! I'll ask him about the fence. That'll be twenty minutes.
 
 REACTION: chat, point
 [knows caughtMe; if not lecturedMe]
-ROXY: Do you know how long he talked? I know the NAME of his first gate now.
-GUS: I got yelled at for a whole reel, and I'd do it again. The horn is GREAT.
-DEE: He told me all about his sign. Honestly, the mounting isn't bad.
+ROXY: He talked SO LONG. I know the name of his first gate. He NAMES them.
+GUS: I got yelled at forever, and it was worth it. Did you hear that HORN?
+DEE: He told me all about his sign. He did a good job on that sign, actually.
 
 REACTION: chat, point
 [knows sawRuin]
-ROXY: It's gone very quiet, hasn't it? Movies do that before something happens.
-ROXY: Stay close, would you? Not for me. For the scene.
-GUS: I'm not even hungry. That has NEVER happened.
+ROXY: It's so quiet all of a sudden. Did you notice that? It's always quiet right before.
+ROXY: Can you stay over here? Just for a minute?
+GUS: I'm not even hungry. I'm ALWAYS hungry.
 GUS: Can we go home? ...Why isn't anybody saying yes?
-DEE: I keep counting cars. I keep getting fewer.
-DEE: I can fix most things. I don't think I can fix this one.
+DEE: I keep counting the cars. I think some of them left, but I never heard one start.
+DEE: I can usually fix stuff. I don't know how to fix this.
 
 REACTION: chat, point
 [if sevenRunning]
-ROXY: Do you hear humming? Tell me you hear humming.
-GUS: My fillings are buzzing.
-DEE: That hum is getting lower. Things that hum lower are about to go.
+ROXY: Do you hear a hum? Please say you hear a hum.
+GUS: My teeth are buzzing.
+DEE: That hum's getting lower. I don't like it when they get lower.
 
 REACTION: chat, point
 [if screen is 2]
-ROXY: He's up there, sulking in black and white. Somebody should go in.
-ROXY: I have waited eleven viewings for a chance to walk into that screen.
-GUS: He's back in the movie and he's STILL complaining.
-GUS: Do you think the food in there is black and white?
-DEE: Walk in through the screen, run it backward to get out. In theory.
-DEE: He's home, but he won't settle. We owe him something.
+ROXY: He's just sitting up there with his arms crossed. Somebody should go in and talk to him.
+ROXY: We can walk INTO the SCREEN! Do you know how long I've wanted to do that?
+GUS: He's back in his movie, and he's STILL complaining!
+GUS: Do you think the food in there's all gray, too?
+DEE: So you could just walk in there. I don't know how you'd get back out. Run it backward?
+DEE: He's home, but he won't lie down. I think he still wants something.
 
 REACTION: chat, point
 [if screen is 2; if settled]
-ROXY: He's asleep! Up there, on the screen! Now roll it backward and get our friend out!
-GUS: The big guy's in bed. Somebody has to un-movie our friend.
-DEE: Lid's shut. Now somebody has to run that projector backward.
+ROXY: He's asleep! He's asleep in the movie! Now somebody run it backward and get our friend out of there!
+GUS: The big guy's in bed. So how do we get our friend out? Somebody go do the movie machine thing.
+DEE: He's down for the night. Somebody has to go run that projector backward now.
 
 REACTION: chat, point
 [if beam is 1; if not wrapped]
-ROXY: The movie's back, and it's missing its lead. We need him wrapped.
-GUS: The movie is on! Nobody is in it. It's mostly sand.
-DEE: Picture's fine. He isn't. Find him something to wear.
+ROXY: The movie's on, and there's nobody in it! He can't go in there looking like that. He needs something to wear.
+GUS: The movie's on! There's nobody in it, though. It's mostly sand.
+DEE: The picture's fine. He's the one who's still coming apart. Have we got anything to wrap him in?
 
 REACTION: chat, point
 [if wrapped; if beam is 0]
-ROXY: We have a star and no screen. So close.
-GUS: He's all dressed up with no movie to go to.
-DEE: He's fixed. Now the projector.
+ROXY: He looks perfect, and there's no movie for him to be in! We've GOT to get that projector going.
+GUS: He's all dressed up, and his movie's not even on.
+DEE: Well, he's done. Now there's just the projector.
 
 REACTION: chat, point
 [friends]
-ROXY: When they make a movie of tonight, you can play yourself.
-ROXY: You're the best thing in this picture, {you}.
-GUS: If we get out of this, half my fries are yours. HALF.
-GUS: You're all right, {you}. You always were.
-DEE: You're good at this. Don't let it go to your head.
-DEE: If I had to be stuck at a haunted drive-in, {you}, you would make the list.
+ROXY: If they make a movie about tonight, I want you in it. Playing you.
+ROXY: I'm really glad you're here, {you}.
+GUS: If we get home, you can have half my fries. I mean it. Half.
+GUS: You're my favorite, {you}. Don't tell the others.
+DEE: You're pretty good at this, you know.
+DEE: If I've got to be stuck someplace with a mummy, {you}, I'm glad it's with you.
 
 REACTION: chat, point
 [not speaking]
-ROXY: I'm giving you the silent treatment. Starting after this sentence.
-ROXY: In my review of tonight, you get one star, {you}.
-GUS: I'm eating with somebody else tonight, {you}.
-GUS: You were mean to me, and I was VERY brave about it.
-DEE: Fine. I'm fine. Everything is fine.
-DEE: I'd fix the car without you, {you}, but you'd get lost.
+ROXY: I'm giving you the silent treatment. Starting now. ...Starting NOW.
+ROXY: I'm telling everybody at school what you said, {you}.
+GUS: I'm sitting in the front on the way home, {you}.
+GUS: You were mean to me, and I didn't even do anything.
+DEE: No, I'm fine. It's fine.
+DEE: You can walk home, {you}. I'm the one who fixed the car.
 
 REACTION: chat, point
-ROXY: In the movie, this is where somebody says it's too quiet.
-ROXY: I'd have given that mummy a better entrance.
-ROXY: I've seen it eleven times. This is the first time it's seen me.
-ROXY: Did you know the sequel has no mummy in it? It's mostly a boat.
-ROXY: I'm taking mental notes. For the director.
-GUS: I've been thinking about nachos. That's all. That's the thought.
-GUS: I bet that popcorn knows my name.
-GUS: I'm not scared. I'm just standing near everybody.
-GUS: What's a mummy even eat? ...No reason.
-GUS: I found a fry in my pocket. This night is turning around.
-DEE: This whole place runs on tape and hope. I've seen the tape.
-DEE: Everything here can be fixed. It's just nobody ever did.
-DEE: I'd like ten minutes with that popcorn machine and no witnesses.
-DEE: There's a noise in the third speaker from the left. It bothers me.
-DEE: If it's stuck, try the other verb. That's what my uncle says about bolts.
+ROXY: Somebody always says "it's too quiet" right about here. Don't say it!
+ROXY: He'd have been SO good coming up out of the sand. They should've done it with sand.
+ROXY: I've seen it eleven times, and it's never looked back at me before.
+ROXY: Did you know there's a sequel? He isn't even in it. It's mostly on a boat.
+ROXY: I'm going to write to the director about this. Do you think he's in the phone book?
+GUS: I've been thinking about nachos. That's all. I just wanted to tell somebody.
+GUS: That popcorn in there keeps looking at me. I think it knows my name.
+GUS: I'm not scared. I just want to stand near everybody.
+GUS: What do you think mummies eat? I don't mean kids. They don't eat kids, right?
+GUS: I found a fry in my pocket! I don't even remember having fries.
+DEE: Half of this place is held together with tape. I don't know who did it, but it's good tape.
+DEE: You could fix this whole place up in about a week. I don't know why nobody has.
+DEE: I want to take the back off that popcorn machine so bad.
+DEE: There's a buzz in the third speaker from the end. Can't you hear it? It's driving me nuts.
+DEE: My uncle says if it's stuck, quit pushing and try pulling.
 
 REACTION: jab, point
-ROXY: Try to keep up!
-ROXY: Who wrote your lines?
-ROXY: You came to a monster movie in {you.wearing}!
-ROXY: You're blocking my light!
-GUS: I'm not sharing!
+ROXY: Could you go any SLOWER?
+ROXY: Did you practice that in the MIRROR?
+ROXY: You wore {you.wearing} to a MONSTER movie!
+ROXY: You talk all the way through movies!
+GUS: You can't have any of mine! EVER!
 GUS: You eat pizza with a FORK!
-GUS: Hey, {you}! Whose idea was {you.wearing}?
-GUS: You'd be last in a one-person buffet line!
-DEE: Don't touch anything!
-DEE: You hold a hammer like a sandwich!
-DEE: Who lent you {you.wearing}?
-DEE: You put the batteries in backward!
+GUS: Hey, {you}! Did your mom pick out {you.wearing}?
+GUS: You take one bite and put it BACK!
+DEE: Quit touching everything!
+DEE: You hold a hammer like it's a sandwich!
+DEE: Hey, {you}! Did you lose a bet? Is that why you're in {you.wearing}?
+DEE: You put the batteries in BACKWARD!
 
 REACTION: jab, point
-ROXY: Down in front! Yes, you!
+ROXY: Hey! Down in front!
 GUS: Boo! With my mouth full!
-DEE: I have met smarter lug nuts!
+DEE: I've met smarter lug nuts!
 
 REACTION: comeback, point
-ROXY: Everybody is a critic.
-ROXY: I've had worse reviews.
-ROXY: That line needed another draft.
-GUS: Rude. I was going to share. I was not, but still.
-GUS: Say that to my face. After I finish chewing.
-GUS: Ouch. Right in the snacks.
-DEE: Noted.
-DEE: That's loose. I'd tighten it.
-DEE: You had all night, and you went with that?
+ROXY: Oh, go sit in the trunk.
+ROXY: My little brother's said worse than that.
+ROXY: Did you think of that just now? It shows.
+GUS: That's so rude. I was going to share with you, too.
+GUS: Say that again when I'm done chewing!
+GUS: Ow. That one got me right in the stomach.
+DEE: Uh-huh.
+DEE: Are you done?
+DEE: You had all night to think of one, and you went with that?
 
 REACTION: comeback, point
 [friends]
-ROXY: From you, darling, that's a compliment.
+ROXY: Ha! Okay, that was pretty good.
 GUS: Ha! Good one. Want a chip?
-DEE: Ha. Okay. That one was all right.
+DEE: Ha. Okay. I'll give you that one.
 
 REACTION: comeback, point
 [not speaking]
-ROXY: That one was not funny, {you}.
-ROXY: I'm writing you out of the sequel.
+ROXY: That's not funny, {you}.
+ROXY: I'm not saving you a seat ever again.
 GUS: Okay, now I'm actually sad.
-GUS: You're off the fry list, {you}.
-DEE: You're one joke away from walking home, {you}.
+GUS: No fries for you, {you}. I'm serious.
+DEE: Keep it up, {you}, and you're walking home.
 DEE: I'm going to remember that the next time your bike breaks.
 
 REACTION: comeback, point
 [knows sawRuin]
-ROXY: Not now. Can you not feel that?
-GUS: Don't. Not tonight. Something's wrong.
-DEE: Save it. Look at the cars. Look how many are gone.
+ROXY: Not now! Can't you feel that? Something's wrong.
+GUS: Don't. Not right now. I've got a bad feeling.
+DEE: Quit it. Look at the cars. Weren't there more of them?
 
 REACTION: comeback, point
 [if lecturedMe; if crumbOut is in lot]
-ROXY: I'm being lectured AND heckled. It's a double feature.
-GUS: I'm already in trouble! Take a number!
+ROXY: I'm already getting yelled at! You have to wait your turn!
+GUS: I'm already in TROUBLE!
 DEE: Get in line. He was here first.
 
 == Walking in ==
 
 REACTION: arrive, point
 [here: gate]
-ROXY: The front gate. Every great picture starts with somebody refusing to give a refund.
-GUS: Smells like gravel out here. Not the good kind.
-DEE: Half those marquee bulbs are only loose. It hurts to look at.
+ROXY: It's the front gate! I'd know that sign anywhere. They've never fixed that bulb.
+GUS: Smells like gravel out here. And hot cars.
+DEE: Half of those bulbs aren't even dead. They're just loose. I could do that in ten minutes.
 
 REACTION: arrive, point
 [here: snackBar]
-ROXY: Smells like butter and regret. The classics.
-ROXY: The lobby. Every theater has one. Few have this carpet.
-GUS: I'm home.
-GUS: Everybody be cool. We're in the presence of nachos.
-DEE: That popcorn machine is making a noise machines should not make.
-DEE: Four violations, and I only just walked in.
+ROXY: It smells so good in here! Well, it smells like popcorn and carpet.
+ROXY: They've had this carpet since my mom was a kid. She showed me where she threw up.
+GUS: Oh, I love it in here.
+GUS: Okay, be cool. Don't look at the nachos. They can tell.
+DEE: Do you hear that popcorn machine? It shouldn't be making that noise.
+DEE: Is that cord in the SINK? Who did that?
 
 REACTION: arrive, point
 [here: restroom]
-ROXY: I have seen this room in a movie. Nobody walked out of it.
-GUS: I'm going to breathe through my mouth. No. That's worse.
-DEE: Somebody plumbed this place on a dare.
+ROXY: I've seen a movie with a room like this. I don't want to talk about what happened.
+GUS: I'm breathing through my mouth. Oh no. That's worse.
+DEE: That pipe isn't hooked up to anything. Where's it all GO?
 
 REACTION: arrive, point
 [here: playground]
-ROXY: A clown and an empty swing. Whoever built this had seen one movie too many.
-ROXY: Nothing good has ever happened on a set like this.
-GUS: Is that clown LOOKING at me? I didn't even do anything.
-GUS: No snack stand. What kind of a playground is this?
-DEE: Those swings are held up by rust and good luck.
-DEE: That clown's welds were done by somebody in a hurry.
+ROXY: There's a clown, and there's a swing going all by itself. I'm okay. Are you okay?
+ROXY: This is a bad place. You can just tell. Nobody put a playground back here for a good reason.
+GUS: Is that clown looking at ME? I only just got here!
+GUS: There's nothing to eat back here. What kind of playground is this?
+DEE: I wouldn't sit on those swings. Look at the chains.
+DEE: Somebody welded that clown in an awful hurry.
 
 REACTION: arrive, point
 [here: playground; if darkness is 1]
-ROXY: It's so dark. And so many little lights. Oh, it's GOOD.
+ROXY: It's so dark! Oh, look! Look at all the little lights!
 GUS: It's really dark. Clown? Are you still over there?
-DEE: With the floodlight off you can see what this place is really like. Leave it off.
+DEE: Huh. It's kind of nice with that floodlight off. Don't turn it back on yet.
 
 REACTION: arrive, point
 [here: behind]
-ROXY: Backstage. This is where they keep the magic. It smells like wet cardboard.
-ROXY: So the whole world is plywood from behind. I always suspected.
-GUS: Something moved in that crate. I respect its privacy.
-GUS: It's darker back here. Everybody hold hands. No? Okay.
-DEE: Look at that wiring. No, don't look at that wiring.
-DEE: So this is what holds it up. Two boards and an argument.
+ROXY: So this is what's BEHIND it! It's all just boards! It smells like a wet dog.
+ROXY: I thought there'd be more back here. It looks so big from the front.
+GUS: Something moved in that crate. I'm going to say hi. No. In a minute.
+GUS: It's dark back here. Can we hold hands? No? Okay.
+DEE: Who did this wiring? That's bell wire. You can't use BELL wire.
+DEE: That whole big screen's just leaning on two poles.
 
 REACTION: arrive, point
 [here: booth; if not sevenRunning]
-ROXY: I have dreamed about this room. In my dream it had been dusted.
-GUS: It's hot up here. And there's a sandwich smell with no sandwich.
-DEE: She's a 1951. They don't make them like that. They stopped for a reason.
+ROXY: I've always wanted to see in here. I thought it'd be cleaner.
+GUS: It's so hot up here. Does anybody else smell a sandwich?
+DEE: It's a 1951! My uncle's got a book about these. I didn't think there were any left.
 
 REACTION: arrive, point
 [here: booth; if sevenRunning]
-ROXY: Oh. That's not a movie. Turn it off. Turn it OFF.
-GUS: I want to leave. I want to leave right now.
-DEE: No bulb. No power. It's running anyway. Where's the lever?
+ROXY: Oh no. That's not a movie. Turn it off. Turn it OFF!
+GUS: I want to go. I want to go right now.
+DEE: There's no bulb in it. There's no power. Where's the lever? There's a lever, right?
 
 REACTION: arrive, point
 [here: lot; knows sawRuin]
-ROXY: Were there more cars here before? There were more cars.
-GUS: It got quiet. Nobody is honking. SOMEBODY always honks.
-DEE: That's three spaces empty that weren't. I didn't hear anybody drive off.
+ROXY: Weren't there more cars here before? I thought there were more cars.
+GUS: It's so quiet. Nobody's honking. Somebody's ALWAYS honking.
+DEE: There was a truck right there. I never heard it leave.
 
 REACTION: arrive, point
 [here: lot; if beam is 1; if not wrapped]
-ROXY: The picture is on! There's only a hole where the star should be.
-GUS: Look at that! A whole movie of nobody!
-DEE: Good, steady picture. I might cry. I will not, but I might.
+ROXY: The picture's on! Oh. There's just a hole where he ought to be.
+GUS: Hey, the movie's on! Who are we supposed to be looking at?
+DEE: Look at that. It's not even flickering. I might cry.
 
 REACTION: arrive, point
 [here: lot; if screen is 2]
-ROXY: There he is, forty feet tall and still in a mood.
-GUS: He's HUGE. And he's pouting. Hugely.
-DEE: He's back where he goes. Now it's paperwork.
+ROXY: There he is. He's forty feet tall, and he's SULKING.
+GUS: He's HUGE! And he's pouting! Look at his big lip!
+DEE: Well, he's back where he goes. Mostly.
 
 REACTION: greet, point
-ROXY: There you are. You missed your cue.
-ROXY: You again! I was in the middle of a monologue.
-GUS: Hey! Did you bring food?
-GUS: Oh good. I was getting bored of being brave.
-DEE: Took you long enough.
-DEE: Good timing. I needed somebody to blame.
+ROXY: There you are! Where've you been?
+ROXY: Oh, good, it's you. I was talking to myself.
+GUS: Hey! Did you bring any food?
+GUS: Oh good, somebody's here. I was starting to hear things.
+DEE: What took you so long?
+DEE: There you are. Come hold this. No, never mind, I got it.
 
 REACTION: greet, point
 [friends]
-ROXY: {you}! Now it's a scene.
-GUS: {you}! I saved you a spot! I'm standing in it.
-DEE: Good. {you} is here. Now we will get something done.
+ROXY: {you}! Come here, come here, you have to see this!
+GUS: {you}! I saved you a spot!
+DEE: {you}! Good. I could use a hand.
 
 REACTION: greet, point
 [not speaking]
-ROXY: Oh. {you}. How nice for everybody.
+ROXY: Oh. Hi, {you}.
 GUS: I was here first, {you}.
-DEE: {you}. Try not to heckle anything load-bearing.
+DEE: {you}. I'm not in the mood.
 
 REACTION: greet, point
 [if lecturedMe; here: lot; if crumbOut is in lot]
-ROXY: Don't make eye contact. He will start over from the beginning.
-GUS: Psst. He's still going. He took a BREATH, and I thought it was over.
-DEE: Keep walking. Look busy. I'm up to the part about the gravel.
+ROXY: Don't look at him! If you look at him, he starts over!
+GUS: Psst. He's still going. I thought he was done, but he was just breathing.
+DEE: Keep walking. Look busy. He's still on the gravel.
 
 REACTION: greet, point
 [here: snackBar]
-ROXY: Welcome to the lobby. I wouldn't touch that.
-GUS: Welcome to my office.
-DEE: Don't lean on the counter. It leans back.
+ROXY: Hi! I wouldn't lean on that. It's sticky.
+GUS: Hey, you came! Do you want to split something?
+DEE: Don't lean on that counter. It moves.
 
 REACTION: greet, point
 [here: restroom]
-ROXY: Of all the places to run into you.
-GUS: This isn't what it looks like. What does it look like?
-DEE: We have got to stop meeting like this. In here, I mean.
+ROXY: Oh! Um. Hi. I was just looking.
+GUS: I'm not doing anything. I was just standing here.
+DEE: Oh, hey. Yeah. It's pretty bad in here.
 
 REACTION: greet, point
 [here: playground]
-ROXY: Don't look at the clown. It takes it as encouragement.
-GUS: It's just me and the clown over here. I don't like the odds.
-DEE: Stay off those swings.
+ROXY: Don't look at the clown. I looked at him, and now I can't stop.
+GUS: Oh, thank goodness. It was just me and the clown.
+DEE: Don't get on those swings. I mean it.
 
 REACTION: greet, point
 [here: behind]
-ROXY: Quiet on the set.
-GUS: Shh. There's somebody in the crate. We've been getting along.
-DEE: Watch the wires. That one's live. That one, too.
+ROXY: Shh! Look where you step.
+GUS: Shh. There's somebody in the crate. I think he likes me.
+DEE: Watch your feet. That wire's live. I think that one is, too.
 
 REACTION: greet, point
 [here: booth]
-ROXY: Best seat in the house. Come and look.
-GUS: You can see everybody's popcorn from up here.
-DEE: Don't touch anything until I've looked at it.
+ROXY: Come look! You can see EVERYBODY from up here!
+GUS: You can see everybody's food from up here. That guy's got a whole chicken.
+DEE: Don't touch anything yet. I'm still figuring it out.
 
 REACTION: greet, point
 [knows sawRuin]
-ROXY: You came back. I was starting to think you had... never mind.
-GUS: Don't go off alone again. Okay? Okay.
-DEE: Good. That's one of us accounted for.
+ROXY: You came back! I was starting to think... never mind.
+GUS: Don't go off by yourself again. Okay? Okay.
+DEE: Oh, good. You're okay. Good.
 
 REACTION: greet, point
 [with everybody; not here: lot]
-ROXY: The whole cast in one shot. Somebody should be filming this.
-GUS: All three of us! That's enough for a pizza!
-DEE: Good, everybody is here. So who is doing the work?
+ROXY: We're all here! Somebody should take a picture.
+GUS: Hey, all three of us! We could get a pizza!
+DEE: We're all in here? Then who's watching the mummy?
 
 == A friend who saw that ==
 
 REACTION: aside, point
 [just saw sawSeven]
-ROXY: Why is it running? Nobody turned it on. WHY IS IT RUNNING?
-GUS: Turn it off. Please turn it off. I will be good.
-DEE: It's not plugged in. {you}, it's NOT PLUGGED IN.
+ROXY: Why's it running? Nobody turned it on! WHY IS IT RUNNING?
+GUS: Turn it off. Please turn it off. I'll be good.
+DEE: It isn't plugged in. {you}, it's NOT PLUGGED IN.
 
 REACTION: aside, point
 [just saw sawRuin]
-ROXY: Oh, {you}. I think that was important.
-ROXY: And there goes the third act.
+ROXY: Oh, {you}. Oh no. I think we needed that.
+ROXY: No! Was that the only one?
 GUS: Was that... did we need that?
-GUS: Uh-oh. That's my uh-oh stomach. It's never wrong.
+GUS: Uh-oh. I just got my bad feeling. In my stomach. It's never wrong.
 DEE: ...We needed that.
-DEE: Nobody panic. I'm going to stand here and panic for all of us.
+DEE: Okay. Okay. Nobody panic. I just need a minute.
 
 REACTION: aside, point
 [just saw wentHome]
-ROXY: He's back in the picture. He's still arguing with it.
-GUS: He walked right into the movie. Can WE do that?
-DEE: Straight in through the screen. I have so many questions, and all of them are about wiring.
+ROXY: He went in! He went right back in! And he's still arguing!
+GUS: He just walked into the movie! Can WE do that?
+DEE: He went straight through the screen! There's no hole! Where's the HOLE?
 
 REACTION: aside, point
 [just saw showtime]
-ROXY: And we have a PICTURE! I'm not crying. It's the dust.
-GUS: Movie! MOVIE! We have a movie!
-DEE: Listen to that. Twenty-four frames a second, smooth as butter.
+ROXY: The movie's ON! I'm not crying. There's dust. It's very dusty!
+GUS: Movie! MOVIE! We got the movie back!
+DEE: Listen to that. That's running like new.
 
 REACTION: aside, point
 [just saw gotWrapped]
-ROXY: He looks better than he did in the premiere.
-ROXY: Costume department, take a bow.
-GUS: He looks like leftovers. GOOD leftovers.
+ROXY: Oh, he looks WONDERFUL! He looks better than he does in the movie!
+ROXY: Turn around! Let us see the back!
+GUS: He looks all warm. Like a big baked potato.
 GUS: Can he sit down in that? Can he do stairs?
-DEE: Nice tight seams. That's good work, {you}.
-DEE: That'll hold him. I'd still keep him away from doorknobs.
+DEE: That's nice and tight. You did a good job, {you}.
+DEE: That'll hold him. Keep him away from doorknobs.
 
 REACTION: aside, point
 [just saw crumbCame]
-ROXY: Brave, {you}. Stupid, but brave. We'll take it from here.
-GUS: They got {you}! ...So is nobody going to finish those fries?
-DEE: He's out of his booth. Good thinking, {you}. Now keep him busy.
+ROXY: Oh, {you}. That was so brave. We'll remember you!
+GUS: They got {you}! ...Is anybody going to finish those fries?
+DEE: He's out of his booth! That was smart, {you}. Keep him talking!
 
 REACTION: aside, point
 [just saw reelBack]
-ROXY: Reel three! Give it air! Don't give it LIGHT!
+ROXY: Reel three! Don't open it! Don't let any light in!
 GUS: You got the movie wheel! Are you allowed to have that?
-DEE: That's the one. Keep the lid on until we're in the booth.
+DEE: That's the one. Keep the lid on till we get it upstairs.
 
 REACTION: aside, point
 [just saw clerkHappy]
-ROXY: I have never seen that clerk have a feeling before.
-GUS: That was supposed to be MY snack. It's fine. I'm being very mature.
-DEE: Good trade. We came out ahead.
+ROXY: Did you see that? That was almost a smile!
+GUS: I wanted that snack. It's fine. I'm fine. I'm being really good about it.
+DEE: That was a good trade.
 
 REACTION: aside, point
 [just saw usherHappy]
-ROXY: That raccoon should have an agent.
-GUS: Look at him go. That's how you EAT.
-DEE: He gave you change. The raccoon gave you CHANGE.
+ROXY: He's so CUTE! He's got a little vest!
+GUS: Look at him go! He's not even breathing!
+DEE: He gave you something BACK. That's a better deal than I get at the store.
 
 REACTION: aside, point
 [just saw speakerWorks]
-ROXY: Sound! It's half the picture, you know.
-GUS: Now I want a mattress. That's a good ad.
-DEE: Paper and a magnet. I love a simple machine.
+ROXY: The sound's back! Good for Mrs. Pell!
+GUS: Now I kind of want a mattress.
+DEE: It's just paper and a magnet. I love that it's just paper and a magnet.
 
 REACTION: aside, point
 [just saw stallCalm]
-ROXY: And that's the power of cinema.
-GUS: He sounds better. I'm still not going in there after him.
-DEE: Never spoken to anybody through a door for that long. Good job.
+ROXY: Did you hear him? He's so HAPPY!
+GUS: He sounds a lot better. I'm still not going in there.
+DEE: That's the longest I ever heard anybody talk to a door.
 
 REACTION: aside, point
 [just saw clownDone]
-ROXY: You broke the clown. I didn't know that you could break a clown.
+ROXY: I think you hurt his feelings. I think that was REAL.
 GUS: It coughed that UP? You can hold it.
-DEE: Something in that slide's loose. More than usual.
+DEE: Something in that slide just came loose. I heard it.
 
 REACTION: aside, point
 [just saw phoneHit]
-ROXY: Percussive maintenance. A lost art.
+ROXY: You just HIT it! You can just HIT them?
 GUS: Did you see that? Right in the coin return!
-DEE: I'd have used a screwdriver. But fine.
+DEE: I'd have used a screwdriver. But sure.
 
 REACTION: aside, point
 [just saw bugsCaught]
-ROXY: A cast of thousands! In a jar!
-GUS: Hi, guys. HI, guys. They like me.
-DEE: About forty watts of bug. That should do it.
+ROXY: Look at them all! Hi! You're going to be famous!
+GUS: Hi, guys. Hi. I think they like me.
+DEE: That's as bright as a lamp. That might do it.
 
 REACTION: aside, point
 [just saw reelLoaded]
-ROXY: Careful with the sprockets. CAREFUL with the sprockets.
-GUS: It looks like spaghetti, and I mean that nicely.
-DEE: That's threaded right. Good tension.
+ROXY: Careful! Careful with the little holes! Don't rip the little holes!
+GUS: It looks like spaghetti. Nice spaghetti!
+DEE: Yeah, that's right. That's how it goes.
 
 REACTION: aside, point
 [just saw lampLit]
-ROXY: Lights! That's the first word of the best sentence there is.
+ROXY: Ooh! Look how bright it is!
 GUS: Ow. My eyes. It works!
-DEE: Nice and bright. Don't stare at it. You're staring at it.
+DEE: That's nice and bright. Don't look right at it. You're looking right at it.
 
 REACTION: aside, point
 [just saw powerUp]
-ROXY: Listen to it hum. That's the sound of a budget.
-GUS: It hummed at me. Do I hum back?
-DEE: There's our thirty amps.
+ROXY: Listen! It's humming! That's so good!
+GUS: It's humming at me. Do I hum back?
+DEE: There we go. That's power.
 
 == Somebody is missing ==
 
 REACTION: aside, point
 [just saw missedThem]
-ROXY: Where's {them}? This is the part where somebody says "very funny" and it isn't.
+ROXY: Where's {them}? {them}! This isn't funny. I hate it when they do this in movies.
 GUS: {them}? ...{them}? I don't like this. I don't like this at ALL.
-DEE: That's two of us. Count again. ...That's two of us.
+DEE: Where's {them}? I only count two. Count again. ...Two.
 
 REACTION: chat, point
 [knows missedThem; if lostThem]
-ROXY: They always go one at a time, {you}. I've seen it eleven times. Don't go anywhere without telling me.
+ROXY: It's always one at a time, {you}. That's how it goes in the movies. Don't go anywhere without telling me.
 ROXY: {them} would have loved this part.
-ROXY: In the movie, {them} comes back in the last reel. They always come back in the last reel.
-GUS: I saved {them} half a hot dog. HALF. I'm not going to eat it.
+ROXY: People come back, though. In the last reel. They nearly always come back in the last reel.
+GUS: I saved {them} half a hot dog. I'm not going to eat it.
 GUS: What do we say to {them}'s mom?
 GUS: I keep hearing {them}. Not close. Do you hear that?
-DEE: Nobody just goes, {you}. {them} is somewhere. Things are always somewhere.
-DEE: We finish this, we find {them}, we go home. In that order.
-DEE: I went back and looked for {them}. It wasn't the kind of place you can look in.
+DEE: {them}'s got to be somewhere, {you}. People don't just go nowhere.
+DEE: We finish this, and then we find {them}, and then we go home. Okay? Okay.
+DEE: I went back and looked for {them}. I don't know where else to look.
 
 REACTION: greet, point
 [knows missedThem; if lostThem]
-ROXY: Oh, it's you. It's only you. Good.
-GUS: You're back! You're BACK! Don't do that!
-DEE: Two. Good. Let's keep it at two.
+ROXY: Oh. It's only you. No, I'm glad. I'm glad it's you.
+GUS: You're back! Don't DO that!
+DEE: Two. Good. We're still two.
 
 REACTION: arrive, point
 [if lostThem; here: lot]
-ROXY: Three of us got out of that car. I keep saving a spot for {them}.
-GUS: {them}'s soda is still on the roof of the car. The ice hasn't melted.
-DEE: I left the car door how it was. In case somebody needs to find it.
+ROXY: We all got out of that car together. I keep leaving room for {them}.
+GUS: {them}'s soda is still on the roof of the car. Should I drink it? I'm not going to drink it.
+DEE: I left the car door open. In case {them} comes back and we're not here.
 
 REACTION: notice, point
 [if lostThem]
-CLERK: Weren't there three of you? I'm not asking. I don't get paid to ask.
+CLERK: Weren't there three of you? I thought there were three of you. I've been on since noon.
 PELL: Your friend {them} was just at my window, dear. Waving. I said, come in out of the dark. No?
-CRUMB: Three kids came in on one ticket stub. I count two. I'm not giving back the difference.
+CRUMB: Three of you came in on one ticket stub. I only count two. You're not getting the difference back.
 
 REACTION: lookBack, point
 [if lostThem]
-ROXY: We did it, {them}. You should have seen it.
+ROXY: We did it, {them}. I wish you'd seen it.
 GUS: I'm not hungry. ...I want to go look for {them}.
-DEE: One thing left to fix. We're coming back for {them}.
+DEE: We're not done yet. We're coming back for {them}.
 
 == Grown-ups ==
 
 REACTION: notice, point
-CLERK (purplejacket): Nice jacket. Butter won't come out of that. Ask me how I know.
-CLERK (bowling): Did you win? Never mind. Nobody wins in here.
+CLERK (purplejacket): That's a nice jacket. Don't lean on anything. I'm serious. Butter never comes out.
+CLERK (bowling): Did you win? I bowled a forty once. I think that's low.
 CLERK (coveralls): Are you here to fix the popcorn machine? Please say yes.
-CLERK (letterman): What's the letter for? We're out of that, too.
-CLERK (tracksuit): You look fast. The line isn't.
-CLERK (overalls): That's a lot of pockets. Good. We're out of bags.
-CLERK (plaid): You're dressed to chop wood. Our hot dogs are close enough.
-CLERK (raincoat): It isn't raining. ...Do you know something about the ceiling?
-CLERK (scout): If you're selling cookies, I'll trade you this whole counter.
-CLERK (marching): Half a uniform? I do half a job. We'd get along.
-CLERK (prom): You're all dressed up. I should have mopped.
-CLERK (hawaiian): Is that what a vacation looks like? I've heard stories.
-CLERK (skeleton): Wow. How long have you been waiting in line?
-CLERK (mascot): We don't serve dinosaurs. It's not a rule. We're just out of food.
-CLERK (karate): Please don't chop the counter. It's holding me up.
+CLERK (letterman): What did you get a letter for? They don't give us anything.
+CLERK (tracksuit): You look fast. Could you get something off the top shelf for me before my boss turns around?
+CLERK (overalls): That's a lot of pockets. Good, we're out of bags.
+CLERK (plaid): Aren't you hot in that? I'm hot in this.
+CLERK (raincoat): Is it raining? Nobody tells me anything in here.
+CLERK (scout): Are you selling cookies? Please be selling cookies.
+CLERK (marching): Where's the rest of the band? Are they all coming in here? I've only got four cups.
+CLERK (prom): Oh, wow. You look really nice. I would've mopped.
+CLERK (hawaiian): Is that a vacation shirt? I've never been on one.
+CLERK (skeleton): Oh! Jeez. I thought you were from the health department.
+CLERK (mascot): Um. I don't think we've got anything dinosaurs eat.
+CLERK (karate): Please don't chop the counter. It's the only thing holding me up.
 CLERK (hotdog): Oh no. One of them got out.
 
 REACTION: notice, point
-PELL (purplejacket): What a purple, dear. I could find you in a power cut.
-PELL (bowling): A bowling shirt! I once fined a man for a gutter ball.
-PELL (coveralls): Coveralls! Finally, somebody dressed for the evening we are having.
-PELL (letterman): You got a letter, dear? I only ever got letters from lawyers.
+PELL (purplejacket): What a lovely purple, dear. I could find you in a power cut.
+PELL (bowling): A bowling shirt! I fined a man once for what he said at a bowling alley.
+PELL (coveralls): Coveralls! Well, I'm glad somebody came dressed to help.
+PELL (letterman): You got a letter, dear? How nice. I only ever get bills.
 PELL (tracksuit): Are you running from something, dear? I won't tell. I'm retired.
-PELL (overalls): Overalls. Very sensible. I gave my best verdicts in overalls.
-PELL (plaid): Flannel, dear? In June? I admire your commitment.
-PELL (raincoat): A raincoat on a clear night. You plan ahead. I like that in a witness.
-PELL (scout): A uniform! Good. You can help my car across the parking lot later.
+PELL (overalls): Overalls. Very sensible. I wore them under my robe for years. Nobody knew.
+PELL (plaid): Flannel, dear? In June?
+PELL (raincoat): A raincoat, on a night like this. Do you know something I don't?
+PELL (scout): A uniform! Good. You can help me across the parking lot later.
 PELL (marching): Half a marching band, dear? I do hope the other half got home.
-PELL (prom): What a lovely dress. And sneakers! You will go far, and quickly.
+PELL (prom): What a lovely dress. And sneakers! I wish I'd thought of that at mine.
 PELL (hawaiian): Your shirt is louder than my speaker, dear.
-PELL (skeleton): A skeleton! For a moment I thought it was my old court clerk.
-PELL (mascot): Did you lose the head, dear? Try the back seat. That is where I find things.
-PELL (karate): Do you break boards, dear? I broke three gavels. It is all in the wrist.
-PELL (hotdog): You look delicious, dear. I mean that as a character reference.
+PELL (skeleton): A skeleton! You gave me a start. You look just like my old court clerk.
+PELL (mascot): Did you lose the head, dear? Try the back seat. That's where I find things.
+PELL (karate): Do you break boards, dear? I broke three gavels. They had to start ordering them by the box.
+PELL (hotdog): Oh, you look delicious, dear. Don't stand near the raccoon.
 
 REACTION: notice, point
-CRUMB (purplejacket): Purple. In MY line. What's next, GREEN?
-CRUMB (bowling): This is a drive-in, pal, not an ALLEY.
-CRUMB (coveralls): If you're here about the wiring, there's NOTHING wrong with the wiring.
-CRUMB (letterman): A team jacket? There's no teams here. There's me, and there's everybody else.
-CRUMB (tracksuit): NO RUNNING! ...You weren't. But you're dressed for it.
-CRUMB (overalls): What have you got in all those pockets? OUTSIDE SNACKS?
-CRUMB (plaid): No campfires! I see that flannel, and I KNOW what you are thinking.
-CRUMB (raincoat): It's not going to rain. I didn't AUTHORIZE rain.
-CRUMB (scout): There's no uniform discount. There's no DISCOUNT.
-CRUMB (marching): If there's a tuba in that car, the tuba needs a TICKET.
-CRUMB (prom): No proms on my lot. I have seen what those do to a lawn.
-CRUMB (hawaiian): Turn that shirt DOWN. People are trying to watch a movie.
-CRUMB (skeleton): Same price, living or dead. NO exceptions.
-CRUMB (mascot): That's one ticket for you, and one for the TAIL.
-CRUMB (karate): You break any boards on my lot, you just BOUGHT some boards.
+CRUMB (purplejacket): Purple? We don't ALLOW purple! ...I'm checking if we allow purple.
+CRUMB (bowling): This is a drive-in, pal! The ALLEY's across the road!
+CRUMB (coveralls): If you're here about the wiring, there's NOTHING wrong with the wiring!
+CRUMB (letterman): What team's that? I don't want any TEAMS in here!
+CRUMB (tracksuit): NO RUNNING! ...Well, you LOOK like you're gonna run.
+CRUMB (overalls): What've you got in all those pockets? Is that OUTSIDE SNACKS?
+CRUMB (plaid): No campfires! I see that flannel, I know what you're THINKING!
+CRUMB (raincoat): It's not gonna rain! Who told you it was gonna RAIN?
+CRUMB (scout): There's no uniform discount! There's no DISCOUNT!
+CRUMB (marching): If there's a tuba in that car, the tuba needs a TICKET!
+CRUMB (prom): No proms on my lot! You know what heels do to GRAVEL?
+CRUMB (hawaiian): Turn that shirt DOWN! People are trying to watch a movie!
+CRUMB (skeleton): Same price, living or dead! NO exceptions!
+CRUMB (mascot): That's one ticket for you, and one for the TAIL!
+CRUMB (karate): You break any boards on my lot, you BOUGHT those boards!
 CRUMB (hotdog): No outside food! That includes YOU.
 
 REACTION: notice, point
-MUMMY (purplejacket): That jacket has a LINING. Do you know what I would give for a lining?
-MUMMY (bowling): You have BUTTONS. I have one loose end, and I am standing on it.
-MUMMY (coveralls): One garment, neck to ankle, and it stays ON. How?
-MUMMY (letterman): They gave you a letter? I starred in a whole movie. I got sand.
-MUMMY (tracksuit): Your stripes go down the sides. Mine go around, and around, and off.
-MUMMY (overalls): Straps. Of course. STRAPS.
-MUMMY (plaid): So many little squares, and every one of them still attached.
-MUMMY (raincoat): Waterproof! I met a puddle once. We do not speak of it.
-MUMMY (scout): You must know KNOTS. Please. Tell me that you know knots.
-MUMMY (marching): Half a costume. You see? You UNDERSTAND.
-MUMMY (prom): You look wonderful. One of us should.
-MUMMY (hawaiian): Flowers! I was buried with flowers. Not so many. Not so loud.
-MUMMY (skeleton): Oh, do not wear THAT. That is my worst fear.
-MUMMY (mascot): You have lost your head as well? This is a terrible production.
-MUMMY (karate): A belt! ONE belt, and it holds the whole thing shut!
-MUMMY (hotdog): You are wrapped in a BUN. And it FITS. I could weep.
+MUMMY (purplejacket): That jacket has a LINING! Oh, let me see! I've never had a lining!
+MUMMY (bowling): You have BUTTONS. Oh, I'd give anything for a button.
+MUMMY (coveralls): It's all one piece, and it stays ON! How does it stay on?
+MUMMY (letterman): They gave you a letter? I starred in an entire movie, and they gave me sand.
+MUMMY (tracksuit): Your stripes go down the sides. Mine go round, and round, and then they fall off.
+MUMMY (overalls): Straps! STRAPS! Why didn't anybody think of straps?
+MUMMY (plaid): All those little squares, and every one of them still attached!
+MUMMY (raincoat): Is that waterproof? I stepped in a puddle once. It was a very bad day.
+MUMMY (scout): You must know knots. Do you know knots? Please say that you know knots.
+MUMMY (marching): Half a costume! You see? YOU understand what I'm going through!
+MUMMY (prom): You look wonderful. I used to look wonderful.
+MUMMY (hawaiian): Flowers! I was buried with flowers. They weren't so LOUD.
+MUMMY (skeleton): Oh, don't wear THAT. That's what I'm trying not to turn into!
+MUMMY (mascot): You've lost your head, too? What kind of a production is this?
+MUMMY (karate): ONE belt. One belt, and it holds the whole thing shut!
+MUMMY (hotdog): You are wrapped in a BUN. And it FITS! I could weep.
 
 REACTION: notice, point
 [if sevenRunning]
-CLERK: There's light coming through my ceiling. I'm not paid enough to look up.
+CLERK: There's light coming through my ceiling. I'm pretending I didn't see it.
 
 REACTION: notice, point
 [if ruined]
-CLERK: Is it just me, or did it get quiet? I didn't hear anybody leave.
+CLERK: Is it just me, or did it get really quiet? I didn't hear anybody leave.
 
 REACTION: notice, point
 [if beam is 1]
-CLERK: The movie's back on. Now people want popcorn. Thanks for that.
+CLERK: The movie's back on, so now everybody wants popcorn. Thanks.
 
 REACTION: notice, point
 [if crumbOut is in lot]
-CLERK: The boss is out there yelling at somebody. It's the best break I've had all week.
+CLERK: The boss is out there yelling at somebody. I got to sit down!
 
 REACTION: notice, point
 [if darkness is 1]
-CLERK: Somebody turned the playground off. I didn't know that was allowed.
+CLERK: Somebody turned off the playground. Can you do that? I didn't know you could do that.
 
 REACTION: notice, point
 [if sevenRunning]
-PELL: There is an awful hum, dear. I would see to that, if I had your knees.
+PELL: There's a dreadful hum, dear. I'd go and see to it, if I had your knees.
 
 REACTION: notice, point
 [if ruined]
-PELL: I have sat in enough courtrooms to know when a thing has been decided, dear.
+PELL: I've sat in a lot of courtrooms, dear. You can feel it when the jury's made up its mind.
 
 REACTION: notice, point
 [if screen is 2]
@@ -796,15 +796,15 @@ PELL: That nice bandaged man is back on the screen. He still looks cross.
 
 REACTION: notice, point
 [if beam is 1]
-PELL: The picture is back, dear! It is mostly sand. I like sand.
+PELL: The picture's back, dear! It's mostly sand. I like sand.
 
 REACTION: notice, point
 [if wrapped]
-PELL: You wrapped that poor man up. I would have let you off with a warning for that.
+PELL: You wrapped that poor man up. I saw you. That was kind, dear.
 
 REACTION: notice, point
 [if lecturedThem]
-PELL: He has been at {them} for a while now, dear. I would have called a recess.
+PELL: He's been shouting at {them} for quite a while now, dear. I keep hoping he'll stop for water.
 
 REACTION: notice, point
 [if sevenRunning]
@@ -812,168 +812,168 @@ CRUMB: What's that light over my snack bar? Who's paying for that LIGHT?
 
 REACTION: notice, point
 [if ruined]
-CRUMB: Cars are leaving. Nobody drove past me. How are they LEAVING?
+CRUMB: There's cars leaving! Nobody drove past me! How are they LEAVING?
 
 REACTION: notice, point
 [if beam is 1]
-CRUMB: The picture's back? I fixed that. Tell everybody I fixed that.
+CRUMB: The picture's back! I fixed that. You tell everybody I fixed that.
 
 REACTION: notice, point
 [if gotReel]
-CRUMB: Something's missing from my shelf. I can FEEL it. Empty your... no. Get out.
+CRUMB: Something's missing off my shelf. I can FEEL it. Empty your... no. Get out.
 
 REACTION: notice, point
 [if ruined]
-MUMMY: Something has changed. In my line of work, the wind picks up first.
+MUMMY: Something's different. In my movies, this is when the wind starts.
 
 REACTION: notice, point
 [if deadSpeaker is 1]
-MUMMY: That speaker keeps selling mattresses. I have slept on STONE.
+MUMMY: That speaker keeps trying to sell me a mattress. I have been lying on a STONE.
 
 REACTION: small, point
-CLERK: Sorry, I just work here.
-CLERK: I've been on break since March. In spirit.
-CLERK: The nachos are fine. I didn't say which ones.
-CLERK: If anybody asks, I'm a cardboard cutout.
-CLERK: I used to dream. Then they gave me the fryer.
+CLERK: Sorry. I just work here.
+CLERK: What time is it? No, don't tell me. Is it still Friday?
+CLERK: Some of the nachos are fine. I'd get different ones, if I were you.
+CLERK: If anybody asks, you didn't see me. I'm a cardboard cutout.
+CLERK: I was going to be a marine biologist.
 
 REACTION: small, point
 [if clerkFed]
-CLERK: I felt something. I'm gonna need a minute.
-CLERK: I'm still thinking about that snack. It was the best four minutes of my shift.
+CLERK: I feel okay. Is this how everybody feels?
+CLERK: I'm still thinking about that snack. That was so nice of you.
 
 REACTION: small, point
 [if beam is 1]
-CLERK: I can hear the movie from in here. It's better that way.
+CLERK: I can hear the movie from in here. I've never seen it. I've heard it about a thousand times.
 
 REACTION: small, point
-CRUMB: It's not broken. It's an intermission. And NO REFUNDS.
-CRUMB: You want your money back? Get in line. There's no line. I ABOLISHED the line.
-CRUMB: I've been running this place for thirty years, and I've enjoyed NONE of them.
-CRUMB: Keep it down! There's people here trying to complain!
-CRUMB: One more crack like that, and I'm charging you for the AIR.
-
-REACTION: small, point
-[if beam is 1]
-CRUMB: The picture's ON. What more do you people WANT?
-CRUMB: It was never off. That was the QUIET part.
-
-REACTION: small, point
-PELL: What show? I am listening to the ads.
-PELL: I sentenced a man to come here once, dear. He said it was too harsh.
-PELL: I bring my own raisins, dear. I do not trust that popcorn.
-PELL: I come every Friday. I have never once seen the end of anything.
+CRUMB: It's not broken, it's an INTERMISSION! And NO REFUNDS!
+CRUMB: You want your money back? Get in line! There's no line! I got RID of the line!
+CRUMB: I've been running this place thirty years, and I'm not gonna stop now just 'cause some bandages got loose!
+CRUMB: Keep it down! I've got a whole lot full of people trying to complain!
+CRUMB: One more crack like that, and I'm charging you for the AIR!
 
 REACTION: small, point
 [if beam is 1]
-PELL: Now there is a picture AND a speaker. You will spoil me, dear.
+CRUMB: The picture's ON! What more do you people WANT?
+CRUMB: It was never off! That was the quiet part!
 
 REACTION: small, point
-STALL MAN: I missed the ending. Again. I am sitting with it.
-STALL MAN: I had a ticket. I had a soda. I should not have had the soda.
-STALL MAN: Tell my car I will be a while.
+PELL: What show, dear? I come for the ads.
+PELL: I sentenced a man to come here once, dear. He appealed.
+PELL: I bring my own raisins, dear. Have you seen what that popcorn does?
+PELL: I've come every Friday since my husband passed. I always drop off before the end.
+
+REACTION: small, point
+[if beam is 1]
+PELL: There's a picture AND a speaker now. I don't know where to look, dear.
+
+REACTION: small, point
+STALL MAN: I missed the ending again. I can't believe I missed the ending again.
+STALL MAN: I got the large soda. Why do I always get the large soda?
+STALL MAN: Could you tell my wife I'll be a while? She's in the green car. She knows.
 
 REACTION: small, point
 [if gotRoll]
 STALL MAN: His own UNCLE. I just need a minute.
-STALL MAN: It was there all along. He had the same HANDS.
+STALL MAN: They had the same HANDS! It was right THERE!
 
 == Things that don't work ==
 
 REACTION: noPickup, point
-ROXY: It would ruin my {roxy.garment}.
-ROXY: I'm an artist. I don't carry furniture.
-ROXY: That's part of the set.
-ROXY: In the movie, whoever picks that up goes first.
-GUS: I'm saving my arms for snacks.
-GUS: Too heavy. I only lift with a fork.
-GUS: If I can't eat it, I'm not carrying it.
-GUS: I'd need both hands, and one is always for food.
+ROXY: I'd get it all over my {roxy.garment}.
+ROXY: I can't lift that! Can you lift that?
+ROXY: I think that's stuck to something.
+ROXY: Uh-uh. Whoever picks that up is always the first one to go.
+GUS: My arms are full. Well, they're going to be.
+GUS: It's too heavy. I tried. That was me trying.
+GUS: What would I do with it? You can't eat it.
+GUS: I'd need both hands, and one's sticky.
 DEE: Not without a truck.
-DEE: It's bolted down. Badly, but it is.
-DEE: I'd need a crane, and somebody to blame.
-DEE: It's holding something up. Everything here is holding something up.
+DEE: It's bolted down. Not very well, but it is.
+DEE: I'd need a crane.
+DEE: Better not. I think that's holding something up.
 
 REACTION: noUse, point
-ROXY: In the sequel, maybe.
-ROXY: I can see the twist, but I don't believe it.
-ROXY: Those two have no chemistry.
-ROXY: That scene would be cut.
-GUS: I tried that once. Never again.
-GUS: That sounds like a recipe. A bad one.
-GUS: I'd rather use it with mustard.
-GUS: My stomach says no, and it's the brains of this outfit.
-DEE: Wrong tool, wrong job.
-DEE: It doesn't fit. I could make it fit, but we'd both regret it.
-DEE: That voids two warranties at once.
-DEE: I admire the thinking. I don't admire the plan.
+ROXY: I don't get it. What's supposed to happen?
+ROXY: That'd be a really weird scene.
+ROXY: Those don't go together.
+ROXY: I can't think how that would work.
+GUS: I tried something like that once. I had to get a shot.
+GUS: Are we cooking? That sounds like cooking.
+GUS: That doesn't make any sense, and I put pickles on pizza.
+GUS: I don't know. My stomach says no.
+DEE: Wrong tool.
+DEE: It won't fit. I could make it fit, but then it'd be stuck there.
+DEE: You'd break both of them.
+DEE: I see what you're trying to do. It won't work.
 
 REACTION: noOpen, point
-ROXY: That doesn't open. Not twice, anyway.
-ROXY: Some doors are only painted on. This isn't even a door.
-ROXY: I pulled. Nothing. The suspense is over.
-GUS: It won't open. There could be ANYTHING in there. There could be cake.
-GUS: No lid. What a waste of a thing.
-GUS: I tried. It's one solid piece of no.
-DEE: No hinge, no latch, no point.
-DEE: It opens if you break it. We're not there yet.
-DEE: That's a wall with ambitions.
+ROXY: That doesn't open. I don't think it does.
+ROXY: I think it's just for show.
+ROXY: I'm pulling. Nothing's happening.
+GUS: It won't open! What if there's something good in there?
+GUS: There isn't a lid.
+GUS: I tried. It's all one piece.
+DEE: There's no hinge. There's no latch. I don't know where you'd even start.
+DEE: I'd have to break it. I don't want to break it.
+DEE: That's not a door.
 
 REACTION: noGive, point
-ROXY: It doesn't want that. Nobody does.
-ROXY: I tried a dramatic pause. It still didn't take it.
-ROXY: A thoughtful gift for the wrong audience.
-GUS: It doesn't want it. More for us.
-GUS: No hands, no mouth. How does it LIVE?
-GUS: It didn't even say thank you. Taking it back.
-DEE: That's not how that works. That's not how anything works.
-DEE: It has no use for it. It barely has a use for itself.
-DEE: No takers.
+ROXY: It doesn't want that.
+ROXY: I held it out for a while. I feel silly now.
+ROXY: No? I thought that was a nice present.
+GUS: It doesn't want it. More for us!
+GUS: It hasn't got any hands. Where would I put it?
+GUS: It didn't even say thank you.
+DEE: I don't think that's how that works.
+DEE: What's it going to do with one of those?
+DEE: Nope. Doesn't want it.
 
 REACTION: boo, point
-ROXY: Boo! ...It takes it well.
-ROXY: You call that a performance?
-ROXY: I have seen better props in a school play!
-GUS: Boo! And you smell like a parking lot!
+ROXY: Boo! ...It doesn't mind.
+ROXY: You're not even in FOCUS!
+ROXY: We had better props than you in the school PLAY!
+GUS: Boo! You smell like a parking lot!
 GUS: I bet you taste TERRIBLE!
 GUS: You're not even a SNACK!
-DEE: Boo! You were installed WRONG!
-DEE: I have scraped better things than you off a gasket!
-DEE: You're not up to code!
+DEE: Somebody put you up CROOKED!
+DEE: I've scraped better things than you off a gasket!
+DEE: You're not up to CODE!
 
 == The last word ==
 
 REACTION: lookBack, point
-ROXY: Twelve times now. Best ending yet.
-ROXY: I'd like to thank the raccoon, the clown and the academy.
-ROXY: They should put that ending on the poster.
+ROXY: That makes twelve times. That was the best one. That was the best one by a LOT.
+ROXY: We have to come back next Friday. Can we come back next Friday?
+ROXY: He waved at me. Did you see? Right at the end, he WAVED.
 GUS: I'm going to need another hot dog.
-GUS: So the snack bar is still open, right?
-GUS: We did all that, and I only ate... I'm not going to say how much I ate.
+GUS: So is the snack bar still open, or what?
+GUS: That was the longest I ever went without eating. It was like an hour.
 DEE: {light.thanks}
-DEE: I'm leaving my phone number for that projector.
-DEE: Fixed. All of it. I should send Mr. Crumb a bill.
+DEE: I wrote my number on the projector. In case it breaks.
+DEE: That's all of it, I think. Should we send Mr. Crumb a bill? We should send him a bill.
 
 REACTION: lookBack, point
 [knows caughtMe]
-ROXY: I got a mummy home AND a lecture on signs. Twelve times, and never a night like it.
+ROXY: And I got yelled at about a SIGN! For an HOUR! I'd still do the whole thing again!
 GUS: And I got yelled at by a professional! Best Friday ever!
-DEE: And I know more about gravel than anybody should. Worth it.
+DEE: And I know everything about gravel now. Ask me anything.
 
 REACTION: lookBack, point
 [knows clerkHappy]
-ROXY: Even the snack clerk smiled. THAT is the miracle ending.
-GUS: We gave away a perfectly good snack tonight. THAT was the scary part.
-DEE: And the clerk smiled. I wouldn't have believed that part.
+ROXY: And the snack clerk smiled! I still can't get over that!
+GUS: And we gave away a perfectly good snack. That was the hardest part.
+DEE: And the clerk smiled. I saw teeth and everything.
 
 REACTION: lookBack, point
 [knows usherHappy]
-ROXY: And the raccoon was the usher all along. I never saw it coming.
-GUS: The raccoon and me are going to stay in touch.
-DEE: We should hire that raccoon.
+ROXY: And there was a RACCOON, with a VEST, and he was an USHER!
+GUS: I'm coming back to visit that raccoon.
+DEE: They ought to give that raccoon a raise.
 
 REACTION: lookBack, point
 [knows clownDone]
-ROXY: I made a clown slide cry, and I'd do it again.
-GUS: We should go and say sorry to that clown.
-DEE: And I'm coming back with a welder for that clown.
+ROXY: I made a slide cry. I don't know if I'm proud of that.
+GUS: We should go say sorry to that clown.
+DEE: I'm coming back with a welder for that clown. I feel bad.

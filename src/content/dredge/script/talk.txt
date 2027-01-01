@@ -11,322 +11,322 @@
 == The first minute ==
 
 REACTION: firstLook, point
-DARE: It's PERFECT! Look at it! It's got a creaky gate and EVERYTHING!
-DARE: I dare us to go in! I double dare us! I already dared us!
-DARE: Is that a TOWER? It's got a TOWER! We should have come here YEARS ago!
-DARE: Whoever lives here OWNS A BAT. I'd bet my shoes.
+DARE: Oh, it's PERFECT! Look at it! It's got a creaky gate and EVERYTHING!
+DARE: I dare us to go in! I DOUBLE dare us! We have to now, that's the rule!
+DARE: Is that a TOWER? They've got a TOWER! How come we never came up here before?
+DARE: I bet they've got a BAT. I bet they've got a hundred bats!
 DARE: Everybody at school says nobody ever comes out! Let's go IN!
 
 REACTION: whereFrom, point
-TAPE: Shh. I got it on tape. {pal}'s voice, coming up through the ground. "Is it still Tuesday?"
-TAPE: Listen. Under the wind. That's {pal}. That's coming from the CELLAR.
-TAPE: Hear that? One long note. The whole house hums it. And {pal} is humming along.
-TAPE: My tape's been running since the gate. {pal} is in there. Somewhere low.
+TAPE: Shh, you guys. I got it on tape. That's {pal}, and it's coming up out of the ground. "Is it still Tuesday?"
+TAPE: Listen. No, under the wind. That's {pal}. I think that's coming from the CELLAR.
+TAPE: Do you hear that? It's one long note. It's like the whole house is humming. And {pal}'s humming with it.
+TAPE: I've been taping since the gate. That's {pal} in there, I'm sure it is. Way down low.
 
 REACTION: thePlan, point
-BADGE: We find {pal}, we find a phone, we're home by breakfast. I made a list.
-BADGE: Right. In, down, {pal}, phone, home. Nobody touch anything with a sign on it.
-BADGE: Rule one: stay together. Rule two: read the signs. Rule three: find {pal}. ...{dare}, come BACK.
-BADGE: I have a badge in rescuing. It was a cat. The idea is the same.
+BADGE: Okay. We find {pal}, we find a phone, and we call my dad. He won't even be that mad.
+BADGE: We go in, we get {pal}, we use their phone, we go home. And nobody touch anything with a sign on it. {dare}.
+BADGE: Okay, stay together, and read the signs, and find {pal}. That's the whole plan. ...{dare}? {dare}, come BACK!
+BADGE: I rescued a cat once. It was in a tree. This is pretty much the same thing.
 
 == Kids and each other ==
 
 REACTION: sizeUp, point
 [talking to badge]
-TAPE, DARE: {badge}, in {badge.wearing}. Has a merit badge in everything, and one in counting them.
+TAPE, DARE: That's {badge}, in {badge.wearing}. {badge} has a badge for everything. I think there's one for sewing on badges.
 
 REACTION: sizeUp, point
 [talking to tape]
-BADGE, DARE: {tape}, in {tape.wearing}. Tapes every sound there is. Says very little. It would be on the tape.
+BADGE, DARE: That's {tape}, in {tape.wearing}. That tape recorder's always going. Say hi, we're probably on it.
 
 REACTION: sizeUp, point
 [talking to dare]
-BADGE, TAPE: {dare}, in {dare.wearing}. Has never once turned down a dare. We have tried to run out.
+BADGE, TAPE: That's {dare}, in {dare.wearing}. {dare} ate a whole crayon once because somebody said "bet you won't."
 
 REACTION: sizeUp, point
-BADGE: {you}! Buddy check!
-BADGE: {you}, in {you.wearing}. Not regulation, but it'll do.
-BADGE: All present, {you}?
-TAPE: {you}. I'd know those footsteps anywhere.
-TAPE: It's {you}. Say something. Not that. Something else.
-TAPE: {you}, in {you.wearing}. It rustles. I like it.
-DARE: {you}! What did you find? Was it GROSS?
-DARE: Hey, {you}! I bet you {you.wearing} that I can lick that wall!
-DARE: {you}! You're still ALIVE!
+BADGE: {you}! Buddy check! You're supposed to say "here."
+BADGE: Hi, {you}. Is that {you.wearing}? Are you going to be warm enough?
+BADGE: There you are, {you}. Did you eat anything? I've got raisins.
+TAPE: {you}. I knew it was you. You drag one foot.
+TAPE: Hey, {you}, say something. I need to check my levels.
+TAPE: {you.wearing}, huh? It rustles. No, I like it, keep doing that.
+DARE: {you}! What'd you find? Was it GROSS?
+DARE: Hey, {you}! I bet you {you.wearing} that I'll lick that wall!
+DARE: {you}! You're still ALIVE! Me too!
 
 REACTION: sizeUp, point
-BADGE: Report, please.
-TAPE: Shh. What was that? Oh. It was you.
-DARE: Did you see that? You MISSED it!
+BADGE: Okay, what have we got so far?
+TAPE: Shh. What was that? ...Oh. It was you.
+DARE: Did you see that? Aw, you MISSED it!
 
 REACTION: sizeUp, point
 [friends]
-BADGE: If there was a badge for {you}, I would sew it on.
-TAPE: I have a whole tape of just {you} laughing. It is a good tape.
-DARE: {you}! You're my favorite person to be CHASED with!
+BADGE: I'm glad you came, {you}. I saved you the good flashlight, and then I forgot it at home.
+TAPE: I've got a whole tape of just {you} laughing. Don't make it weird.
+DARE: {you}! You're my favorite person to get CHASED with!
 
 REACTION: sizeUp, point
 [not speaking]
-BADGE: {you}. I'm still filling out the form about earlier.
-TAPE: {you}. I have it on tape, you know. What you did.
-DARE: {you}! I'm MAD at you! ...What did you find, though?
+BADGE: {you}. I'm not mad. I'm just not going to share my raisins.
+TAPE: {you}. I've got it on tape, you know. What you did.
+DARE: {you}! I'm MAD at you! ...What'd you find, though?
 
 REACTION: chat, opener
-BADGE: Two things.
-BADGE: For the record.
-TAPE: Shh. Okay.
-TAPE: Hang on. Side B. Go.
+BADGE: Okay, so, two things.
+BADGE: Did anybody tell you?
+TAPE: Shh. Okay, listen.
+TAPE: Hang on, I'm flipping the tape. Okay. Go.
 DARE: Okay okay okay.
-DARE: You will NOT believe this.
+DARE: You're not going to BELIEVE this.
 
 REACTION: chat, opener
 [friends]
-BADGE: I was hoping you would ask.
-TAPE: For you, I'll turn the tape off.
-DARE: You'll LOVE this one.
+BADGE: Oh, good, I wanted to tell you.
+TAPE: Hang on, I'll turn the tape off. This is just for you.
+DARE: You're going to LOVE this.
 
 REACTION: chat, opener
 [not speaking]
-BADGE: I'm only telling you because it's the rules.
-TAPE: I'm still not talking to you. This is a recording.
+BADGE: I'm only telling you because we have to.
+TAPE: I'm still not talking to you. I'm talking to the tape.
 DARE: I'm not talking to you! But LISTEN!
 
 REACTION: chat, point
 [news: gotOut; if not palUp]
-BADGE: {pal} is out of the guest room, and won't walk past that thing. We need to shut it up.
-TAPE: {pal}'s out. Every time it says 'sit', {pal} sits. I taped it four times.
-DARE: {pal} is FREE! Sort of! That thing in the cellar keeps saying SIT!
+BADGE: {pal}'s out of that room, but {pal} won't go past that thing in the cellar. It keeps telling {pal} to sit. We've got to make it stop talking.
+TAPE: {pal}'s out. But every time that thing says "sit," {pal} sits. I've got it on here four times.
+DARE: {pal}'s OUT! Sort of! That thing in the cellar keeps saying SIT, and it WORKS!
 
 REACTION: chat, point
 [news: shutItUp]
-BADGE: No more orders. I'd forgotten what it's like to have only my own rules.
-TAPE: Hear that? ...Exactly. Nothing. I taped a whole minute of it.
-DARE: We shut it UP! We shut it up FOREVER! I want to do it AGAIN!
+BADGE: It stopped giving orders. I keep waiting for somebody to tell me to stand up straight.
+TAPE: Hear that? ...No, that's it. That's what it sounds like when it's off.
+DARE: We shut it UP! Did you SEE that? I want to do it AGAIN!
 
 REACTION: chat, point
 [news: hookEmpty]
-BADGE: We got it off Aunt Verity's hook. I left an apology. In my head.
-TAPE: We've got what was on the hook. It went 'ting.'
+BADGE: We got the thing off Aunt Verity's hook. I feel terrible. Should we leave a note?
+TAPE: We got it off her hook. It went *ting*, and I thought we were dead.
 DARE: We ROBBED an AUNT! She didn't even NOTICE!
 
 REACTION: chat, point
 [news: lineUp]
-BADGE: The telephone works. I would like that on my record.
-TAPE: The phone's got a dial tone. It's an F and an A. I nearly cried.
+BADGE: The phone works! It really works! My dad's going to have to drive up here in his slippers.
+TAPE: The phone's got a dial tone. I never thought I'd be so happy to hear a dial tone.
 DARE: The PHONE works! Who should we call? Can we call the MOON?
 
 REACTION: chat, point
 [news: lightUp]
-BADGE: There's a light in the cellar now. I can't say it helps with the mood.
-TAPE: It's lit down there. It looks worse than it sounded.
+BADGE: We got a light down in the cellar. I kind of liked it better when I couldn't see it all.
+TAPE: There's a light on down there now. It looks worse than it sounded.
 DARE: You can SEE in the cellar now! And it can see YOU!
 
 REACTION: chat, point
 [news: wickHappy]
-BADGE: Cousin Wick has a new bell. It's stolen goods, probably, but it was a fair trade.
-TAPE: Wick rang it nine times. I've got all nine. Number six is the best.
-DARE: Cousin Wick cried! Over a BELL! I love it here!
+BADGE: Cousin Wick's got a new bell. I don't know whose it is, so I guess I'm an accomplice.
+TAPE: Wick rang it nine times. I've got all nine. Six is the best one.
+DARE: Cousin Wick CRIED! Over a BELL! I love it here!
 
 REACTION: chat, point
 [news: lodgerHappy]
-BADGE: The Lodger is asleep. I've never seen a slot look so peaceful.
-TAPE: The Lodger's asleep. Walk on your toes. No, your OTHER toes.
+BADGE: The Lodger's asleep. I don't think anybody's slept in this house for years.
+TAPE: The Lodger's asleep, so tiptoe. You're not tiptoeing. You're just walking slow.
 DARE: We fixed the cupboard person! They SHUT the SLOT!
 
 REACTION: chat, point
 [news: uncleDown]
-BADGE: Uncle Orrin is asleep at last. Thirty years late, but we got him there.
-TAPE: Uncle Orrin snores in three-four. It's almost a waltz.
+BADGE: Uncle Orrin finally went to sleep. I put a cushion under his elbow.
+TAPE: Uncle Orrin snores in three-four time. You could waltz to it.
 DARE: We knocked Uncle Orrin right OUT! Nicely! With a nice thing!
 
 REACTION: chat, point
 [news: slyHidden]
-BADGE: We gave a worm a disguise. Nobody is to tell Sly it does not work.
-TAPE: Sly's got a disguise. Now it's just somebody breathing in a sandbox. MUCH less strange.
-DARE: I can't find SLY! Sly's too GOOD! ...I'm kidding. Don't tell Sly!
+BADGE: We gave that worm a disguise. It doesn't work at all. Don't anybody say so, okay?
+TAPE: Sly's got a disguise now. I can still hear the whispering, though. I didn't say anything.
+DARE: I can't find SLY! Sly's too GOOD! ...Sly's right there. Don't tell Sly!
 
 REACTION: chat, point
 [news: frameLevel]
-BADGE: That portrait is level. You have no idea how much better I feel.
-TAPE: {badge} got the painting straight. She stopped creaking. She started complaining, but quieter.
-DARE: {badge} fixed the painting lady! She said 'adequate'! I think that's GOOD!
+BADGE: I got that painting straight. I feel so much better. You don't even know.
+TAPE: {badge} got the painting straight. She used to creak. Now she just complains.
+DARE: {badge} fixed the painting lady! She said "adequate"! I think that's GOOD!
 
 REACTION: chat, point
 [news: tankEmpty]
-BADGE: {dare} put an entire arm in a fish tank. I looked away. I heard it, though.
-TAPE: {dare} got bitten by the fish. The fish sounded surprised.
-DARE: I stuck my arm in the FISH TANK! He BIT me! Look! LOOK!
+BADGE: {dare} stuck a whole arm in the fish tank. I couldn't look. I heard it, though.
+TAPE: {dare} got bitten by a fish. The fish sounded really surprised.
+DARE: I stuck my arm in the FISH TANK! He BIT me! Look! LOOK! You can see TEETH!
 
 REACTION: chat, point
 [news: closetTalked]
-BADGE: {tape} talked a closet open. There is no badge for that. There should be.
-TAPE: I played the closet some Aunt Verity. It opened right up. It's all in the vowels.
+BADGE: {tape} talked a closet into opening. I've got a badge in first aid, and I didn't know what to do with that.
+TAPE: I played the closet some of Aunt Verity, and it opened right up. I felt kind of bad for it.
 DARE: {tape} fooled a CLOSET! With a TAPE!
 
 REACTION: chat, point
 [news: cellarWide; if gloom is 1]
-BADGE: The cellar is open. Nobody goes down there alone. That is rule eleven, and for once I agree.
-TAPE: The cellar's open. It breathes out every eleven seconds.
-DARE: The CELLAR'S open! It's PITCH BLACK! It's the best thing in the HOUSE!
+BADGE: The cellar's open. Nobody goes down there alone. It says so in their rules, and I think that's the one good one.
+TAPE: The cellar's open. There's air coming out of it. In and out. Like it's asleep.
+DARE: The CELLAR'S open! It's PITCH BLACK! It's the best thing in the whole HOUSE!
 
 REACTION: chat, point
 [news: phoneDead; if phone is 0]
-BADGE: The telephone in the hall has no cord. We need something long, to carry a voice.
-TAPE: That phone's dead. No cord. Something long and metal would do. Wire carries sound.
-DARE: Somebody CUT the phone cord! We need a new one! Anything long and STRINGY!
+BADGE: That phone in the hall's got no cord. Somebody cut it. Have you seen anything long, like a wire?
+TAPE: The phone's dead. There's just a stump where the cord was. I bet any kind of wire would do it, if it was long enough.
+DARE: Somebody CUT the phone cord! Who DOES that? We need a new one! Anything long and STRINGY!
 
 REACTION: chat, point
 [news: pitchDark; if gloom is 1]
-BADGE: We need a light for that cellar. There is a hook in the ceiling for one.
-TAPE: It's too dark in the cellar. Two things are breathing. One of them is {pal}.
-DARE: I walked into the cellar and I couldn't see my own HAND! We need a LIGHT!
+BADGE: You can't see a thing in that cellar. I walked into a hook. I think there used to be a light on it.
+TAPE: It's too dark down there. I could hear two people breathing, and one of them's {pal}. Who's the other one?
+DARE: I couldn't even see my own HAND in that cellar! Has anybody got a LIGHT?
 
 REACTION: chat, point
 [news: doorStuck; if guestDoor is 1]
-BADGE: {pal} is behind a stuck door. The hinges are all rust. We need something slippery.
-TAPE: The guest room door squeals like a train. It wants oil. Or anything, really, that's slippery.
-DARE: The door on {pal}'s room is STUCK! I kicked it! We need something SLIPPERY!
+BADGE: {pal}'s right behind that door, and it won't budge. The hinges are all rust. My dad uses oil on ours. Or butter, when we're out.
+TAPE: That door of {pal}'s squeals like a train. It's so rusty. If we had something slippery, I bet it'd go.
+DARE: {pal}'s door is STUCK! I kicked it, and I hurt my FOOT! It's all RUSTY! We need something SLIPPERY!
 
 REACTION: chat, point
 [news: sawRuin]
-BADGE: Something got wasted. I've gone through my list twice. We needed that.
-TAPE: Something's wrong. The house is humming a different note. It sounds pleased.
-DARE: I think we BROKE it. The night. I think we broke the night.
+BADGE: I think we really needed that. I keep going over it, and I can't think how we get home without it.
+TAPE: Listen. The house is humming a different note. It sounds happy. I don't like that it's happy.
+DARE: I think we BROKE something. I don't mean like a lamp. I think we broke TONIGHT.
 
 REACTION: chat, point
 [news: sawFurnace; if furnaceLit]
-BADGE: Somebody lit the furnace. The sign says LEAVE IT OUT. THREE TIMES. Turn it OFF.
-TAPE: The furnace is on. That hum isn't in the pipes, it's in my TEETH. Turn it off.
+BADGE: Somebody lit the furnace! It says LEAVE IT OUT! It says it THREE TIMES! Somebody go turn it OFF!
+TAPE: The furnace is on. I can feel it in my fillings. We've got to turn it off.
 DARE: The furnace is ON, and I don't LIKE it, and I like EVERYTHING! Turn it OFF!
 
 REACTION: chat, point
 [if keptMe; if aunt is in porch]
-BADGE: I can't leave. It would be RUDE. Go. Go to the kitchen.
-BADGE: She's explaining the drains. I'm taking notes. I can't help it.
-TAPE: I've run out of tape. She has not run out of house.
-TAPE: She breathes in through the commas. There's never a gap.
+BADGE: I can't just walk off, she's still talking! Go! Go look in the kitchen!
+BADGE: She's telling me about the drains. I keep saying "oh, really?" and it makes her go LONGER.
+TAPE: I ran out of tape. She hasn't even got to upstairs yet.
+TAPE: I keep waiting for her to breathe so I can say good night. I don't think she does.
 DARE: She's telling me about CURTAINS. Send HELP.
-DARE: I dared myself to listen to the whole thing. I'm LOSING.
+DARE: I bet myself I could listen to the whole thing. I'm LOSING.
 
 REACTION: chat, point
 [knows heldMe; if not keptMe]
-BADGE: I know every curtain in that house by name now.
-TAPE: I've got forty minutes of Aunt Verity on drains. It's strangely soothing.
-DARE: I heard a whole speech about GUTTERS! That was the scariest thing so FAR!
+BADGE: I know where she bought every curtain in that house. Ask me about the blue ones. Please don't.
+TAPE: I've got forty minutes of Aunt Verity on drains. I might play it when I can't sleep.
+DARE: I had to hear all about GUTTERS! That was the scariest thing so FAR!
 
 REACTION: chat, point
 [knows sawRuin]
-BADGE: I don't have a badge for this.
-BADGE: Stay where I can count you. Please.
-TAPE: I played the tape back. There's an extra voice on it. It's saying our names.
-TAPE: Do you hear a gong? I hear a gong.
-DARE: I dare somebody to say it's going to be okay. ...Anybody?
+BADGE: I don't know what to do. I always know what to do.
+BADGE: Could everybody just stay where I can see you? Please?
+TAPE: I played the tape back. There's somebody else on it. They're saying our names.
+TAPE: Did anybody else hear a gong?
+DARE: Somebody say it's going to be okay. I dare you. ...Anybody?
 DARE: I don't want to play anymore.
 
 REACTION: chat, point
 [if furnaceLit]
-BADGE: The wallpaper is warm. Wallpaper should not be warm.
-TAPE: That note's getting lower. Things that get lower are about to land.
+BADGE: Feel the wall. It's warm. Walls aren't supposed to be warm!
+TAPE: That note keeps going down. I don't think we want to be here when it gets to the bottom.
 DARE: My shoes are STICKING to the FLOOR!
 
 REACTION: chat, point
 [if bossMuted; if not palUp]
-BADGE: It's quiet, but {pal} is still stuck in the guest room.
-TAPE: You can hear {pal} much better now. Mostly complaining.
-DARE: Now we just have to get {pal} OUT!
+BADGE: It's finally quiet, but {pal}'s still stuck in that room. Come on.
+TAPE: You can hear {pal} a lot better now. It's mostly yelling.
+DARE: Now we've just got to get {pal} OUT of there!
 
 REACTION: chat, point
 [if palUp]
-BADGE: {pal} is in the hall, holding a dead telephone. One thing left.
-TAPE: {pal} keeps pressing the buttons. I don't have the heart to say it.
-DARE: {pal} is upstairs! We just need the PHONE!
+BADGE: {pal}'s in the hall, holding that phone. We've got to get it working. We're so close.
+TAPE: {pal} keeps pushing the buttons. I haven't said anything.
+DARE: {pal}'s upstairs! Now we just need the PHONE!
 
 REACTION: chat, point
 [friends]
-BADGE: When I write this up, {you}, you get a whole paragraph.
-BADGE: You are a credit to the troop, {you}. There is no troop. You know what I mean.
-TAPE: You're a good sound, {you}.
-TAPE: If this tape's the only thing they find, I'm glad you're on it, {you}.
+BADGE: When I write this up, {you}, I'm putting you in the good part.
+BADGE: I'd have you in my troop, {you}. It's just me in it right now.
+TAPE: I like hanging around with you, {you}. You don't talk over things.
+TAPE: If this tape's all they ever find, I'm glad you're on it, {you}.
 DARE: You're the BRAVEST, {you}! After me! It's CLOSE!
-DARE: I'd let you have the first go on ANYTHING, {you}. Except the scary bits. Those are mine.
+DARE: You can go first on ANYTHING, {you}. Except the scary parts. Those are mine.
 
 REACTION: chat, point
 [not speaking]
-BADGE: I am deducting points, {you}.
-BADGE: I'm being civil. It's a badge. I have it.
-TAPE: I'm going to tape over you, {you}.
-TAPE: I'll be over here, being quiet AT you.
+BADGE: I'm not speaking to you, {you}. I'm just telling you that.
+BADGE: I'm being polite, {you}. This is what it looks like when I'm being polite.
+TAPE: I'm going to tape over you, {you}. I'm going to tape the RADIO over you.
+TAPE: I'm going to stand over here and not say anything, {you}. And you'll know why.
 DARE: I'm not daring you to do ANYTHING, {you}. That's how mad I am.
 DARE: You SHOVED me, {you}! ...It was a pretty good shove.
 
 REACTION: chat, point
-BADGE: Every sign in here is a warning, and there are a LOT of signs. That's a hint.
-BADGE: I have a badge in knots, one in maps, and none at all in this.
-BADGE: I've counted the doors twice. I'd rather not count them again.
-BADGE: The table is set for eight. There are four of them. I did the subtraction.
-BADGE: I packed a whistle, a map and three spare socks. I'm not telling you which one I need.
-TAPE: The third stair is an E flat. The rest are just stairs.
-TAPE: I've got forty minutes left on this side. I hope we've got forty minutes.
-TAPE: Old houses talk. This one has been interrupting.
-TAPE: The fish tank bubbles once a minute. It was twice a minute when we came in.
-TAPE: Everybody in this family talks like they're reading it off a card.
-DARE: I bet I could slide down that banister. I bet I could do it STANDING.
-DARE: If there's a secret passage, I called it. I called it at the GATE.
-DARE: I licked the doorknob. It tastes like PENNIES. And, a little bit, like soup.
-DARE: This is the best haunted house I've ever been in, and I've been in TWO.
-DARE: I'm not scared. I'm just JUMPING because I like jumping.
+BADGE: Have you been reading the signs? There's so many signs. I think somebody was trying to help.
+BADGE: I've got a badge in knots, and one in maps. I don't think I've got one for this.
+BADGE: I counted the doors up here, and then I counted them again, and I got a different number. So I stopped.
+BADGE: She's setting eight places. There's only four of them. Who are the other...? Oh.
+BADGE: I packed a whistle and a map and three pairs of socks. I should've packed a lamp.
+TAPE: The third stair's an E flat. Go on, step on it.
+TAPE: I've got forty minutes left on this side. Then I've got to tape over my sister's recital.
+TAPE: You know how old houses creak? This one waits till you stop talking.
+TAPE: That fish tank went *blup* twice a minute when we came in. Now it's once.
+TAPE: They all talk like they're reading it off a card. Did you notice that?
+DARE: I bet I could slide down that banister! I bet I could do it standing UP!
+DARE: If there's a secret passage, I get to go first! I called it at the GATE!
+DARE: I licked the doorknob. It tastes like PENNIES. And kind of like soup.
+DARE: This is the best haunted house I've ever been in! The other one was at a MALL!
+DARE: I'm not scared. I just like jumping.
 
 REACTION: jab, point
-BADGE: Straighten UP, {you}.
-BADGE: Single file!
-BADGE: That is not how you wear {you.wearing}!
-TAPE: Quit humming.
+BADGE: Stand up straight, {you}! They're looking at us!
+BADGE: Single file! It's narrow!
+BADGE: You've got {you.wearing} on all crooked! Hold still!
+TAPE: Could you quit humming?
 TAPE: Your shoes squeak, {you}. They ALWAYS squeak.
 TAPE: You're standing on my cord.
 DARE: TAG! You're it!
-DARE: Boo! HA! You should have seen your FACE!
-DARE: I dare you to stand still! HA! You MOVED!
+DARE: BOO! HA! You should've seen your FACE!
+DARE: Bet you can't stand still! HA! You MOVED!
 
 REACTION: jab, point
-BADGE: Move along, please.
-TAPE: Shoo. I am recording.
-DARE: OUT of the WAY!
+BADGE: Could you move, please?
+TAPE: Scoot over. I'm taping.
+DARE: Get OUT of the WAY!
 
 REACTION: comeback, point
-BADGE: Shoving is a demerit.
-BADGE: I have a badge in balance, thank you.
-BADGE: I am writing that down.
-TAPE: I've got that on tape.
-TAPE: Ow. Do it again, closer to the microphone.
-TAPE: That was a D minor shove. Rude.
+BADGE: Hey! We don't push!
+BADGE: Ha. I've got a badge in balance.
+BADGE: I'm telling your mom that.
+TAPE: That's on tape, you know.
+TAPE: Ow. Do that again, only closer to the microphone.
+TAPE: Ow! What'd I do?
 DARE: Is that all you GOT?
 DARE: HA! I was going that way ANYWAY!
 DARE: Do it HARDER! I bet you CAN'T!
 
 REACTION: comeback, point
 [friends]
-BADGE: I'll allow it. This once.
-TAPE: Heh. That one's going on the good tape.
-DARE: HA! Good one! My turn NEXT!
+BADGE: Okay, that was kind of funny. Once.
+TAPE: Heh. Oh, I hope I got that.
+DARE: HA! Good one! MY turn!
 
 REACTION: comeback, point
 [not speaking]
-BADGE: That is three demerits, {you}.
-BADGE: I had a badge in patience. I had it a minute ago.
-TAPE: That's it, {you}. You're getting taped over.
-TAPE: One more, and I'll play them what you said about their cooking.
+BADGE: Stop it, {you}! That's three times!
+BADGE: I'm being patient, {you}. I'm being REALLY patient, and it's running out.
+TAPE: That's it, {you}. I'm taping over you.
+TAPE: Do that one more time, and I'm playing everybody what you said about their cooking.
 DARE: Quit it, {you}! I mean it! I NEVER mean it!
 DARE: I'm telling! I don't know WHO! But I'm TELLING!
 
 REACTION: comeback, point
 [knows sawRuin]
-BADGE: Not now. Count the candles. There were more candles.
-TAPE: Don't. Listen. ...Do you hear forks?
-DARE: Don't. I don't feel like it. That's never HAPPENED before.
+BADGE: Not now. Weren't there more candles than that?
+TAPE: Don't. Shh, listen. ...Is that forks?
+DARE: Don't. I don't feel like it. ...I always feel like it.
 
 REACTION: comeback, point
 [if keptMe; if aunt is in porch]
-BADGE: I'm being talked at AND shoved? This is a badge. It has to be a badge.
+BADGE: She's been talking for an HOUR, and now you're PUSHING me?
 TAPE: Shove me again. Shove me right off this porch. Please.
 DARE: Push HARDER! Push me into the YARD!
 
@@ -334,453 +334,453 @@ DARE: Push HARDER! Push me into the YARD!
 
 REACTION: arrive, point
 [here: porch]
-BADGE: Fresh air. I had forgotten about air.
-TAPE: Wind, gate, owl. That owl has said the same thing four times.
-DARE: The moon's HUGE! I bet you could HIT it!
+BADGE: Oh, good, it's outside. I like outside.
+TAPE: There's an owl out here. It's said the same thing four times now.
+DARE: The moon's HUGE! I bet I could HIT it!
 
 REACTION: arrive, point
 [here: hall]
-BADGE: The front hall. I have wiped my feet twice, and nobody has even asked.
-BADGE: Everything in here is dusted. That is somehow worse.
-TAPE: That clock's ticking a little faster than when we came in.
-TAPE: Good echo. Hello. ...It said "hello, dear."
+BADGE: I wiped my feet twice. I didn't mean to. I just did it.
+BADGE: It's so clean in here. Who cleans it? When do they clean it?
+TAPE: That clock's ticking faster than when we came in. I'm not making that up.
+TAPE: Ooh, good echo. Hello! ...It said "hello, dear."
 DARE: Look at those STAIRS! Look at that BANISTER!
-DARE: It smells like SOUP and SECRETS in here!
+DARE: It smells like SOUP in here! And like an old COAT!
 
 REACTION: arrive, point
 [here: kitchen]
-BADGE: A clean kitchen is a safe kitchen. This one is VERY clean. I do not feel safe.
-BADGE: Every knife is in its place. There is an empty place.
-TAPE: *bubble* *bubble* That pot is trying to say something.
-TAPE: The icebox hums. The kettle hums. She hums. It's all one note.
+BADGE: This is a really clean kitchen. My mom would love this. I don't love this.
+BADGE: All the knives are in order. There's one missing.
+TAPE: *bubble* *bubble* That pot sounds like it's talking. Can you make it out?
+TAPE: The icebox is humming, and the kettle's humming, and SHE'S humming. It's all the same note.
 DARE: What's in the POT? Can I look in the POT?
-DARE: I could eat a HORSE! ...It smells like I might have to.
+DARE: I'm so hungry I could eat a HORSE! ...What kind of soup IS that?
 
 REACTION: arrive, point
 [here: kitchen; if aunt is not in kitchen]
-BADGE: Nobody here. Quick, and touch nothing. I mean, touch ONE thing.
-TAPE: She's out. You can hear the kitchen relax.
-DARE: She's GONE! It's a free-for-all!
+BADGE: She's gone! Quick, be quick! And don't mess anything up!
+TAPE: She's out. It sounds different in here without her. Hurry up.
+DARE: She's GONE! GO GO GO!
 
 REACTION: arrive, point
 [here: dining]
-BADGE: Eight places. The forks are on the correct side. I checked.
-BADGE: That is a lot of dinner for four people.
-TAPE: That fish is breathing in time with me.
-TAPE: That metronome started when I walked in. I'd like it to stop.
+BADGE: Eight places. I had to learn which side the forks go on once. She's got it right.
+BADGE: That's an awful lot of dinner for four people.
+TAPE: That fish is breathing when I breathe. Watch. ...See?
+TAPE: That metronome started up when I walked in. Did you do that?
 DARE: That fish has EYEBROWS!
 DARE: I call the BIG chair!
 
 REACTION: arrive, point
 [here: dining; if aunt is in dining]
-BADGE: She's counting the forks again. She got a different number.
-TAPE: Fork. Fork. Fork. Fork. She has a nice rhythm.
+BADGE: She's counting the forks again. She keeps getting a different number, and then she looks at us.
+TAPE: Fork. Fork. Fork. Fork. She's really got a rhythm going.
 DARE: Don't let her SEE you! She'll make you SIT!
 
 REACTION: arrive, point
 [here: yard]
-BADGE: That well needs a fence. And a sign. And a lawyer.
-BADGE: There is a worm in that sandbox. It is pretending to be sand. I shall pretend, too.
-BADGE: A back yard. Even the grass is behaving itself.
+BADGE: There ought to be a fence around that well. A kid could fall in there.
+BADGE: There's a worm in that sandbox. It thinks we can't see it. Just be nice.
+BADGE: Even the grass is all the same length. I want to go home.
 TAPE: Something under that sand just went "shhh."
-TAPE: Crickets, washing, and something at the bottom of that well, saying "what?"
-TAPE: It's quiet out here. The well is louder than it should be.
+TAPE: There's crickets, and there's the washing, and there's something way down that well that keeps saying "what?"
+TAPE: It's so quiet out here. How come I can still hear the hum?
 DARE: I bet I could jump ACROSS that well!
 DARE: There's a WORM in the SANDBOX! A big one! In SUNGLASSES!
-DARE: SHEETS! We could be GHOSTS! We could haunt them BACK!
+DARE: SHEETS! Let's be GHOSTS! Let's haunt them BACK!
 
 REACTION: arrive, point
 [here: landing]
-BADGE: Three doors, a ladder and a woman in oils. In that order of alarm.
-BADGE: Somebody hung that chute at exactly my height. I would rather they had not.
-TAPE: Two of those doors have a draft. The third one's holding its breath.
-TAPE: Creak. Creak. Creak. That was only two of my feet.
-DARE: A LADDER! There's a whole other floor of HOUSE!
+BADGE: That painting's looking at me. It was looking at you, and now it's looking at me.
+BADGE: That laundry chute's right at my height. That's kind of low for a laundry chute.
+TAPE: There's air coming under two of those doors. Put your hand there. The third one, nothing.
+TAPE: Creak, creak, creak. Hold on. I only took two steps.
+DARE: A LADDER! There's a whole other FLOOR!
 DARE: That painting BLINKED! She blinked FIRST! I WIN!
 
 REACTION: arrive, point
 [here: wickRoom]
-BADGE: Fourteen counts of theft, nicely mounted.
-BADGE: It is alphabetical. I hate that I am impressed.
-TAPE: Oh. Oh, this is the best room in the WORLD.
-TAPE: Nobody breathe. I'm getting the whole wall.
+BADGE: That's our neighbors' doorbell! And that's the dentist's! He's got EVERYBODY'S!
+BADGE: He's put them in alphabetical order. I don't want to like that. I really like that.
+TAPE: Oh. Oh, wow. This is the best room in the WORLD.
+TAPE: Nobody breathe for a second. I want to get the whole wall.
 DARE: BELLS! BELLS! BELLS!
-DARE: I'm going to push ALL of them. I'm going to push them with my FACE.
+DARE: I'm going to push ALL of them! I'm going to push them with my FACE!
 
 REACTION: arrive, point
 [here: study]
-BADGE: At last, somebody with a filing system.
-BADGE: He has numbered the dust.
-TAPE: That pen scratches like a mouse with a deadline.
-TAPE: There's breathing in that tube. It breathes when he writes.
-DARE: Boooooks. ...Hey! A TELESCOPE!
-DARE: He looks so TIRED! Somebody give that man a PILLOW!
+BADGE: Ooh, he's got everything in folders. Look at his folders.
+BADGE: Poor guy. There's thirty years of this stuff. Doesn't he get a day off?
+TAPE: Listen to that pen. He doesn't stop. He doesn't even stop to scratch.
+TAPE: There's something breathing in that tube. It stops when he stops writing.
+DARE: Books, books, books... Hey! A TELESCOPE!
+DARE: He looks so TIRED! Somebody get that man a PILLOW!
 
 REACTION: arrive, point
 [here: study; if uncleAsleep]
-BADGE: Tiptoe. That is thirty years of sleep, and he has only just started.
-TAPE: Zzz. Zzz-zzz. He harmonizes with the tube.
+BADGE: Tiptoe. He looks so much better already.
+TAPE: Zzz. Zzz-zzz. Aw. He whistles a little at the end.
 DARE: I'll be quiet! I'm BEING QUIET!
 
 REACTION: arrive, point
 [here: attic]
-BADGE: Nothing up here is labeled. This is where they keep what they are embarrassed about.
-BADGE: Watch your head. That is not a rule, it is only good advice.
-TAPE: It's raining up here, very quietly. It isn't raining.
-TAPE: The moon is in that window. It hums, too.
-DARE: An ATTIC! With a TRUNK! And a creepy little HOUSE! This place has EVERYTHING!
-DARE: I touched a cobweb with my MOUTH!
+BADGE: This is where they keep the stuff nobody's supposed to see. We've got a room like this. Ours has my dad's drums in it.
+BADGE: Watch your head. Ow. Watch YOUR head.
+TAPE: It sounds like rain up here. It's not raining, though. I checked.
+TAPE: The hum gets all the way up here. It's in the window. Put your hand on the glass.
+DARE: An ATTIC! There's a TRUNK! And a creepy little HOUSE! This place has EVERYTHING!
+DARE: I got a cobweb in my MOUTH! It's still IN there!
 
 REACTION: arrive, point
 [here: cellar; if gloom is 2; if not furnaceLit]
-BADGE: It is colder than it was. The carpet is worn in the shape of somebody listening.
-BADGE: I would like it noted that I came down here on purpose.
-TAPE: This is where the hum comes from. I've been standing on it all night.
-TAPE: There's an echo down here, and it answers late.
+BADGE: It's even colder than before. Look at the carpet. Somebody must stand there every single night.
+BADGE: I want everybody to remember I came down here on purpose.
+TAPE: This is where the hum's coming from. We've been walking around on top of it all night.
+TAPE: Hello? ...The echo's late. Echoes aren't supposed to be late.
 DARE: This is the WORST room! I LOVE it!
-DARE: Nobody do what it SAYS! ...I just sat down. Why did I sit DOWN?
+DARE: Nobody do what it SAYS! ...I sat down. Why did I sit DOWN?
 
 REACTION: arrive, point
 [here: cellar; if bossMuted; if not furnaceLit]
-BADGE: It is only a cellar now. A badly organized one.
-TAPE: Quiet. Just drips. I'll take drips.
-DARE: It's so much less SCARY now! That's kind of a SHAME!
+BADGE: It's just a cellar now. It's kind of a messy one.
+TAPE: It's just drips now. Drip, drip. That's nice.
+DARE: It's not even SCARY down here now! Aw!
 
 REACTION: arrive, point
 [here: cellar; if furnaceLit]
-BADGE: Who lit that? It says LEAVE IT OUT. Turn it off. Turn it OFF.
-TAPE: That's not fire. Fire crackles. That's just one note.
+BADGE: Who lit that? It says LEAVE IT OUT! Turn it off! Turn it OFF!
+TAPE: Fires crackle. That's not crackling. It's just one note.
 DARE: It's too BRIGHT! Where's the KNOB?
 
 REACTION: arrive, point
 [here: hall; knows sawRuin]
-BADGE: The front door was closer than that. I paced it out.
-TAPE: The clock's stopped. I can still hear it, though.
-DARE: The poster has more RULES on it! There's one with my NAME!
+BADGE: The front door used to be closer than that. I'm not kidding. I counted the steps.
+TAPE: That clock's stopped. I can still hear it ticking, though.
+DARE: There's more RULES on that poster now! One of them's got my NAME in it!
 
 REACTION: greet, point
-BADGE: There you are. I had you down as missing.
-BADGE: One, two. Good.
+BADGE: There you are! I was about to come looking for you.
+BADGE: One, two... okay, good.
 TAPE: I heard you coming. You breathe through your mouth.
-TAPE: Shh. ...Okay, go ahead.
-DARE: There you ARE! You missed the BEST bit!
+TAPE: Shh. ...Okay, you can talk.
+DARE: There you ARE! You missed the BEST part!
 DARE: BOO! ...Aw. You saw me.
 
 REACTION: greet, point
 [friends]
-BADGE: {you}! Now we are getting somewhere.
-TAPE: {you}. Good. It was too quiet, even for me.
-DARE: {you}! YES! The TEAM!
+BADGE: {you}! Oh, good, it's you.
+TAPE: Hey, {you}. It was too quiet. I didn't think I'd ever say that.
+DARE: {you}! YES!
 
 REACTION: greet, point
 [not speaking]
-BADGE: {you}. I see you are still at large.
-TAPE: {you}. I'm not saying anything. It's on purpose.
-DARE: Oh. {you}. I was just LEAVING. ...I'm not leaving. I got here FIRST.
+BADGE: Oh. Hi, {you}.
+TAPE: {you}. I'm not saying anything. I'm doing it on purpose.
+DARE: Oh. {you}. I was just LEAVING. ...No, YOU leave. I was here FIRST.
 
 REACTION: greet, point
 [if keptMe; here: porch; if aunt is in porch]
-BADGE: Don't stop. Don't wave. She has moved on to the gutters.
-TAPE: Psst. Keep walking. She took a breath, but it was only for the next part.
+BADGE: Don't stop, don't wave, just go! She's only up to the gutters!
+TAPE: Psst. Keep walking. She'll see you and start over.
 DARE: Save YOURSELVES! GO! ...No, wait, save ME!
 
 REACTION: greet, point
 [here: kitchen]
-BADGE: Don't touch anything. I've been looking at everything, very hard.
-TAPE: The pot said your name. I think. It has a lisp.
+BADGE: I haven't touched anything. I've been standing here with my hands in my pockets.
+TAPE: I think that pot just said your name.
 DARE: I looked in the POT! Don't look in the POT!
 
 REACTION: greet, point
 [here: landing]
-BADGE: She's been telling me how I ought to stand.
-TAPE: Don't knock on the third door. Something knocked back.
+BADGE: The lady in the painting keeps telling me how to stand.
+TAPE: Don't knock on the third door, okay? I did, and something knocked back.
 DARE: I had a staring contest with the PAINTING!
 
 REACTION: greet, point
 [here: wickRoom]
-BADGE: I keep finding bells I recognize.
-TAPE: I live here now. Bring my mail.
+BADGE: I keep finding bells I know. That one's my piano teacher's.
+TAPE: I live here now. Tell my mom.
 DARE: Push THAT one! It goes BZZZZZT!
 
 REACTION: greet, point
 [here: attic]
-BADGE: I've been putting the hats in order.
-TAPE: Shh. There's a clock ticking in that dollhouse.
+BADGE: I've just been tidying up a little. I can't help it, it's a mess up here.
+TAPE: Shh. There's a clock ticking in that dollhouse. Come and listen.
 DARE: I found a DEAD THING! It was a GLOVE!
 
 REACTION: greet, point
 [here: cellar; if gloom is 2; if not bossMuted]
-BADGE: Good. Rule eleven. Don't leave me alone with that again.
-TAPE: It's been whispering. It wants to know how many of us there are.
-DARE: It told me to STAND STRAIGHT! And I DID! I feel GROSS!
+BADGE: Oh, thank goodness. Don't leave me alone with that again.
+TAPE: It's been whispering. It keeps asking how many of us there are.
+DARE: It told me to STAND UP STRAIGHT! And I DID! I feel GROSS!
 
 REACTION: greet, point
 [here: cellar; if gloom is 1]
-BADGE: Who is that? Say something only you would say.
-TAPE: That's you, isn't it? There's somebody else breathing down here.
+BADGE: Who's that? Say something only you would know!
+TAPE: That's you, isn't it? Say it's you. There's somebody else breathing down here.
 DARE: AAH! ...Oh. Hi!
 
 REACTION: greet, point
 [knows sawRuin]
-BADGE: Oh, thank goodness. I'd got down to one.
-TAPE: Is that you? Really you? Say it into the microphone.
+BADGE: Oh, thank goodness. I thought I was the only one left.
+TAPE: Is that you? Is it really you? What's my sister's name?
 DARE: Don't go AWAY again. Okay?
 
 REACTION: greet, point
 [with everybody; not here: porch]
-BADGE: All three of us. Buddy check complete.
-TAPE: That's all of us. Say something, for the levels.
+BADGE: One, two, three. Good. That's everybody.
+TAPE: Hey, we're all here. Somebody say something. I want to get everybody.
 DARE: The whole GANG! Let's break a RULE!
 
 == A friend who saw that ==
 
 REACTION: aside, point
 [just saw sawFurnace]
-BADGE: {you}. The sign. It says it THREE TIMES, {you}.
-TAPE: That's not a fire sound. That's not any sound I've got.
+BADGE: {you}! The sign! It says it THREE TIMES, {you}!
+TAPE: That's not what a fire sounds like. What IS that?
 DARE: Turn it off. {you}, turn it OFF. I dare you. PLEASE.
 
 REACTION: aside, point
 [just saw sawRuin]
-BADGE: ...We were going to need that.
-BADGE: I am crossing that off the list. I am crossing a lot off the list.
-TAPE: That sounded important.
-TAPE: The house just laughed. Very low. Did you hear it?
+BADGE: ...Weren't we going to need that?
+BADGE: Oh no. Oh no, no, no. Okay. Let me think.
+TAPE: That sounded kind of important.
+TAPE: The house just laughed. Really low. Did you hear that?
 DARE: Uh-oh.
 DARE: ...Can we get another one?
 
 REACTION: aside, point
 [just saw gotOut]
-BADGE: {pal}! Four days! Did you brush your TEETH?
-TAPE: {pal}. Say something. ...Yep. That's {pal}.
+BADGE: {pal}! It's been four DAYS! Your mom thinks you're at MY house!
+TAPE: {pal}? Say something. ...Yep. That's {pal}.
 DARE: {pal}! You're OUT! Was it AWFUL? Tell me EVERYTHING!
 
 REACTION: aside, point
 [just saw shutItUp]
-BADGE: Thirty years, and nobody ever thought to just stop listening.
-BADGE: Order. Real order. The kind without orders.
-TAPE: ...Oh, listen to that. It's stopped.
-TAPE: The hum is gone. My ears feel bigger.
+BADGE: That's it? That's all it took? They've been doing what it says for thirty YEARS!
+BADGE: It's so quiet. I don't know what to do with my hands.
+TAPE: ...Oh, listen. It stopped.
+TAPE: The hum's gone. I didn't know how loud it was.
 DARE: HA! TAKE that!
 DARE: {you}, that was the coolest thing I've ever SEEN!
 
 REACTION: aside, point
 [just saw sheCame]
-BADGE: Well done, {you}. Keep nodding. We'll be quick.
-TAPE: Got her. That's {you} gone for an hour. Kitchen's clear.
+BADGE: That's great, {you}! Just keep nodding! We'll be quick!
+TAPE: She's got {you}. She's started on 1871. We've got ages. Go look in the kitchen.
 DARE: She GOT {you}! Run! To the KITCHEN! While she's TALKING!
 
 REACTION: aside, point
 [just saw hookEmpty]
-BADGE: I am going to put it back afterwards. I am going to TRY.
-TAPE: Ting. Off the hook, clean as a whistle.
+BADGE: We're putting that back after. Okay? We're putting it back.
+TAPE: *ting* Wow. She's still going on out there. She didn't hear a thing.
 DARE: GOT it! We're BURGLARS!
 
 REACTION: aside, point
 [just saw lineUp]
-BADGE: That is a working telephone. In THIS house. You should get a badge.
-TAPE: *bzzzzzz* Oh, that's lovely. That's a dial tone.
-DARE: Call somebody! Call ANYBODY! Order a PIZZA!
+BADGE: That's a phone! That's a phone that works! Somebody call my dad!
+TAPE: *bzzzzzz* Oh, that's so nice. That's a real dial tone.
+DARE: Call somebody! Call ANYBODY! Get a PIZZA!
 
 REACTION: aside, point
 [just saw lightUp]
-BADGE: Oh. I preferred it when I couldn't see that.
-TAPE: So THAT is what has been humming.
+BADGE: Oh. Oh, I liked it better dark.
+TAPE: THAT'S what's been humming?
 DARE: WOW! It's so much WORSE! It's GREAT!
 
 REACTION: aside, point
 [just saw wickHappy]
-BADGE: A satisfied customer.
-TAPE: Do it again. Ring it again.
-DARE: I want a bell ROOM! I want a room of ONLY BELLS!
+BADGE: Aw. He's so happy. Whose bell WAS that?
+TAPE: Ring it again. Please? Just once more.
+DARE: I want a bell ROOM! I want a room that's ONLY BELLS!
 
 REACTION: aside, point
 [just saw lodgerHappy]
-BADGE: Sweet dreams. Whoever you are.
-TAPE: Shh. Finally, somebody who gets it.
+BADGE: Sweet dreams. I never got your name.
+TAPE: Shh. Let them sleep. I'd want somebody to let me sleep.
 DARE: NIGHT NIGHT! ...Oops. Night night.
 
 REACTION: aside, point
 [just saw uncleDown]
-BADGE: He even sleeps in straight lines.
-TAPE: That's a B flat snore. Good, deep, no rattle.
+BADGE: Should we take his glasses off? I'm going to take his glasses off.
+TAPE: That's a good snore. That's a B flat.
 DARE: TIMBER!
 
 REACTION: aside, point
 [just saw slyHidden]
-BADGE: Very convincing. I mean, who said that?
-TAPE: Shh. If you listen closely, you can hear a worm being smug.
+BADGE: Wow. Where'd Sly go? I can't see Sly anywhere. Can you guys?
+TAPE: Shh. Sly's giggling.
 DARE: Where did SLY go? HA! Wink, wink!
 
 REACTION: aside, point
 [just saw frameLevel]
-BADGE: Level. Oh, that's level. Look at that.
+BADGE: Look at that. That's level. Oh, that's so level.
 TAPE: She stopped creaking.
-DARE: It looks the SAME! ...No! No, it looks GREAT!
+DARE: It looks the SAME! ...I mean, no! It looks GREAT!
 
 REACTION: aside, point
 [just saw tankEmpty]
-BADGE: Wash that arm. Wash it twice.
-TAPE: I got the splash AND the scream. It's a perfect take.
+BADGE: You're washing that arm. I mean it. With soap.
+TAPE: I got the splash AND the scream. That was perfect.
 DARE: Did it hurt? Can I go NEXT?
 
 REACTION: aside, point
 [just saw closetTalked]
-BADGE: It curtsied. The closet curtsied.
-TAPE: She'd have done it with more sigh. But it bought it.
+BADGE: It bowed. Did that closet just BOW to you?
+TAPE: She'd have sighed more. It bought it, though.
 DARE: Do me! Do ME next! Say WIPE YOUR FEET!
 
 REACTION: aside, point
 [just saw cellarWide]
-BADGE: Handrail. Everybody use the handrail.
-TAPE: That's one long, slow breath out.
+BADGE: Everybody hold the handrail. Hold the handrail, {dare}.
+TAPE: Listen to that. It's like it was holding its breath.
 DARE: Me FIRST! ...Actually, you can go first.
 
 == Somebody is missing ==
 
 REACTION: aside, point
 [just saw missedThem]
-BADGE: Buddy check. One. Two. ...One. Two. {them}?
-TAPE: {them}? ...I had {them}'s footsteps. I had them a second ago.
-DARE: Very FUNNY, {them}! ...You can come out now. ...{them}?
+BADGE: Okay, buddy check. One. Two. ...One, two. Where's {them}?
+TAPE: {them}? ...I could hear {them} walking. I could hear it just a second ago.
+DARE: Very FUNNY, {them}! ...Okay, you can come out now. ...{them}?
 
 REACTION: chat, point
 [knows missedThem; if lostThem]
-BADGE: I keep writing "3" and having to cross it out.
-BADGE: I promised {them}'s dad. I shook hands on it, {you}.
-BADGE: There's a badge for finding people. I have it. It doesn't seem to matter.
-TAPE: I've still got {them} on side A. I'm not playing it. I just checked it's there.
-TAPE: I can hear {them}. Behind the wallpaper. Not words. Just breathing.
-TAPE: Keep talking, {you}. I like to know where you are.
-DARE: {them} dared me to go last once. I should have gone FIRST.
+BADGE: I keep writing down "3" and having to cross it out.
+BADGE: I told {them}'s dad I'd look after everybody. We shook hands on it, {you}.
+BADGE: I've got a badge for finding people. They just hid behind a tree, though.
+TAPE: I've still got {them} on side A. I'm not going to play it. I just checked it's there.
+TAPE: I can hear {them}. It's behind the wallpaper. It isn't words or anything. It's just breathing.
+TAPE: Keep talking, {you}. It doesn't matter what about.
+DARE: {them} dared me to go last once. I should've gone FIRST.
 DARE: This isn't fun anymore, {you}. I want {them} back.
 DARE: I'm not doing any more dares. ...Unless it gets {them} back.
 
 REACTION: greet, point
 [knows missedThem; if lostThem]
-BADGE: Two. Still two. Good.
+BADGE: Two. Okay. Still two.
 TAPE: I knew it was you. I counted the steps. Don't do that again.
 DARE: You came BACK! Don't go anywhere! I mean it!
 
 REACTION: arrive, point
 [if lostThem; here: hall]
 BADGE: There's a new name in the guest book. I'm not going to look. It starts like {them}'s.
-TAPE: The house hums in four notes now. It was three. The new one sounds like {them}.
-DARE: Is that {them}'s shoe? ...No. No, it's just a shoe. There's lots of shoes.
+TAPE: The hum's got another note in it now. It sounds like {them}.
+DARE: Is that {them}'s shoe? ...No. It's just a shoe. How come there's so many shoes?
 
 REACTION: notice, point
 [if lostThem]
-AUNT: Such a well-behaved child, that {them}. So quiet, now. More soup, dear?
-UNCLE: It says to put {them} down as "staying." I've put it down. I'm sorry. I've put it down.
-WICK: Weren't there three of you? This house does that. I tied a bell on ME.
-SLY: I can feel footsteps, you know. There were six feet. I'm getting four. Where's {them}?
-PORTRAIT: I saw where {them} went. I see everything from here. You would not thank me.
+AUNT: Such a well-behaved child, that {them}. So quiet now. More soup, dear?
+UNCLE: It says to put {them} down as "staying." So I've put it down. I'm sorry. I'm so sorry.
+WICK: Weren't there three of you? This house does that. That's why I tied a bell on ME.
+SLY: I can feel footsteps, you know. There were six feet before. Now I'm getting four. Where's {them}?
+PORTRAIT: I saw where {them} went. I see everything from up here. You wouldn't thank me for telling you.
 
 REACTION: lookBack, point
 [if lostThem]
-BADGE: I'm not signing us out. There's still one of us in there.
-TAPE: I'm leaving the tape running. In case {them} says something.
+BADGE: We can't go home. {them}'s still in there. What do we tell {them}'s dad?
+TAPE: I'm leaving the tape running on the porch. In case {them} says something.
 DARE: We're coming BACK, {them}! You hear me? That's a DARE!
 
 == Grown-ups ==
 
 REACTION: notice, point
-AUNT (plaid): Flannel! You will blend right in with the guest room curtains, dear.
+AUNT (plaid): Flannel! It's just like the guest room curtains, dear. I'd lose you in there.
 AUNT (scout): A little sash! How nice. Is there a badge for finishing your soup?
-AUNT (skeleton): You are nothing but bones, dear! Sit. Eat.
-AUNT (pajamas): Already in your pajamas! Then you ARE staying the night, dear. I did tell them.
-AUNT (cape): A cape at the table, dear? Do tuck it in. Things grab.
+AUNT (skeleton): You're nothing but bones, dear! Sit down. Eat.
+AUNT (pajamas): Pajamas already! Then you ARE staying the night, dear. I did tell them you would.
+AUNT (cape): A cape at the table, dear? Tuck it in. Things grab.
 AUNT (velvet): What a sweet velvet dress. The dolls upstairs will want to know who made it.
-AUNT (trenchcoat): Let me take your coat, dear. No? The last one said no, too. It is a lovely coat closet.
+AUNT (trenchcoat): Let me take your coat, dear. No? The last one said no, too. It's still in the closet. The coat is.
 AUNT (suit): A funeral suit! How thoughtful. Whose is it, dear? Nobody tells me anything.
 
 REACTION: notice, point
-UNCLE (plaid): "Item: one grid, wearable." Oh, I like that. It is like a form.
-UNCLE (scout): "Item: one sash, with badges." I would give my pen arm for a badge in napping.
-UNCLE (skeleton): "Item: bones." Good heavens. I thought that you were my reflection.
-UNCLE (pajamas): "Item: pajamas, striped." I had pajamas once. I had a bed to go with them.
-UNCLE (cape): "Item: one cape." It has underlined that twice. I think that it wants one.
-UNCLE (velvet): "Item: velvet, black." It wrote that very neatly. It is trying to impress you.
-UNCLE (trenchcoat): "Item: one coat. Contents: unknown." Please do not tell me. I would have to list them.
-UNCLE (suit): "Item: one mourner." Oh dear. Is it somebody I have an entry for?
+UNCLE (plaid): "Item: one grid, wearable." Oh, I like that. I could file things in that.
+UNCLE (scout): "Item: one sash, with badges." You haven't got a spare one for sleeping, have you?
+UNCLE (skeleton): "Item: bones." Oh! Good heavens. I thought you were the mirror.
+UNCLE (pajamas): "Item: pajamas, striped." I had pajamas. I had a bed, too. I think it's under the 1970s.
+UNCLE (cape): "Item: one cape." It's made me underline that twice. I think it wants one.
+UNCLE (velvet): "Item: velvet, black." It wants me to tell you it looks very nice. It never says that.
+UNCLE (trenchcoat): "Item: one coat. Contents: unknown." Please don't tell me. I'd have to list them.
+UNCLE (suit): "Item: one mourner." Oh, dear. Who is it? Have I got an entry for them?
 
 REACTION: notice, point
-WICK (plaid): You look like a cozy sofa. Do you squeak?
+WICK (plaid): You look like a big cozy couch. Do you squeak?
 WICK (scout): Do you go door to door? Can I come? I only want to do the DING part.
-WICK (skeleton): You would make a wonderful xylophone.
-WICK (pajamas): Pajamas! Did I wake you? I wake everybody. DING! Sorry. DING!
-WICK (cape): If you had a bell on that cape, people would know when to gasp.
-WICK (velvet): That dress is so quiet! It does not jingle at ALL. I could fix that.
-WICK (trenchcoat): What is under the coat? Is it bells? You can tell me if it is bells.
-WICK (suit): Is it a funeral? They have the BIG bells at those. The slow ones. Bong. Bong.
+WICK (skeleton): You'd make such a good xylophone!
+WICK (pajamas): Pajamas! Did I wake you up? I wake everybody up. DING! Sorry. DING!
+WICK (cape): You should put a bell on that cape! Then people would know you're coming!
+WICK (velvet): That dress is so quiet! It doesn't jingle at ALL. I could fix that.
+WICK (trenchcoat): What've you got under that coat? Is it bells? You can tell me if it's bells.
+WICK (suit): Is there a funeral? They have the BIG bells at those. The slow ones. Bong. Bong.
 
 REACTION: notice, point
-PORTRAIT (plaid): I was nearly painted in plaid. The artist ran out of straight.
-PORTRAIT (scout): Badges! One of those had better be for straightening.
-PORTRAIT (skeleton): I sat for this portrait for nine weeks. I looked much like that by the end.
-PORTRAIT (pajamas): Stripes, and every one of them vertical. At last, somebody has made an effort.
-PORTRAIT (cape): I was painted in a cape. Mine did not have a price tag on it.
-PORTRAIT (velvet): Velvet! Finally, a guest who might be hung in a hallway.
-PORTRAIT (trenchcoat): That coat is wearing YOU. And the hem is crooked.
-PORTRAIT (suit): A proper dark suit. The tie is a clip. I can tell from here. I can always tell.
+PORTRAIT (plaid): They wanted to paint me in plaid. He couldn't get the lines straight. You can imagine.
+PORTRAIT (scout): Badges! I hope one of those is for straightening.
+PORTRAIT (skeleton): I sat for this portrait for nine weeks. I looked a good deal like that by the end.
+PORTRAIT (pajamas): Stripes, and nice straight ones. Somebody's made an effort.
+PORTRAIT (cape): I wore a cape once. Mine didn't have the price tag on it.
+PORTRAIT (velvet): Velvet! Now that's how one dresses to be hung in a hallway.
+PORTRAIT (trenchcoat): That coat's wearing YOU. And the hem is crooked.
+PORTRAIT (suit): A proper dark suit. The tie's a clip-on. I can tell from here.
 
 REACTION: notice, point
-SLY (plaid): You'd vanish against a picnic. Remember that.
-SLY (scout): Is there a badge for hiding? Do I have it? Have you SEEN me not have it?
-SLY (skeleton): Bones on the OUTSIDE? I don't even have them on the inside.
-SLY (pajamas): Pajamas. Clever. If they catch you, you're sleepwalking. I'm stealing that.
+SLY (plaid): If you lay down on a picnic, nobody'd ever find you. I'm just saying.
+SLY (scout): Is there a badge for hiding? Have I got one? You wouldn't know, would you? 'Cause you can't see me.
+SLY (skeleton): You've got your bones on the OUTSIDE? I haven't even got any on the inside.
+SLY (pajamas): Pajamas. Oh, that's smart. If they catch you, you were sleepwalking. I'm using that.
 SLY (cape): Swoosh. Do it again. Swoosh. Okay, but can you do it LYING DOWN?
-SLY (velvet): Black velvet. At night. I can only see your socks. Lose the socks.
-SLY (trenchcoat): Big coat, big collar. You look exactly like somebody who's hiding. Rookie.
-SLY (suit): Somebody die? Don't look at me. Nobody can.
+SLY (velvet): Black velvet, at night. That's pro. I can see your socks, though. Lose the socks.
+SLY (trenchcoat): Big coat, big collar. You look like somebody who's hiding, kid. You've got to look like NOBODY.
+SLY (suit): Aw, did somebody die? Don't look at me. I mean, you can't.
 
 REACTION: notice, point
 [if furnaceLit]
-AUNT: It is getting warm, isn't it, dear? It has not been warm since... Oh. Oh, no. WHO lit it?
+AUNT: It's getting warm, isn't it, dear? It hasn't been warm since... Oh. Oh, no. WHO lit it?
 
 REACTION: notice, point
 [if ruined]
-AUNT: I have put out the good plates, dear. I had a feeling that you would be staying.
+AUNT: I've put out the good plates, dear. I had a feeling you'd be staying.
 
 REACTION: notice, point
 [if bossMuted]
-AUNT: Nobody has told me what to cook. I've made toast. I don't know why. I think I LIKE toast.
+AUNT: Nobody's told me what to cook, dear. So I made toast. I think I LIKE toast.
 
 REACTION: notice, point
 [if cellarOpen]
-AUNT: There is a draft from the cellar, dear. Somebody has been where they should not. I do hope they wiped their feet.
+AUNT: There's a draft coming from the cellar, dear. I do hope whoever it is wiped their feet.
 
 REACTION: notice, point
 [if gotHook]
-AUNT: My hook feels lighter, dear. You would not know anything about that. Would you?
+AUNT: Something's gone from my hook, dear. You wouldn't know anything about that. Would you?
 
 REACTION: notice, point
 [if furnaceLit]
-UNCLE: It has stopped giving orders. It only says "warm." "Warm. Warm. Warm." I do not care for that at all.
+UNCLE: It's stopped giving orders. It just says "warm." "Warm. Warm. Warm." I don't like that at all.
 
 REACTION: notice, point
 [if ruined]
-UNCLE: It just said "good." It has never said "good." What did you DO?
+UNCLE: It just said "good." In thirty years it's never said "good." What did you DO?
 
 REACTION: notice, point
 [if bossMuted]
-UNCLE: It has gone quiet. I've been sitting here with my pen up. I don't know how to put it down.
+UNCLE: It's gone quiet. I've been sitting here with my pen up. Can I put it down? Who do I ask?
 
 REACTION: notice, point
 [if gloom is 2]
-UNCLE: It says there is a light on in the cellar. It says it does not like your tone.
+UNCLE: It says somebody's put a light on in the cellar. It says it can see your shoes now, and they're filthy.
 
 REACTION: notice, point
 [if furnaceLit]
-WICK: All my bells are humming. I did not push any. ALL my bells are humming.
+WICK: All my bells are humming. I didn't push any. ALL of them are humming.
 
 REACTION: notice, point
 [if ruined]
-WICK: Something rang just now. It wasn't one of mine. It was more of a gong.
+WICK: Something rang just now. It wasn't one of mine. It was sort of a gong.
 
 REACTION: notice, point
 [if aunt is in porch]
-WICK: Did you hear that? That was OUR bell! I've never dared take that one.
+WICK: Did you hear that? That was OUR bell! I've never dared take that one!
 
 REACTION: notice, point
 [if bossMuted]
@@ -788,78 +788,78 @@ WICK: It's so quiet! You can hear every single DING!
 
 REACTION: notice, point
 [if furnaceLit]
-SLY: My sand's hot. Not beach hot. The other kind. Did somebody touch something?
+SLY: My sand's hot. I don't mean beach hot. Did somebody touch something?
 
 REACTION: notice, point
 [if ruined]
-SLY: I felt the house laugh. Right through the sand. Houses shouldn't laugh.
+SLY: I felt the house laugh. It came right up through the sand. I don't want to talk about it.
 
 REACTION: notice, point
 [if aunt is in porch]
-SLY: She's out front, isn't she? One foot taps when she gets to the gutters.
+SLY: She's out front, isn't she? I can feel her foot tapping. She does that when she gets to the gutters.
 
 REACTION: notice, point
 [if bossMuted]
-SLY: The hum stopped! Do you know how hard it is to sneak around with a HUM?
+SLY: The hum stopped! You know how hard it is to sneak around with a HUM going?
 
 REACTION: notice, point
 [if furnaceLit]
-PORTRAIT: My varnish is running. In 1957 my varnish ran. I remember what came next.
+PORTRAIT: My varnish is running. It ran in 1957, too. Get out of the house, children.
 
 REACTION: notice, point
 [if ruined]
-PORTRAIT: They are measuring for a new frame downstairs. A group portrait. I am so sorry.
+PORTRAIT: They're measuring for a new frame downstairs. A big one. I'm so sorry.
 
 REACTION: notice, point
 [if bossMuted]
-PORTRAIT: It has stopped. Thirty years I told them. "Do not bring that thing into the house." Nobody listens to a painting.
+PORTRAIT: It's stopped. I told them. Thirty years ago I said, "Don't bring that thing in the house." Nobody listens to a painting.
 
 REACTION: small, point
-AUNT: Are you staying for dinner, dear? That was not a question.
-AUNT: I do not make the rules, dear. I only laminate them.
-AUNT: We never lock the front door. We have never needed to.
-AUNT: Your friend is no trouble at all. Such a good eater. No choice, really.
-AUNT: If you hear humming, dear, hum along. It is only polite.
-
-REACTION: small, point
-[if bossMuted]
-AUNT: I might go OUT, dear. Just to the gate. Just to see what a gate is like.
-AUNT: What do I want? Nobody has asked me that since 1957. ...I want a sandwich.
-
-REACTION: small, point
-UNCLE: "Monday, more of the same." It is very fond of that one.
-UNCLE: It said I could stop when I ran out of ink. Then it sent for ink.
-UNCLE: I was only going to do this for a week.
-UNCLE: Do not listen to the tube. I listened to the tube. Look at my HANDS.
+AUNT: You'll be staying for dinner, dear.
+AUNT: I don't make the rules, dear. I just keep them dusted.
+AUNT: We never lock the front door, dear. People come in on their own.
+AUNT: Your friend's been no trouble at all. Such a good eater, once we explained.
+AUNT: If you hear humming, dear, just hum along. It's easier.
 
 REACTION: small, point
 [if bossMuted]
-UNCLE: I wrote my own name. I had to look up how it goes.
-UNCLE: I have thirty years of minutes. That is only about a week of hours, if you leave out the soup.
+AUNT: I might go OUT, dear. Just to the gate. I've always wondered what's on the other side of it.
+AUNT: What do I want? Nobody's asked me that since 1957. ...I think I want a sandwich.
 
 REACTION: small, point
-WICK: I always leave a card! It says 'thank you for the ding.'
-WICK: Do you know what the best part of a doorbell is? It's the DONG.
-WICK: I don't do knockers. Anybody can do knockers.
-WICK: They're not stolen. They're rescued. From being pushed by STRANGERS.
+UNCLE: "Monday, more of the same." I've written that one fifteen hundred times.
+UNCLE: It said I could stop when I ran out of ink. Then it sent for more ink.
+UNCLE: I was only going to do this for a week. I was going to be a dentist.
+UNCLE: Don't ever listen to that tube. I listened to it once. Look at my HANDS.
 
 REACTION: small, point
-PORTRAIT: Stand up straight. One of us ought to.
-PORTRAIT: I was painted from my good side. They hung me on the other one.
-PORTRAIT: My eyes do not follow you. YOU keep walking past.
-PORTRAIT: I have looked at that wallpaper since 1911. We are not on speaking terms.
+[if bossMuted]
+UNCLE: I wrote my own name just now. I had to look up how it's spelled.
+UNCLE: I've got thirty years of minutes here. Do you think anybody would want them?
+
+REACTION: small, point
+WICK: I always leave a card! It says "thank you for the ding."
+WICK: You know what the best part of a doorbell is? Everybody says the ding. It's the DONG!
+WICK: I don't do knockers. You can't hear a knocker once you get it home.
+WICK: They're not stolen! They're just visiting! For good!
+
+REACTION: small, point
+PORTRAIT: Stand up straight, child. One of us ought to.
+PORTRAIT: I was painted from my good side. Then they hung the lamp on the other one.
+PORTRAIT: I'm not following you with my eyes. YOU keep walking back and forth.
+PORTRAIT: I've been looking at that same wallpaper since 1911. I've counted the ducks. There are four hundred and six.
 
 REACTION: small, point
 [if frame is 1]
-PORTRAIT: Level! I can see the whole landing! It is dreadful. I love it.
-PORTRAIT: So THAT is what the floor looks like.
+PORTRAIT: I'm level! I can see the whole landing! It's dreadful! I love it!
+PORTRAIT: So THAT'S what the floor looks like.
 
 REACTION: small, point
-SLY: You didn't see me. You're still not seeing me. Keep it up.
+SLY: You didn't see me. You're still not seeing me. Yeah, that's good, keep that up.
 SLY: This is the biggest desert on the hill. It's four feet wide.
-SLY: I sneak up on things. Mostly the well.
-SLY: One day I'll be as long as a train. I'm as long as a lunch right now.
-SLY: Eight inches of sand and a dream. That's all I've got.
+SLY: I sneak up on stuff. Mostly the well.
+SLY: One day I'm going to be as long as a train. Right now I'm about as long as a lunch.
+SLY: It's only eight inches deep in here. You've got to be good to hide in eight inches.
 SLY: I'm not allowed past the fence. Mom's a light sleeper.
 
 REACTION: small, point
@@ -867,115 +867,115 @@ REACTION: small, point
 SLY: Nobody's telling me to stay in the box anymore. ...I like the box.
 
 REACTION: small, point
-PAL IN: There are nineteen mints in here. There were forty. It was a long Wednesday.
-PAL IN: They're not mean! They just keep TUCKING ME IN!
-PAL IN: I only wanted to call for a ride. My bike had a FLAT.
-PAL IN: Every hour she asks if I'd like more pillows. I have a WALL of pillows.
+PAL IN: There's nineteen mints in here. There used to be forty. Wednesday was a really long day.
+PAL IN: They're not even mean! They just keep TUCKING ME IN!
+PAL IN: I just wanted to call for a ride. My bike got a FLAT.
+PAL IN: Every hour she asks me if I'd like more pillows. I've got a WALL of pillows. I built a FORT.
 
 == Things that don't work ==
 
 REACTION: noPickup, point
-BADGE: Leave a place as you found it. This place is not making it easy.
-BADGE: It would crease my {badge.garment}.
-BADGE: That belongs to somebody. Somebody ODD.
-BADGE: Too heavy. I would need a buddy, and a form.
-TAPE: No. It'd clank.
-TAPE: I've got a tape recorder. My arms are spoken for.
-TAPE: It creaked when I touched it. It meant it.
-TAPE: It's stuck down. It's humming, too.
-DARE: I can't lift it! I tried with my TEETH!
-DARE: It's STUCK! I even said please! I never say PLEASE!
-DARE: Too BIG! It would never fit up my {dare.garment}!
+BADGE: We should leave their stuff where it is. I mean, most of it.
+BADGE: It'd get my {badge.garment} all dirty.
+BADGE: That's somebody's. I don't want them coming to my house to get it back.
+BADGE: It's way too heavy. My back hurts just looking at it.
+TAPE: No, it'd clank. They'd hear us.
+TAPE: I'm already carrying the tape recorder. You take it.
+TAPE: It creaked when I touched it. I'm going to leave it alone.
+TAPE: It won't come off. And it's humming.
+DARE: I can't lift it! I even tried with my TEETH!
+DARE: It's STUCK! I said please and EVERYTHING!
+DARE: It's too BIG! I tried to get it up my {dare.garment}!
 DARE: Nah. It's not even GROSS.
 
 REACTION: noUse, point
-BADGE: That is not the approved use of either of those.
-BADGE: There is a badge for improvising. That would lose it for me.
-BADGE: I cannot see how that would help. I made a small chart.
-BADGE: No. Safety first. Then sense.
-TAPE: That'd make a terrible noise. The boring kind.
-TAPE: *tap* *tap* No. Nothing.
-TAPE: Those two don't go together. You can hear it.
-TAPE: I tried. It's on the tape. We'll laugh about it later.
+BADGE: I don't think that's what either of those are for.
+BADGE: I tried it this way, and I tried it that way. It doesn't do anything.
+BADGE: I don't see how that'd help {pal}.
+BADGE: No. Somebody'd lose a finger.
+TAPE: No, that'd make a horrible noise. And not a good horrible noise.
+TAPE: *tap* *tap* Nope. Nothing.
+TAPE: Those two don't go together.
+TAPE: I tried it. It's on the tape. Don't ever play that part.
 DARE: I smashed them TOGETHER! Nothing!
 DARE: Even I'M not doing that!
 DARE: Boring! Try it on something that BITES!
 DARE: It just sort of SAT there!
 
 REACTION: noOpen, point
-BADGE: It does not open. I checked for a latch, twice.
-BADGE: That is not a door. Not everything here is a door. Only most of it.
-BADGE: Sealed. Properly, too. I approve.
-TAPE: No click. If it doesn't click, it doesn't open.
-TAPE: It's solid. Knock on it. Hear that? Solid.
-TAPE: There's nothing in there. You'd hear it rolling.
+BADGE: It doesn't open. I looked for a latch and everything.
+BADGE: That's not a door. I know, I thought so, too.
+BADGE: It's shut really tight. They probably had a reason.
+TAPE: I don't hear a click. I don't think it opens.
+TAPE: It's solid. Knock on it. See?
+TAPE: I shook it, and nothing rattled. I don't think there's anything in there.
 DARE: I PULLED and I PULLED!
 DARE: It won't open! What's it HIDING?
-DARE: No lid! No door! No FUN!
+DARE: It hasn't even got a LID!
 
 REACTION: noGive, point
-BADGE: A kind thought. It has nowhere to put it.
-BADGE: I offered. It did not say thank you, so I took it back.
-BADGE: Gifts should be useful. That was neither.
-TAPE: It said nothing. I listened.
-TAPE: No takers. That's a wrap.
-TAPE: I held it out. We both just stood there.
-DARE: It doesn't WANT it! Its LOSS!
-DARE: HERE! CATCH! ...It did not catch.
-DARE: It's no good at presents!
+BADGE: It was a nice idea. I don't think it wants it.
+BADGE: I held it out for a while. I felt kind of silly.
+BADGE: We should hang on to that. We might need it.
+TAPE: It didn't say anything. I don't know what I was waiting for.
+TAPE: Nope. Doesn't want it.
+TAPE: I held it out, and we both just stood there.
+DARE: It doesn't WANT it! Fine! MORE FOR ME!
+DARE: HERE! CATCH! ...It didn't catch.
+DARE: It's really BAD at presents!
 
 REACTION: noPush, point
-BADGE: It is exactly where it should be. I would leave it.
-BADGE: Lift with the knees. ...No. It is not going anywhere.
-BADGE: I moved it a quarter of an inch. Then I moved it back.
-TAPE: *scrape* Ugh. No. That sound is staying off the tape.
-TAPE: It won't budge. It grunted, though.
-TAPE: I leaned on it. It leaned on me. We're even.
+BADGE: It's right where it's supposed to be. We'd have to put it back.
+BADGE: You're supposed to lift with your knees. ...Nope. It's not going anywhere.
+BADGE: I moved it about a quarter of an inch. Then I felt bad, and I moved it back.
+TAPE: *scrape* Ugh. No. I hate that one.
+TAPE: It won't budge. I think it grunted, though.
+TAPE: I leaned on it. Nothing.
 DARE: HNNNNNGH! ...Nope!
-DARE: I ran at it! From over THERE! Did you SEE?
+DARE: I ran at it! From all the way over THERE! Did you SEE?
 DARE: It's WINNING!
 
 REACTION: noFix, point
-BADGE: It isn't broken. It's only old. There's a difference, and a badge.
-BADGE: I tightened it. It was not loose. I feel better anyway.
-TAPE: Sounds fine to me.
-TAPE: If it's not rattling, leave it.
+BADGE: It isn't broken. It's just old. My grandma says that about her car.
+BADGE: I tightened a screw. It wasn't loose. I just like doing it.
+TAPE: It sounds okay to me.
+TAPE: It's not rattling. My dad says if it's not rattling, leave it alone.
 DARE: I hit it! It was ALREADY working!
-DARE: I could fix it, but I'd have to break it FIRST!
+DARE: I can fix it! But I've got to break it FIRST!
 
 == The last word ==
 
 REACTION: lookBack, point
-BADGE: Everybody accounted for. Home by breakfast. I will need a bigger sash.
-BADGE: I am leaving them a list of better rules. Number one: open a window.
+BADGE: We got everybody. We got everybody! I'm going to need a bigger sash.
+BADGE: I left them a list of better rules. The first one's "open a window."
 BADGE: {light.thanks}
-TAPE: I got the whole night on tape. ...I had it on pause.
-TAPE: One long, quiet, ordinary night. I'm going to play it at parties.
-TAPE: Listen. No humming. That's what a house is supposed to sound like.
+TAPE: I got the whole night on tape. ...Aw, no. Aw, NO. It was on pause.
+TAPE: I'm going to play this at every sleepover for the rest of my life.
+TAPE: Listen. No humming. That's just a regular old house now.
 DARE: Can we come back TOMORROW?
 DARE: Best house EVER! I want to be buried here! Not YET!
 DARE: I dare us to do it AGAIN!
 
 REACTION: lookBack, point
 [knows heldMe]
-BADGE: And I now know a great deal about gutters. That goes on the sash.
-TAPE: And I have forty minutes of Aunt Verity on drains. Side A AND side B.
-DARE: And I survived the CURTAIN SPEECH! Nobody can ever scare me AGAIN!
+BADGE: And I know all about gutters now. My dad's going to be so happy.
+TAPE: And I've got forty minutes of Aunt Verity on drains. Anybody want a copy?
+DARE: And I got through the CURTAIN SPEECH! Nobody can ever scare me AGAIN!
 
 REACTION: lookBack, point
 [knows uncleDown]
-BADGE: Somebody put a blanket on Uncle Orrin. He has earned it.
-TAPE: I'm leaving Uncle Orrin the lullaby side.
+BADGE: I put a blanket on Uncle Orrin. He didn't even twitch.
+TAPE: I left Uncle Orrin one of my tapes. It's just rain. He'll like it.
 DARE: Uncle Orrin slept through the WHOLE THING!
 
 REACTION: lookBack, point
 [knows slyHidden]
-BADGE: I waved at the sandbox. Nobody waved back. Very professional, Sly.
-TAPE: There's a whisper on the tape. It says 'you never saw me.'
+BADGE: I waved at the sandbox. Nobody waved back. I think that means Sly's happy.
+TAPE: There's a whisper at the end of the tape. It says "you never saw me."
 DARE: BYE, SLY! ...I mean, bye, NOBODY!
 
 REACTION: lookBack, point
 [knows wickHappy]
-BADGE: I made Cousin Wick promise to give one back. One. It is a start.
-TAPE: I'm coming back on Saturdays. For the bells.
-DARE: Cousin Wick is coming to MY house! ...I should hide our doorbell.
+BADGE: I made Cousin Wick promise to give one back. Just one. He's picking which.
+TAPE: I'm coming back on Saturdays. Wick said I could. For the bells.
+DARE: Cousin Wick's coming over to MY house! ...I'd better hide our doorbell.

@@ -12,326 +12,326 @@
 == The first minute ==
 
 REACTION: firstLook, point
-NANA: Oh, isn't it cozy? And isn't it cold? Everybody keep your {nana.garment} on. Did we all bring a spare?
-NANA: Good evening, everybody. Thank you for having us. ...They're all looking at the plates.
-NANA: Nana said, "Take a sweater." I've got four on. I should have listened, and taken five.
-NANA: Twelve plates, and eleven people. Nana would just say that somebody's brought a friend.
+NANA: Oh, isn't it cozy? And isn't it freezing? Keep your {nana.garment} on, everybody, until we know where the draft is.
+NANA: Good evening, everybody. Thank you for having us. ...They're not looking at us. They're all looking at the plates.
+NANA: Nana said to bring a sweater, and I've got four on. I should have listened to her about the fifth one.
+NANA: There are twelve plates, and there's only eleven people here. At Nana's that'd just mean somebody's brought a friend.
 
 REACTION: whereFrom, point
-RECORD: We're at the BOTTOM of the WORLD! We're the lowest kids there have EVER BEEN!
-RECORD: I ate NINETEEN BOXES of that cereal to win this! I can't even LOOK at a spoon!
-RECORD: It's a hundred below out there! My eyelashes froze SHUT! It was AMAZING!
-RECORD: There's no school for nine hundred miles! In ANY direction! And every direction's NORTH!
+RECORD: We're at the BOTTOM of the WORLD! Everybody I know is UPSTAIRS!
+RECORD: I had to eat NINETEEN BOXES of that cereal to win this! I feel sick every time I see a SPOON!
+RECORD: It's a hundred below out there! My eyelashes froze SHUT! I walked into the PENGUIN!
+RECORD: There's no school for NINE HUNDRED MILES! I asked the PILOT!
 
 REACTION: thePlan, point
-CLUE: Nobody in, nobody out, and one too many. I've been training for this. There's a list of rules on the wall. Read it.
-CLUE: One of those six is an extra. It could be any of them. Let's start with the house rules, by the stove.
-CLUE: I've read forty-one mysteries, and it's never the one you think. So who do you think? Good. Now read those rules.
-CLUE: Twelve plates. We find out whose the last one is. Then we find out if it's NICE. The house rules say how.
+CLUE: So nobody can get in, and nobody can get out, and there's one too many. This is exactly like a book. There's a list of house rules on the wall. Let's read it before anybody does anything.
+CLUE: It's got to be one of those six. They don't even know which. Can we start with the house rules? They're by the stove.
+CLUE: I've read forty-one mysteries, and I've never once guessed it. So I'm not going to guess. There's a list on that wall. Let's read it.
+CLUE: Who's the twelfth plate for? Don't stare. And what if it's NICE? Would you still throw it out? It says what to do in the house rules, I think.
 
 
 == Kids and each other ==
 
 REACTION: sizeUp, point
 [talking to clue]
-RECORD: That's {clue}, in {clue.wearing}! Read forty-one mysteries! Guessed wrong in ALL OF THEM! That's a RECORD!
-NANA: That's {clue}, in {clue.wearing}. Suspects everybody. It's only a way of paying attention.
+RECORD: That's {clue}, in {clue.wearing}! {clue}'s read forty-one mysteries and guessed wrong in ALL OF THEM! {clue} thought it was ME once!
+NANA: That's {clue}, in {clue.wearing}. {clue} suspects everybody, and then feels bad about it, and shares a sandwich with them.
 
 REACTION: sizeUp, point
 [talking to record]
-CLUE: {record}, in {record.wearing}. Has an alibi for everything. It's always "I was winning."
-NANA: That's {record}, in {record.wearing}. Never sits down. Nana would say, "Bless," and then she'd have a lie down.
+CLUE: That's {record}, in {record.wearing}. I asked where {record} was when the plate got laid. "Winning." Winning WHAT?
+NANA: That's {record}, in {record.wearing}. I've never seen {record} sit down. I don't think {record} sat down on the plane.
 
 REACTION: sizeUp, point
 [talking to nana]
-CLUE: {nana}, in {nana.wearing}. Talks about a "Nana." Nobody has ever met this Nana. Interesting.
-RECORD: That's {nana}, in {nana.wearing}! {nana}'s got the most sayings of ANYBODY! They don't even RUN OUT!
+CLUE: That's {nana}, in {nana.wearing}. {nana}'s always talking about this Nana. I've never met her. I'm just saying.
+RECORD: That's {nana}, in {nana.wearing}! {nana}'s got a saying for EVERYTHING! Ask about SOUP! Go on, say "SOUP"!
 
 REACTION: sizeUp, point
-CLUE: {you}. In {you.wearing}. Where were you when the plate went down? ...Next to me. Right.
-CLUE: {you}. Two arms, two mittens, one shadow. So far, so good.
-CLUE: I've got a file on you, {you}. It's mostly nice.
-RECORD: {you}! Quick! Hold your breath! GO!
-RECORD: {you}, in {you.wearing}! Coldest {you.garment} I've EVER SEEN!
-RECORD: It's {you}! First {you} at the South Pole! I'm pretty sure!
-NANA: {you}, dear. Let me see your nose. It's still pink. Good.
-NANA: That's {you}, in {you.wearing}. You look like you could do with some soup.
-NANA: There you are, {you}. Nana says always know where your friends are, and your other sock.
+CLUE: {you}, in {you.wearing}. Where were you when the plate went down? ...Oh, yeah. Next to me.
+CLUE: {you}. Hold up your hands. Okay. And you've got a shadow. I'm only checking.
+CLUE: I've got a page about you, {you}. In my notebook. It's mostly nice.
+RECORD: {you}! Quick! Hold your breath! GO! ...Are you DOING it?
+RECORD: {you}! Your {you.garment}'s gone all CRUNCHY! Can I touch it?
+RECORD: It's {you}! {you}, we're at the SOUTH POLE! I keep FORGETTING, and then I REMEMBER!
+NANA: {you}, dear. Let me see your nose. It's still pink. Good. It's when it goes white.
+NANA: There you are, {you}, in {you.wearing}. You look like you need some soup. Not their soup.
+NANA: Oh, there you are, {you}. I couldn't see you for a minute. I didn't like it.
 
 REACTION: sizeUp, point
-CLUE: State your business.
+CLUE: Did you see anybody go by?
 RECORD: Race you to that wall!
 NANA: Are you warm enough?
 
 REACTION: sizeUp, point
 [friends]
-CLUE: If it turns out to be you, {you}, I'll be very upset. I'll still say it. But I'll be upset.
-RECORD: {you}! You're in the TOP ONE of all my friends!
-NANA: You're a good one, {you}. I'd know you anywhere. I'd know you in the dark.
+CLUE: If it turned out to be you, {you}, I'd have to say. I wouldn't want to. I've been worrying about it.
+RECORD: {you}! I saved you a PLACE! It's the FLOOR!
+NANA: I'd know you anywhere, {you}. I'd know you in the dark. I thought about that on the way over here.
 
 REACTION: sizeUp, point
 [not speaking]
-CLUE: {you}. Still a person of interest.
+CLUE: {you}. Oh, good.
 RECORD: {you}. I'm giving you ZERO out of ten.
-NANA: {you}. I'm not cross. I'm just putting my scarf on in a certain way.
+NANA: {you}. I'm not cross. I'm just doing up my scarf.
 
 REACTION: chat, opener
 CLUE: Keep your voice down.
-CLUE: Off the record.
+CLUE: Don't look round, but listen.
 RECORD: You won't BELIEVE this!
-RECORD: Guess what! Guess! Too SLOW!
-NANA: Now, don't be alarmed.
-NANA: Come in close, where it's warm.
+RECORD: Guess what! Guess! No! Too SLOW!
+NANA: Now, I don't want anybody to worry.
+NANA: Come here, by me, where it's warm.
 
 REACTION: chat, opener
 [friends]
-CLUE: I'm only telling you this because it isn't you.
+CLUE: I'm only telling you, because I know that you're you.
 RECORD: I saved the BEST one for YOU!
-NANA: You'll want to know this, dear.
+NANA: I was waiting for you, so I could say this.
 
 REACTION: chat, opener
 [not speaking]
-CLUE: I'm telling everybody. You happen to be here.
+CLUE: I'm telling everybody. You just happen to be here.
 RECORD: I'm still MAD! But LISTEN!
-NANA: I'm only saying this because Nana says that you should still talk.
+NANA: I'm only saying this because Nana says you should still talk.
 
 REACTION: chat, point
 [news: gotOrigin]
-CLUE: We've been down the tunnel. Something was IN that ice. It stood up, it walked out, and it borrowed some boots.
-RECORD: Something slept in the ice for a MILLION YEARS! That's the longest LIE-IN EVER!
-NANA: There's a hollow in the ice, the shape of somebody. The footprints go toward the kitchen. It must have been hungry.
+CLUE: We went down the tunnel. There's a shape in the ice where something was standing. And there's footprints, and then halfway along they turn into BOOT prints. Whose boots?
+RECORD: There was something IN the ICE! It was asleep for like a MILLION YEARS! And then it got UP!
+NANA: There's a hollow in the ice, the shape of somebody. And the footprints go straight to the kitchen. I think it was just hungry. Or I hope it was just hungry.
 
 REACTION: chat, point
 [news: gotSort]
-CLUE: It took the bait. I've seen what it keeps behind that hatch. {nature.verdict}
-RECORD: It ate the WHOLE THING! And we looked in its HOUSE! {nature.verdict}
-NANA: We left it something sweet, and it opened up. They do. {nature.verdict}
+CLUE: It took what we left! And it forgot to shut the hatch, so we saw inside. {nature.verdict}
+RECORD: It ate the WHOLE THING! And then we looked in its HOUSE! {nature.verdict}
+NANA: We left it something sweet, and it came right out for it. I'd been wondering all night what sort it was. {nature.verdict}
 
 REACTION: chat, point
 [news: gotMittens]
-CLUE: The spare locker's open. It has {extra.mitt} mittens. Now we just look at everybody's hands.
-RECORD: We got the locker OPEN! {extra.mitt} mittens! Who's got {extra.mitt} mittens? Check EVERYBODY!
-NANA: There were mittens in that spare locker. They're {extra.mitt}. And they're soaking wet, poor thing.
+CLUE: We got into that spare locker. It's got {extra.mitt} mittens in it. So now I keep looking at everybody's hands. I think they've noticed.
+RECORD: We got the locker OPEN! It's {extra.mitt} mittens! Who's got {extra.mitt} mittens? Go and LOOK!
+NANA: There were mittens in that spare locker. They're {extra.mitt}, and they're soaking wet. It must have been out in the snow tonight, the same as us.
 
 REACTION: chat, point
 [news: gotDrink]
-CLUE: The mainland says that the extra one drinks {extra.drink}. You can't trust anybody. You can trust a mug.
-RECORD: I TALKED to the MAINLAND! From the SOUTH POLE! The extra one drinks {extra.drink}!
-NANA: It drinks {extra.drink}. The mainland was quite worried. I said that we were all wearing hats.
+CLUE: The mainland says the extra one drinks {extra.drink}. They've been sending it for months, and they thought somebody was just greedy. Who've you seen with {extra.drink}?
+RECORD: I TALKED to the MAINLAND! They said, "Who IS this?" The extra one drinks {extra.drink}!
+NANA: The lady on the mainland says it drinks {extra.drink}. She sounded worried. I said we were all wearing hats.
 
 REACTION: chat, point
 [news: gotBed]
-CLUE: The lights are on, and there's a twelfth bunk. It sleeps with {extra.bed}. I find that very revealing.
-RECORD: The power's BACK! And there's a SPARE BED, and it's got {extra.bed} in it!
-NANA: The lights are back on. The extra one sleeps with {extra.bed}. I think that's rather sweet. I'm not sure if I ought to.
+CLUE: The lights came on, and there's a twelfth bunk, and it's been slept in. It sleeps with {extra.bed}. I don't know what I was expecting.
+RECORD: The power's BACK! And there's a SPARE BED, and it's still WARM, and it's got {extra.bed} in it!
+NANA: The lights are back. The extra one sleeps with {extra.bed}. I thought that was sweet. Then I thought, should I think that's sweet?
 
 REACTION: chat, point
 [news: cageEmpty]
-CLUE: We got it out of the supply cage. Bly's counted twice since then. She KNOWS.
-RECORD: We ROBBED the SUPPLY CAGE! In under a MINUTE!
-NANA: We took one thing from the Commander's cage. I left a note. It says "ONE."
+CLUE: We got it out of the supply cage. She's counted twice since then. She keeps stopping at the same place, and starting again.
+RECORD: We ROBBED the SUPPLY CAGE! My heart's going like THIS! Feel it!
+NANA: We took one thing from the Commander's cage. I left a note to say sorry. I didn't sign it.
 
 REACTION: chat, point
 [news: cookieHappy]
-CLUE: Cookie's stew tastes of something now. I'm not going to ask what. I never ask a question twice.
-RECORD: Cookie's stew is the HOTTEST thing in ANTARCTICA! I had a BOWL! I can see through TIME!
-NANA: Cookie's singing to the stew. It's nice to see him with a bit of color in his cheeks.
+CLUE: Cookie's stew tastes of something now. I had two bowls. I don't know WHAT it tastes of.
+RECORD: Cookie's stew is so HOT! I had to go and stick my TONGUE on the WINDOW! ...Don't stick your tongue on the window!
+NANA: Cookie's singing to the stew. He's gone quite pink. He gave me the spoon to lick.
 
 REACTION: chat, point
 [news: sparksHappy]
-CLUE: Sparks has music now. All the evidence says that Sparks can't dance.
-RECORD: Sparks has been DANCING for TEN MINUTES! IN A CHAIR!
-NANA: Sparks has a tune to listen to. You can hear it all down the hall. It's like somebody lit a lamp.
+CLUE: Sparks has got music now. Sparks tried to dance and pulled the headphones out of the wall.
+RECORD: Sparks has been DANCING for TEN MINUTES! In the CHAIR! It's got WHEELS!
+NANA: Sparks has a tune to listen to. You can hear it all down the hall. I saw the Commander's foot go.
 
 REACTION: chat, point
 [news: gasketHappy]
-CLUE: Gasket's hand is warm. That's one less cold hand. I'm down to eleven.
-RECORD: Gasket's hand went from COLDEST to WARMEST! In ONE SECOND!
-NANA: Gasket waved at me. With all the fingers. I nearly cried, only it freezes.
+CLUE: Gasket's hand's warm again. Gasket shook hands with all of us. Twice.
+RECORD: Gasket's hand WORKS! It was BLUE, and now it's PINK! Gasket did a THUMBS UP!
+NANA: Gasket waved at me, with all the fingers. I waved back, and I had something in my eye.
 
 REACTION: chat, point
 [news: vesperHappy]
-CLUE: Dr. Vesper remembers summer now. It came back all at once. There was a song about a hot dog.
-RECORD: Dr. Vesper's having the SOUTHEST BEACH PARTY in HISTORY!
-NANA: Dr. Vesper's sitting next to it with a towel. We ought to let people have a holiday more often.
+CLUE: Dr. Vesper remembers summer. It all came back at once. I got a whole story about a hot dog.
+RECORD: Dr. Vesper's having a BEACH PARTY! In the LAB! There's no SAND, so we're using SALT!
+NANA: Dr. Vesper's just sitting there with a towel on, smiling. I don't think anybody's asked them about themselves since April.
 
 REACTION: chat, point
 [news: augerHappy]
-CLUE: Mr. Auger can't hear the knocking now. I still can. I've been writing it down. It's asking for somebody.
-RECORD: Mr. Auger's so HAPPY! He's got the QUIETEST HEAD in the WORLD!
-NANA: Mr. Auger has some peace and quiet. He gave me a wink. Then he fell asleep on a drill.
+CLUE: Mr. Auger can't hear the knocking now. I still can. I've been writing it down, in case it's Morse code. I think it's just knocking.
+RECORD: Mr. Auger SMILED at me! I didn't know he HAD teeth!
+NANA: Mr. Auger's got some peace and quiet. He gave me a wink, and then he fell asleep on a drill.
 
 REACTION: chat, point
 [news: cabinetCracked]
-CLUE: "WAITED." It was in the wear on the letters. I'd like it known that I didn't even need my magnifying glass.
-RECORD: {clue} cracked the CODE! I was going to use my HEAD! I mean I was going to HIT it with my HEAD!
-NANA: {clue} opened that cabinet just by looking at it. I've never seen anybody so pleased. I clapped.
+CLUE: It was "WAITED." You could see it, from which letters were worn. I've been thinking about it ever since. I keep nearly telling people again.
+RECORD: {clue} got the LOCK open! I thought we'd have to HIT it! I was all READY to hit it!
+NANA: {clue} opened that cabinet just by looking at it. I've never seen {clue} so pleased. I clapped.
 
 REACTION: chat, point
 [news: poleClimbed]
-CLUE: {record} climbed the South Pole. I'm the only witness. I had my eyes shut.
-RECORD: I climbed the POLE! I've been on TOP of the BOTTOM! FOUR SECONDS!
-NANA: {record} went right up that Pole. I said, "Be careful," and it echoed for nine hundred miles.
+CLUE: {record} climbed the South Pole. I had my eyes shut. I'm going to tell everybody I saw it.
+RECORD: I climbed the POLE! I've been on TOP of the BOTTOM! It's really SLIPPY! My MITTEN'S still up there!
+NANA: {record} went right up that Pole. I said "be careful," and then I said it about twenty more times.
 
 REACTION: chat, point
 [news: admiralMoved]
-CLUE: {nana} got the Admiral to talk. Well. To move. In my line of work, that's the same thing.
-RECORD: {nana} made that penguin MOVE! He's NEVER moved! He was here BEFORE THE BUILDING!
-NANA: The Admiral was a perfect gentleman, once he was asked. Most people are.
+CLUE: {nana} just ASKED him, and he moved. I'd been working on him for ten minutes.
+RECORD: {nana} made that penguin MOVE! He's been standing there since before they built the BUILDING!
+NANA: The Admiral was a perfect gentleman about it. I don't think anybody ever says "sir" to him and means it.
 
 REACTION: chat, point
 [news: hatchShut; if not hatchOpen]
-CLUE: There's a little hatch in the hall. "12." The rules say to bait it with something sweet. Then we'll see what it is.
-RECORD: There's a TINY DOOR in the hall! Something LIVES in there! We've got to feed it something SWEET!
-NANA: Something's living behind that little hatch in the hall. I'd like to leave it something sweet. It's only manners.
+CLUE: Did you see that tiny door in the hall, with "12" on it? It's latched from the inside. The rules say to leave something sweet next to it. I want to see what takes it.
+RECORD: There's a TINY DOOR in the hall! Something LIVES in there! I heard it MOVE! It's supposed to like SWEET stuff!
+NANA: There's somebody living behind that little hatch in the hall. I can't stop thinking about it. We ought to take it something sweet. You would, if it was a neighbor.
 
 REACTION: chat, point
 [news: radioDead; if not radioWorks]
-CLUE: The radio's got no aerial. The mainland would know who they sent. We need something metal that sticks up.
-RECORD: The radio's DEAD! If we stick something METAL in the top, we could ask the MAINLAND!
-NANA: The radio wants a new aerial. Anything long and metal, Nana says. Then we could ring the mainland.
+CLUE: The mainland's got to know who they sent down here. But the radio's dead. The aerial's snapped off. What've we got that's metal?
+RECORD: The radio won't GO! The sticky-up bit's come OFF! If we had something METAL, we could talk to the MAINLAND!
+NANA: I wanted to ring up the mainland and ask them who's who. But the radio's lost its aerial. Nana would stick a fork in it. Have we got anything like a fork?
 
 REACTION: chat, point
 [news: lockerShut; if not lockerOpen]
-CLUE: A locked locker that belongs to nobody. We need its key, or a pin, or something with teeth.
-RECORD: That spare locker's LOCKED! I pulled it with BOTH FEET! We need a key, or something that OPENS things!
-NANA: The spare locker's locked. A key would be polite. A hairpin would do.
+CLUE: Did you see that puddle, under the spare locker? It's supposed to be empty. And it's locked. I'd love a key, or something thin enough to poke in there. I'd settle for a hole.
+RECORD: That spare locker WON'T OPEN! I pulled it with BOTH FEET! There's something DRIPPING in there!
+NANA: Somebody's locked that spare locker, and it's dripping. There'll be a key about. Or I could do it with a hairpin. I do Nana's all the time.
 
 REACTION: chat, point
 [news: generatorOut; if not powerOn]
-CLUE: The generator's lost its belt, so the bunk room door won't open. It wants something that goes round.
-RECORD: The generator won't GO! It wants something long and STRETCHY! Then the bunk room will OPEN!
-NANA: That poor generator's belt has gone. Anything long that ties in a loop would do. Then we could see the bunks.
+CLUE: I want to see those bunks. But it's an electric door, and the generator hasn't got a belt. Somebody took it off. It only needs something long that goes round.
+RECORD: The generator won't GO! The bunk room won't OPEN! There's people ASLEEP in there! We need something STRETCHY!
+NANA: The night shift's shut in that bunk room, poor things. The power's off. The generator just wants a new belt. Anything long that'd tie in a loop.
 
 REACTION: chat, point
 [news: tunnelShut; if not tunnelOpen]
-CLUE: The way into the old tunnel's frozen up. We need something that melts ice, or something that breaks it.
-RECORD: There's a SECRET TUNNEL, and it's ALL ICE! We need something HOT! Or something SHARP!
-NANA: The old tunnel's iced over. Salt would do it, or something warm. Or a good firm tap.
+CLUE: Nobody'll talk about that old tunnel. I asked Mr. Auger, and he went and stood somewhere else. It's frozen shut. We'd have to melt it, or chip our way in.
+RECORD: There's a TUNNEL outside, and it's all FROZEN OVER, and there's a LIGHT on in there! We need something HOT! Or something SHARP!
+NANA: That old tunnel's iced over, and there's a light on inside. Nana does her step with salt. Or something warm would do it. I don't like to think of somebody in there.
 
 REACTION: chat, point
 [news: sawRuin]
-CLUE: We needed that. I've gone back over the whole case. We needed that, and it's gone.
-RECORD: That's the WORST MISTAKE anybody's EVER... I don't want to say it's a record. I think it might be.
+CLUE: I think we needed that. I've gone back over everything, and I can't see another way. We needed that.
+RECORD: That was my FAULT. Was it my fault? I don't want to have a record for that.
 NANA: Oh, dear. I don't think we can put that one right. Did it just get colder?
 
 REACTION: chat, point
 [news: sawDrill; if drillOn]
-CLUE: Somebody's turned on the DRILL. There's a red line on that gauge. Get to the tunnel. Turn it OFF.
+CLUE: Somebody's turned the DRILL on. There's a red line on that gauge. Somebody get down the tunnel and turn it OFF.
 RECORD: The drill's RUNNING! It's going to go past the RED LINE! Somebody TURN IT OFF! In the TUNNEL! NOW!
-NANA: Somebody's left that drill on. Please go and turn it off. Please go NOW, dear. Don't stop for your hat.
+NANA: Somebody's left that drill on. Please go and turn it off. It's in the tunnel. Please go NOW. Don't stop for your hat.
 
 REACTION: chat, point
 [if countedMe; if bly is in corridor]
-CLUE: She says I'm one. I've asked her to put it in writing.
-CLUE: I've been counted nineteen times. I'm starting to have doubts.
-RECORD: This is the LONGEST I've ever STOOD STILL! I HATE this record!
+CLUE: She's done me nineteen times. I've started to wonder.
+CLUE: Don't make me laugh. If I laugh, I'm two.
+RECORD: I've never stood still this LONG! My NOSE itches!
 RECORD: I BREATHED! She's starting AGAIN!
-NANA: She's only worried, poor thing. I said a number, to be friendly. That was a mistake.
-NANA: I've been one for ages. It's quite restful.
+NANA: She's only worried, poor thing. I said "seven," just to be friendly. That was a mistake.
+NANA: You go on, dear. I'm quite comfortable. I'm one.
 
 REACTION: chat, point
 [knows heldMe; if not countedMe]
-CLUE: I've been officially counted. I'm one person. That's more than anybody else here can prove.
-RECORD: I stood still for ELEVEN MINUTES! My legs are going to EXPLODE!
-NANA: I'm one. It's nice to have it confirmed.
+CLUE: I got counted. I've got a slip of paper that says I'm one person. I'm going to keep it on me tonight.
+RECORD: I stood still for ELEVEN MINUTES! My LEGS have gone all FIZZY!
+NANA: I'm one. She shook my hand afterward. I think it meant a lot to her.
 
 REACTION: chat, point
 [knows sawRuin]
-CLUE: They're not looking at each other now. Have you noticed? They're all looking at us.
-CLUE: I've crossed off everybody on my list. Then I looked, and I hadn't written it.
-RECORD: I don't want to go FIRST any more. Somebody else go first.
+CLUE: They've stopped looking at each other. Have you noticed? They're all looking at us.
+CLUE: I had a list of everybody, and I crossed them all off. I just looked at it. That's not my handwriting.
+RECORD: I don't want to go first anymore. Somebody else go first.
 RECORD: Did the lights just... Did you see that? They did it again.
 NANA: Nana says it's always darkest just before... It's just dark. It's just dark here.
-NANA: Stay where I can see you. All of you. Stay where I can count you.
+NANA: Stay where I can see you. Both of you. I want to be able to count you.
 
 REACTION: chat, point
 [if shaking]
-CLUE: The floor's moving. Floors have an excellent record of not doing that.
-RECORD: That's the BIGGEST DRILL IN THE WORLD, and it's going DOWN, and there's NOTHING TO STOP IT!
+CLUE: The floor's moving. Is it supposed to do that? It's not supposed to do that.
+RECORD: It's the DRILL! It's still going DOWN! Somebody go and STOP it! In the TUNNEL!
 NANA: All the cups are walking off the shelf. Would somebody PLEASE turn that thing off?
 
 REACTION: chat, point
 [if gathered]
-CLUE: This is it. One room, one gong, one question. My hands are shaking. It's the cold.
+CLUE: My hands are shaking. In the books, they're always so sure. Nobody ever says what if it's the wrong one.
 RECORD: Say it! SAY it! Say who it IS! I can't STAND it!
 NANA: Be sure, dear. Have another look at them. You can't un-say a thing like that.
 
 REACTION: chat, point
 [friends]
-CLUE: Trust nobody. That's rule one. I've made you an exception, {you}. Don't make me write it down.
-CLUE: If I had to be locked in with somebody, {you}, I'd have picked you. I'd still have checked your pockets.
-RECORD: When I'm in the RECORD BOOK, {you}, I'm putting you in it TOO!
-RECORD: I'd let you win, {you}. ONCE.
+CLUE: You're not supposed to trust anybody, in a thing like this. I trust you, though, {you}. I thought I should say.
+CLUE: If I've got to be stuck here with somebody, {you}, I'm glad it's you. I did check your pockets, though. Sorry.
+RECORD: When I get my own TV SHOW, {you}, you can be on it! You can hold the STOPWATCH!
+RECORD: I'd let you win, {you}. Once. Not TODAY.
 NANA: You can share my blanket, {you}. It was Nana's. It's got a good side, and you can have it.
-NANA: Nana would like you, {you}. She'd say you need feeding, and then she'd feed you.
+NANA: Nana would like you, {you}. She'd give you soup, and then you'd never get away.
 
 REACTION: chat, point
 [not speaking]
-CLUE: Anything you say will be written down, {you}. In pen.
-CLUE: You pushed me, {you}. The twelfth one would push me.
-RECORD: I'm not talking to you, {you}! And I'm going to do it LONGER than ANYBODY!
+CLUE: I'm writing down everything you say, {you}. In pen.
+CLUE: You pushed me, {you}. That's what the twelfth one would do.
+RECORD: I'm not talking to you, {you}! I'm not talking to you STARTING NOW! ...NOW!
 RECORD: You're LAST, {you}! At EVERYTHING!
-NANA: I'm sure you had your reasons, {you}. I'd like to hear one.
-NANA: Nana says "forgive and forget," {you}. I'm on neither.
+NANA: I'm sure you had a reason, {you}. I'd like to hear it.
+NANA: Nana says "forgive and forget," {you}. I'm still working on the first one.
 
 REACTION: chat, point
-CLUE: I've narrowed it down to six. I started with six.
-CLUE: You READ people. That's all there is to it. The mug, the mittens, and whatever's in the pocket.
-CLUE: The butler did it. There isn't a butler. That's how good he is.
-CLUE: Everybody has an alibi. Everybody's alibi is everybody else. That's not an alibi. That's a circle.
-CLUE: I went to look at the scene of the crime. There hasn't been a crime. I'll look again later.
-RECORD: I licked a pipe! I was stuck for TWO MINUTES! That's the South Pole RECORD!
+CLUE: I've got it down to six. I know there were only ever six. I'm being thorough.
+CLUE: You've got to READ people. Look at what's in their mug, and what color their mittens are, and what they've got in their pockets. Nobody ever hides the boring stuff.
+CLUE: In the books, it's always the butler. I asked. They haven't got a butler.
+CLUE: I asked all of them where they were. They all said, "With the others." So who was with the others?
+CLUE: I went round the outside with my magnifying glass. My eye froze to it. It's fine now.
+RECORD: I licked a pipe! I was stuck for TWO MINUTES! Gasket had to pour COCOA on me!
 RECORD: I've been to the bathroom at the BOTTOM OF THE WORLD! It's just a bathroom! But STILL!
-RECORD: You know what the biggest desert in the world is? THIS! It's ICE! It's a SNOW DESERT!
+RECORD: You know this is a DESERT? It IS! It's the biggest one! I thought there'd be CAMELS!
 RECORD: I saw my BREATH fall DOWN! It went TINK!
-RECORD: If I run round the Pole, that's round the WORLD! I've been round the world FORTY TIMES!
-NANA: One of them's a stranger, and none of them know which. That must be so lonely. For all of them.
-NANA: Nana says that a guest who wipes their feet can't be all bad. I've been checking the mat.
-NANA: I made everybody cocoa. There were eleven thank-yous, and one "What's this for?"
-NANA: Everybody's being so polite. Nana says to watch out when it goes polite.
-NANA: Have you seen the size of that kettle? They can't be all bad, with a kettle like that.
+RECORD: If you run round the Pole, you've been round the WORLD! I've done it FORTY TIMES! I threw up!
+NANA: One of them's a stranger, and they don't know which. Nobody'll sit next to anybody. It must be horrible.
+NANA: Nana says you can always tell by whether they wipe their feet. They all wipe their feet. That's no help, Nana.
+NANA: I made everybody a cocoa. Eleven people said thank you. Somebody said, "What's this for?"
+NANA: Haven't they gone polite? "After you." "No, no, after YOU." Nana says to watch out when it goes polite.
+NANA: Have you seen the size of that kettle? I could have a bath in that kettle. I might ask.
 
 REACTION: jab, point
-CLUE: Just testing if you're solid.
-CLUE: That was a reconstruction, {you}. Of a shove.
-CLUE: Move along. Nothing to see here. Except you, {you}.
+CLUE: I was just checking you're solid.
+CLUE: Sorry, {you}. I'm trying to work out how it got past.
+CLUE: Move over, {you}. You're standing on a clue. I think it's a clue.
 RECORD: Fastest PUSH at the SOUTH POLE!
-RECORD: You slid NINE FEET! NEW RECORD!
+RECORD: You slid! You slid so FAR! Do it to ME!
 RECORD: BONK! Your turn! No, it ISN'T!
 NANA: 'Scuse fingers, dear.
 NANA: Budge up. You're letting the cold in, {you}.
 NANA: There was snow on your {you.garment}. There still is. Hold still.
 
 REACTION: jab, point
-CLUE: Step aside. Investigation.
+CLUE: Excuse me. I'm looking for footprints.
 RECORD: COMING THROUGH!
 NANA: Mind your backs!
 
 REACTION: comeback, point
-CLUE: Noted. Time, place, elbow.
+CLUE: I'm writing that down. "Elbow."
 CLUE: That's just what a guilty person would do.
-CLUE: Assault. With a mitten.
-RECORD: Is that ALL? I've been pushed HARDER by a CAT!
+CLUE: Hey! What's that for? Is that a confession?
+RECORD: Is that ALL? My CAT pushes harder than that!
 RECORD: I didn't even MOVE! That was just my FEET!
 RECORD: BEST TWO OUT OF THREE!
-NANA: Well! Nana wouldn't care for that at all.
+NANA: Well! I don't think Nana would like that at all.
 NANA: Mind! I've got a bun in this pocket.
 NANA: Was that kind? I'm only asking.
 
 REACTION: comeback, point
 [friends]
-CLUE: I'll let you off with a warning. It's a warm one.
+CLUE: I'll let you off. This time. Was that my ribs?
 RECORD: HA! You're getting GOOD at that!
 NANA: Silly sausage. Come here, your scarf's undone.
 
 REACTION: comeback, point
 [not speaking]
-CLUE: That's two, {you}. In the books, it goes in threes.
-CLUE: My list of suspects has just got shorter, {you}. It's you.
-RECORD: STOP it, {you}! That's not even a SPORT!
+CLUE: That's two, {you}. I'm keeping count.
+CLUE: My list of suspects just got a lot shorter, {you}.
+RECORD: STOP it, {you}! It's not FUNNY!
 RECORD: That's IT, {you}! You're DISQUALIFIED!
-NANA: That's enough now, {you}. I mean it. I've got my mouth in a line.
+NANA: That's enough now, {you}. I mean it.
 NANA: Nana would send you out of the room, {you}. And there's only the one outside.
 
 REACTION: comeback, point
@@ -342,8 +342,8 @@ NANA: Don't, dear. Somebody's listening at the door.
 
 REACTION: comeback, point
 [if countedMe; if bly is in corridor]
-CLUE: Do that again. Then I'd be evidence somewhere else.
-RECORD: I was at a HUNDRED AND NINE SECONDS! Now she's got to START AGAIN!
+CLUE: Don't! She'll have to start again!
+RECORD: I was at a HUNDRED AND NINE SECONDS! Now she's got to START OVER!
 NANA: Shh, she'd just got to "one."
 
 
@@ -351,147 +351,147 @@ NANA: Shh, she'd just got to "one."
 
 REACTION: arrive, point
 [here: mess]
-CLUE: The scene of the plates. Nobody touch anything. Especially the stew.
-CLUE: One table, twelve forks. One of those forks is lying.
+CLUE: Nobody touch those plates. I want to look at them. Has anybody touched them? Everybody's touched them.
+CLUE: They've all stopped talking. They were talking before we came in, weren't they?
 RECORD: I could eat a HORSE! ...It's not horse, is it? I'm just asking!
-RECORD: That's the LONGEST TABLE I've ever seen anybody be NERVOUS at!
-NANA: It's the warmest room in the place. It'll be the stove. And the worrying.
-NANA: Somebody's folded all the napkins into little birds. There are twelve of them. One's got a lot of wings.
+RECORD: Why's everybody sitting so far APART? It's a really long TABLE!
+NANA: It's lovely and warm in here. It'll be the stove. And everybody fretting.
+NANA: Somebody's folded all the napkins into little birds. Isn't that nice? There's twelve. That one's got a lot of wings.
 
 REACTION: arrive, point
 [here: corridor]
-CLUE: A long hall with too many doors. I've read this chapter.
-CLUE: Eight doors, two shadows, one penguin. I'm keeping my back to the wall.
+CLUE: It's a long, dark hall with lots of doors. I ALWAYS tell them not to go down the hall.
+CLUE: Did that door just close? ...Okay. Who wants to go first?
 RECORD: Look how SLIPPY it is! I can slide the WHOLE WAY!
-RECORD: That's a PENGUIN! I've MET a PENGUIN!
-NANA: Good evening, Admiral. ...He nodded. He's got lovely manners.
-NANA: Somebody's been humming in here. It's stopped. It's that song Nana sings when she's on a ladder.
+RECORD: That's a PENGUIN! That's a REAL PENGUIN! Does he BITE?
+NANA: Good evening, Admiral. ...He nodded! Did you see? He nodded.
+NANA: Somebody was humming in here. They've stopped. It was the one Nana sings when she's up a ladder.
 
 REACTION: arrive, point
 [here: radio]
-CLUE: Somebody's been listening to a lot of nothing in here, very carefully.
-CLUE: All the clocks are different. So nobody's alibi is worth a nickel.
-RECORD: How FAR does it go? Can it reach MARS? Has anybody ASKED Mars?
+CLUE: It's just hiss. Does Sparks sit here and listen to that all day?
+CLUE: All these clocks say something different. So how does anybody know where they were at eight?
+RECORD: How FAR does it go? Can it reach MARS? Has anybody TRIED Mars?
 RECORD: Look at all those BUTTONS! I'm not touching them! I'm touching ONE!
-NANA: Poor Sparks. All those people in the world, and not one of them on the line.
-NANA: You could knit something with all these wires. You'd get a very long, sparky scarf.
+NANA: Poor Sparks. Fancy sitting here every day, saying hello, and nobody says it back.
+NANA: It's all wires. It's just like Nana's knitting bag, after the cat.
 
 REACTION: arrive, point
 [here: radio; if radioWorks]
-CLUE: The mainland's still on the line. They're breathing. I think that they're counting.
+CLUE: The mainland's still on the line. I can hear somebody breathing. I hope that's the mainland.
 RECORD: Hello, MAINLAND! It's STILL ME!
-NANA: Isn't it nice to hear somebody else's weather?
+NANA: They're talking about the weather on the radio. They've got rain. Doesn't that sound nice?
 
 REACTION: arrive, point
 [here: lab]
-CLUE: A laboratory. I love a laboratory. It's all evidence, and nobody shouts at you for picking it up.
-CLUE: Everything in here has a label, except for that puddle.
-RECORD: This ice is the OLDEST THING I'VE EVER BREATHED ON!
-RECORD: Can I lick it? I'm going to be the first person to lick TEN THOUSAND YEARS AGO!
-NANA: It's all very clean. It's how Nana keeps the front room. You wouldn't dare to sit down.
-NANA: All that old, old snow, in its little beds. You want to whisper.
+CLUE: A real laboratory! Can I look down that? I won't touch it. Can I touch it?
+CLUE: Everything's got a label on it. "ICE." "ICE." "OLD ICE." That puddle hasn't got one. Where did the puddle come from?
+RECORD: This ice is TEN THOUSAND YEARS OLD! It fogs up when you BREATHE on it! LOOK!
+RECORD: Can I lick it? I bet it tastes like DINOSAUR!
+NANA: It's so clean. It's like Nana's front room. We're not allowed in Nana's front room.
+NANA: All that old, old snow, in its little drawers. I keep wanting to whisper.
 
 REACTION: arrive, point
 [here: bunks]
-CLUE: Six sleepers. I'll cross them off. Quietly.
-CLUE: Twelve bunks. Eleven names. I hate being right.
-RECORD: *whispering* This is the QUIETEST I've EVER BEEN!
-RECORD: *whispering* That one's snoring at a HUNDRED MILES AN HOUR!
-NANA: Shh, now. They've all got their socks on. That's good. You lose half your heat through your toes.
+CLUE: Shh. There's six of them, asleep. I don't think it's one of these. I want to look anyway.
+CLUE: There's twelve bunks in here. I was sort of hoping there'd be eleven.
+RECORD: *whispering* I'm being REALLY QUIET! Is this QUIET?
+RECORD: *whispering* That one sounds like a MOTORCYCLE!
+NANA: Shh, now. Look, they've all kept their socks on. That's good.
 NANA: It smells like a sleepover. It smells like somebody else's house.
 
 REACTION: arrive, point
 [here: boots]
-CLUE: Eleven lockers, and one extra. It's always the one extra.
-CLUE: Wet boots. So somebody's been out. Everybody's boots are wet. Drat.
-RECORD: That's the THICKEST DOOR I've ever seen! It's thicker than ME!
-RECORD: Look at all these BOOTS! I bet I could wear FIVE!
-NANA: Somebody's dripped all across this floor. In bare feet, too. They'll catch their death.
-NANA: You can feel the cold leaning on that door. Do your top button up.
+CLUE: There's one too many lockers. Why would they bring one too many lockers?
+CLUE: These boots are wet! So somebody's been out. ...They're all wet. Everybody's been out. Never mind.
+RECORD: Look how THICK that door is! What's it supposed to keep OUT?
+RECORD: Look at all these BOOTS! Can I try some on? They come up to my NECK!
+NANA: Somebody's dripped all across this floor. In bare feet. Who goes out in bare feet?
+NANA: You can feel the cold coming right through that door. Do your top button up. Yes, you.
 
 REACTION: arrive, point
 [here: boots; if bly is not in boots]
-CLUE: The Commander has left her post. I'm just going to stand near that cage, thinking.
+CLUE: She's gone. The Commander's gone. I'm just going to stand near that cage, and think.
 RECORD: She's GONE! Quick! GO GO GO!
-NANA: She's popped out. We won't be a minute. We'll leave it tidy.
+NANA: She's popped out. We'll only be a minute. We'll leave it tidy.
 
 REACTION: arrive, point
 [here: outside]
-CLUE: It's the perfect place for a crime. There's no witnesses, and all the footprints blow away.
-CLUE: There's nothing out here but white, black, and a very bad feeling.
+CLUE: My footprints are gone already. Look. That's where I just walked. So you couldn't track anybody, out here.
+CLUE: Is that somebody standing over there? ...No. It's the snowman. I knew that.
 RECORD: IT'S SO COLD! IT'S SO COLD! IT'S SO GREAT!
 RECORD: I'm at the POLE! I'm UPSIDE DOWN! I can FEEL it!
-NANA: Oh! That goes straight through all four sweaters. Quick, everybody, stamp your feet.
-NANA: Look at all those stars. They're the wrong way up. It's nice of them to come, though.
+NANA: Oh! That goes straight through all four sweaters. Stamp your feet, everybody.
+NANA: Look at all those stars. I don't know any of them. They're not the ones we've got.
 
 REACTION: arrive, point
 [here: outside; if powerOn]
-CLUE: The generator's going. Now I can hear it NOT stopping. That's worse, somehow.
-RECORD: TOCKA TOCKA TOCKA! I could DANCE to that!
-NANA: Listen to that. It's purring. It only wanted something round its middle.
+CLUE: The generator's going. I keep listening in case it stops.
+RECORD: TOCKA TOCKA TOCKA! I can't stop DOING it! TOCKA TOCKA!
+NANA: Listen to that. It sounds so pleased with itself. It only wanted something round its middle.
 
 REACTION: arrive, point
 [here: tunnel]
-CLUE: It's warm down here. That's the first thing tonight that's really scared me.
-CLUE: Something's knocking. Three, then a stop. Three, then a stop. It's got manners. I don't like it.
+CLUE: It's warm down here. Why's it warm? It's a hole in the ICE.
+CLUE: Something's knocking. It does three, and then it stops. Then it does three. Like it's waiting for us to say something.
 RECORD: That's the BIGGEST DRILL I've EVER SEEN! Can I... No? Can I just TOUCH it?
 RECORD: Hello, HOLE! *...hole... ...hole... ...who's there...* Did you HEAR that?
 NANA: I'm not frightened. I'd just like everybody to hold somebody's sleeve.
-NANA: Poor thing. Standing in the wall, all that time, listening to people have supper.
+NANA: Poor thing. You could hear the kitchen from in here. It could hear them all having supper.
 
 REACTION: arrive, point
 [here: tunnel; if drillOn]
 CLUE: The needle! Look at the NEEDLE! Turn it off!
 RECORD: It's going DOWN! It's still going DOWN! Turn it OFF!
-NANA: Turn it off, dear! Never mind how! Turn it OFF!
+NANA: Turn it off! Never mind how! Turn it OFF!
 
 REACTION: arrive, point
 [here: corridor; knows sawRuin]
-CLUE: The crew photo's changed. There are fourteen people in it. I know three of them.
-RECORD: Why's it so QUIET? It's too quiet. I don't like winning at quiet.
+CLUE: The crew photo's different. There are fourteen people in it. I know three of them.
+RECORD: Why's it so QUIET? Somebody say something. Say ANYTHING.
 NANA: Somebody's taken the Admiral's napkin away. They've left three little ones.
 
 REACTION: greet, point
-CLUE: What's the password? ...There isn't one. Right answer.
-CLUE: You were gone four minutes. I had a theory for every one of them.
-RECORD: You're BACK! I've done SIX things since you left!
+CLUE: Wait. What's my middle name? ...Okay. It's you. You can come in.
+CLUE: You were gone four minutes. I got really worried around three.
+RECORD: You're BACK! Where'd you GO? Did I MISS something?
 RECORD: You took AGES! I could've gone round the WORLD!
-NANA: There you are. Come in, come in. Were you born in a tent?
+NANA: There you are. Come in, come in. Shut that door.
 NANA: Let's see your fingers. All ten? Good.
 
 REACTION: greet, point
 [friends]
-CLUE: It's {you}. I'd know that {you.garment} anywhere. At ease.
-RECORD: {you}! YES! The TEAM'S back!
-NANA: Oh, good, it's {you}. I'd saved you the warm bit of the floor.
+CLUE: It's {you}. Oh, good. I heard boots, and I wasn't sure.
+RECORD: {you}! YES! Did you bring any FOOD?
+NANA: Oh, good, it's {you}. I saved you the warm bit of the floor.
 
 REACTION: greet, point
 [not speaking]
-CLUE: {you}. How convenient.
-RECORD: Oh. It's YOU. Second place.
+CLUE: {you}. Back already?
+RECORD: Oh. It's YOU.
 NANA: {you}. There's a bun. I'm not saying who left it for you.
 
 REACTION: greet, point
 [if countedMe; here: corridor; if bly is in corridor]
-CLUE: Don't come near me. She'll have to carry the one.
+CLUE: Don't talk to me. She'll have to start again.
 RECORD: DON'T MAKE ME LAUGH! I CAN'T MOVE!
 NANA: Hello, dear. I'm being counted. You go on.
 
 REACTION: greet, point
 [here: mess]
-CLUE: Nobody's touched the twelfth plate. They've all looked at it. I made a chart.
+CLUE: Nobody's touched that twelfth plate. I've been watching. They keep looking at it, though.
 RECORD: I've had THREE BOWLS! I can't feel my TONGUE!
-NANA: I've dried all the dishes. It gives your hands something to do.
+NANA: I've dried all the dishes. Cookie said I didn't have to. I just wanted something to do.
 
 REACTION: greet, point
 [here: outside]
-CLUE: You're either {you}, or you're a very good likeness. Either way, get out of the wind.
+CLUE: Is that you, {you}? Take your hood down. Okay. Hi.
 RECORD: My SPIT froze! In MID-AIR! WATCH!
 NANA: Come here, out of that wind. There's room behind me.
 
 REACTION: greet, point
 [here: tunnel]
-CLUE: Keep your voice down. It's stopped knocking. I think that it's heard you.
+CLUE: Shh. It was knocking. It stopped when you came in.
 RECORD: I yelled down the hole! It yelled back FIRST!
 NANA: I've been telling it a story. Well, somebody ought to.
 
@@ -503,115 +503,115 @@ NANA: Oh, thank goodness. Let me look at you. Yes. Yes, I think so.
 
 REACTION: greet, point
 [with everybody; not here: mess]
-CLUE: Three of us. One, two, three. Good. I'm going to keep doing that.
-RECORD: The WHOLE TEAM! HIGH FIVE! MITTENS COUNT!
-NANA: All three together. That's better. It's warmer already.
+CLUE: One, two, three. Good. I'm going to keep doing that, if nobody minds.
+RECORD: Everybody's HERE! Let's all go EVERYWHERE together! Like a TRAIN!
+NANA: All three of us. That's better. Huddle up.
 
 
 == A friend who saw that ==
 
 REACTION: aside, point
 [just saw sawDrill]
-CLUE: Turn it off. Turn it OFF. Read the gauge. READ the GAUGE.
+CLUE: Turn it off. Turn it OFF. Look at the gauge. LOOK at the GAUGE.
 RECORD: WHOA! That's the... No. No! Turn it OFF! I don't LIKE it!
 NANA: Off! Off, off, off! Whatever you turned, turn it BACK!
 
 REACTION: aside, point
 [just saw sawRuin]
-CLUE: That was important. I can't prove it. But that was important.
-CLUE: In a book, that's where you'd turn back a page. We can't turn back a page.
+CLUE: Wait. I think that was important. I think we needed that.
+CLUE: In a book, I'd turn back a page. I want to turn back a page.
 RECORD: ...Can we have another go at that? Can we START AGAIN?
-RECORD: Uh-oh. That's the biggest "uh-oh" I've ever HAD.
-NANA: Oh. Oh, {you}. ...Never mind. No. I think we do mind.
+RECORD: Uh-oh. ...Is it bad? It's bad, isn't it?
+NANA: Oh. Oh, {you}. ...Never mind. No. I think I do mind.
 NANA: Did you hear that? It sounded like somebody picking up a fork.
 
 REACTION: aside, point
 [just saw gotOrigin]
-CLUE: So that's where it was standing. And that's where it stopped.
+CLUE: So that's where it was standing. And then it just walked out.
 RECORD: It walked right THROUGH the ICE! In BARE FEET!
-NANA: No socks. In this. Poor thing.
+NANA: No socks. In this.
 
 REACTION: aside, point
 [just saw gotSort]
-CLUE: Now we know what we're dealing with. Write it down. Write it in capitals.
+CLUE: Well, now we know. I sort of wish it was the other one. Do I? I don't know.
 RECORD: It lives in a WALL! It lives in an actual WALL!
-NANA: You can tell a lot about somebody from what they keep. Nana keeps string.
+NANA: Look at all its things. It's got them all lined up.
 
 REACTION: aside, point
 [just saw gotMittens]
-CLUE: {extra.mitt} mittens. That's one. In the books, you want three.
+CLUE: {extra.mitt} mittens. Don't look at anybody. Everybody act normal.
 RECORD: {extra.mitt}! {extra.mitt}! Everybody put your HANDS up!
-NANA: Somebody made those by hand. Eleven fingers, but they did try.
+NANA: Somebody made those by hand. They've done eleven fingers. Well, they did try.
 
 REACTION: aside, point
 [just saw gotDrink]
-CLUE: {extra.drink}. You can change your face. You can't change your order.
+CLUE: {extra.drink}! It thought of everything else, and it never thought of that.
 RECORD: The MAINLAND knows about US! We're FAMOUS!
-NANA: They sounded so nice. I hope that they're the real ones.
+NANA: They sounded so nice. I hope they're the real ones.
 
 REACTION: aside, point
 [just saw gotBed]
-CLUE: {extra.bed}. Somebody's afraid of the dark. In April, at the South Pole. That's bad planning.
+CLUE: {extra.bed}. So it gets scared at night, too?
 RECORD: LIGHTS! We did LIGHTS! We're ELECTRICIANS!
-NANA: Everybody needs something to hold at night. Even one of those.
+NANA: Well, everybody needs something to hold at night. I've got a rabbit. Don't tell anybody.
 
 REACTION: aside, point
 [just saw blyCame]
-CLUE: She's left the cage. I repeat, she has left the cage.
-RECORD: LOOK at her GO! Eleven seconds! CAGE! CAGE! CAGE!
+CLUE: She's left the cage. She's really left it! Who's nearest?
+RECORD: LOOK at her GO! She took BOTH CLIPBOARDS! CAGE! CAGE! CAGE!
 NANA: Oh, now I feel bad. ...Be quick, though.
 
 REACTION: aside, point
 [just saw cageEmpty]
-CLUE: The perfect crime. I've always wanted to see one from this side.
+CLUE: I can't believe we did that. We're the criminals. I've never been the criminals.
 RECORD: And they got away with it! THE CROWD GOES WILD!
 NANA: We'll put it back when we've finished. If there's any left.
 
 REACTION: aside, point
 [just saw cookieHappy]
-CLUE: His ears moved. Independently. I saw it.
+CLUE: Did you see that? His ears went back.
 RECORD: He's gone RED! He's gone so RED! GO, COOKIE!
-NANA: There's nothing like seeing somebody enjoy their food.
+NANA: Oh, look at his face. Look at him go back for more.
 
 REACTION: aside, point
 [just saw sparksHappy]
-CLUE: That's a happy person. I'd rule them out, if I was allowed to.
+CLUE: I really hope it isn't Sparks.
 RECORD: DANCE PARTY! AT THE SOUTH POLE!
 NANA: Oh, look at that foot go.
 
 REACTION: aside, point
 [just saw gasketHappy]
-CLUE: One warm hand. The other one's looking jealous.
-RECORD: He MOVED A FINGER! He moved ALL of them!
+CLUE: That hand was the same color as the crack in the ice. I didn't like to say.
+RECORD: The fingers MOVED! They ALL moved! Do it AGAIN!
 NANA: There. Now don't take it off to show people.
 
 REACTION: aside, point
 [just saw vesperHappy]
-CLUE: I believe that's a smile. I've only ever seen drawings.
+CLUE: That's a smile! I didn't think Dr. Vesper had one.
 RECORD: CANNONBALL! ...There's no pool! CANNONBALL ANYWAY!
-NANA: That's done her more good than a month of soup.
+NANA: Oh, that's done more good than a month of soup.
 
 REACTION: aside, point
 [just saw augerHappy]
-CLUE: He can't hear it now. That leaves us.
+CLUE: He can't hear it now. We still can, though.
 RECORD: He's ASLEEP! STANDING UP! IN TWO SECONDS!
 NANA: Bless him. Tiptoe, everybody.
 
 REACTION: aside, point
 [just saw cabinetCracked]
-CLUE: Thank you. Thank you. I'll be signing copies in the hall.
-RECORD: {clue} did it with BRAINS! I didn't know you COULD!
+CLUE: Did you see that? Did you all see? I got it! I GOT one!
+RECORD: {clue} did it just by THINKING! I didn't know you COULD!
 NANA: Oh, well DONE, {clue}!
 
 REACTION: aside, point
 [just saw poleClimbed]
-CLUE: I've aged a year.
+CLUE: I couldn't look. Is it over? Is anybody dead?
 RECORD: DID YOU SEE THAT? DID EVERYBODY SEE THAT?
 NANA: Now come and stand by me, and don't do that again.
 
 REACTION: aside, point
 [just saw admiralMoved]
-CLUE: He folded. They all fold, for {nana}.
+CLUE: He just MOVED. I tried that! I tried exactly that!
 RECORD: HE MOVED! THE PENGUIN MOVED!
 NANA: Thank you, sir. You can have your spot back now.
 
@@ -620,20 +620,20 @@ NANA: Thank you, sir. You can have your spot back now.
 
 REACTION: aside, point
 [just saw missedThem]
-CLUE: {them}? ...This isn't funny, {them}. I haven't got a theory. I haven't got ONE theory.
+CLUE: {them}? ...This isn't funny, {them}. I don't know where you are. I don't even have a guess.
 RECORD: {them}! You WIN! You're the best at HIDING! You can come OUT now! ...{them}?
 NANA: {them}, dear? ...{them}? Everybody stop. Everybody be quiet, and listen.
 
 REACTION: chat, point
 [knows missedThem; if lostThem]
-CLUE: In the books, they always find the missing one in the last chapter. I keep turning the page.
-CLUE: I had {them} down as a suspect. I crossed it out. I crossed it out so hard that it went through.
-CLUE: There were three sets of footprints. I'm good at footprints. I can't make it come out.
-RECORD: I'd be SECOND. I'd be LAST. I'd be last at EVERYTHING, if {them} came back.
-RECORD: {them} beat my record for breath holding once. I never told {them}. I should have TOLD {them}.
-RECORD: I yelled {them}'s name as loud as I could. It's the loudest I've ever been. It wasn't loud enough.
+CLUE: In the books, they always find the missing one in the last chapter. They always do. How many chapters are left?
+CLUE: I had {them} on my list of suspects. I went to cross it out, and I went through the paper.
+CLUE: There were three sets of footprints going in. I've looked and looked. I only get two coming out.
+RECORD: {them} can win. I don't care. {them} can win EVERYTHING, if {them} comes back.
+RECORD: {them} beat me at holding your breath, once. I said it didn't count. It did count.
+RECORD: I yelled {them}'s name as loud as I could. I've never been that loud. Nobody yelled back.
 NANA: I've got {them}'s other mitten. I'm keeping it warm.
-NANA: Nana says that you never count somebody out until the kettle's cold. So I've put the kettle on. I keep putting it on.
+NANA: I keep making cocoa. I made three. I made three again.
 NANA: I said I'd look after everybody. I SAID I would, {you}. I said it to {them}'s mother.
 
 REACTION: greet, point
@@ -644,7 +644,7 @@ NANA: Hold my hand. No, take the mitten off. I want to know that it's you.
 
 REACTION: arrive, point
 [if lostThem; here: corridor]
-CLUE: The head count on the wall's been changed. It's gone up by one. That's {them}'s handwriting.
+CLUE: Somebody's changed the tally by the alarm. It's gone up by one. That's {them}'s handwriting.
 RECORD: I heard {them} in the vent. It didn't say anything FUNNY. {them} would've said something funny.
 NANA: Somebody's humming, down in the pipes. It's that song I taught {them} on the plane.
 
@@ -659,7 +659,7 @@ AUGER: There's two of them knocking now. The new one doesn't know the rhythm yet
 
 REACTION: lookBack, point
 [if lostThem]
-CLUE: This case isn't closed. I'm coming back for {them}. I'm bringing a lamp, and a rope, and a grown-up.
+CLUE: We can't just GO. I'm coming back for {them}. I'm bringing a lamp, and a rope, and a grown-up.
 RECORD: I'm going to eat ALL the cereal. Every BOX. I'm going to win again, and I'm going to come and GET {them}.
 NANA: I left my scarf on the rope for {them}. It's bright. You could see it from a long way out.
 
@@ -667,54 +667,54 @@ NANA: I left my scarf on the rope for {them}. It's bright. You could see it from
 == The people of Station Zero ==
 
 REACTION: notice, point
-COOKIE (plaid): Flannel! You look like the lid off a jar of jam. I miss jam.
-COOKIE (scout): A scout! Be prepared, is it? What do you do about beans? I'm asking.
-COOKIE (tracksuit): Look at you, all shiny. You look like a baked potato. I mean it as the highest praise.
+COOKIE (plaid): Flannel! You look like the cloth on a jar of jam. I miss jam.
+COOKIE (scout): A scout! Be prepared, is it? Did you bring any food? I'm not joking.
+COOKIE (tracksuit): Look at you, all shiny. You look like a baked potato. Oh, I'd love a baked potato.
 COOKIE (parka): Take that hood down in my kitchen. I like to see who I'm feeding. Tonight especially.
 COOKIE (snowsuit): A snowsuit! Can you bend in that? Can you SIT? I'll hand you a bowl, and you just stand there.
-COOKIE (knitted): Look at that sweater. It's got more reindeer in it than my freezer. ...Forget I said that.
+COOKIE (knitted): Look at that sweater. It's got more reindeer on it than my freezer. ...Forget I said that.
 COOKIE (penguin): One fish or two, sir? ...Oh! It's a KID. I've been so careful with the Admiral, too.
 COOKIE (skier): Goggles! You'll want those. The stew spits.
 
 REACTION: notice, point
-BLY (plaid): Forty-two squares on that shirt. I've counted the front. Turn round.
-BLY (scout): Now THAT'S a uniform. Eight badges. All present. Somebody here has STANDARDS.
-BLY (tracksuit): One stripe or two? Two? Put down two. No. It's the same stripe twice. I'll be up all night.
-BLY (parka): Regulation parka. Good. It makes you impossible to tell apart. ...That's less good, tonight.
-BLY (snowsuit): One zipper. Very efficient. One person, one zipper. I wish that everybody was so easy.
+BLY (plaid): There's forty-two squares on the front of that shirt. Turn round.
+BLY (scout): Now THAT'S a uniform. Eight badges, all sewn on straight. Would you like a job?
+BLY (tracksuit): Is that one stripe or two? Does it go all the way round? I'll be up all night.
+BLY (parka): That's a regulation parka. Good. You can't tell anybody apart in them. ...I used to think that was good.
+BLY (snowsuit): One zipper. One person, one zipper. I wish everybody was so easy.
 BLY (knitted): Whoever knitted that dropped a stitch. Third row. I'm not going to mention it. I've mentioned it.
 BLY (penguin): I've got ONE penguin on my list. ONE. Don't you do this to me.
 BLY (skier): There's no skiing. It's flat for nine hundred miles. You'd just be standing there with a hat on.
 
 REACTION: notice, point
-VESPER (plaid): Flannel. Fascinating. It's a sort of map, isn't it? Of nowhere. I live there.
-VESPER (scout): Is there a badge for ice? There should be a badge for ice.
-VESPER (tracksuit): You rustle. Do that again? ...It's so like leaves. I'd forgotten about leaves.
-VESPER (parka): If you find anything in the hood, may I have it? I'm a bit short of new things.
-VESPER (snowsuit): You're so ROUND. It keeps the warm in. If I had a grant, I'd write that down.
-VESPER (knitted): No two alike. Snowflakes, I mean. On your sweater, those four are exactly alike. It's restful.
-VESPER (penguin): Oh! A new species! ...No, it's got a zipper. They never do have zippers.
+VESPER (plaid): Oh, flannel. I had a picnic blanket like that. There were ants. I'd give anything for an ant.
+VESPER (scout): Is there a badge for ice? They ought to do one. I'd have... how many would I have?
+VESPER (tracksuit): You rustle. Do that again? ...It's just like leaves. I'd forgotten about leaves.
+VESPER (parka): If you find anything in that hood, may I have it? I'm so short of new things.
+VESPER (snowsuit): You're so ROUND. Are you warm in there? Are you really? I haven't been warm since the plane.
+VESPER (knitted): Those four snowflakes on your sweater are exactly the same. Thank you. I find that restful.
+VESPER (penguin): Oh! A new species! ...No, it's got a zipper. They always turn out to have a zipper.
 VESPER (skier): Orange goggles! Does it all look like sunset through those? May I... No. No, I'd never give them back.
 
 REACTION: notice, point
 SPARKS (plaid): That shirt's so LOUD! I love it! It's the first loud thing I've had all WINTER!
 SPARKS (scout): Do scouts know any campfire songs? Do you know ONE? Hum it! HUM it!
 SPARKS (tracksuit): Zwip, zwip, zwip! That's your legs! It's got a BEAT! Keep WALKING!
-SPARKS (parka): Say something! From inside the hood! ...Ohhh, that's a good echo. That's radio, that is.
+SPARKS (parka): Say something from inside the hood! ...Ohhh, that's good. Say "traffic report"! Say it SLOWLY!
 SPARKS (snowsuit): You squeak! Every step! That's a B flat! Come back, that's a B FLAT!
 SPARKS (knitted): If you rub that sweater, I'll pick up Argentina. Don't rub it. All right, rub it once.
 SPARKS (penguin): If you're a penguin, say HONK. ...That's exactly what a kid would do.
 SPARKS (skier): Those goggles! You look like a pilot! You're not a pilot, are you? Don't talk to pilots.
 
 REACTION: notice, point
-GASKET (plaid): Flannel! You'll be warm in that for about a MINUTE! Then you'll be a BOARD!
+GASKET (plaid): Flannel! You'll be warm in that for about a MINUTE! Then it goes stiff as a BOARD!
 GASKET (scout): Can you light a fire with two sticks? We've got no STICKS! But can you?
-GASKET (tracksuit): You're in THAT? Out HERE? I can hear your knees from the TRACTOR!
-GASKET (parka): That's the stuff! That's a proper coat! I had one. I got out of it in June, and it left.
+GASKET (tracksuit): You're in THAT? Out HERE? I can hear your teeth from the TRACTOR!
+GASKET (parka): That's the stuff! That's a proper coat! I had one. I hung it up in June, and the wind took it!
 GASKET (snowsuit): If you fall over in that, just WAIT! Somebody'll roll you home!
 GASKET (knitted): Wool! Good! Don't let it get wet, or it'll fit the penguin!
-GASKET (penguin): Admiral! What are you doing out here? You're out of... You've got a FACE in your mouth!
-GASKET (skier): Going up the hill? What HILL? You'd have to bring your OWN!
+GASKET (penguin): Admiral! What are you doing out here? You're not supposed to... You've got a FACE in your mouth!
+GASKET (skier): Skiing? Where? What HILL? You'd have to bring your OWN!
 
 REACTION: notice, point
 [if shaking]
@@ -726,7 +726,7 @@ COOKIE: I've gone and laid fifteen. I don't know why I did that. My hands just k
 
 REACTION: notice, point
 [if hatchOpen]
-COOKIE: You've been feeding it? Good. I don't hold with anybody going hungry. Whatever they are.
+COOKIE: You've been feeding it? Good. I don't like anybody going hungry. I don't care what they are.
 
 REACTION: notice, point
 [if shaking]
@@ -734,15 +734,15 @@ BLY: The floor's shaking! Who authorized that? Get to the tunnel, and turn it OF
 
 REACTION: notice, point
 [if ruined]
-BLY: I've done the count again. I get the same number every time. It isn't a number.
+BLY: I've done the count again. I get the same thing every time. It isn't a number.
 
 REACTION: notice, point
 [if gotCage]
-BLY: There's a space in my cage. It's a very small space. I can feel it from here.
+BLY: There's a gap on that shelf. Don't tell me what it was. I'll find it.
 
 REACTION: notice, point
 [if lockerOpen]
-BLY: You opened the spare locker? I've counted that every day. I always put "NOTHING." I never looked.
+BLY: You opened the spare locker? It's on my list. Every day I put "NOTHING." I never actually looked.
 
 REACTION: notice, point
 [if shaking]
@@ -750,11 +750,11 @@ VESPER: The cores are ringing. Listen. They only do that when something's... Oh,
 
 REACTION: notice, point
 [if ruined]
-VESPER: I looked at a snowflake just now, and it had my face on it. All six sides.
+VESPER: I looked at a snowflake just now, and it had my face on it. On all six sides.
 
 REACTION: notice, point
 [if tunnelOpen]
-VESPER: You've seen the hollow? It isn't in any of my cores. Something that size, and I drilled all AROUND it.
+VESPER: You've seen the hollow? It isn't in any of my cores. Something that size! I must have drilled right past its ear.
 
 REACTION: notice, point
 [if shaking]
@@ -766,7 +766,7 @@ SPARKS: I played Wednesday. I know I said not to. It's you three. It's you three
 
 REACTION: notice, point
 [if radioWorks]
-SPARKS: The mainland sends its love! They sent it to twelve people! It got AWKWARD!
+SPARKS: The mainland sends its love! To all twelve of us! And then nobody knew what to SAY!
 
 REACTION: notice, point
 [if shaking]
@@ -778,59 +778,59 @@ GASKET: I counted the boots going in. Then I counted the boots going out. I'm st
 
 REACTION: notice, point
 [if powerOn]
-GASKET: She's running! Listen to her! TOCKA TOCKA! That's my SONG!
+GASKET: She's running! Listen to her! TOCKA TOCKA! Oh, I missed you, you old BUCKET!
 
 REACTION: small, point
-COOKIE: I always lay the right number. That's what's bothering me.
-COOKIE: They all say, "Not me, Cookie." All of them. In the same voice.
-COOKIE: There were eleven of us for dinner on day one. I remember everybody. I remember everybody TWICE.
-COOKIE: Stew? It's Monday's. It's always Monday's. I keep putting things in.
+COOKIE: I've laid that table every night since April. I could do it asleep. So what did I lay twelve for?
+COOKIE: I asked them all. They all said, "Not me, Cookie." They all said it the same way.
+COOKIE: There were eleven of us at dinner, the first night. I remember everybody. I remember everybody TWICE.
+COOKIE: Stew? It's Monday's. I just keep putting things in, and it stays Monday's.
 
 REACTION: small, point
 [if cookiePaid]
 COOKIE: It BITES! Hoo! Come and taste it! Bring a friend, to hold you UP!
 
 REACTION: small, point
-BLY: Eleven. I get eleven every time. Then I sit down to eat, and there's twelve.
-BLY: I'm not worried. I've got a form for it. It only has eleven lines.
-BLY: I've known these people for eight months. I couldn't tell you one thing about any of them.
+BLY: I count them standing up, and I get eleven. Then we sit down to eat, and it's twelve.
+BLY: I'm not worried. There's a form for it. I've got to write down all their names. It's only got eleven lines.
+BLY: I've lived with these people for eight months. I couldn't tell you what color anybody's eyes are. I looked today. It was too late to look today.
 BLY: If it was one of us, we'd know. That's what I keep telling them. That's what they keep telling me.
 
 REACTION: small, point
 VESPER: I'd know if I was the extra one. Wouldn't I? I suppose that I'd be the last to know.
-VESPER: It's very old, this ice. It's older than names. You feel that you ought to introduce yourself.
-VESPER: I took a sample from everybody's mug. I got eleven ordinary ones. One of them waved.
-VESPER: White, white, white. I had a dream in yellow once. I had to lie down.
+VESPER: It's very old, this ice. I say good morning to it. I didn't use to.
+VESPER: I took a sample from everybody's mug. Eleven of them were perfectly ordinary. One of them waved.
+VESPER: White, white, white. I had a dream in yellow once. I had to lie down. I was already lying down.
 
 REACTION: small, point
 [if vesperPaid]
-VESPER: Somebody pass me a lemonade. ...There isn't any. I don't mind. I remember what it IS.
+VESPER: Somebody pass me a lemonade. ...There isn't any. I don't mind. I can remember what it's LIKE.
 
 REACTION: small, point
 SPARKS: Don't play Wednesday.
-SPARKS: Shhh. ...Hear that? No? That's the third-best nothing I've had today.
-SPARKS: I know everybody's voice. I could pick out any of them. There's one that I can pick out twice.
+SPARKS: Shhh. ...Did you hear that? No? No. I didn't, either.
+SPARKS: I know everybody's voice. I've got them all on tape. There's one that I've got twice.
 SPARKS: I called home at midwinter. Somebody answered, in my voice. We had a nice chat.
 
 REACTION: small, point
 [if sparksPaid]
-SPARKS: Ba-dum, ba-DUM! It's stuck in my head! It's got all the ROOM it wants in there!
+SPARKS: Ba-dum, ba-DUM! It's stuck in my head! I hope it never comes OUT!
 
 REACTION: small, point
-GASKET: Everything here freezes! I froze a SNEEZE! I've still got it!
-GASKET: Somebody's been digging out the door at night. It isn't me. I wake up, and it's DONE.
-GASKET: I waved at somebody, in the storm. They waved back. Then everybody came in, and they were all ALREADY in.
-GASKET: I mend it, and it breaks. I mend it, and it breaks. We've got an understanding.
+GASKET: Everything here freezes! I froze a SNEEZE! I've still got it! Do you want to see it?
+GASKET: Somebody's been digging out the door at night. I thought it was Auger. Auger thought it was ME.
+GASKET: I waved at somebody, in the storm. They waved back. Then I went in, and everybody was already IN.
+GASKET: I mend it, and it breaks! I mend it, and it breaks! What else would I do all day?
 
 REACTION: small, point
 [if gasketPaid]
 GASKET: Watch this! I can POINT! I'm pointing at YOU!
 
 REACTION: small, point
-AUGER: Knock, knock. That's what it says. I'm not going to say it back.
-AUGER: We stopped at the red line. I wanted to stop a mile before that.
-AUGER: It was solid ice when I drilled it. There wasn't any hollow. There wasn't any hollow YET.
-AUGER: The deeper you go, the colder it ought to be. It got colder and colder. Then it stopped getting colder.
+AUGER: Knock, knock. That's what it does. I'm not going to say it back. I did once.
+AUGER: They told us to stop at the red line. I'd wanted to stop a mile before that.
+AUGER: It was solid ice when I drilled it. I've got the cores. There wasn't any hollow.
+AUGER: It ought to get colder, the farther you go down. It did, for a long way. Then it started getting warmer.
 
 REACTION: small, point
 [if augerPaid]
@@ -851,110 +851,110 @@ REACTION: small, point
 COOKIE: It isn't me. ...It isn't, is it?
 BLY: Get on with it. I've counted this line nine times.
 VESPER: I'd rather like to know, too, actually.
-SPARKS: Nobody say anything. I want to remember what this sounds like.
-GASKET: Everybody's looking at everybody! I'm looking at EVERYBODY!
+SPARKS: Nobody say anything. Just for a second. I want to remember what this sounds like.
+GASKET: Everybody's looking at everybody! I don't know where to LOOK!
 AUGER: The knocking's stopped. It wants to hear this.
 
 
 == Things that don't work ==
 
 REACTION: noPickup, point
-CLUE: You don't move the evidence. You draw a line round it.
-CLUE: It's too heavy. Or it's holding on.
-CLUE: I'd need a warrant. And a wheelbarrow.
-CLUE: It won't go in my {clue.garment}. I've already got a notebook in there.
-RECORD: It's frozen DOWN! I pulled so hard that the FLOOR moved!
-RECORD: Too heavy! That's the only thing that's EVER been too heavy!
-RECORD: I only pick up things that are GOING somewhere!
-RECORD: I'd have to put down ME!
+CLUE: We shouldn't move it. What if somebody asks where it was?
+CLUE: It's too heavy. Or something's holding on to it.
+CLUE: I can't lift that. Could YOU lift that?
+CLUE: It won't go in my {clue.garment}. I've got my notebook in there, and half a sandwich.
+RECORD: It's frozen DOWN! I pulled, and my BOOTS came off!
+RECORD: It's too HEAVY! I got it up a TINY bit! Did you see?
+RECORD: What would I do with THAT? I can't even RUN with it!
+RECORD: I've already got my hands FULL! Somebody hold my STUFF!
 NANA: It's not ours, dear. Leave it where it lives.
-NANA: That's stuck fast. Nana would put a doily on it.
+NANA: That's stuck fast. It's been there longer than we have.
 NANA: I've only got the two pockets, and one of them has a bun in it.
-NANA: Put that down. Well. Don't pick it up.
+NANA: No, I'd only have to put it down again.
 
 REACTION: noUse, point
-CLUE: I can't see the connection. There may not BE one. That's a chilling thought.
-CLUE: Those two have never met. I'm fairly sure of it.
-CLUE: It was a red herring.
-CLUE: No. But I'll write down that we tried.
-RECORD: Nothing happened! REALLY FAST!
-RECORD: That's the WORST IDEA I've ever had, and I once raced a BUS!
-RECORD: I tried it NINE WAYS! None of them did ANYTHING!
+CLUE: I thought that'd do something. I had a whole theory.
+CLUE: I can't make those go together. I'll have a think.
+CLUE: No. That was a red herring.
+CLUE: It didn't work. I'll write it down anyway.
+RECORD: Nothing HAPPENED! Do it HARDER!
+RECORD: That was a BAD IDEA! It was MY idea! I've got MORE!
+RECORD: I tried it UPSIDE DOWN! I tried it BACKWARD! It doesn't do ANYTHING!
 RECORD: BOOOO! Next!
 NANA: Those don't go. It's like peas and custard.
 NANA: Not with that, dear.
-NANA: I gave it a try. That's all that anybody can ask.
-NANA: Nana would find a use for that. I'm not Nana yet.
+NANA: Well, I gave it a try.
+NANA: Nana would know what to do with that. I wish I could ring her.
 
 REACTION: noOpen, point
-CLUE: Shut. What's it hiding? Possibly nothing. Nothing's very easy to hide.
-CLUE: It won't open. I tapped it for secret panels.
-CLUE: If there's a way in, it's in on it.
-RECORD: I pulled SO HARD! It's the most shut thing EVER!
+CLUE: It's shut. Knock on it. Does that sound hollow to you?
+CLUE: It won't open. I felt all round it for a secret button.
+CLUE: I can't see how you'd get in. Maybe you don't.
+RECORD: I pulled SO HARD! I saw STARS!
 RECORD: OPEN SESAME! ...OPEN SESAME, PLEASE! ...I give up!
-RECORD: It doesn't open! I've been beaten by a THING!
-NANA: That doesn't open. Everybody's allowed to be private.
-NANA: It's frozen shut. I breathed on it. It didn't care for that.
-NANA: No. It's happier closed.
+RECORD: It doesn't OPEN! Why doesn't it OPEN?
+NANA: That doesn't open. Maybe it's private.
+NANA: It's frozen shut. I tried breathing on it, and my breath froze, too.
+NANA: No. Leave it be.
 
 REACTION: noGive, point
-CLUE: No reaction. Not a flicker. It's either innocent, or it's furniture.
-CLUE: It wouldn't take a bribe. I respect that.
-CLUE: It has the right to say nothing.
-RECORD: It didn't even CATCH it! Zero points!
+CLUE: It didn't even look at it. I don't know why I thought it would.
+CLUE: It won't take it. I asked twice.
+CLUE: It's not talking. It's just standing there.
+RECORD: It didn't even CATCH it!
 RECORD: Take it! TAKE it! ...It's not taking it!
 RECORD: Fine! More for ME!
 NANA: It's very shy.
-NANA: I don't think that it's hungry.
-NANA: Never force a present on anybody. That's how Nana got all those cats.
+NANA: I don't think it's hungry.
+NANA: Don't push it on anybody, that's what I always say. Nana does, and that's how we got all the cats.
 
 REACTION: noPush, point
-CLUE: Didn't budge. No secret passage. I always check.
-CLUE: I leaned on it. It didn't talk.
-CLUE: It's exactly as heavy as it looks. That's the first honest thing I've met tonight.
-RECORD: HNNNNNGH! ...It moved! I moved! SOMETHING moved!
-RECORD: I'm the STRONGEST KID AT THE SOUTH POLE, and that won't GO!
-RECORD: It's stuck! I'll come back when I'm BIGGER!
-NANA: No, no. You'll strain something.
+CLUE: It didn't budge. I was hoping for a secret passage.
+CLUE: I leaned on it, sort of casually. Nothing happened.
+CLUE: It's really heavy. I thought it might be a fake one.
+RECORD: HNNNNNGH! ...It moved! Did it move? I think that was ME!
+RECORD: I'm REALLY STRONG, and it won't GO!
+RECORD: It's STUCK! I'll come back when I'm BIGGER!
+NANA: No, no. I'd only hurt my back. Nana's always hurting her back.
 NANA: It likes it there.
-NANA: Push with your knees, Nana says. I did. Now my knees are cold.
+NANA: Push with your knees, Nana says. I did. Now my knees are wet.
 
 REACTION: noFix, point
-CLUE: It isn't broken. That's what they WANT us to think. ...No, it really isn't.
-CLUE: I looked at it through a magnifying glass. It's a big, unbroken thing.
-RECORD: I hit it! That's how you fix things! It's STILL not broken!
-RECORD: It's already the BEST it can BE!
+CLUE: I don't think it's broken. I looked at it really hard.
+CLUE: I went over the whole thing with my magnifying glass. There's nothing wrong with it. I found a hair.
+RECORD: I hit it! That's how my DAD fixes things! It wasn't BROKEN, though!
+RECORD: It WORKS already! What do you want it to DO?
 NANA: There's nothing wrong with it. It's only cold. So would you be.
-NANA: I gave it a wipe. That's half of fixing.
+NANA: I gave it a wipe. It does look better.
 
 
 == The last word ==
 
 REACTION: lookBack, point
-CLUE: The Case of the Twelfth Plate. I'm going to write it down. Nobody'll guess the ending. I hardly did.
-CLUE: I suspected everybody. I'd like to say sorry to everybody. Except for the vent.
-CLUE: They all came out to wave. I counted. I expect that I'll always count.
-RECORD: FIRST kids at Station Zero! FIRST mystery! FIRST PENGUIN! I'm going to need a BIGGER ARM!
-RECORD: We were the most south, and the most cold, and the most SCARED! And we WON!
-RECORD: I left a sign on the Pole! It says "I WAS HERE FIRST"! It's got ALL our names on it!
-NANA: They gave us each a bun for the plane. They're frozen. We can have them in September.
-NANA: I told them all to write. Eleven of them said that they would. The Admiral said "HONK."
+CLUE: I'm going to write all this down. "The Case of the Twelfth Plate." Nobody's going to believe the penguin.
+CLUE: I suspected every single person there. I went round and said sorry to all of them. I didn't say sorry to the vent.
+CLUE: They all came out to wave. I counted them. I think I'm going to be doing that for a while.
+RECORD: We were the FIRST KIDS at Station Zero! And I met a PENGUIN! I'm going to run out of ARM to write on!
+RECORD: I was SO SCARED! Were you scared? I was the MOST scared! And we DID it!
+RECORD: I left a sign on the Pole! It says "I WAS HERE FIRST"! I put ALL our names on it!
+NANA: They gave us each a bun for the plane. They're frozen. We can have them when we get home.
+NANA: I told them all to write to us. They said they would. The Admiral said "HONK," but I think he meant it.
 NANA: Did everybody go before we left? It's nine hundred miles.
 
 REACTION: lookBack, point
 [knows heldMe]
-CLUE: The Commander shook my hand, and she said "One." I think it's the nicest thing she says.
+CLUE: The Commander shook my hand, and she said "One." I think that's the nicest thing she says.
 RECORD: Commander Bly says I'm the BEST PERSON SHE EVER COUNTED!
-NANA: The Commander counted us onto the plane. Then she got her hankie out, and she counted that.
+NANA: The Commander counted us onto the plane. Then she got her hankie out. She said it was the wind.
 
 REACTION: lookBack, point
 [knows sparksHappy]
-CLUE: Sparks played us off. You could hear it over the engines. I wish you couldn't.
-RECORD: Sparks is playing the SONG! On EVERY CHANNEL IN THE WORLD!
+CLUE: Sparks played us a tune when we left. You could hear it right over the engines. You could hear it when we were miles up.
+RECORD: Sparks is playing the SONG! It's on the PLANE RADIO! The PILOT'S singing!
 NANA: Sparks has put our tune on the radio. We can listen to it all the way home.
 
 REACTION: lookBack, point
 [knows admiralMoved]
-CLUE: The Admiral gave me a look. He knew. He knew the whole TIME.
+CLUE: The Admiral gave me a look when we left. He knew who it was. He knew the whole TIME.
 RECORD: The Admiral SALUTED me! With his WHOLE FLIPPER!
-NANA: I bent down, and I did up the Admiral's tie. He let me. I don't think he lets everybody.
+NANA: I did up the Admiral's tie for him. He bent down so that I could reach.

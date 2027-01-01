@@ -21,22 +21,22 @@ moonOnAString: Moon on a String
 
 SCENE: Read: gift shop window
 NARRATOR: "GENUINE SOUND OF THE SEA! WARNING: DO NOT PLAY NEAR THE BELL. IT COMES WHEN IT HEARS ITSELF."
-KID: So it doesn't NEED the lamp. It could follow the sound. Only it'd need to be let go first, and the ferry has to float.
+KID: So it'd follow the sound? Then it wouldn't even NEED the lighthouse. Somebody's still got to let go of it first, though. And it'd be nice if our ferry floated.
 
 SCENE: Use / Give: the sound of waves with harbor bell, too early
-KID: The bell would make that a lot louder. But the ferry has to float first, and somebody's still holding the sea, or sitting under it.
+KID: I bet the bell would make that really loud. Not yet, though. The ferry's got a hole in it, or somebody's still hanging on to the sea, or they're upset about it.
 
 SCENE: It Knew the Tune
-KID: I'll hold {bonus.a} against the bell. Now, everybody be quiet.
+KID: I'm going to hold {bonus.a} right up against the bell. Okay, everybody shush.
 NARRATOR: *bonnng* {bonus.kind}
 NARRATOR: The bell hums it, and the pier hums it, and it goes out over the mud in the dark.
 [the sea is back]
-NARRATOR: And a long way out, something hums the second verse.
-GULL: SEA SINGING! SEA FLAT! GERALD DOES NOT CARE! WET!
-CAPTAIN: I'd forgotten it had a voice. {under.secret} There. Now I've said mine.
+NARRATOR: A long way out, something starts to hum along.
+GULL: SEA SINGING! SEA CAN'T SING! GERALD DOES NOT CARE! WET!
+CAPTAIN: I'd forgotten it had a voice. {under.secret} There. I suppose I had one, too.
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
-NARRATOR: The ferry blew its whistle for one more. The sea joined in. Nobody answered.
+NARRATOR: The ferry blew its whistle for one more, and the sea joined in. Nobody answered.
 ENDING: THE END. {thief.end} {under.end} {them} is still out there.
 [either way]
 ENDING: THE END. {thief.end} {under.end}
@@ -46,26 +46,26 @@ ENDING: THE END. {thief.end} {under.end}
 
 SCENE: Read: lobster pot
 NARRATOR: There's a brass tag on the float. "IF A BOAT WON'T FLOAT, DON'T PATCH HER. FILL HER WITH SOMETHING LIGHTER."
-KID: Lighter than water. Like air? You could blow up a FERRY?
+KID: Lighter than water? Like AIR? You can't blow up a ferry! ...Can you blow up a ferry?
 
 SCENE: Use / Give: the air with ferry, too early
-KID: She'd float off without us, and there's no sea to land on. I'd want the lamp lit first, and the sea let go, and nobody cross about it.
+KID: Wait, where would we land? We'd want the lighthouse on, so we can see. And we can't leave till the sea's back and everybody's made up.
 
 SCENE: Blowing up the ferry
-KID: Here goes. Stand back.
+KID: Okay, stand back. I've only ever done a pool toy.
 NARRATOR: {bonus.kind}
 NARRATOR: *creak* ...*creeeeeak* ...*squeak*
-KID: She's ROUND.
+KID: She's ROUND!
 
 SCENE: Lighter Than Water
-CAPTAIN: Why is my ferry looking in at my WINDOW?
+CAPTAIN: Why's my ferry looking in at my WINDOW?
 [the sea is back]
-NARRATOR: The sea came back up to its old mark on the wall. The "Perseverance" didn't. She hung ten feet over it, very pleased with herself.
-CAPTAIN: Thirty years I've been waiting for high tide. Nobody ever told me you could go OVER. {under.secret} There! I feel lighter, too!
-GULL: BOAT IN GERALD'S SKY! BOAT PAYS TOLL! ONE CHIP!
+NARRATOR: The sea came back up to its old mark on the wall. The "Perseverance" didn't. She hung ten feet over it, and turned slowly in the breeze.
+CAPTAIN: Thirty years I've been waiting on high tide. Nobody told me you could go OVER it! {under.secret} There! Oh, I feel lighter, too!
+GULL: BOAT IN GERALD'S SKY! BOAT PAYS TOLL! ONE FRENCH FRY!
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
-NARRATOR: They let down a rope ladder, and waited until the air began to go.
+NARRATOR: They let down a rope ladder, and waited until the air started to go.
 ENDING: THE END. {thief.end} {under.end} {them} is still out there.
 [either way]
 ENDING: THE END. {thief.end} {under.end}
@@ -75,18 +75,18 @@ ENDING: THE END. {thief.end} {under.end}
 
 SCENE: Read: Chowder House window
 NARRATOR: "OLD CUSTOM: WHEN THE TIDE IS SHY, CARRY THE POT TO THE PIER. DOT COOKS. THE CAPTAIN SAYS GRACE."
-KID: So we'd need Dot's chowder to be right, and a captain who feels like a captain. And nobody holding on to the sea.
+KID: They used to ask the sea to SUPPER? Dot says that chowder's no good right now, though. And the Captain can't even stand up.
 
 SCENE: Push / Pull: chowder pot, too early
-DOT: Not yet, love. You don't ask a guest to supper while somebody's got them by the ankle. And the captain says grace, when he's himself.
+DOT: Not yet, love. You can't ask a guest to supper while somebody's got them by the ankle. And we'd want the Captain on both feet, for the grace.
 
 SCENE: Potluck
 DOT: Lid off, love. Let it get a good smell.
-CAPTAIN: For what we've been avoiding, may we be truly sorry. {under.secret} Amen. Pass the crackers.
+CAPTAIN: For what we've been keeping quiet about, we're truly sorry. {under.secret} Amen. Pass the crackers.
 [the sea is back]
 NARRATOR: It came in around the legs of the table, very politely, and waited to be asked to sit.
 DOT: You're late, love. It's still warm.
-GULL: CHIP? ...SOUP! SOUP IS WET CHIP!
+GULL: FRENCH FRY? ...SOUP! SOUP IS WET FRENCH FRY!
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
 NARRATOR: There was one bowl left over. Dot wouldn't let anybody clear it.
@@ -98,23 +98,23 @@ ENDING: THE END. {thief.end} {under.end}
 == Somebody has to pull it ==
 
 SCENE: Read: moon
-NARRATOR: There's a string hanging off it. There's a tag on the string. "PULL FOR TIDE."
-KID: ...I'm just going to say that I've never noticed that before.
+NARRATOR: There's a string hanging off it, with a tag on the end. "PULL FOR TIDE."
+KID: ...Has that always been there?
 
 SCENE: Pull: moon, too early
 NARRATOR: *creak*
-KID: It gave a little! But the sea didn't move. Somebody's holding on to the other end, or somebody down there doesn't want it back yet.
+KID: It gave a little! The sea didn't move, though. I think somebody's got the other end. Or they don't want it back on top of them yet.
 
 SCENE: Moon on a String
-KID: Everybody on the string. One. Two. HEAVE!
+KID: Everybody get hold of the string. One. Two. HEAVE!
 NARRATOR: *creak* ...*creak* ...*clonk*
 [the sea is back]
 NARRATOR: The moon came down as far as the flagpole, and the whole sea came up to meet it.
 GULL: MOON IN NEST! WHO PUT MOON IN NEST?
-CAPTAIN: That'll do! THAT'LL DO! Tie it off! {under.secret} There! Now we've BOTH let something out!
+CAPTAIN: That'll do! THAT'LL DO! Tie it off! {under.secret} There! I've been wanting to say that for thirty years!
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
-NARRATOR: They left the moon low all night, so that anybody who was still out there could see the way.
+NARRATOR: They left the moon low all night, so that anybody still out there could see the way.
 ENDING: THE END. {thief.end} {under.end} {them} is still out there.
 [either way]
 ENDING: THE END. {thief.end} {under.end}
@@ -127,24 +127,24 @@ NARRATOR: "1 PENNY. SEES VERY FAR. EVERYBODY GETS A TURN."
 
 SCENE: Use: telescope, on a clear night
 NARRATOR: *clunk* ...*whirr*
-KID: There's a pier, a long way off, and a lighthouse. And there's some kids up there, with a telescope. They look like good friends.
-KID: ...They're waving. I waved back. Come and look, everybody!
+KID: I can see a pier, really far off, and a lighthouse. There's some kids up there with a telescope. They look like good friends.
+KID: ...They're waving at me. Hey! Hi! You guys, come look!
 
 
 == The regatta ==
 
 WORDS: The regatta
 a: the regatta
-end: They held the regatta after all. It was close. The rowboat won, and nobody was in it.
+end: They held the regatta after all. The rowboat won. Nobody was in it.
 
 SCENE: The opening, The regatta
-NARRATOR: This weekend is the annual REGATTA. The boats are at the starting line. They're lying on it.
+NARRATOR: This weekend is the annual REGATTA. The boats are all at the starting line, lying on their sides.
 
 SCENE: What is: where the sea was, on the day of the regatta
-KID: Mud, all the way out, with little flags in it. That's the course for the regatta. One of the flags is moving.
+KID: It's just mud, with little flags stuck in it. I guess that's where the race goes. One of those flags is moving.
 
 REACTION: small, point
-CAPTAIN: I'm entered in the regatta. I'm lying third. Everybody's lying.
+CAPTAIN: I'm in that regatta. I'm in third place. Nobody's moved.
 PYM: The regatta will go ahead. On foot, if need be. We've bought the BUNTING.
 DOT: I've made two hundred sandwiches for that regatta, love. Would you like a sandwich? Would you like fifty?
 TIDEWELL: Regatta hats! Half price! They were full price when there was a regatta!
@@ -152,35 +152,35 @@ WREN: I'm the judge. *yawn* So far it's a tie.
 GULL: RACE? GERALD WINS RACE! GERALD ONLY ONE WHO MOVED!
 
 REACTION: lastWord, point
-DOUBT: I came in second in the regatta. I'd like to see the rules.
-SHELL: Everybody won the regatta. I gave them all a flag.
-DEAL: I had a nickel on the rowboat. TEN TO ONE!
+DOUBT: I came in second in the regatta. I didn't even know I was in it.
+SHELL: I gave everybody in the regatta a flag. They all tried so hard.
+DEAL: I had a nickel on the rowboat! TEN TO ONE!
 
 
 == The fog bank ==
 
 WORDS: The fog bank
 a: the fog bank
-end: The fog bank went out with the ferry. It said it was only ever waiting for the boat.
+end: The fog bank went out with the ferry. It had only been waiting for the boat.
 
 SCENE: The opening, The fog bank
-NARRATOR: There's a fog bank on the harbor, too. It has nothing to be on, but it came anyway.
+NARRATOR: There's a fog bank in the harbor, too. It came in on Monday looking for the water.
 
 SCENE: What is: lighthouse, in the fog
-KID: The lighthouse. I can see the bottom of it. I'm told that there's more.
+KID: That's the lighthouse. I can see the bottom of it.
 
 REACTION: small, point
-CAPTAIN: Can't see a thing in this fog! It's a great comfort!
+CAPTAIN: Can't see a thing in this fog! Oh, it's just like old times!
 PYM: What fog? ...Oh, THAT fog. That's a municipal fog. It's on the calendar.
 DOT: That's not fog, love. I left a pot on.
-TIDEWELL: Fog in a jar! Fresh today! Don't open it, it's empty. I mean, it's FOG.
+TIDEWELL: Fog in a jar! Fresh today! No, it's not EMPTY, it's FOG!
 WREN: Is it foggy? *yawn* I thought it was me.
 GULL: GERALD CAN'T SEE GERALD!
 
 REACTION: lastWord, point
-DOUBT: Fog's just a cloud that sat down. I've got no quarrel with fog.
+DOUBT: Fog's just a cloud that's too low. See? SOME things have an explanation.
 SHELL: Bye, fog. You can let go of my {shell.garment} now.
-DEAL: That fog bank? Terrible interest.
+DEAL: I tried to sell some of that fog. Nobody could find it.
 
 
 == The reporter ==
@@ -190,52 +190,52 @@ a: the reporter
 end: The reporter's story ran on page nine. "SEA RETURNS TO SEASIDE TOWN."
 
 SCENE: The opening, The reporter
-NARRATOR: There's a reporter coming from the city paper. Everybody in town has been told to act natural. It isn't going well.
+NARRATOR: There's a reporter coming from the city paper. Everybody in town has been told to act natural. They've been practicing all day.
 
 SCENE: What is: rack of cards, with a reporter in town
-KID: A rack of cards. Somebody's crossed out "WISH YOU WERE HERE" and written "NO COMMENT."
+KID: It's a rack of postcards. Somebody crossed out "WISH YOU WERE HERE" and wrote "NO COMMENT."
 
 REACTION: small, point
 CAPTAIN: Are you from the paper? The sea's fine! It's lying down! Print THAT!
 PYM: The town has prepared a statement. It says "no." It took us three meetings.
 DOT: If you're from the paper, love, I've never heard of the sea. What is it? Is it big?
-TIDEWELL: Off the record? There's nothing on the record. On the record, there's a sale.
-WREN: Quote me as "a sleeping source." *yawn*
-GULL: GERALD TELLS PRESS EVERYTHING! PRESS BRINGS CHIP!
+TIDEWELL: Off the record? There's a sale on. On the record? There's a sale on.
+WREN: Just put down "a sleepy source." *yawn*
+GULL: GERALD TELLS PRESS EVERYTHING! PRESS BRINGS FRENCH FRY!
 
 REACTION: lastWord, point
-DOUBT: If the reporter asks, it was the tide. It's ALWAYS the tide. That's not even a lie.
-SHELL: I told the reporter everybody's name. All the snails, too. It took an hour.
-DEAL: I sold the story to the paper. I got a nickel. EXCLUSIVE.
+DOUBT: If that reporter asks, it was the tide. That's not even a fib!
+SHELL: I told the reporter everybody's name. I did all the snails, too. It took an hour.
+DEAL: I sold our story to the paper! I got a whole nickel! They wanted it for free!
 
 
 == The last word ==
 
 REACTION: lastWord, point
-DOUBT: Tides come in. That's all that happened. I'm sticking to it.
-DOUBT: I had a normal explanation. I've left it on the pier. Somebody else can have it.
-DOUBT: My shoes are wet. FINALLY. A thing that makes sense.
-SHELL: Good night, sea. Don't go so far next time.
-SHELL: I promised a crab we'd write. Has anybody got something waterproof?
+DOUBT: The tide came in. That's all. Tides come in. You can ask anybody.
+DOUBT: I had a normal explanation all worked out. I can't even remember it now.
+DOUBT: My shoes are wet. FINALLY. Something makes sense.
+SHELL: Night, sea. Don't go so far next time.
+SHELL: I promised a crab we'd write. Has anybody got a waterproof pen?
 SHELL: Everybody got to go home tonight. That's my favorite kind of night.
-DEAL: We gave a whole town its sea back, and nobody even offered us a DISCOUNT.
-DEAL: Two ferry tickets, please. For three. I'll wait.
-DEAL: One sea, slightly used. I could've got a fortune.
+DEAL: We got them their whole SEA back, and they didn't even give us a free T-shirt!
+DEAL: Two ferry tickets, please. There's three of us. ...I'll wait.
+DEAL: You know what I could've GOT for that sea?
 
 REACTION: partWays, bond
 [friends]
-DOUBT: {you}, I can't explain why we get along. I've decided not to look into it.
+DOUBT: {you}, I don't know why we get along. We just do. I'm not going to think about it too hard.
 SHELL: {you}, you're my favorite. Don't tell the snails.
-DEAL: {you}, you're worth full price. I've never said that to ANYBODY.
+DEAL: {you}, I'd pay full price for you. I've never said that to ANYBODY.
 
 REACTION: partWays, bond
 [not speaking]
-DOUBT: {you} pushed me. I have it in writing. I wrote it.
-SHELL: I'm still a bit sad at you, {you}. You can sit next to me and be sorry.
-DEAL: {you}, you owe me one apology. I'm charging interest.
+DOUBT: {you} pushed me. I wrote it down. I wrote down what time, too.
+SHELL: I'm still kind of sad at you, {you}. You can sit next to me, though.
+DEAL: You owe me a sorry, {you}. It's two sorries now. It goes up every day.
 
 REACTION: partWays, scare
 [if closeCall]
-DOUBT: Nobody pull any more plugs. That's not superstition. That's plumbing.
-SHELL: We put the plug back, didn't we? The whole OCEAN could have gone down there.
-DEAL: We almost lost the entire SEA down a DRAIN! There's no insurance for that! I ASKED!
+DOUBT: Nobody pull any more plugs. Ever. Not even in the bathtub.
+SHELL: We put the plug back, didn't we? All the way in? I keep thinking about the fish.
+DEAL: We almost lost the whole SEA down a DRAIN! They'd have made us PAY for that!

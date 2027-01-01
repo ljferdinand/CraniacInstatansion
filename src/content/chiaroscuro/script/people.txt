@@ -9,81 +9,81 @@ eclipse: Glass Eclipse
 
 WORDS: The Velvet Moth
 name: The Velvet Moth
-voice: a dry rustle of velvet wings
-fears: camphor or cooling silk
-quiet: resting quiet upon the mirror
-end: The Velvet Moth folds its silver eyes.
+voice: a dry rustling, like somebody folding a heavy curtain
+fears: the smell of camphor, or cool silk over its eyes
+quiet: asleep upon the mirror
+end: The Velvet Moth folded up its silver eyes, and slept.
 
 WORDS: The Hollow Choir
 name: The Hollow Choir
-voice: three glass masks humming out of tune
-fears: a true note or soft wax
-quiet: silent at last
-end: The Hollow Choir drops to a hush.
+voice: three glass masks, each humming a different tune
+fears: one true note, or soft wax
+quiet: quiet at last
+end: The Hollow Choir stopped, and listened to somebody else for a change.
 
 WORDS: The Glass Eclipse
 name: The Glass Eclipse
-voice: a ring of pale fire around black glass
-fears: morning glass or a true mirror
-quiet: dimmed to clear glass
-end: The Glass Eclipse returns the dawn.
+voice: a ring of pale fire, and nothing at all inside it
+fears: a piece of the morning, or an honest mirror
+quiet: only a mirror again
+end: The Glass Eclipse gave back what it was holding.
 
 
 == Shadow Aspects ==
 
 SCENE: Anything with the Aspect, once quiet
-KID: It rests still now, harmless as folded glass.
+KID: It's asleep. Let's leave it that way.
 
 SCENE: Offer: anything to the Aspect, once quiet
-KID: No more offerings needed. It sleeps.
+KID: It doesn't need anything else now.
 
 SCENE: Offer: anything to the Aspect
-KID: It drifts back, untouched.
+KID: It looked at that, and then it looked away.
 
 SCENE: The Velvet Moth, quiet
-KID: Its wings lie flat and dusty in the candlelight.
+KID: It's folded up like a coat. It doesn't look so big now.
 
 SCENE: The Velvet Moth, wrong gift
-MOTH: *rustle* Warmth, yes... but not sleep.
+MOTH: *rustle* Warm. Yes. So warm. But I cannot sleep...
 
 SCENE: What is: Velvet Moth
-KID: Giant midnight wings dusted with silver eyespots.
+KID: It's a moth as big as a sail. It's wide awake. All those silver eyes on its wings, and not one of them will close.
 
 SCENE: Read: Velvet Moth
-KID: A scent of ash clings to its wings. It hates bitter camphor and smothering silk.
+KID: There's silver dust on everything it's touched. My grandmother kept camphor in the blanket chest, so the moths wouldn't come. Or she'd throw a silk over the lamp.
 
 SCENE: Touch: Velvet Moth
-KID: Cold velvet brushes my knuckles and pulls away.
+KID: It's so soft. It trembled, and I took my hand away.
 
 SCENE: The Hollow Choir, quiet
-KID: Three pale masks hang still in silent thirds.
+KID: The masks are just hanging there. One of them looks like it's smiling.
 
 SCENE: The Hollow Choir, wrong gift
-CHOIR: *hum* Not our key...
+CHOIR: *hum* No... that is not it... that is not it, either...
 
 SCENE: What is: Hollow Choir
-KID: Three drifting porcelain masks singing a broken chord.
+KID: Three white masks, all singing. None of them can hear the other two. It makes my teeth hurt.
 
 SCENE: Read: Hollow Choir
-KID: Only a true tuning fork or soft mute wax stills the song.
+KID: They've lost the note. If somebody gave them a true one, they might stop. Or I could stop their mouths, like the choir does when they've sung too long. They use wax.
 
 SCENE: Touch: Hollow Choir
-KID: A shivering harmonic pushes my hand back.
+KID: It was like touching a bell after somebody's hit it. I couldn't keep my hand there.
 
 SCENE: The Glass Eclipse, quiet
-KID: Plain silver glass reflects our lanterns gently again.
+KID: It's a mirror now. There we are. We look terrible.
 
 SCENE: The Glass Eclipse, wrong gift
-ECLIPSE: *shimmer* Still dark...
+ECLIPSE: *shimmer* No. Still dark...
 
 SCENE: What is: Glass Eclipse
-KID: A black disc ringed in silver fire, swallowing reflections.
+KID: It's a round black thing with fire all around the edge. I held up my lantern, and the light went in, and it didn't come out.
 
 SCENE: Read: Glass Eclipse
-KID: Only a shard of sun or a true mirror turns it back.
+KID: I don't think it knows what it is. It's been dark so long. If it could see its own face, in a mirror that didn't lie... or if it had a bit of real morning to look at...
 
 SCENE: Touch: Glass Eclipse
-KID: My fingers show no reflection on its rim.
+KID: There's the edge, and there's where my fingers should be. I can't see them.
 
 
 == The Keeper's Lectern ==
@@ -95,69 +95,69 @@ sunCandle: the sun candle
 emberLamp: the ember lamp
 
 SCENE: Take: the relic, already held
-KID: I already hold {gift.a}.
+KID: I already have {gift.a}.
 
 SCENE: What is: lectern, guarded
-KID: The Keeper stands close beside {gift.a} on the brass edge.
+KID: There's {gift.a} on the lectern. The Keeper's standing right beside it. I don't think that the Keeper ever sits down.
 
 SCENE: Touch: lectern, guarded
-KEEPER: Steady, child. That rests under my watch until the evening bell or pool calls me.
+KEEPER: Gently, child. That stays where I can see it. I only leave it for the evening bell, or if somebody is troubling the pool.
 
 SCENE: Taking from the lectern
-NARRATOR: You lift {gift.a} from the quiet lectern.
+NARRATOR: You lift {gift.a} from the lectern. It leaves a clean place in the dust.
 [back to the kids]
-KEEPER: Hm. The candle flickers as if a door moved.
+KEEPER: Hm. The candles all leaned over. Did somebody open a door?
 
 SCENE: Walk away while the Keeper listens
-KEEPER: Stay a moment longer, child. The bell has not finished its thought.
+KEEPER: Stay a moment, child. I do not often have somebody to listen with.
 
 SCENE: Ring: bell post, lectern empty
-KID: The bronze chimes sway gently. Nothing remains on the lectern.
+KID: They rang, and nobody came. There's nothing on the lectern to come away from now.
 
 SCENE: Ring: bell post, Keeper here
-KEEPER: I hear it well enough from right here, child.
+KEEPER: I am here, child. I heard it. I am standing next to you.
 
 SCENE: Ring: bell post, calling the Keeper
-NARRATOR: A single clear chime floats through the cloister arch.
+NARRATOR: One small clear note goes across the courtyard, and in at the nave door.
 [keeper leaves]
-KEEPER: Ah. Evening prayer already?
+KEEPER: Evening prayer? Again? Ah, well. If the bell says so.
 [back to cloister]
-KEEPER: Tell me, child — did the bell ring true tonight?
+KEEPER: Was it you who rang, child? Listen with me. It goes on for much longer than you would think.
 
 SCENE: Keeper returns after the bell
-KEEPER: Back to the nave then. Stay out of the dark.
+KEEPER: I must go back in. Stay near the lamps, all of you.
 
 SCENE: Stir: pool, lectern empty
-KID: Soft ripples widen across the glass garden.
+KID: The rings go out to the edge, and come back. Nobody else is coming.
 
 SCENE: Stir: pool, Keeper here
-KEEPER: Gently with the stars in that water.
+KEEPER: Gently. You will wake the fish, and they have only just got used to it.
 
 SCENE: Stir: pool, calling the Keeper
-NARRATOR: The garden water sighs loud enough to wake the vaulted nave.
+NARRATOR: The water gives a long sigh. It carries up through the stones, and into the nave.
 [keeper leaves]
-KEEPER: Somebody disturbs the reflection.
+KEEPER: Somebody is at the pool. Not again. Not another one.
 [back to garden]
-KEEPER: Who stirred the glass pool?
+KEEPER: Step back from the edge, child. Right back. There. Now, tell me what you saw in it.
 
 SCENE: Keeper returns after the pool
-KEEPER: Mind the water, child. It holds more than clouds.
+KEEPER: Mind the water, all of you. It looks back.
 
 == The Keeper, by the bell ==
 
 REACTION: chat, point
 [news: lecternGuarded]
-PRISM: The lectern waits inside the nave. The courtyard bell draws the Keeper out.
-CHORD: Ring the cloister chimes once and the Keeper leaves the lectern.
-VEIL: Keep one of us near the lectern when the courtyard bell sings.
+PRISM: The Keeper's guarding something on the lectern. But did you see what happens when that little bell rings in the courtyard? The Keeper's always first out of the door.
+CHORD: I know the Keeper won't leave the lectern for us. I think it would take the evening bell. Nobody has rung it tonight.
+VEIL: If one of us rang the bell in the cloister, the Keeper would have to go and see. Somebody else could wait here, in the dark by the lectern.
 
 == The Keeper, by the pool ==
 
 REACTION: chat, point
 [news: lecternGuarded]
-PRISM: Stir the garden pool and the Keeper leaves the nave lectern.
-CHORD: The water echoes straight up into the nave.
-VEIL: One ripple in the garden opens the lectern inside.
+PRISM: The Keeper never looks away from that lectern, except at the garden door. I think it's the pool. I think something happened there once.
+CHORD: You can hear the garden pool from inside the nave. When it's disturbed, it sighs. The Keeper can't bear it.
+VEIL: Somebody fell in the garden pool, years ago. That's why the Keeper comes running if the water moves. I don't like to use that. But we need what's on the lectern.
 
 
 == Guild Traders ==
@@ -171,26 +171,26 @@ sunShard: a sun shard
 songLeaf: a hymn leaf
 
 SCENE: Trade with the Gardener
-GARDENER: Oh... {offering.a}. The night roots drink deeply of that.
+GARDENER: Oh... {offering.a}. I had given up asking. Look, the night flowers have all turned around.
 [gift handed over]
-GARDENER: Take {gift.a}, with the garden's thanks.
+GARDENER: Take {gift.a}. It has been sleeping in my shed, and it ought to be out with you.
 
 SCENE: What is: the Gardener, after trade
-KID: Content among the quiet reeds.
+KID: The Gardener's sitting down. I didn't know the Gardener ever sat down.
 
 SCENE: Offer: wrong gift to the Gardener
-GARDENER: Bring me {offering.a} instead.
+GARDENER: Thank you, child, but the roots will not take that. It is {offering.a} they are crying for.
 
 SCENE: What is: the Gardener, before trade
-GARDENER: I trade gladly for {offering.a}.
+GARDENER: Nine days with no sun. They are growing toward anything now. If I had {offering.a}, I could ease them. I would give you {gift.a} for it, and gladly.
 
 == the Gardener ==
 
 REACTION: chat, point
 [news: gardenerWants]
-PRISM: The Gardener waits for {offering.a}.
-CHORD: Leave {offering.a} by the pool and the Gardener answers.
-VEIL: {offering.a} would win the Gardener's grace.
+PRISM: The flowers in the garden are all turned the wrong way, looking for the sun. The Gardener thinks that {offering.a} might comfort them, and would give us {gift.a}.
+CHORD: I could hear the Gardener talking to the roots. They want {offering.a}. I don't know how you tell, with roots.
+VEIL: The Gardener hasn't slept. It's the plants. They need {offering.a}, and there's {gift.a} just sitting in the shed.
 
 WORDS: Relics held by the Weaver
 waxSignet: the wax signet
@@ -201,26 +201,26 @@ silverMirror: a true mirror
 glassDrop: a glass drop
 
 SCENE: Trade with the Weaver
-WEAVER: You brought {offering.a}. Good — the loom remembers warmth.
+WEAVER: You found {offering.a}. Oh, feel that. My fingers had gone so cold.
 [gift handed over]
-WEAVER: Carry {gift.a} safely down the stone.
+WEAVER: This is {gift.a}. Carry it under your cloak. The stairs are damp.
 
 SCENE: What is: the Weaver, after trade
-KID: Her hands rest lightly on silent indigo warp threads.
+KID: The Weaver's hands are still. She's just looking at the cloth, and smiling a little.
 
 SCENE: Offer: wrong gift to the Weaver
-WEAVER: My loom waits only for {offering.a}.
+WEAVER: That is not what is missing, child. I need {offering.a}.
 
 SCENE: What is: the Weaver, before trade
-WEAVER: Bring {offering.a} and {gift.a} is yours.
+WEAVER: I have come to the part where it gets light, and I cannot remember how it goes. I think that {offering.a} would bring it back to me. You may have {gift.a}, if you find me some.
 
 == the Weaver ==
 
 REACTION: chat, point
 [news: weaverWants]
-PRISM: The Weaver needs {offering.a} for her loom.
-CHORD: The shuttle keeps time while waiting for {offering.a}.
-VEIL: Bring the Weaver {offering.a} in the scriptorium.
+PRISM: The Weaver's stuck. She's got as far as dawn, and she can't remember the color. She says {offering.a} would help, and she'd give us {gift.a}.
+CHORD: The loom's stopped. You don't notice it until it stops. She's waiting for {offering.a}.
+VEIL: The Weaver sits there in the dark and moves her hands. She asked if we'd seen {offering.a}. She's put out {gift.a} for whoever finds it.
 
 WORDS: Relics held by the Archivist
 chimeBell: a chime bell
@@ -231,26 +231,26 @@ sunShard: a sun shard
 goldThread: a spool of gold thread
 
 SCENE: Trade with the Archivist
-ARCHIVIST: At last... {hymn.a}. Every note aligns.
+ARCHIVIST: Is that... {hymn.a}? Give me a moment. I have had the gap on the shelf for eleven years.
 [gift handed over]
-ARCHIVIST: Hold {gift.a} gently.
+ARCHIVIST: You must have {gift.a}. Use both hands.
 
 SCENE: What is: the Archivist, after trade
-KID: Softly humming over tidy folded vellum.
+KID: The Archivist's humming. It's a bit flat, but it's a very happy sort of flat.
 
 SCENE: Offer: wrong gift to the Archivist
-ARCHIVIST: Only {hymn.a} completes my shelf.
+ARCHIVIST: It is good of you. But the gap on the shelf is for {hymn.a}.
 
 SCENE: What is: the Archivist, before trade
-ARCHIVIST: Find me {hymn.a} and take {gift.a}.
+ARCHIVIST: I can remember every hymn but one. It is the one for morning. {hymn.a} would bring it back. I have {gift.a} here. You could take that.
 
 == the Archivist ==
 
 REACTION: chat, point
 [news: archivistWants]
-PRISM: The Archivist searches for {hymn.a}.
-CHORD: Give the Archivist {hymn.a} in the nave alcove.
-VEIL: {hymn.a} will unlock the Archivist's favor.
+PRISM: There's an empty place on the Archivist's shelf, with a label and everything. It's for {hymn.a}.
+CHORD: The Archivist can't remember the morning hymn. All the others, but not that one. {hymn.a} would do it, and we could have {gift.a}.
+VEIL: The Archivist's been crying. Don't say I said so. It's only that {hymn.a} has been lost for so long.
 
 WORDS: Relics held by the Bell-Ringer
 chimeBell: a chime bell
@@ -261,26 +261,26 @@ lanternSilk: lantern silk
 silverMirror: a true mirror
 
 SCENE: Trade with the Bell-Ringer
-RINGER: Ah — {hymn.a}. Just what the high tower lacked.
+RINGER: That is {hymn.a}. I know it. I used to hear that from my bed, when I was small.
 [gift handed over]
-RINGER: Take {gift.a}. Keep the wind on your side.
+RINGER: Take {gift.a}. And hold on to the rail, going down. The wind likes to play.
 
 SCENE: What is: the Bell-Ringer, after trade
-KID: Gazing calmly across the silver sea.
+KID: The Bell-Ringer's still watching the sea. But sitting down, now, with both feet over the edge of the step.
 
 SCENE: Offer: wrong gift to the Bell-Ringer
-RINGER: Bring {hymn.a} to the belfry first.
+RINGER: No. It is {hymn.a} I have been waiting to hear.
 
 SCENE: What is: the Bell-Ringer, before trade
-RINGER: Bring me {hymn.a} and I will part with {gift.a}.
+RINGER: I ring, and I ring, and the sun does not come. I have the tune wrong, I think. If I could only hear {hymn.a}. I would give you {gift.a} for it.
 
 == the Bell-Ringer ==
 
 REACTION: chat, point
 [news: ringerWants]
-PRISM: Up in the belfry, the Bell-Ringer asks for {hymn.a}.
-CHORD: The tower keeps asking for {hymn.a}.
-VEIL: Trade {hymn.a} with the Bell-Ringer up top.
+PRISM: The Bell-Ringer's been trying to ring the sun up. It isn't working. {hymn.a} might help. There's {gift.a} up there, too.
+CHORD: The bells have got the tune wrong. Only one note, near the end. The Bell-Ringer needs to hear {hymn.a}.
+VEIL: I took the Bell-Ringer some soup. It's so cold up there. All that the Bell-Ringer wanted was {hymn.a}. I'd have thought you'd want a blanket.
 
 
 == Apprentice Wonders ==
@@ -295,34 +295,34 @@ petal: a moon petal
 dewJar: a dew jar
 
 SCENE: the sundial, already taken
-KID: Only pale moonlight rests on the stone now.
+KID: There's just moonlight on it now.
 
 SCENE: the sundial, by prism
-KID: Wait... the shadow splits into a seam of color.
+KID: Wait. The shadow isn't all one color. There's a seam in it, just there. If I tilt my head...
 [gift revealed]
-KID: Tucked right beneath noon: {gift.a}.
+KID: It was folded into the shadow, right under noon. It's {gift.a}!
 
 SCENE: the sundial, prism gone
-KID: I remember how {prism} tilted the stone edge.
+KID: {prism} always used to tilt the stone a little, and look along it. Like this.
 [gift revealed]
-KID: There it waits: {gift.a}.
+KID: There it is. It's {gift.a}. {prism} would have seen it straight away.
 
 SCENE: the sundial, wrong apprentice
-KID: Only gray limestone to my eyes. Perhaps {prism} sees deeper.
+KID: It's only a shadow, to me. {prism} says there are seven colors in a shadow. {prism} ought to look at it.
 
 SCENE: What is: the sundial, empty
-KID: Quiet limestone pointing at the slow stars.
+KID: It's only a sundial now. It's still pointing at the moon.
 
 SCENE: What is: the sundial, waiting
-KID: A faint prism glint trembles beneath the bronze needle.
+KID: The shadow's the wrong shape. And it's got an edge to it, like glass. Did you see that?
 
 == the sundial ==
 
 REACTION: chat, point
 [news: sundialShut]
-PRISM: Something hides inside the sundial's shadow.
-CHORD: Only {prism} can read what sits on the sundial.
-VEIL: Let {prism} inspect the courtyard sundial.
+PRISM: There's something in the sundial's shadow. It's folded up in there. I want to go back and look at it properly.
+CHORD: I thought the sundial's shadow was just dark. {prism} kept staring at it.
+VEIL: {prism} sees things in light that I can't. Somebody should show {prism} the sundial.
 
 WORDS: Relics from the wind-harp
 reedFlute: a reed flute
@@ -335,34 +335,34 @@ whorlShell: a whorled shell
 musicBox: a small music box
 
 SCENE: the wind-harp, already taken
-KID: The harp sighs peacefully in the sea breeze.
+KID: It's only the wind in it now.
 
 SCENE: the wind-harp, by chord
-KID: Listen. One string holds something weightless inside it.
+KID: Shh. That one. It's sharp. There's something caught in the string.
 [gift revealed]
-KID: A single harmonic drops {gift.a} into my palm.
+KID: I just touched it, and let it ring, and it let go. It's {gift.a}.
 
 SCENE: the wind-harp, chord gone
-KID: I remember the pitch {chord} hummed against the frame.
+KID: {chord} used to lean on the frame and hum, until it hummed back. I think it was this note.
 [gift revealed]
-KID: The harp yields {gift.a}.
+KID: It let go of {gift.a}. {chord} would say that I was flat.
 
 SCENE: the wind-harp, wrong apprentice
-KID: It answers me with only flat air. {chord} knows its chord.
+KID: I can't tell one string from another. {chord} could. {chord} can tell who's coming up the stairs.
 
 SCENE: What is: the wind-harp, empty
-KID: Tall strings humming quietly over the sea.
+KID: The wind's playing it. All the strings agree now.
 
 SCENE: What is: the wind-harp, waiting
-KID: One pale string shivers louder than the rest.
+KID: There's one string that keeps buzzing. I think there's something caught in it.
 
 == the wind-harp ==
 
 REACTION: chat, point
 [news: windHarpShut]
-PRISM: Maybe {chord} can hear what the wind-harp hides.
-CHORD: The belfry harp keeps a note just for me.
-VEIL: Ask {chord} to touch the wind-harp up in the tower.
+PRISM: The harp in the belfry has something caught in it. I can see the string shake. I can't tell which one. {chord} would know.
+CHORD: There's a string on the belfry harp that's out. It's been bothering me all night. I want to go up there and put it right.
+VEIL: I don't know anything about harps. {chord} does. {chord} sings to them.
 
 WORDS: Relics from the willow
 moonSilk: a spool of moon silk
@@ -376,43 +376,43 @@ foldLantern: a paper lantern
 musicBox: a small music box
 
 SCENE: the willow, already taken
-KID: Its silver leaves part peacefully now.
+KID: It's let its branches down. You could walk right in.
 
 SCENE: the willow, by veil
-KID: Easy, dark branches. I am no stranger.
+KID: Shh. It's only me. I don't like the lanterns, either.
 [gift revealed]
-KID: Resting in the cool hollow: {gift.a}.
+KID: It had its roots wrapped around something, to keep it safe. It's {gift.a}.
 
 SCENE: the willow, veil gone
-KID: I walk in slowly, just as {veil} taught me.
+KID: {veil} told me once. You put your lantern out, and you wait, and you don't ask for anything.
 [gift revealed]
-KID: Safe inside: {gift.a}.
+KID: It let me in. It's {gift.a}. {veil} was right.
 
 SCENE: the willow, wrong apprentice
-KID: The willow draws shut before my lantern. {veil} knows the quiet way in.
+KID: It shut itself up tight when I came near. It's the lantern, I think. {veil} isn't afraid to go without one.
 
 SCENE: What is: the willow, empty
-KID: Quiet weeping branches draped above the grass.
+KID: It's asleep. You can tell by the leaves.
 
 SCENE: What is: the willow, waiting
-KID: Deep shadows cradle something soft behind the leaves.
+KID: There's something under there, right in against the trunk. The branches close if I go near.
 
 == the willow ==
 
 REACTION: chat, point
 [news: willowShut]
-PRISM: Only {veil} slips cleanly beneath the willow.
-CHORD: The willow leaves hush whenever {veil} nears.
-VEIL: I can reach inside the weeping willow in the garden.
+PRISM: The willow in the garden won't let me near it. It doesn't like my light. {veil} never carries one.
+CHORD: The willow goes quiet when {veil} walks by. It's a friendly sort of quiet.
+VEIL: The willow's holding something. It's frightened. I'd like to go and sit with it for a while.
 
 
 == Containers and Vessels ==
 
 SCENE: Open: chest, first time
-KID: Dusty cedar yields a soft chime as the clasp opens.
+KID: It smells like cedar. There's something in here, wrapped in a bit of old curtain.
 
 SCENE: Open: prism cabinet, first time
-KID: Mirror glass swings inward without a creak.
+KID: There we all are, in the mirrors. And there's something on the shelf.
 
 WORDS: Relics in the dry fountain
 waxSignet: the wax signet
@@ -426,6 +426,6 @@ dewJar: a dew jar
 whorlShell: a whorled shell
 
 SCENE: Search the fountain
-KID: My fingers trace the mossy stone basin.
+KID: I don't like putting my hand where I can't see it. It's all moss... Wait. There's something here.
 [gift found]
-KID: Resting in the cold dry hollow: {gift.a}.
+KID: It's {gift.a}. Who would throw that away?

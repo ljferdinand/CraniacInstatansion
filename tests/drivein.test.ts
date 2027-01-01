@@ -134,7 +134,7 @@ test('characters babble while they talk, and stop when skipped', () => {
   assert.deepEqual(world.syllable, { who: 'mummy', which: babble(world.speech.text)[0] });
   world.skip();
   world.tick();
-  assert.equal(world.syllable?.who ?? null, world.speech ? 'gus' : null);
+  assert.equal(world.syllable?.who ?? null, world.speech?.who ?? null);
 });
 
 test('the music follows the room on screen', () => {

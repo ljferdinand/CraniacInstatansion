@@ -53,10 +53,10 @@ pastTheRedLine: Past the Red Line
 == Losing a kid ==
 
 SCENE: When nobody is left to come looking
-KID: No. There's nobody left to come looking for me.
+KID: No. There's nobody left to come and look for me.
 
 SCENE: After a kid is gone
-NARRATOR: Whatever {them} was carrying is in your pockets now. It's very cold.
+NARRATOR: Everything {them} was carrying is in your pockets now. You didn't put it there.
 [if that leaves only one]
 KID: ...Is anybody there? ...It's just me. It's just me now.
 [otherwise]
@@ -66,15 +66,15 @@ SCENE: The twelfth bunk
 NARRATOR: Somebody has written on the wall, down by the pillow: "BUNK 12. IT TUCKS YOU IN."
 KID: WHAT does?
 [a moment later]
-KID: I sat on the edge. The blanket moved over, to make room. I'm going to stand up now.
+KID: I sat on the edge, just to see. The blanket moved over to make room. I'm going to stand up now.
 [a moment later]
-CLUE: There's only one way to find out who sleeps here. I'm going to lie down, and I'm going to WAIT.
-RECORD: Fastest nap in Antarctica! Time me! Three, two, one, ZZZ!
-NANA: It's such a nice bed. It's all warm. I'll only shut my eyes for one minute.
+CLUE: If I want to know who sleeps here, I've got to be here when they come back. So I'm going to lie down. I'll pretend to be asleep.
+RECORD: I'm so TIRED! Dibs on this one! Wake me up when something HAPPENS!
+NANA: It's so nice and warm. Oh, I haven't been warm all day. I'll just shut my eyes for a minute.
 [a moment later]
 NARRATOR: *creak* ...*rustle* ...*rustle*
 [a pause]
-NARRATOR: The bunk is made. The corners are perfect. Nobody saw who made it.
+NARRATOR: The bunk is made. The corners are perfect. You didn't see anybody make it.
 [a pause]
 NARRATOR: There's a lump in the middle, about as big as {them}. It goes up and down, very slowly.
 [a pause]
@@ -84,17 +84,17 @@ SCENE: The snowman
 NARRATOR: The button on him says "ASK ME ABOUT THE WEATHER." On the back of it, very small: "ask me who I was."
 KID: ...I don't think I will.
 [a moment later]
-KID: I went to shake his hand. It's a stick. It shook back. I'm going to stand over here.
+KID: I went to shake his hand. It's only a stick. It shook back. I'm going to go and stand over there.
 [a moment later]
-CLUE: Something's under all that snow. I'm going to brush a little bit off, and look him in the eye.
-RECORD: World's biggest SNOWMAN HUG! Nobody's EVER beaten me at hugging!
-NANA: You must be freezing, you poor thing. Come here. Nana says a hug costs nothing.
+CLUE: There's something under the snow. It isn't just snow. I'm going to brush a little bit off his face.
+RECORD: He's ENORMOUS! I'm going to HUG him! I bet I can't get my arms ROUND him!
+NANA: You must be freezing, out here by yourself all night. Come here. You can have one hug.
 [a moment later]
 NARRATOR: *crunch* ...*crunch* ...*pat* *pat* *pat*
 [a pause]
-NARRATOR: The snowman's still there. There's another one now, right next to him. It's about as tall as {them}.
+NARRATOR: The snowman's still there. There's another one next to him now. It's about as tall as {them}.
 [a pause]
-NARRATOR: It's got two new buttons for eyes. They're looking straight at you. Somebody's done a very careful job.
+NARRATOR: It has two new buttons for eyes, and they're looking straight at you.
 [a pause]
 NARRATOR: They're holding hands.
 
@@ -102,29 +102,29 @@ SCENE: The guide rope
 NARRATOR: "HOLD ON TO THE ROPE." And on the other side of the sign, facing away from the station: "LET GO."
 KID: Who'd be reading it from THAT side?
 [a moment later]
-KID: I went as far as the second post. The rope's warm, out there. Like somebody else has been holding it. I came back.
+KID: I went as far as the second post. The rope's warm out there. Like somebody else had been holding it. I came back.
 [a moment later]
-CLUE: It has to go somewhere. Ropes always go somewhere. I'm going to follow it to the end.
-RECORD: I'm going to the END of it! Nobody's EVER been to the end of it!
-NANA: Somebody's out there, tugging. They might be lost. I'll keep one hand on it all the way.
+CLUE: It's got to be tied to something. I just want to see what's on the other end. I'll be five minutes.
+RECORD: I'm going all the way to the END of it! I'll tell you what's THERE! Time me!
+NANA: There's somebody out there, tugging on it. What if they're lost? I won't let go. I'll keep one hand on it the whole way.
 [a moment later]
 NARRATOR: Four posts. Five posts. Six posts. Then there's too much snow to count.
 [a pause]
 NARRATOR: The rope's still moving. *tug* ...*tug*
 [a pause]
-NARRATOR: You pull it in, hand over hand. It takes a long time. It comes in much easier than it should.
+NARRATOR: You pull it in, hand over hand. It takes a long time. It ought to be heavier than this.
 [a pause]
-NARRATOR: There's a mitten on the end of it. It's one of {them}'s. It's still holding on.
+NARRATOR: There's a mitten on the end. It's one of {them}'s. It's still holding on.
 
 SCENE: The air vent
 NARRATOR: Somebody has scratched next to it, over and over: "IT ISN'T HIM. IT ISN'T HER. IT ISN'T ME."
 KID: Then who IS it?
 [a moment later]
-KID: I put my ear to it. It said my name. It said it the way that my mother says it. I'm going to go and stand by the penguin.
+KID: I put my ear to it. It said my name. It said it just like my mother does. I'm going to go and stand by the penguin.
 [a moment later]
-CLUE: Somebody's in there, doing voices. I'm going in. It's only a pipe. Hold my {clue.garment}.
-RECORD: I can fit! I can TOTALLY fit! World's fastest VENT CRAWL!
-NANA: Hello? Are you stuck, dear? Hold on. I'm coming in to get you.
+CLUE: There's somebody in there doing voices. I can fit. If I'm not back in two minutes, hold my {clue.garment}. I mean, hold it anyway.
+RECORD: I can FIT! I can totally FIT! It's like a SLIDE! Somebody count how long it TAKES!
+NANA: Hello? Are you stuck, dear? Hold on. Don't cry. I'm coming in to get you.
 [a moment later]
 NARRATOR: *bonk* ...*bonk* ...*bonk* ...further off... *bonk*
 [a pause]
@@ -132,7 +132,7 @@ NARRATOR: Warm air comes out of the vent. After a while there's a voice in it. I
 [a pause]
 VOICE: "It's lovely in here. There's lots of room. Come and see. Bring everybody."
 [a pause]
-NARRATOR: It says it again. It's exactly the same. It's the same to the breath.
+NARRATOR: It says it again. It takes a breath in the same place. It says it again.
 
 
 == Feeding it to the Admiral ==
@@ -143,7 +143,7 @@ NARRATOR: *gulp*
 ADMIRAL: HONK.
 KID: That was {item.a}! He didn't even CHEW it!
 [a moment later]
-KID: "THE ADMIRAL EATS WHAT HE IS GIVEN. THERE IS NO APPEAL."
+KID: "THE ADMIRAL EATS WHAT HE IS GIVEN. HE WILL NOT GIVE IT BACK."
 
 
 == Putting it in the compactor ==
@@ -152,9 +152,9 @@ SCENE: Putting it in the compactor
 NARRATOR: *GRONNNNNCH*
 [and it is wasted; a pause]
 NARRATOR: *tink*
-KID: It's a very small cube. That used to be {item.a}.
+KID: That's a really small cube. That was {item.a}.
 [a moment later]
-KID: "EVERYTHING BECOMES A CUBE. NO CUBE HAS EVER COME BACK."
+KID: "EVERYTHING COMES OUT AS A CUBE. WE CANNOT TURN IT BACK."
 
 
 == Dropping it down the crack ==
@@ -163,7 +163,7 @@ SCENE: Dropping it down the crack
 NARRATOR: You let go. You listen for the bottom.
 [and it is wasted; a pause]
 NARRATOR: You're still listening.
-KID: {item.Name}. It's still falling. It'll be falling when I'm GROWN UP.
+KID: I dropped {item.a}. I can't hear it land. Why can't I hear it land?
 [a moment later]
 KID: There's a flag next to it. "NO BOTTOM. WE CHECKED. WE DROPPED THE OTHER FLAG."
 
@@ -171,10 +171,10 @@ KID: There's a flag next to it. "NO BOTTOM. WE CHECKED. WE DROPPED THE OTHER FLA
 == Handing it to Commander Bly ==
 
 SCENE: Handing it to Commander Bly
-BLY: Not on the list? Then it's extra. I'll take that.
+BLY: That's not on the list. Then it's extra. I'll take that.
 [and it is wasted; a pause]
 BLY: *stamp* *stamp* Counted, sealed and buried. You'll get a receipt in September.
-KID: That was {item.a}. We NEEDED that.
+KID: But that was {item.a}! We NEEDED that!
 [a moment later]
 KID: "ANYTHING EXTRA WILL BE COUNTED, SEALED AND BURIED. NO EXCEPTIONS. -BLY."
 
@@ -184,7 +184,7 @@ KID: "ANYTHING EXTRA WILL BE COUNTED, SEALED AND BURIED. NO EXCEPTIONS. -BLY."
 SCENE: Leaving it for science
 NARRATOR: *hisssssss*
 [and it is wasted; a pause]
-VESPER: Oh! Is that a sample? It's frozen solid now. You can have it back in ten thousand years.
+VESPER: Oh! Is that a sample? For me? It's frozen solid now. You can have it back in ten thousand years.
 KID: That was {item.a}!
 [a moment later]
 KID: "ANYTHING LEFT IN THIS TRAY WILL BE FROZEN FOR SCIENCE. THANK YOU FOR YOUR GIFT."
@@ -195,10 +195,10 @@ KID: "ANYTHING LEFT IN THIS TRAY WILL BE FROZEN FOR SCIENCE. THANK YOU FOR YOUR 
 SCENE: Putting it in the stew
 NARRATOR: *plop*
 [and it is wasted; a pause]
-COOKIE: What was that? It's gone in now. ...Needs salt.
+COOKIE: What was that? It's gone in now. ...I think that's helped.
 KID: That was {item.a}! It wasn't FOOD!
 [a moment later]
-KID: "WHAT GOES IN THE STEW, STAYS IN THE STEW." The stew's been going since April.
+KID: "WHAT GOES IN THE STEW, STAYS IN THE STEW." Cookie says it's the same stew. He started it in April.
 
 
 == Opening the salt ==
@@ -206,9 +206,9 @@ KID: "WHAT GOES IN THE STEW, STAYS IN THE STEW." The stew's been going since Apr
 SCENE: Opening the salt
 NARRATOR: *rrrrip* ...*fshhhhhhhhh*
 [and it is wasted; a pause]
-KID: That's the whole bag. It's all over my boots. It looks exactly like everything else here.
+KID: That's the whole bag, all over the floor. I can't even tell which bits are salt.
 [a moment later]
-KID: "ROAD SALT. BAG IS OLD. IF YOU OPEN IT INDOORS, THAT IS THAT."
+KID: "ROAD SALT. OLD BAG. IF YOU OPEN IT INDOORS, IT ALL COMES OUT."
 
 
 == Eating it ==
@@ -216,7 +216,7 @@ KID: "ROAD SALT. BAG IS OLD. IF YOU OPEN IT INDOORS, THAT IS THAT."
 SCENE: Eating it
 NARRATOR: *munch* ...*munch*
 [and it is wasted; a pause]
-KID: ...That was really good. That was {item.a}. ...Wasn't it supposed to be for somebody?
+KID: That was really good. That was {item.a}. ...Were we saving it for somebody?
 [a moment later]
 KID: There's a label. "THE LAST SWEET THING ON THE CONTINENT. OPEN IT, AND YOU'LL EAT IT. EVERYBODY DOES."
 
@@ -226,7 +226,7 @@ KID: There's a label. "THE LAST SWEET THING ON THE CONTINENT. OPEN IT, AND YOU'L
 SCENE: Bursting the beach ball
 NARRATOR: *BANG*
 [and it is wasted; a pause]
-KID: It was frozen. It broke like a PLATE. I've never seen a ball do that.
+KID: It was frozen! It smashed, like a plate! I only squeezed it!
 [a moment later]
 KID: "DO NOT SQUEEZE WHEN COLD."
 
@@ -236,9 +236,9 @@ KID: "DO NOT SQUEEZE WHEN COLD."
 SCENE: Running the hair dryer down
 NARRATOR: *WHIRRRRRRRrrrrrrr* ...*rrr* ...*r*
 [and it is wasted; a pause]
-KID: The battery's dead. My hair looks AMAZING, though. ...Oh, no.
+KID: The battery's dead. My hair looks really good, though. ...Oh, no.
 [a moment later]
-KID: "TURBO. ONE MINUTE OF BATTERY. CHOOSE YOUR MINUTE."
+KID: "TURBO. ONE MINUTE OF BATTERY."
 
 
 == Straightening the hairpin ==
@@ -246,9 +246,9 @@ KID: "TURBO. ONE MINUTE OF BATTERY. CHOOSE YOUR MINUTE."
 SCENE: Straightening the hairpin
 NARRATOR: *tik*
 [and it is wasted; a pause]
-KID: It's two hairpins now. They're both no good.
+KID: It snapped. Now I've got two halves of a hairpin.
 [a moment later]
-KID: A hairpin. It's so cold that it's gone brittle. One good tug, and that'd be it.
+KID: It's only a hairpin, and it's really cold. I bet it'd snap, if you tried to straighten it.
 
 
 == Squeezing the toothpaste ==
@@ -256,9 +256,9 @@ KID: A hairpin. It's so cold that it's gone brittle. One good tug, and that'd be
 SCENE: Squeezing the toothpaste
 NARRATOR: *pfffffffffffffft*
 [and it is wasted; a pause]
-KID: That was the whole tube. It just kept COMING. It's frozen already. It looks like a little snowy mountain.
+KID: It wouldn't STOP! That was the whole tube! It's frozen already. Look, it's made a little mountain.
 [a moment later]
-KID: "PRESS GENTLY. IT HAS BEEN WAITING."
+KID: "PRESS GENTLY. CONTENTS UNDER PRESSURE. VERY COLD."
 
 
 == Pulling the tape out ==
@@ -266,7 +266,7 @@ KID: "PRESS GENTLY. IT HAS BEEN WAITING."
 SCENE: Pulling the tape out
 NARRATOR: *fwip-fwip-fwip-fwip-fwip*
 [and it is wasted; a pause]
-KID: It's all come out. It's just spaghetti now. It's spaghetti with songs on it.
+KID: It's all come out. I tried to wind it back with my finger. I've made it worse.
 [a moment later]
 KID: "SIDE A: SONGS. SIDE B: SAME SONGS, BUT I'M SINGING. DON'T PULL THE LOOSE BIT."
 
@@ -274,15 +274,15 @@ KID: "SIDE A: SONGS. SIDE B: SAME SONGS, BUT I'M SINGING. DON'T PULL THE LOOSE B
 == Twelve ==
 
 SCENE: Twelve
-CLUE: It all points to one person. It's YOU. You're the twelfth one. Out.
-RECORD: It's YOU! I said it FIRST! Somebody get the DOOR!
+CLUE: I've been through it over and over. It has to be you. You're the twelfth one. You have to go outside.
+RECORD: It's YOU! I KNEW it! I said it FIRST! Somebody get the DOOR!
 NANA: I'm ever so sorry. It's you. You'll have to go. ...Button up.
 [a pause]
 NARRATOR: "No," they say. "No, wait. Count again. Please count again."
 [the outside door, from the inside]
 NARRATOR: *clang* ...*clunk*
 [a pause]
-NARRATOR: *knock* *knock* *knock* It's a very ordinary sort of knock. It sounds like somebody who works here.
+NARRATOR: *knock* *knock* *knock* It's a very ordinary sort of knock. It sounds like somebody who works here, and has forgotten their key.
 [a long pause]
 NARRATOR: The knocking stops by morning.
 [everybody is at the table]
@@ -290,13 +290,13 @@ COOKIE: Breakfast! Sit down, sit down! There's a place for everybody!
 [a pause]
 NARRATOR: Everyone sits down. You count them. You sent one person out of that door last night, and every plate is taken.
 [a pause]
-ENDING: TWELVE. You locked the wrong person outside. Then who's that in their chair?
+ENDING: TWELVE. You locked the wrong person outside. So who's that in their chair?
 
 
 == Seconds ==
 
 SCENE: Seconds
-KID: I don't think that anybody ought to be out in the cold tonight. Sit down. Everybody. Please.
+KID: I don't think anybody ought to be out in the cold tonight. Sit down. Everybody. Please.
 [a pause]
 COOKIE: That's the spirit! Who wants seconds?
 [a pause]
@@ -310,7 +310,7 @@ NARRATOR: There are eleven clean plates on the table. There's one person sitting
 [a pause]
 EXTRA: That was very nice of you. Nobody ever asks me to stay. ...Is there any dessert?
 [a pause]
-ENDING: SECONDS. You were very polite about it. So was it.
+ENDING: SECONDS. It said thank you, at least. It said it three times.
 
 
 == The Nice One ==
@@ -328,7 +328,7 @@ NARRATOR: In the morning the windows are white, right to the top. Nobody can ope
 [a pause]
 NARRATOR: *drip* ...*drip* ...*creeeeak* That's the pipe in the hall.
 [a pause]
-ENDING: THE NICE ONE. You were right about who. Nobody asked it what for.
+ENDING: THE NICE ONE. You were right about who. You never told them what it did all night.
 
 
 == Eleven ==
@@ -346,7 +346,7 @@ NARRATOR: In the morning there are eleven people, and eleven plates. It comes ou
 [a pause]
 NARRATOR: It's snowing. It's up to the sills. By lunch somebody lights a lamp. Nobody remembers it ever getting so deep before.
 [a pause]
-ENDING: ELEVEN. It's the right number. It's always going to be the right number.
+ENDING: ELEVEN. That's how many there ought to be. They still lay a place, some nights, and then they put it away.
 
 
 == Rescue Plane ==
@@ -355,7 +355,7 @@ SCENE: Read: microphone
 KID: "WE DO NOT SAY WHERE WE REALLY ARE. NOT ON THE AIR. IF ANYBODY SOUNDS TOO PLEASED TO HEAR IT, HANG UP. SPARKS."
 
 SCENE: Use / Turn on / Push / Pick up: microphone, while the radio is dead
-KID: It's switched on. Nobody can hear me. The radio's got no aerial.
+KID: It's on. But there's no aerial, so nobody can hear me.
 
 SCENE: Rescue Plane
 KID: Hello? Help! We're at Station Zero! There's one too many of us! It's ninety degrees south, by the pole with the stripes!
@@ -410,7 +410,7 @@ KID: "COLD. NOT COLD." And under the tape: "TROPICAL. DO NOT. THE BUILDING IS ST
 
 SCENE: Tropical
 NARRATOR: *peel* ...*click*
-KID: What's the worst that could happen? It's ANTARCTICA.
+KID: It can't do any harm. It's ANTARCTICA.
 [a pause]
 NARRATOR: *whoooooomph* It's lovely. It's the first warm thing since April. Somebody takes off a sweater. Somebody takes off four.
 [a pause]
@@ -452,7 +452,7 @@ NARRATOR: *thbbbbbbbbt*
 [gone]
 NARRATOR: ...*flup*
 [a pause]
-ENDING: RIGHTY TIGHTY. Everybody was fine. Everybody's a lot closer together now.
+ENDING: RIGHTY TIGHTY. Everybody was fine. They're all a lot closer together now.
 
 
 == Old Breath ==
@@ -462,7 +462,7 @@ KID: "FORTY THOUSAND YEARS OLD. ONE BUBBLE. DO NOT OPEN. IT IS NOT AIR. IT IS A 
 
 SCENE: Old Breath
 NARRATOR: *tik* ...*tik* ...*pop*
-KID: It's only a bubble. It smells like... It doesn't smell like anything. It smells like BEFORE.
+KID: It was only a bubble. It smells like... It doesn't smell of anything. It smells like before there was anything.
 [a pause]
 VESPER: Don't breathe in. Nobody breathe IN. ...Oh. Oh, well.
 [a pause]
@@ -483,7 +483,7 @@ SCENE: Read: crossword
 KID: "TWELVE DOWN." The rest of the clue's in very small pencil. "WHEN YOU WRITE IT, IT HAPPENS. LEAVE IT BLANK."
 
 SCENE: Twelve Down
-KID: Somebody's left a pencil. It's only one more word. Six letters. It starts with a C. ...Oh. That's easy. "COOKIE."
+KID: Somebody's left a pencil. There's only one more word. Six letters. It starts with a C. ...Oh. That's easy. "COOKIE."
 [the lights go down a little]
 KID: Cookie? He was right THERE.
 [a pause]
@@ -497,7 +497,7 @@ VOICE: "Drop the pencil," says one of you. "Drop the PENCIL. DROP THE..."
 [a pause]
 NARRATOR: *skritch* ...*skritch* ...*skritch*
 [a pause]
-ENDING: TWELVE DOWN. It's finished. It only took all winter.
+ENDING: TWELVE DOWN. It's finished. It only took them all winter.
 
 
 == Show of Hands ==
@@ -525,7 +525,7 @@ NARRATOR: Twelve hands go up. Then there are three more. You look at your own ar
 [it goes dark]
 NARRATOR: *clang* ...*clunk*
 [a pause]
-ENDING: SHOW OF HANDS. It was unanimous. You always did remember being somebody else.
+ENDING: SHOW OF HANDS. It was unanimous.
 
 
 == Lights Out ==
@@ -571,7 +571,7 @@ KID: "STOP AT THE RED LINE. PAST THE RED LINE, THERE ISN'T ANY MORE ICE. THERE'S
 KID: "IF THE DRILL IS RUNNING, TURN IT OFF AT ONCE." So nobody touch that. EVER.
 
 SCENE: What is: big drill, once the handle is off
-KID: There's no handle. There's a hole where the handle was. It's still going DOWN.
+KID: The handle's gone! There's just a hole where the handle was! And it's still going DOWN!
 
 SCENE: What is: big drill, while it runs
 KID: The drill's RUNNING! The needle's going up to the red line! We have to turn it OFF!
@@ -592,7 +592,7 @@ KID: I'll just see if it works.
 NARRATOR: *grrrr* ...*grrrRRRRR*
 [a pause]
 AUGER: What are you DOING? There's a LINE! It's a RED one!
-KID: It works. It really works. I should turn that off.
+KID: It works. It really works. I should turn that off. How do I turn it off?
 
 SCENE: Past the Red Line
 NARRATOR: *grrrrRRRRRrrrr*
@@ -634,4 +634,4 @@ ENDING: PAST THE RED LINE. It's been dark since April. Somebody had a very good 
 == While everybody is waiting ==
 
 SCENE: Doing anything else, once everybody is here
-KID: Not now. Everybody's standing in a line, looking at me.
+KID: Not now. They're all standing in a line, looking at me.

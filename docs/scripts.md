@@ -14,6 +14,8 @@ text editor, and you can't break a puzzle by doing it.
 
 They are in `src/content/drivein/script`, `src/content/dredge/script`, `src/content/lowtide/script`, `src/content/chiaroscuro/script`, `src/content/station/script` and `src/content/afraid/script`. The names and outfits that kids are cast with are shared by all scenarios, and stay in `src/cast`.
 
+What makes a good line is in [writing.md](writing.md).
+
 ## Words are free, brackets are rules
 
 ```
@@ -24,9 +26,9 @@ CRUMB: Honking? HONKING? On MY lot?
 [Mr. Crumb goes; ticket window: empty; a pause; back to the kids]
 CRUMB OUT: WHO! HONKED! THAT! HORN!
 [a moment later]
-ROXY: Oh no. He's coming over here. He's coming over here FAST.
-GUS: He's coming! Act natural! What's natural?
-DEE: Here he comes. He walks like he's late for his own parade.
+ROXY: Oh no. Oh, he's coming over here. He's RUNNING. I didn't know he could run.
+GUS: He's coming! Act natural! What do I do with my hands?
+DEE: He's out of his booth. Here he comes. Look sorry, everybody.
 ```
 
 - **Change anything after a name.** Short, long, funny, sad: the game takes it as it is.
