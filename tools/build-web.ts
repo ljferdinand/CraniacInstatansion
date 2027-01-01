@@ -14,19 +14,25 @@ const scripts = Object.fromEntries(shows.flatMap(({ scenario: { base } }) => Obj
 const texts: Plugin = { name: 'texts', setup: (b) => void b.onResolve({ filter: /^\.\/texts\.ts$/ }, () => ({ path: resolve('src/web/texts.ts') })) };
 
 /** Put a script and the data it expects as constants into its page. */
-async function page(name: string, out: string, constants: Record<string, unknown>): Promise<void> {
+async function page(name: string, out: string, constants: Record<string, unknown>, notice = ''): Promise<void> {
   const { outputFiles } = await build({
-    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts], loader: { '.woff2': 'dataurl' },
+    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts], loader: { '.woff2': 'dataurl' }, legalComments: 'none',
   });
   // "<" can't appear raw inside a script tag's JSON, in case a line of dialog ever spells a closing tag.
   const data = Object.entries(constants).map(([key, value]) => `const ${key}=${JSON.stringify(value).replaceAll('<', '\\u003c')};\n`);
-  const script = data.join('') + outputFiles[0].text.replaceAll('</script', '<\\/script');
+  const script = notice + data.join('') + outputFiles[0].text.replaceAll('</script', '<\\/script');
   mkdirSync('build/web', { recursive: true });
   writeFileSync(`build/web/${out}`, readFileSync(`src/web/${name === 'main' ? 'index' : name}.html`, 'utf8').replace('/*SCRIPT*/', () => script));
   console.log(`Wrote build/web/${out}`);
 }
 
-await page('main', 'index.html', { SCRIPTS: scripts });
+/** The license notices of what goes into the page. Minifying drops them, so they're put back in front. */
+const notices = [
+  readFileSync('node_modules/three/LICENSE', 'utf8'),
+  'The font Creepster:\n' + readFileSync('node_modules/@fontsource/creepster/LICENSE', 'utf8'),
+  'The font Special Elite, by Astigmatic, is under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0\n',
+].join('\n').replaceAll('*/', '* /').replaceAll('<', '(').replaceAll('>', ')');
+await page('main', 'index.html', { SCRIPTS: scripts }, `/*\n${notices}*/\n`);
 /** Which room the cast sheet shows behind the kids, and from where. The first room, if a scenario isn't named here. */
 const views: Record<string, [room: string, x: number]> = { dredge: ['porch', 128], drivein: ['lot', 580], lowtide: ['pier', 160] };
 const backdrops = shows.map(({ scenario: { base } }) => {

@@ -114,5 +114,6 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 
 - Font: [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper, public domain.
 - Pronunciations: the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict), Carnegie Mellon University. Its license is in `src/content/lexicon.ts`.
+- 3D drawing in the browser: [three.js](https://threejs.org) (MIT). Fonts: Creepster by Font Diner (SIL Open Font License) and Special Elite by Astigmatic (Apache License 2.0).
 - ScummVM games are compiled with [ScummC](https://github.com/AlbanBedel/scummc) by Alban Bedel (GPL). It is
   downloaded as a separate tool and is not part of this repository.

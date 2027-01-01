@@ -152,6 +152,11 @@ export class World {
     return this.cameraChasing || Math.abs(this.cameraDest - this.cameraX) >= 8;
   }
 
+  /** A cutscene is looking at another place than where the kid is. */
+  get elsewhere(): boolean {
+    return this.cutaway;
+  }
+
   /** Left edge of the visible part of the room. */
   get scroll(): number {
     return ((this.cameraX >> 3) - 20) * 8;

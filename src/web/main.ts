@@ -274,8 +274,13 @@ function present(id: string | null): void {
   const listed = views.find((v) => v.id === id);
   if (listed) {
     let it = made.get(listed.id);
-    if (!it) made.set(listed.id, (it = listed.make()));
-    view = { id: listed.id, view: it };
+    try {
+      if (!it) made.set(listed.id, (it = listed.make()));
+      view = { id: listed.id, view: it };
+    } catch (e) {
+      // Not every browser can draw every view. The classic screen always works.
+      console.warn(e);
+    }
   }
   const heard = view?.view.sound ?? classic;
   if (heard !== sound) {
@@ -603,7 +608,7 @@ $('#other').addEventListener('click', (e) => {
 
 const frameTime = (1000 / 60) * TICKS_PER_FRAME;
 // Lets a test reach into the game.
-Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; }, get show() { return show.scenario.base.id; }, get view() { return view?.id ?? null; }, setView } });
+Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; }, get show() { return show.scenario.base.id; }, get view() { return view?.id ?? null; }, get looking() { return view?.view ?? null; }, setView } });
 
 let last = performance.now();
 let owed = 0;
@@ -668,9 +673,15 @@ function loop(now: number): void {
     listen();
   }
   if (view && world) {
-    if (viewed === null) view.view.show(stageElement, (viewed = world), page);
-    else if (viewed !== world) view.view.world((viewed = world));
-    view.view.draw(world, now);
+    try {
+      if (viewed === null) view.view.show(stageElement, (viewed = world), page);
+      else if (viewed !== world) view.view.world((viewed = world));
+      view.view.draw(world, now);
+    } catch (e) {
+      // A view that trips never takes the night down with it.
+      console.error(e);
+      setView(null);
+    }
   }
   requestAnimationFrame(loop);
 }
