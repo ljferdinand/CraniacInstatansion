@@ -19,12 +19,12 @@
     "compare": "node tools/compare-scummvm.ts"
   },
   "devDependencies": {
-    "@fontsource/boogaloo": "^6.0.0",
-    "@fontsource/bungee": "^6.0.2",
     "@fontsource/creepster": "^6.0.0",
-    "@fontsource/mali": "^6.0.2",
+    "@fontsource/jersey-10": "^6.0.1",
+    "@fontsource/jersey-15": "^6.0.1",
     "@fontsource/oleo-script": "^6.0.0",
     "@fontsource/special-elite": "^6.0.0",
+    "@fontsource/tiny5": "^6.0.2",
     "@types/node": "^22.0.0",
     "@types/three": "^0.188.0",
     "cmu-pronouncing-dictionary": "^3.0.0",

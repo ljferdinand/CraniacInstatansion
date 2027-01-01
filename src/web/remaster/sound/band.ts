@@ -1,7 +1,7 @@
 /** Plays the game's own tunes, note for note, with a band instead of a sound chip. */
 import type { Tune } from '../../../format/types.ts';
 import { type Note, readNotes } from '../../../core/synth.ts';
-import { chance } from '../brush.ts';
+import { chance } from './chance.ts';
 import * as I from './instruments.ts';
 
 interface Player {

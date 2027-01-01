@@ -1,65 +1,68 @@
 /**
- * Drive-In Remastered: the same nights, painted and inked, with people who walk like people and speak in balloons.
+ * Drive-In Remastered: the same nights as hand-set pixels, four for each one there used to be, with people traced from people.
  * It only looks at the World. Every rule, puzzle and line is the original's, so a night can change its looks halfway.
+ *
+ * Everything is put together on one small screen of 640 by 400 dots, and only then made as large as the page wants it.
  */
+import jersey from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2';
+import jerseyBig from '@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2';
 import { actorRoom, inPlace, inventory } from '../../core/logic.ts';
 import { DOOMED, type World, pose } from '../../core/world.ts';
-import { ROOM_TOP, colorOf, PALETTE } from '../../format/screen.ts';
-import type { Room } from '../../format/types.ts';
+import { PALETTE, ROOM_TOP, colorOf } from '../../format/screen.ts';
 import type { Page, View } from '../view.ts';
-import { Pen, lighter } from './brush.ts';
-import { type Speaker, balloon, caption, finale } from './bubbles.ts';
-import { ready } from './fonts.ts';
-import { ROOM, ROW, type Spot, board, lastRow, panel, pointer, spotAt } from './panel.ts';
-import { roleOf } from './people/cast.ts';
-import { Walker } from './people/walker.ts';
-import { picture } from './pixels.ts';
-import type { Art, Light } from './rooms/art.ts';
-import { arts } from './rooms/index.ts';
-import { Score } from './sound/score.ts';
 import { effectsOf } from './effects.ts';
+import { Live, type Sheet, sheet } from './pixel/live.ts';
+import { picture } from './pixel/old.ts';
+import { S, STUFF } from './pixel/paint.ts';
+import script from './pixel/painter.worker';
+import { ROOM, ROW, type Spot, board, lastRow, panel, pointer, spotAt } from './pixel/panel.ts';
+import type { Light } from './pixel/rooms/art.ts';
+import { arts } from './pixel/rooms/index.ts';
+import { Studio } from './pixel/studio.ts';
+import { type Speaker, balloon, caption, finale, mix } from './pixel/words.ts';
+import { roleOf } from './roto/cast.ts';
+import { Walker } from './roto/walker.ts';
+import { Score } from './sound/score.ts';
 
 const [WIDE, TALL] = [320, 200];
-/** Sharper than this is wasted on lines this thick. */
-const SHARPEST = 5;
-const PLAIN: Light = { tint: '#dcd8f0', rim: '#ffe9c0', from: 1 };
+const PLAIN: Light = { tint: '#dcd8f0', shade: '#a8a0e0', rim: '#ffe9c0', from: 1 };
 /** Seconds one picture takes to turn into the next. */
-const FADE = 0.28;
+const FADE = 0.32;
 const TICK = 1 / 15;
-
-/** The painted layers of a place, ready to slide past each other. The nearest one has everything on it that only changes when somebody changes it. */
-interface Backdrop {
-  room: Room;
-  art: Art | null;
-  layers: { canvas: HTMLCanvasElement; depth: number }[];
-  states: string;
-  /** The nearest layer without anything on it. */
-  bare: HTMLCanvasElement | null;
-}
+/** The least time between two pictures, and between two drawings of somebody who walks, and of somebody who doesn't. Real rotoscoping stands still on twos. */
+const [SHOT, ONES, TWOS] = [1 / 31, 1 / 24, 1 / 12];
+/** Below this many pixels across, letters are half again as large. */
+const SMALL = 620;
 
 export class Remastered implements View {
   readonly sound = new Score();
+  /** What's on the page, and the small screen behind it. */
   private readonly canvas = document.createElement('canvas');
-  private readonly g = this.canvas.getContext('2d')!;
+  private readonly out = this.canvas.getContext('2d', { alpha: false })!;
+  private readonly screen = sheet(WIDE * S, TALL * S);
+  private readonly g = this.screen.getContext('2d')!;
   private readonly watch = new ResizeObserver(() => this.resize());
+  private readonly studio = new Studio(script);
   private stage: HTMLElement | null = null;
   private page: Page | null = null;
   private now: World | null = null;
-  /** Pixels to a room unit. */
-  private scale = 3;
-  private set = false;
+  /** How many pixels of the page's canvas each dot takes. */
+  private times = 2;
+  private big = false;
 
-  private readonly backdrops = new Map<string, Backdrop>();
-  private front: HTMLCanvasElement | null = null;
+  private front: Sheet | null = null;
   private walkers = new Map<string, Walker>();
   private room = '';
   private camera = { from: 0, to: 0, at: 0 };
-  /** The last picture before a cut, while it fades. */
-  private old: { canvas: HTMLCanvasElement; since: number } | null = null;
+  /** The last picture before a cut, while it goes. */
+  private old: { canvas: Sheet; since: number } | null = null;
   private frame = -1;
   private ticked = 0;
   private pace = TICK;
   private last = 0;
+  /** How long a picture takes to make, lately, in seconds. */
+  private cost = 0.004;
+  private dirty = true;
   private speech: { it: World['speech']; since: number } | null = null;
   private acted = { count: 0, since: -9 };
   private ended = 0;
@@ -71,13 +74,10 @@ export class Remastered implements View {
   private noticed: ReturnType<typeof effectsOf> | null = null;
 
   constructor() {
-    Object.assign(this.canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', imageRendering: 'auto', cursor: 'none', touchAction: 'none', background: '#0d0716', borderRadius: '6px' });
+    // The pictures bring their own letters, dot by dot. These are for the page's buttons.
+    for (const [name, file] of [['Jersey 10', jersey], ['Jersey 15', jerseyBig]]) void new FontFace(name, `url(${file})`).load().then((f) => (document.fonts as unknown as Set<FontFace>).add(f), () => undefined);
+    Object.assign(this.canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', imageRendering: 'auto', cursor: 'none', touchAction: 'none', background: '#0b0616' });
     this.canvas.setAttribute('aria-label', 'Drive-In of the Damned, remastered: a point-and-click adventure');
-    void ready.then(() => {
-      this.set = true;
-      this.backdrops.clear();
-      this.front = null;
-    });
     this.canvas.addEventListener('pointermove', (e) => this.point(e));
     this.canvas.addEventListener('pointerleave', () => { this.mouse = null; });
     this.canvas.addEventListener('pointerdown', (e) => this.press(e));
@@ -121,17 +121,15 @@ export class Remastered implements View {
   }
 
   private resize(): void {
-    if (!this.stage) return;
-    const wide = this.stage.clientWidth;
+    const wide = this.stage?.clientWidth;
     if (!wide) return;
-    const scale = Math.min(SHARPEST, (wide * Math.min(3, window.devicePixelRatio || 1)) / WIDE);
-    if (Math.abs(scale - this.scale) < 0.001 && this.canvas.width > 300) return;
-    this.scale = scale;
-    this.canvas.width = Math.round(WIDE * scale);
-    this.canvas.height = Math.round(TALL * scale);
-    this.backdrops.clear();
-    this.front = null;
-    this.old = null;
+    this.big = wide < SMALL;
+    // Whole dots first, and then a little smaller, which keeps them all the same size and their edges clean.
+    const times = Math.max(1, Math.min(4, Math.ceil((wide * (window.devicePixelRatio || 1)) / this.screen.width - 0.02)));
+    if (times === this.times && this.canvas.width === this.screen.width * times) return;
+    this.times = times;
+    [this.canvas.width, this.canvas.height] = [this.screen.width * times, this.screen.height * times];
+    this.out.imageSmoothingEnabled = false;
   }
 
   // ---- The mouse ----
@@ -182,76 +180,12 @@ export class Remastered implements View {
     this.top = Math.max(0, Math.min(lastRow(count), this.top + way * ROW));
   }
 
-  // ---- Pictures that stay ----
-
-  private sheet(w: number, h: number): HTMLCanvasElement {
-    const c = document.createElement('canvas');
-    c.width = Math.ceil(w * this.scale);
-    c.height = Math.ceil(h * this.scale);
-    return c;
-  }
-  private pen(canvas: HTMLCanvasElement, seed: number): Pen {
-    const g = canvas.getContext('2d')!;
-    g.setTransform(this.scale, 0, 0, this.scale, 0, 0);
-    return new Pen(g, seed);
-  }
-
-  private backdrop(world: World): Backdrop {
-    const { room } = world;
-    let b = this.backdrops.get(room.id);
-    if (!b || b.room !== room) {
-      const art = arts[room.id] ?? null;
-      const wide = room.image[0].length;
-      const layers = (art?.layers ?? [{ depth: 1, paint: (p: Pen) => picture(p.g, room.image, 0, 0) }]).map(({ depth, paint }, i) => {
-        const w = Math.ceil(WIDE + (wide - WIDE) * depth);
-        const canvas = this.sheet(w, ROOM);
-        const p = this.pen(canvas, 7 + i);
-        paint(p, w);
-        p.paper(w, ROOM, 0.05);
-        return { canvas, depth };
-      });
-      b = { room, art, layers, states: '', bare: null };
-      // A few places back, so that going to and fro is quick, and a phone's memory still holds.
-      this.backdrops.set(room.id, b);
-      if (this.backdrops.size > 3) this.backdrops.delete(this.backdrops.keys().next().value!);
-    } else if ([...this.backdrops.keys()].at(-1) !== room.id) {
-      this.backdrops.delete(room.id);
-      this.backdrops.set(room.id, b);
-    }
-    // Then whatever is lying, standing or hanging there now.
-    const here = room.objects.filter((o) => o.images?.[world.state.objects[o.id] - 1] && inPlace(world.ix, world.state, o.id)).reverse();
-    const states = here.map((o) => `${o.id}${world.state.objects[o.id]}`).join();
-    if (states !== b.states) {
-      const near = b.layers[b.layers.length - 1];
-      if (!b.bare) {
-        b.bare = this.sheet(near.canvas.width / this.scale, ROOM);
-        b.bare.getContext('2d')!.drawImage(near.canvas, 0, 0);
-      }
-      const p = this.pen(near.canvas, 50);
-      p.g.save();
-      p.g.setTransform(1, 0, 0, 1, 0, 0);
-      p.g.clearRect(0, 0, near.canvas.width, near.canvas.height);
-      p.g.drawImage(b.bare, 0, 0);
-      p.g.restore();
-      for (const o of here) {
-        const state = world.state.objects[o.id];
-        const paint = b.art?.objects?.[o.id];
-        if (paint) paint(new Pen(p.g, 50), state);
-        else picture(p.g, o.images![state - 1], o.x, o.y);
-      }
-      b.states = states;
-    }
-    return b;
-  }
-
   // ---- Every frame ----
 
   draw(world: World, ms: number): void {
-    if (!this.set || !this.stage || !this.canvas.width) return;
-    const { g, scale } = this;
+    if (!this.stage || !this.canvas.width) return;
     const t = ms / 1000;
-    const dt = Math.min(0.1, Math.max(0, t - this.last));
-    this.last = t;
+    this.studio.prepare(world.ix.game, world.room.id);
 
     // The game moves in steps. Everything on screen goes smoothly from one to the next.
     if (world.frame !== this.frame) {
@@ -262,32 +196,92 @@ export class Remastered implements View {
       this.advance(world, t);
       this.frame = world.frame;
     }
-    const part = Math.min(1, (t - this.ticked) / Math.max(0.008, Math.min(TICK * 1.1, this.pace)));
-
-    const { ix, state, room } = world;
-    const back = this.backdrop(world);
-    const { art } = back;
-    const light = art?.light ?? PLAIN;
-    this.camera.at = this.camera.from + (this.camera.to - this.camera.from) * part;
-    const cam = this.camera.at;
     if (this.mouse && this.page?.open && this.mouse.y < ROOM && !world.locked) this.hover();
+    const since = t - this.last;
+    if (since >= SHOT - 0.004 || since < 0) {
+      const begun = performance.now();
+      this.last = t;
+      this.compose(world, t, Math.min(0.1, Math.max(0, since)));
+      this.cost += ((performance.now() - begun) / 1000 - this.cost) * 0.05;
+      this.dirty = true;
+    }
+    if (!this.dirty && !this.mouse) return;
+    this.dirty = false;
+    const { out, times } = this;
+    out.drawImage(this.screen, 0, 0, this.canvas.width, this.canvas.height);
+    if (this.mouse && !this.mouse.touch) pointer(out, this.mouse.x, this.mouse.y, times, world.locked || !this.page?.open, !!(world.wantsSecond ? world.second : world.first) && !world.locked, t);
+  }
 
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.save();
-    g.beginPath();
-    g.rect(0, 0, this.canvas.width, Math.round(ROOM * scale));
-    g.clip();
+  private compose(world: World, t: number, dt: number): void {
+    const { g } = this;
+    const [w, h] = [WIDE * S, ROOM * S];
+    const part = Math.min(1, (t - this.ticked) / Math.max(0.008, Math.min(TICK * 1.1, this.pace)));
+    this.camera.at = this.camera.from + (this.camera.to - this.camera.from) * part;
+    const { room } = world;
+    const art = arts[room.id];
+    const layers = art ? this.studio.layers(room.id, room.image[0].length) : [];
+    if (!layers) this.leader(t);
+    else {
+      g.save();
+      g.beginPath();
+      g.rect(0, 0, w, h);
+      g.clip();
+      this.stageUp(world, t, dt, part, layers);
+      g.restore();
+      // From one place to the next, dot by dot.
+      if (this.old) {
+        const age = (t - this.old.since) / FADE;
+        if (age >= 1) this.old = null;
+        else {
+          dissolve(this.old.canvas, age);
+          g.drawImage(this.old.canvas, 0, 0);
+        }
+      }
+    }
+    if (layers) this.words(world, t);
+    this.below(world, t);
+  }
+
+  /** While a place is being painted: what was there before, or else the start of a reel. */
+  private leader(t: number): void {
+    const { g } = this;
+    if (this.old) {
+      this.old.since = t;
+      return void g.drawImage(this.old.canvas, 0, 0);
+    }
+    const [x, y, r] = [WIDE / 2, ROOM / 2, 34];
+    const l = new Live(g, 0);
+    l.box(0, 0, WIDE, ROOM, '#171024');
+    const turn = (t * 1.2) % 1;
+    for (let j = -r * S; j <= r * S; j++) for (let i = -r * S; i <= r * S; i += 2) if (Math.hypot(i, j) < r * S && (Math.atan2(i, -j) / Math.PI / 2 + 1) % 1 < turn) l.box(x + i / S, y + j / S, 1, 0.5, '#2c2144');
+    l.box(0, y, WIDE, 0.5, '#6a5688').box(x, 0, 0.5, ROOM, '#6a5688');
+    for (const q of [r, r - 5]) for (let i = 0; i < 400; i++) l.dot(x + Math.cos(i) * q, y + Math.sin(i) * q, '#cbb6dc', 1, 2);
+  }
+
+  private stageUp(world: World, t: number, dt: number, part: number, layers: Sheet[]): void {
+    const { g } = this;
+    const { ix, state, room } = world;
+    const art = arts[room.id];
+    const light = art?.light ?? PLAIN;
+    const ox = -Math.round(this.camera.at * S);
+    // The camera stands on whole dots too.
+    const cam = -ox / S;
     g.fillStyle = '#000';
-    g.fillRect(0, 0, this.canvas.width, this.canvas.height);
-    for (const { canvas, depth } of back.layers) g.drawImage(canvas, Math.round(-cam * depth * scale), 0);
-    const boil = Math.floor(t * 7) % 3;
-    const into = (seed: number) => {
-      g.setTransform(scale, 0, 0, scale, Math.round(-cam * scale), 0);
-      return new Pen(g, seed);
-    };
+    g.fillRect(0, 0, WIDE * S, ROOM * S);
+    if (!art) picture(g, room.image, ox, 0);
+    layers.forEach((c, i) => g.drawImage(c, -Math.round(cam * art.layers[i].depth * S), 0));
+    // Then whatever is lying, standing or hanging there now.
     const states: Record<string, number> = {};
     for (const o of room.objects) states[o.id] = inPlace(ix, state, o.id) ? state.objects[o.id] ?? 0 : 0;
-    art?.live?.(into(3 + boil), t, states);
+    for (const o of [...room.objects].reverse()) {
+      const img = o.images?.[states[o.id] - 1];
+      if (!img) continue;
+      const thing = art?.objects?.[o.id] ? this.studio.thing(room.id, o.id, states[o.id], [o.x, o.y, o.w, o.h], room.image[0].length) : null;
+      if (thing) g.drawImage(thing.c, thing.x + ox, thing.y);
+      else picture(g, img, o.x * S + ox, o.y * S);
+    }
+    const live = new Live(g, ox);
+    art?.live?.(live, t, states);
 
     // Everybody who is here, furthest away first.
     const present = [...world.bodies.values()].filter((b) => actorRoom(ix, state, b.id) === room.id);
@@ -295,6 +289,8 @@ export class Remastered implements View {
     this.at.clear();
     const said = world.speech && this.speech?.it === world.speech ? world.speech : null;
     const speaker = said ? this.walkers.get(said.who) : undefined;
+    // On a slow machine, drawings stay up longer.
+    const slow = Math.max(1, Math.min(2.5, this.cost / 0.02));
     for (const b of present) {
       const actor = ix.actor(b.id);
       const role = roleOf(actor);
@@ -305,43 +301,27 @@ export class Remastered implements View {
         t, dt,
         talk: talking ? this.mouth(t) : null,
         line: talking ? said!.text.trim() : null,
-        look: speaker && !talking ? { x: speaker.x, y: speaker.y - 46 } : b.id !== state.ego && !said ? this.walkers.get(state.ego)! : this.mouse && this.mouse.y < ROOM && !world.locked ? { x: this.mouse.x + cam, y: this.mouse.y } : null,
+        look: speaker && !talking ? { x: speaker.x, y: speaker.y - 54 } : b.id !== state.ego && !said && this.walkers.get(state.ego) ? { x: this.walkers.get(state.ego)!.x, y: this.walkers.get(state.ego)!.y - 54 } : this.mouse && this.mouse.y < ROOM && !world.locked ? { x: this.mouse.x + cam, y: this.mouse.y } : null,
         busy: b.id === state.ego && t - this.acted.since < 0.55 && !b.leg,
+        hold: (b.leg ? ONES : TWOS) * slow,
         onStep: (x: number) => this.sound.step(art?.air, (x - cam) / WIDE),
       };
-      const p = into(20);
       if (!role) {
         const img = pose(world, b);
-        walker.move(part, moment, ROLELESS);
-        picture(g, img, walker.x - img[0].length / 2, walker.y - img.length, b.face === 'W');
-        if (b.id === 'stallMan') this.shoes(p, walker.x, walker.y, talking, t);
+        walker.move(part, moment, null);
+        picture(g, img, Math.round((walker.x - img[0].length / 2) * S) + ox, Math.round((walker.y - img.length) * S), b.face === 'W');
+        if (b.id === 'stallMan') shoes(live, walker.x, walker.y, talking, t);
         this.at.set(b.id, { x: walker.x - cam, y: walker.y - img.length + 12, top: walker.y - img.length, color: colorFor(actor.color), here: true });
         continue;
       }
       walker.move(part, moment, role);
-      if (!art?.noShadows && !role.look.above) p.shadow(walker.x, walker.y - 0.3, 12.5, 2.7, 0.62 * (light.ground ?? 0.55));
-      const { mouth, top } = walker.draw(g, scale, role, light, moment);
+      // Nobody is drawn who can't be seen.
+      const near = walker.x - cam > -46 && walker.x - cam < WIDE + 46;
+      if (near && !art?.noShadows && !role.look.above) ground(g, walker.x * S + ox, walker.y * S, light.ground ?? 0.55);
+      const { mouth, top } = walker.draw(near ? g : null, ox, role, light, art?.lamps, moment);
       this.at.set(b.id, { x: mouth.x - cam, y: mouth.y, top, color: colorFor(actor.color), here: mouth.x - cam > -4 && mouth.x - cam < WIDE + 4 });
     }
-    art?.over?.(into(9 + boil), t, states);
-    g.restore();
-
-    // From one place to the next.
-    if (this.old) {
-      const age = (t - this.old.since) / FADE;
-      if (age >= 1) this.old = null;
-      else {
-        g.setTransform(1, 0, 0, 1, 0, 0);
-        g.globalAlpha = 1 - age * age * (3 - 2 * age);
-        g.drawImage(this.old.canvas, 0, 0);
-        g.globalAlpha = 1;
-      }
-    }
-
-    g.setTransform(scale, 0, 0, scale, 0, 0);
-    this.words(world, t);
-    this.below(world, t);
-    if (this.mouse && !this.mouse.touch) pointer(new Pen(g, 5), this.mouse.x, this.mouse.y, world.locked || !this.page?.open, !!(world.wantsSecond ? world.second : world.first) && !world.locked, t);
+    art?.over?.(live, t, states);
   }
 
   /** The game moved on by a tick, or by a few. */
@@ -350,9 +330,8 @@ export class Remastered implements View {
     if (cut) {
       if (this.room) {
         // Keep the last picture of the place before.
-        const keep = document.createElement('canvas');
-        [keep.width, keep.height] = [this.canvas.width, Math.round(ROOM * this.scale)];
-        keep.getContext('2d')!.drawImage(this.canvas, 0, 0);
+        const keep = sheet(WIDE * S, ROOM * S);
+        keep.getContext('2d')!.drawImage(this.screen, 0, 0);
         this.old = { canvas: keep, since: t };
       }
       this.room = world.room.id;
@@ -364,7 +343,7 @@ export class Remastered implements View {
     this.camera.to = world.scroll;
     for (const [id, walker] of this.walkers) {
       const b = world.bodies.get(id);
-      if (b && actorRoom(world.ix, world.state, id) === world.room.id) walker.tick(b, t);
+      if (b && actorRoom(world.ix, world.state, id) === world.room.id) walker.tick(b);
       else this.walkers.delete(id);
     }
     if (world.speech !== (this.speech?.it ?? null)) this.speech = world.speech && { it: world.speech, since: t };
@@ -392,48 +371,76 @@ export class Remastered implements View {
   }
 
   private words(world: World, t: number): void {
-    const { speech } = this;
+    const { speech, g, big } = this;
     if (!speech?.it || speech.it !== world.speech) return;
-    const p = new Pen(this.g, 12);
     const { who, text } = speech.it;
     const age = t - speech.since;
     const plain = text.replace(/\s+/g, ' ').trim();
-    if (world.state.ended && who === 'narrator') return finale(p, world.state.ended, !world.state.ending || world.state.ending === 'theEnd', t - this.ended, world.room.id);
-    if (who === 'narrator') return caption(p, plain, age, { low: world.room.id === 'title', alarm: plain === DOOMED, heard: /^["“].*["”]$/.test(plain) });
+    if (world.state.ended && who === 'narrator') return finale(g, world.state.ended, !world.state.ending || world.state.ending === 'theEnd', t - this.ended, world.room.id);
+    if (who === 'narrator') return caption(g, plain, age, big, { low: world.room.id === 'title', alarm: plain === DOOMED, heard: /^["“].*["”]$/.test(plain) });
     const at = this.at.get(who);
-    if (at?.here) return balloon(p, plain, at, age);
+    if (at?.here) return balloon(g, plain, at, age, big);
     // Said by somebody who isn't in the picture: from whichever side they'd be on.
     const b = world.bodies.get(who);
     const right = b && b.room === world.room.id ? b.x - this.camera.at > WIDE / 2 : true;
-    balloon(p, plain, { x: right ? 250 : 70, y: 74, top: 58, color: colorFor(world.ix.actor(who).color), here: false }, age);
+    balloon(g, plain, { x: right ? 250 : 70, y: 74, top: 58, color: colorFor(world.ix.actor(who).color), here: false }, age, big);
   }
 
   private below(world: World, t: number): void {
-    const { g, scale } = this;
-    if (!this.front) {
-      this.front = this.sheet(WIDE, TALL);
-      const p = this.pen(this.front, 31);
-      board(p);
-      p.g.globalCompositeOperation = 'source-over';
-    }
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    const y = Math.round(ROOM * scale);
-    g.drawImage(this.front, 0, y, this.front.width, this.front.height - y, 0, y, this.front.width, this.front.height - y);
-    g.setTransform(scale, 0, 0, scale, 0, 0);
+    this.front ??= board();
+    this.g.drawImage(this.front, 0, ROOM * S);
     const spot: Spot | null = this.mouse && this.page?.open ? spotAt(world, this.top, this.mouse.x, this.mouse.y) : null;
-    panel(new Pen(g, 6), world, this.top, { spot, pressed: this.pressed }, t);
-  }
-
-  /** All anybody has ever seen of the man in the stall. */
-  private shoes(p: Pen, x: number, y: number, talking: boolean, t: number): void {
-    const tap = talking ? Math.max(0, Math.sin(t * 12)) * 1.5 : 0;
-    for (const [d, up] of [[-4.6, tap], [4.4, 0]]) {
-      p.shadow(x + d, y, 5, 1.2, 0.5);
-      p.box(x + d - 2.2, y - 6.4, 5, 4, { fill: '#4a5fa8', shade: '#2c3a78', w: 0.6 });
-      p.shape([x + d - 2.8, y - 3.2, x + d + 1.4, y - 3.6, x + d + 5, y - 1.4 - up, x + d + 5, y - up * 0.8, x + d - 3, y], { fill: '#8a5638', shade: '#54302c', lit: '#c48a5c', w: 0.8, soft: false });
-    }
+    panel(this.g, world, this.top, { spot, pressed: this.pressed }, t, this.big);
   }
 }
 
-const ROLELESS = { look: null as never, gait: { label: '', stride: 28, lift: 10, knee: 40, swing: 0, elbow: 0, pump: 0, sway: 0, out: 0 }, lively: 0 };
-const colorFor = (n: number): string => lighter(`#${(PALETTE[n] ?? PALETTE[colorOf('1')]).map((v) => v.toString(16).padStart(2, '0')).join('')}`, 0.15);
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const holes: CanvasPattern[] = [];
+/** Takes dots out of a picture, more of them the older it gets, in an order that never looks like noise. */
+function dissolve(c: Sheet, age: number): void {
+  const g = c.getContext('2d')!;
+  const n = Math.min(15, Math.floor(age * 16));
+  if (!holes[n]) {
+    const tile = sheet(8, 8);
+    const to = tile.getContext('2d')!;
+    for (let i = 0; i < 16; i++) if (BAYER[i] <= n) to.fillRect((i & 3) * 2, (i >> 2) * 2, 2, 2);
+    holes[n] = g.createPattern(tile, 'repeat')!;
+  }
+  g.globalCompositeOperation = 'destination-out';
+  g.fillStyle = holes[n];
+  g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'source-over';
+}
+
+const grounds = new Map<number, Sheet>();
+/** What somebody takes away from the ground they stand on. */
+function ground(g: CanvasRenderingContext2D, x: number, y: number, dark: number): void {
+  let c = grounds.get(dark);
+  if (!c) {
+    c = sheet(54, 14);
+    const to = c.getContext('2d')!;
+    to.fillStyle = '#08051a';
+    for (let j = 0; j < 14; j++) for (let i = 0; i < 54; i++) {
+      const d = Math.hypot((i - 26.5) / 27, (j - 6.5) / 6.6);
+      // Solid in the middle, and a weave around it.
+      if (d > 1 || (d > 0.78 && (i + j) & 1)) continue;
+      to.globalAlpha = dark * (d < 0.5 ? 0.85 : 0.6);
+      to.fillRect(i, j, 1, 1);
+    }
+    grounds.set(dark, c);
+  }
+  g.drawImage(c, Math.round(x) - 27, Math.round(y) - 8);
+}
+
+/** All anybody has ever seen of the man in the stall. */
+function shoes(l: Live, x: number, y: number, talking: boolean, t: number): void {
+  const tap = talking && Math.sin(t * 12) > 0 ? 1 : 0;
+  for (const [d, up] of [[-5, tap], [4.5, 0]]) {
+    l.put(`shoe ${up}`, 0, 0, 14, 12, (p) => {
+      p.fill([3, 0, 9, 0, 9, 6, 3, 6], STUFF.teal, (_, __, u) => 5 - u * 2, { ink: true });
+      p.fill([2, 5, 8, 5, 12.5, 7.5 - up, 13, 10 - up, 2, 10], STUFF.wood, (_, __, u, v) => 5.5 - v * 2.4 - u * 0.6, { ink: true, edge: 1 }).line([5, 6, 7.5, 6.5], STUFF.cream, 6).box(2, 9.5, 5, 0.5, STUFF.night, 1);
+    }, { dx: x + d - 7, dy: y - 10.5 });
+  }
+}
+
+const colorFor = (n: number): string => mix(`#${(PALETTE[n] ?? PALETTE[colorOf('1')]).map((v) => v.toString(16).padStart(2, '0')).join('')}`, '#ffffff', 0.15);
