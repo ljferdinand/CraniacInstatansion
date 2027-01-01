@@ -26,6 +26,10 @@ is a material such as skin or hair; `src/content/figure.ts` adds a body, rounds 
 them from the left. Anybody who walks gets the cast's jointed body and one of its walks through `dress` in
 `src/cast/cast.ts`.
 
+Chiaroscuro is painted another way: `src/content/chiaroscuro/easel.ts` has brushes that say what a thing is
+made of and which way it faces, and the lamps hung in the room decide the colors. The result is the same kind
+of picture, in the same 36 colors. `tools/build-web.ts` puts these pictures in the page already painted.
+
 ## Objects
 
 Positions and sizes are multiples of 8 pixels. State 0 shows the room behind the object; states 1, 2
