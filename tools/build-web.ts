@@ -13,12 +13,16 @@ stopOnMistakes();
 /** A page has no files to read, so it brings its scripts along. */
 const scripts = Object.fromEntries(shows.flatMap(({ scenario: { base } }) => Object.keys(FILES).map((f) => [`${base.id}/${f}`, text(`${base.id}/${f}`)])));
 const texts: Plugin = { name: 'texts', setup: (b) => void b.onResolve({ filter: /^\.\/texts\.ts$/ }, () => ({ path: resolve('src/web/texts.ts') })) };
-/** Title screens take a moment to paint and never change, so the page brings them along finished. */
-const titles: Plugin = {
-  name: 'titles',
-  setup: (b) => void b.onLoad({ filter: /src[\\/]content[\\/]\w+[\\/]rooms[\\/]title\.ts$/ }, async ({ path }) => ({
-    contents: Object.entries(await import(pathToFileURL(path).href)).map(([name, picture]) => `export const ${name} = ${JSON.stringify(picture)};`).join('\n'), loader: 'js',
-  })),
+/** Title screens, and everything in Chiaroscuro, take a moment to paint and never change, so the page brings them along finished. */
+const painted = /src[\\/]content[\\/](\w+[\\/]rooms[\\/]title|chiaroscuro[\\/](rooms[\\/](?!stone)\w+|sprites|catalog[\\/]pictures))\.ts$/;
+const paintings: Plugin = {
+  name: 'paintings',
+  setup: (b) => void b.onLoad({ filter: /src[\\/]content[\\/].*\.ts$/ }, async ({ path }) => {
+    if (!painted.test(path)) return undefined;
+    // Canvases are for painting one picture on top of another. That's done by now, and they can't be written out.
+    const pictures = Object.entries(await import(pathToFileURL(path).href)).filter(([name]) => name !== 'canvases');
+    return { contents: pictures.map(([name, picture]) => `export const ${name} = ${JSON.stringify(picture)};`).join('\n'), loader: 'js' };
+  }),
 };
 /** A script for a thread of its own travels as text, already bundled. */
 const workers: Plugin = {
@@ -32,7 +36,7 @@ const workers: Plugin = {
 /** Put a script and the data it expects as constants into its page. */
 async function page(name: string, out: string, constants: Record<string, unknown>, notice = ''): Promise<void> {
   const { outputFiles } = await build({
-    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts, titles, workers], loader: { '.woff2': 'dataurl' }, legalComments: 'none',
+    entryPoints: [`src/web/${name}.ts`], bundle: true, minify: true, write: false, format: 'iife', target: 'es2022', plugins: [texts, paintings, workers], loader: { '.woff2': 'dataurl' }, legalComments: 'none',
   });
   // "<" can't appear raw inside a script tag's JSON, in case a line of dialog ever spells a closing tag.
   const data = Object.entries(constants).map(([key, value]) => `const ${key}=${JSON.stringify(value).replaceAll('<', '\\u003c')};\n`);

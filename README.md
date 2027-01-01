@@ -144,7 +144,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | Folder | What it holds |
 | --- | --- |
 | `src/format` | The game format, its checks, and the screen layout. See [docs/format.md](docs/format.md) |
-| `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `script/` for every word that is said or read, `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for what happens in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. `drivein/night.ts` is the first handmade night. Files next to them are shared by all scenarios |
+| `src/content` | `shows.ts` lists the scenarios, and `dredge/` and `drivein/` hold one each: `script/` for every word that is said or read, `rooms/` for art, `sprites.ts` for characters, `game.ts` for what is always there, `rules.ts` for what happens in every night, `catalog/` for the pieces nights are dealt from, `demos.json` for the demos, `tunes.ts` and `voices.ts` for sound. `drivein/night.ts` is the first handmade night. `chiaroscuro/easel.ts` paints that scenario from materials and lamps. Files next to them are shared by all scenarios |
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
