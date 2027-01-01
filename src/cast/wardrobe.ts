@@ -269,8 +269,84 @@ const chiaroscuro: Outfit[] = [
   },
 ];
 
+/** Station Zero: a long way south, dressed for it, more or less. */
+const station: Outfit[] = [
+  ...borrowed('plaid', 'scout', 'tracksuit'),
+  {
+    id: 'parka', label: 'a very large parka', garment: 'parka', inks: { a: 'orange', b: 'khaki', c: 'ink', d: 'black' }, gait: 'trudge', hem: 23, sleeve: 6, glove: 'c',
+    cloth: (a) => {
+      if (a.region === 'leg') return 'c';
+      if (a.region === 'shoe') return 'd';
+      if (a.region === 'sleeve') return a.v === 9 ? 'w' : a.v > 9 ? 'b' : 'a';
+      return a.region === 'torso' && a.v === 9 ? 'w' : a.region === 'skirt' && a.v > 3 ? 'b' : 'a';
+    },
+    trim: (p, view) => {
+      // A ruff with a hood behind it, a flap, and two pockets that have a sandwich in them.
+      if (view === 'front') p.both(5, row - 1, 9, row + 1, 'b').both(6, row + 2, 8, row + 2, 'B').box(12, row + 2, 12, row + 21, 'A').both(6, row + 13, 9, row + 16, 'A').both(6, row + 13, 9, row + 13, 'w').dot(11, row + 6, 'k').dot(11, row + 12, 'k').dot(11, row + 18, 'k');
+      if (view === 'back') p.box(5, row - 2, 18, row + 5, 'b').box(6, row - 1, 17, row + 4, 'A').box(8, row, 15, row + 2, 'a');
+      if (view === 'side') p.box(5, row - 1, 10, row + 4, 'b').box(6, row, 9, row + 3, 'A').box(11, row, 15, row + 1, 'b');
+    },
+  },
+  {
+    id: 'snowsuit', label: 'a puffy snowsuit', garment: 'snowsuit', inks: { a: 'pink', b: 'purple', c: 'cyan', d: 'white' }, gait: 'puff', hem: 19, sleeve: 5.8, glove: 'c',
+    // Quilted all the way down, so it creases every fourth row.
+    cloth: (a) => (a.region === 'shoe' ? 'b' : a.region === 'torso' && a.v > 11 && a.v < 14 ? 'c' : a.y % 5 === 3 ? 'A' : a.region === 'sleeve' && a.v > 10 ? 'b' : 'a'),
+    trim: (p, view) => {
+      if (view === 'front') p.box(8, row - 1, 15, row, 'b').box(12, row + 1, 12, row + 18, 'g').dot(12, row + 2, 'y').dot(12, row + 3, 'y').box(14, row + 5, 16, row + 7, 'd').dot(15, row + 6, 'c');
+      if (view === 'back') p.box(7, row - 1, 16, row + 1, 'b').box(9, row + 6, 14, row + 9, 'd').box(11, row + 6, 12, row + 9, 'c');
+      if (view === 'side') p.box(8, row - 1, 14, row, 'b');
+    },
+  },
+  {
+    id: 'knitted', label: 'a sweater with reindeer on it', garment: 'reindeer sweater', inks: { a: 'red', b: 'white', c: 'green', d: 'brown' }, gait: 'stomp', hem: 19, sleeve: 5.2,
+    cloth: (a) => {
+      if (a.region === 'leg') return 'd';
+      if (a.region === 'shoe') return 'c';
+      if (a.region === 'sleeve') return a.v > 10 ? 'c' : a.v === 3 ? 'b' : a.v === 5 && a.x % 2 ? 'b' : 'a';
+      return a.y === 2 && a.x % 2 ? 'b' : a.y === 4 ? 'c' : a.y === 14 ? 'c' : a.y === 16 && a.x % 2 ? 'b' : a.y > 17 ? (a.x % 2 ? 'A' : 'a') : 'a';
+    },
+    trim: (p, view) => {
+      p.box(view === 'side' ? 9 : 8, row - 1, view === 'side' ? 13 : 15, row, 'c');
+      // Two of them, looking at each other. They have been for years.
+      if (view !== 'side') for (const [x, d] of [[7, 1], [16, -1]]) p.box(Math.min(x, x + 3 * d), row + 9, Math.max(x, x + 3 * d), row + 10, 'b').dot(x, row + 11, 'b').dot(x, row + 12, 'b').dot(x + 2 * d, row + 11, 'b').dot(x + 2 * d, row + 12, 'b').dot(x + 3 * d, row + 8, 'b').dot(x + 2 * d, row + 7, 'b').dot(x + 4 * d, row + 7, 'b');
+      else p.box(10, row + 9, 13, row + 10, 'b').dot(10, row + 11, 'b').dot(13, row + 11, 'b').dot(13, row + 8, 'b');
+    },
+  },
+  {
+    id: 'penguin', label: 'a penguin costume', garment: 'left flipper', inks: { a: 'ink', b: 'white', c: 'orange', d: 'yellow' }, gait: 'waddle', hem: 26, sleeve: 5.4, glove: 'a',
+    cloth: (a) => {
+      if (a.region === 'shoe' || a.region === 'leg') return 'c';
+      if (a.region === 'sleeve') return 'a';
+      const belly = a.view === 'front' ? Math.abs(a.x - 11.5) < (a.y < 3 ? 2.5 : a.y > 22 ? 3 : 4.5) : a.view === 'side' && a.x > 13 && a.y > 2;
+      return belly ? 'b' : 'a';
+    },
+    trim: (p, view) => {
+      if (view === 'front') p.both(9, row, 10, row, 'd').box(10, row + 1, 13, row + 1, 'd').box(12, row + 5, 12, row + 20, 'B').box(12, row + 6, 12, row + 7, 'g');
+      if (view === 'back') p.box(12, row + 2, 12, row + 16, 'g').box(10, row + 23, 13, row + 25, 'A');
+      if (view === 'side') p.box(12, row, 15, row + 1, 'd').box(4, row + 20, 7, row + 22, 'a');
+    },
+  },
+  {
+    id: 'skier', label: 'a ski jacket and goggles', garment: 'ski jacket', inks: { a: 'cyan', b: 'yellow', c: 'ink', d: 'orange' }, gait: 'swagger', sleeve: 5.4, glove: 'c',
+    cloth: (a) => {
+      if (a.region === 'shoe') return 'd';
+      if (a.region === 'leg') return (a.view === 'side' ? a.x === 11 || a.x === 12 : a.x < 8 || a.x > 15) ? 'b' : 'c';
+      if (a.region === 'sleeve') return a.v > 3 && a.v < 7 ? 'b' : a.v > 9 ? 'c' : 'a';
+      // A chevron, pointing at the snack bar.
+      const at = a.v - (a.view === 'side' ? 0 : Math.round(Math.abs(a.x - 11.5) / 2)) * -1;
+      return at > 6 && at < 9 ? 'b' : at === 9 || at === 10 ? 'd' : a.v > 14 ? 'c' : 'a';
+    },
+    trim: (p, view) => {
+      // The goggles hang round the neck, or nobody could tell who anybody was.
+      if (view === 'front') p.both(6, row, 7, row, 'c').box(7, row + 1, 16, row + 4, 'c').both(8, row + 2, 10, row + 3, 'd').both(8, row + 2, 8, row + 2, 'w').box(12, row + 5, 12, row + 16, 'g').box(15, row + 12, 17, row + 14, 'w');
+      if (view === 'back') p.box(7, row, 16, row + 1, 'c');
+      if (view === 'side') p.box(8, row, 13, row + 1, 'c').box(14, row + 1, 16, row + 3, 'd');
+    },
+  },
+];
+
 /** By the id of the scenario. The Drive-In has the sixteen that were made for it. */
-export const wardrobes: Record<string, readonly Outfit[]> = { drivein: eighties, dredge, lowtide, chiaroscuro, /* Straight out of 1987. */ afraid: eighties };
+export const wardrobes: Record<string, readonly Outfit[]> = { drivein: eighties, dredge, lowtide, chiaroscuro, station, /* Straight out of 1987. */ afraid: eighties };
 
 /** For somebody who turns up again years later, in what they have to wear to work. Nobody is dealt these. */
 export const uniforms: Outfit[] = [

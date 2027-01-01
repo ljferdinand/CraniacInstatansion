@@ -114,12 +114,12 @@ rejects the game if there isn't one.
 ## The catalog
 
 A scenario can be one handmade game, or a catalog that nights are dealt from. `src/generator/catalog.ts` is the full
-definition, and `src/content/dredge/catalog`, `src/content/drivein/catalog`, `src/content/lowtide/catalog`, `src/content/chiaroscuro/catalog` and `src/content/afraid/catalog` are the five there are. A catalog is data too, so that people can add to it one day.
+definition, and `src/content/dredge/catalog`, `src/content/drivein/catalog`, `src/content/lowtide/catalog`, `src/content/chiaroscuro/catalog`, `src/content/station/catalog` and `src/content/afraid/catalog` are the six there are. A catalog is data too, so that people can add to it one day.
 
 | Piece | What it is |
 | --- | --- |
 | Need | Something the night takes, such as light, and how things that meet it are used. `goals` are the needs of every night |
-| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist`. A kind with no needs at all, such as `occasion`, only changes what people talk about: `opening` is what's said about it at the start |
+| Twist | One of a few versions of a big part of the story, such as who gives the orders in the cellar, with the needs, character, rules and dialog that come with it. A night gets one of each `kind`. An ending can ask for one with `withTwist`, or for any of a list. A twist's words can have blanks filled by the other twists, so what gives somebody away can depend on what everybody wears tonight. A kind with no needs at all, such as `occasion`, only changes what people talk about: `opening` is what's said about it at the start |
 | Item | Something to carry, the needs it serves, and words about it |
 | Giver | Somebody or something that hands over one item, and what they want first |
 | Ruin | A way to waste an item, with its doom and its sign |

@@ -62,5 +62,7 @@ export const GAITS = {
   // Only for the wrapped: stiff legs, and arms out in front.
   shamble: { label: 'shamble', stride: 18, lift: 4, knee: 16, swing: 7, carry: 74, elbow: 12, pump: 0, lean: 1, sway: 2, wide: 8, out: 6, beats: 12 },
   waddle: { label: 'waddle', stride: 13, lift: 4, knee: 14, swing: 20, elbow: 10, pump: 0, sway: 2, wide: 44, out: 14 },
+  // As if the arms won't go down.
+  puff: { label: 'walk like a pillow', stride: 15, lift: 12, knee: 22, swing: 10, elbow: 6, pump: 0, sway: 1, wide: 40, out: 10, beats: 12 },
 } as const satisfies Record<string, Gait>;
 export type GaitName = keyof typeof GAITS;
