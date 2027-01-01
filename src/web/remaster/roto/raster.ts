@@ -31,6 +31,8 @@ export interface Dab {
   tone: number;
   /** A hole: whatever is behind shows. */
   gone: boolean;
+  /** We're looking at the inside. */
+  inside: boolean;
 }
 /** `a` goes around, in turns, from 0 in front to a half behind, toward their left. `s` is its sine, from -1 on their right to 1, and `c` its cosine. */
 export type Cloth = (dab: Dab, a: number, v: number, s: number, c: number) => void;
@@ -54,7 +56,7 @@ export class Raster {
   readonly ny: Float32Array;
   readonly nz: Float32Array;
   private m = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-  private readonly dab: Dab = { mat: 0, tone: 0, gone: false };
+  private readonly dab: Dab = { mat: 0, tone: 0, gone: false, inside: false };
 
   constructor(w: number, h: number, x0: number, y0: number) {
     [this.w, this.h, this.x0, this.y0] = [w, h, x0, y0];
@@ -120,6 +122,22 @@ export class Raster {
     }
   }
 
+  /** A piece of cloth, as rows of places from its owner's right to their left, top row first. In patterns `a` goes from -1 to 1 along a row. */
+  sheet(rows: V3[][], cloth: Cloth, part: number): void {
+    const P = rows.map((row) => row.map((p) => this.see(p)));
+    const [down, wide] = [P.length - 1, P[0].length - 1];
+    const N = P.map((row, j) => row.map((_, i): V3 => {
+      const n = cross(sub(row[Math.min(wide, i + 1)], row[Math.max(0, i - 1)]), sub(P[Math.min(down, j + 1)][i], P[Math.max(0, j - 1)][i]));
+      const l = Math.hypot(...n);
+      return l > 1e-6 ? mul(n, 1 / l) : [0, 0, 1];
+    }));
+    for (let j = 0; j < down; j++) for (let i = 0; i < wide; i++) {
+      const [a1, a2, v1, v2] = [(i / wide) * 2 - 1, ((i + 1) / wide) * 2 - 1, j / down, (j + 1) / down];
+      this.tri(P[j][i], P[j][i + 1], P[j + 1][i], N[j][i], N[j][i + 1], N[j + 1][i], a1, v1, a2, v1, a1, v2, -1, cloth, part);
+      this.tri(P[j + 1][i + 1], P[j + 1][i], P[j][i + 1], N[j + 1][i + 1], N[j + 1][i], N[j][i + 1], a2, v2, a1, v2, a2, v1, -1, cloth, part);
+    }
+  }
+
   /** Something round, or an egg, standing along `up`. */
   ball(at: V3, side: V3, up: V3, out: V3, cloth: Cloth, part: number, box = 2): void {
     const rings: Ring[] = [];
@@ -152,12 +170,13 @@ export class Raster {
       const u = ua * a + ub * b + uc * c;
       dab.tone = 0;
       dab.gone = false;
+      let [n0, n1, n2] = [(na[0] * a + nb[0] * b + nc[0] * c) * flip, (na[1] * a + nb[1] * b + nc[1] * c) * flip, (na[2] * a + nb[2] * b + nc[2] * c) * flip];
+      dab.inside = n2 < -0.02;
       const turn = u * 2 * Math.PI;
       cloth(dab, u, va * a + vb * b + vc * c, Math.sin(turn), Math.cos(turn));
       if (dab.gone) continue;
-      let [n0, n1, n2] = [(na[0] * a + nb[0] * b + nc[0] * c) * flip, (na[1] * a + nb[1] * b + nc[1] * c) * flip, (na[2] * a + nb[2] * b + nc[2] * c) * flip];
       // The inside of something open.
-      if (n2 < -0.02) { n0 = -n0; n1 = -n1; n2 = -n2; dab.tone -= 2.5; }
+      if (dab.inside) { n0 = -n0; n1 = -n1; n2 = -n2; dab.tone -= 2.5; }
       const l = Math.hypot(n0, n1, n2) || 1;
       depth[i] = z;
       mat[i] = dab.mat;

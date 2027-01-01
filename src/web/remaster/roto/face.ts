@@ -37,7 +37,7 @@ class Hand {
   }
 }
 
-export function face(fig: Figure, s: Skull, m: Mood, extra?: 'whiskers' | 'spectacles'): void {
+export function face(fig: Figure, s: Skull, m: Mood, extra?: 'whiskers' | 'spectacles' | 'both'): void {
   const h = new Hand(fig, s);
   const { head } = s;
   // Turned away.
@@ -46,7 +46,7 @@ export function face(fig: Figure, s: Skull, m: Mood, extra?: 'whiskers' | 'spect
   const middle = h.see(s.at(0, 10, 0));
   /** Which way the face points, from -1 to 1. */
   const way = (front.x - middle.x) / 9;
-  const wears = head.eyes.endsWith('glasses') || extra === 'spectacles';
+  const wears = head.eyes.endsWith('glasses') || (extra === 'spectacles' || extra === 'both');
 
   if (head.extra === 'blush') for (const d of [-1, 1]) h.across(s.skin(d * 4, 8.2), s.skin(d * 7.2, 8.4), (x, y, z, n, c) => { h.dot(x, y, z, 'blush', 4); if (n && n < c - 1) h.dot(x, y - 1, z, 'blush', 4); });
   if (head.extra === 'freckles') for (const d of [-1, 1]) for (const [x, y] of [[3, 8.9], [4.9, 9], [4, 7.7], [6, 7.9]]) { const p = h.see(s.skin(d * x, y)); h.dot(Math.round(p.x - 0.5), Math.round(p.y - 0.5), p.z, 1, 2.6); }
@@ -107,13 +107,13 @@ export function face(fig: Figure, s: Skull, m: Mood, extra?: 'whiskers' | 'spect
   if (head.extra === 'mole') { const p = h.see(s.skin(-4.6, 5.8)); h.dot(Math.round(p.x - 0.5), Math.round(p.y - 0.5), p.z, 'ink'); }
 
   mouth(h, s, m);
-  if (head.extra === 'mustache' || extra === 'whiskers') {
-    const big = extra === 'whiskers';
+  if (head.extra === 'mustache' || (extra === 'whiskers' || extra === 'both')) {
+    const big = (extra === 'whiskers' || extra === 'both');
     for (const d of [-1, 1]) h.across(s.skin(d * 0.3, 6.5, 0.6), s.skin(d * (big ? 5.6 : 4), big ? 5 : 5.7, 0.4), (x, y, z, _n, _count, u) => { h.dot(x, y, z, big ? 'gray' : 'brow', big ? 5 : 4, 3.4); if (big || u < 0.6) h.dot(x, y + 1, z, big ? 'gray' : 'brow', big ? 3 : 4, 3.4); });
   }
 
   if (wears || head.eyes === 'shades') {
-    const kind = extra === 'spectacles' ? 'gold' : head.eyes === 'round glasses' ? 'tortoise' : head.eyes === 'shades' ? 'ink' : 'frame';
+    const kind = (extra === 'spectacles' || extra === 'both') ? 'gold' : head.eyes === 'round glasses' ? 'tortoise' : head.eyes === 'shades' ? 'ink' : 'frame';
     for (const d of [-1, 1]) {
       const wide = kind === 'frame' ? 3.9 : 3.5;
       h.across(s.skin(d * (4.2 - wide), EYE, 0.8), s.skin(d * (4.2 + wide), EYE, 0.8), (x, y, z, n, count, u) => {

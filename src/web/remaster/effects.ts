@@ -9,11 +9,14 @@ export interface Heard {
   /** What just happened, as names of sounds. */
   play: Effect[];
 }
-export type Effect = 'take' | 'give' | 'door' | 'clunk' | 'zap' | 'power' | 'splash' | 'gulp' | 'click' | 'sting' | 'reel' | 'coin' | 'rattle';
+export type Effect = 'take' | 'give' | 'door' | 'clunk' | 'zap' | 'power' | 'splash' | 'gulp' | 'click' | 'sting' | 'reel' | 'coin' | 'rattle' | 'ring';
 
 /** What some things sound like when they change. Everything else clunks. */
 const NOISES: Record<string, Effect> = {
   breakers: 'door', playSwitch: 'power', fuseSocket: 'zap', darkness: 'power', projector: 'reel', reel: 'reel', sevenCan: 'reel', quarter: 'coin', token: 'coin', tickets: 'rattle', popcornBox: 'rattle', jar: 'rattle', glowJar: 'rattle',
+  // Dredge Hill: lids and doors, bells, and things that pour.
+  guestDoor: 'door', fridge: 'door', trunk: 'door', mailbox: 'door', gloom: 'power', furnaceFire: 'power', lightHook: 'zap', frame: 'door',
+  bikeBell: 'ring', dinnerBell: 'ring', cowbell: 'ring', lantern: 'rattle', cellarKey: 'coin', skeletonKey: 'coin', woodenNickel: 'coin', checker: 'rattle', domino: 'rattle', stringLights: 'rattle', tinsel: 'rattle', warmMilk: 'gulp', cocoa: 'gulp', oilCan: 'gulp', butter: 'gulp', hairTonic: 'gulp', mustard: 'splash',
 };
 
 export function effectsOf(world: World, before: Heard | null): Heard {

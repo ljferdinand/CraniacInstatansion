@@ -1,6 +1,7 @@
 /** What bodies and clothes are made with: tubes along bones, chests, skirts, hands and shoes, in any cloth. */
 import { type Bones, type Limb } from './bones.ts';
 import { type Cloth, type Dab, type Raster, type Ring, type V3, add, cross, dot, mixed, mul, square, sub, unit } from './raster.ts';
+import { type Cut, Drape, type Moved } from './drape.ts';
 import { chance, cloud } from './ramps.ts';
 
 /** Which piece of somebody a pixel belongs to. Lines go where two pieces meet. */
@@ -44,6 +45,9 @@ export class Kit {
   /** In seconds, for what moves by itself. */
   readonly t: number;
   girth = 1;
+  /** Which way they face, and whatever hangs from them, with how they have moved since it was last drawn. */
+  yaw = 0;
+  hanging: { drape: Drape; moved: Moved } | null = null;
   private readonly mats: string[][] = [[]];
   private readonly found = new Map<string, number>();
 
@@ -176,6 +180,12 @@ export class Kit {
       cloth(d, a, v, s, c);
     }, part);
     return at;
+  }
+
+  /** Cloth that is only held at the top, by rows of places it is sewn to, and hangs from there. */
+  cape(sewn: V3[][], cut: Cut, cloth: Cloth, part: number = PART.skirt): void {
+    const { drape, moved } = this.hanging ?? { drape: new Drape(), moved: null };
+    this.r.sheet(drape.hang(this, sewn, cut, this.yaw, moved), cloth, part);
   }
 
   /** A hand, as loose as hands are. */

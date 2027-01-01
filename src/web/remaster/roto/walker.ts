@@ -7,6 +7,7 @@ import type { Glow } from '../pixel/rooms/art.ts';
 import { S } from '../pixel/paint.ts';
 import { type Clip, type Points, between, frame, joined, lengthOf } from './bones.ts';
 import type { Role } from './cast.ts';
+import { Drape } from './drape.ts';
 import { type Drawn, Figure, type Light, SHEET } from './figure.ts';
 import type { Mood } from './head.ts';
 import { blend, chance, cloud, rgb } from './ramps.ts';
@@ -96,6 +97,9 @@ export class Walker {
   private readonly canvas: HTMLCanvasElement | null;
   private drawn: Drawn | null = null;
   private drawnAt = -9;
+  /** A cape, and how far its owner has gone since it was last drawn. */
+  private readonly drape = new Drape();
+  private gone = { x: 0, z: 0 };
 
   constructor(id: string, at: { x: number; y: number; face: Facing }) {
     this.x = at.x;
@@ -129,6 +133,9 @@ export class Walker {
     const far = Math.abs(dx) > 20;
     [this.x, this.y] = [x, y];
     if (!role) return;
+    if (far || Math.abs(dy) > 9) this.drape.drop();
+    this.gone.x += dx * S;
+    this.gone.z += dy * S * 1.8;
     const side = this.face === 'E' || this.face === 'W';
     // Up and down in the picture is further than it looks.
     const gone = (far ? 0 : side ? Math.hypot(dx, dy * 0.6) : Math.hypot(dx, dy * 1.8)) * S;
@@ -207,6 +214,8 @@ export class Walker {
   draw(g: CanvasRenderingContext2D | null, ox: number, role: Role, light: Light, lamps: readonly Glow[] | undefined, m: Moment): { mouth: { x: number; y: number }; top: number } {
     const { look } = role;
     if (!this.drawn || m.t - this.drawnAt >= Math.max(FASTEST, m.hold ?? 0) - 0.004 || m.t < this.drawnAt) {
+      const moved = { dt: m.t - this.drawnAt, ...this.gone };
+      this.gone = { x: 0, z: 0 };
       this.drawnAt = m.t;
       // A lamp only changes sides once it's well past.
       let near = 1e9;
@@ -221,7 +230,7 @@ export class Walker {
       const most = 1.02 + Math.max(0, Math.abs(this.yaw) - 1.1) * 3;
       const turn = Math.max(-most, Math.min(most, this.yaw + aside * 0.5 + this.turn)) - this.yaw - aside;
       this.drawn = figure.draw(dots, look, points, this.yaw, this.mood(m), lit, {
-        drag: this.drag, t: m.t, turn, nod: this.nod,
+        drag: this.drag, t: m.t, turn, nod: this.nod, hanging: { drape: this.drape, moved },
         ...(this.reach > 0.03 ? { reach: { arm: right, much: this.reach, to: [0.1, 0.02, 0.86] as [number, number, number] } } : {}),
       });
       if (this.canvas) {

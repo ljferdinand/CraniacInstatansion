@@ -38,8 +38,8 @@ async function page(name: string, out: string, constants: Record<string, unknown
 const notices = [
   readFileSync('node_modules/three/LICENSE', 'utf8'),
   'The font Creepster:\n' + readFileSync('node_modules/@fontsource/creepster/LICENSE', 'utf8'),
-  ...['jersey-10', 'jersey-15', 'tiny5', 'oleo-script'].map((f) => `The font ${f}:\n${readFileSync(`node_modules/@fontsource/${f}/LICENSE`, 'utf8')}`),
-  'The motion of people in the remastered Drive-In comes from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.\n',
+  ...['jersey-10', 'jersey-15', 'tiny5', 'oleo-script', 'new-rocker'].map((f) => `The font ${f}:\n${readFileSync(`node_modules/@fontsource/${f}/LICENSE`, 'utf8')}`),
+  'The motion of people in the remastered games comes from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.\n',
   'The font Special Elite, by Astigmatic, is under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0\n',
 ].join('\n').replaceAll('*/', '* /').replaceAll('<', '(').replaceAll('>', ')');
 await page('main', 'index.html', { SCRIPTS: scripts }, `/*\n${notices}*/\n`);

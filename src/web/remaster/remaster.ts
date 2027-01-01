@@ -1,5 +1,5 @@
 /**
- * Drive-In Remastered: the same nights as hand-set pixels, four for each one there used to be, with people traced from people.
+ * The remastered games: the same nights as hand-set pixels, four for each one there used to be, with people traced from people.
  * It only looks at the World. Every rule, puzzle and line is the original's, so a night can change its looks halfway.
  *
  * Everything is put together on one small screen of 640 by 400 dots, and only then made as large as the page wants it.
@@ -11,13 +11,14 @@ import { DOOMED, type World, pose } from '../../core/world.ts';
 import { PALETTE, ROOM_TOP, colorOf } from '../../format/screen.ts';
 import type { Page, View } from '../view.ts';
 import { effectsOf } from './effects.ts';
+import { creatureOf } from './pixel/creatures.ts';
 import { Live, type Sheet, sheet } from './pixel/live.ts';
 import { picture } from './pixel/old.ts';
 import { S, STUFF } from './pixel/paint.ts';
 import script from './pixel/painter.worker';
 import { ROOM, ROW, type Spot, board, lastRow, panel, pointer, spotAt } from './pixel/panel.ts';
 import type { Light } from './pixel/rooms/art.ts';
-import { arts } from './pixel/rooms/index.ts';
+import { artsOf } from './pixel/rooms/index.ts';
 import { Studio } from './pixel/studio.ts';
 import { type Speaker, balloon, caption, finale, mix } from './pixel/words.ts';
 import { roleOf } from './roto/cast.ts';
@@ -77,7 +78,6 @@ export class Remastered implements View {
     // The pictures bring their own letters, dot by dot. These are for the page's buttons.
     for (const [name, file] of [['Jersey 10', jersey], ['Jersey 15', jerseyBig]]) void new FontFace(name, `url(${file})`).load().then((f) => (document.fonts as unknown as Set<FontFace>).add(f), () => undefined);
     Object.assign(this.canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', imageRendering: 'auto', cursor: 'none', touchAction: 'none', background: '#0b0616' });
-    this.canvas.setAttribute('aria-label', 'Drive-In of the Damned, remastered: a point-and-click adventure');
     this.canvas.addEventListener('pointermove', (e) => this.point(e));
     this.canvas.addEventListener('pointerleave', () => { this.mouse = null; });
     this.canvas.addEventListener('pointerdown', (e) => this.press(e));
@@ -109,6 +109,7 @@ export class Remastered implements View {
 
   world(world: World): void {
     this.now = world;
+    this.canvas.setAttribute('aria-label', `${world.ix.game.title}, remastered: a point-and-click adventure`);
     this.walkers.clear();
     this.speech = null;
     this.frame = -1;
@@ -218,8 +219,9 @@ export class Remastered implements View {
     const part = Math.min(1, (t - this.ticked) / Math.max(0.008, Math.min(TICK * 1.1, this.pace)));
     this.camera.at = this.camera.from + (this.camera.to - this.camera.from) * part;
     const { room } = world;
-    const art = arts[room.id];
-    const layers = art ? this.studio.layers(room.id, room.image[0].length) : [];
+    const game = world.ix.game.id;
+    const art = artsOf(game)[room.id];
+    const layers = art ? this.studio.layers(game, room.id, room.image[0].length) : [];
     if (!layers) this.leader(t);
     else {
       g.save();
@@ -261,7 +263,7 @@ export class Remastered implements View {
   private stageUp(world: World, t: number, dt: number, part: number, layers: Sheet[]): void {
     const { g } = this;
     const { ix, state, room } = world;
-    const art = arts[room.id];
+    const art = artsOf(ix.game.id)[room.id];
     const light = art?.light ?? PLAIN;
     const ox = -Math.round(this.camera.at * S);
     // The camera stands on whole dots too.
@@ -276,7 +278,7 @@ export class Remastered implements View {
     for (const o of [...room.objects].reverse()) {
       const img = o.images?.[states[o.id] - 1];
       if (!img) continue;
-      const thing = art?.objects?.[o.id] ? this.studio.thing(room.id, o.id, states[o.id], [o.x, o.y, o.w, o.h], room.image[0].length) : null;
+      const thing = art?.objects?.[o.id] ? this.studio.thing(ix.game.id, room.id, o.id, states[o.id], [o.x, o.y, o.w, o.h], room.image[0].length) : null;
       if (thing) g.drawImage(thing.c, thing.x + ox, thing.y);
       else picture(g, img, o.x * S + ox, o.y * S);
     }
@@ -309,6 +311,13 @@ export class Remastered implements View {
       if (!role) {
         const img = pose(world, b);
         walker.move(part, moment, null);
+        const creature = creatureOf(ix.game.id, b.id);
+        if (creature) {
+          const to = moment.look ? Math.max(-1, Math.min(1, (moment.look.x - walker.x) / 50)) : 0;
+          const { mouth, top } = creature(live, walker.x, walker.y, { t, open: moment.talk ? moment.talk.open : null, to, dark: states.gloom === 1 });
+          this.at.set(b.id, { x: mouth[0] - cam, y: mouth[1], top, color: colorFor(actor.color), here: true });
+          continue;
+        }
         picture(g, img, Math.round((walker.x - img[0].length / 2) * S) + ox, Math.round((walker.y - img.length) * S), b.face === 'W');
         if (b.id === 'stallMan') shoes(live, walker.x, walker.y, talking, t);
         this.at.set(b.id, { x: walker.x - cam, y: walker.y - img.length + 12, top: walker.y - img.length, color: colorFor(actor.color), here: true });
@@ -336,7 +345,7 @@ export class Remastered implements View {
       }
       this.room = world.room.id;
       this.walkers.clear();
-      this.sound.room(world.room.id, arts[world.room.id]?.air);
+      this.sound.room(world.room.id, artsOf(world.ix.game.id)[world.room.id]?.air);
     }
     const jump = cut || Math.abs(world.scroll - this.camera.to) > 40;
     this.camera.from = jump ? world.scroll : this.camera.to;

@@ -18,7 +18,7 @@ export interface Look {
   /** Only this much of them shows above whatever they're behind, in room units from the feet. */
   above?: number;
   /** Something no kid has. */
-  extra?: 'whiskers' | 'spectacles';
+  extra?: 'whiskers' | 'spectacles' | 'both';
   grown?: boolean;
 }
 
@@ -77,10 +77,11 @@ export class Figure {
   private names: Record<string, string[]> = {};
 
   /** One drawing of somebody, as ABGR pixels the size of a SHEET. */
-  draw(out: Uint32Array, look: Look, points: Points, yaw: number, mood: Mood, light: Light, { drag = 0, t = 0, ...x }: Extra & { drag?: number; t?: number } = {}): Drawn {
+  draw(out: Uint32Array, look: Look, points: Points, yaw: number, mood: Mood, light: Light, { drag = 0, t = 0, hanging = null, ...x }: Extra & { drag?: number; t?: number; hanging?: Kit['hanging'] } = {}): Drawn {
     const b = bones(points, look.grown || look.bandages ? GROWN : KID, x);
     r.start(yaw, ABOVE);
     const k = (this.kit = new Kit(r, b, drag, t));
+    [k.yaw, k.hanging] = [yaw, hanging];
     const skin = SKINS[look.skin];
     k.mat(...skin.ramp);
     this.names = look.bandages ? { ink: ['#1d1326'], white: ['#f7e7a8'], dark: [WRAPS[look.bandages][1]] } : faceColors(skin, look.head.id);
