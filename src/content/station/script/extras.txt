@@ -22,13 +22,13 @@ earlySunrise: Early Sunrise
 
 SCENE: Read: shelf of tapes
 NARRATOR: "THE STATION SONG. WE MADE IT UP IN MAY. ALL ELEVEN OF US KNOW THE WORDS. PLAY ANY TUNE INTO THE CALL BOX, AND WE'LL JOIN IN."
-KID: So anybody who DOESN'T know the words... We wouldn't even need what's in the locker!
+KID: So if somebody DOESN'T know the words... We'd hear it! We wouldn't even need to get into that locker!
 
 SCENE: Use / Give: the tune with call box, too early
-KID: Everybody'd sing along. But we'd need all the rest of the list, or we wouldn't know what to do about it.
+KID: They'd all sing along, and we'd hear who didn't know it. But then what would we do? We'd better do the rest of the list first.
 
 SCENE: Sing-Along
-KID: I'll hold {bonus.a} up to the call box. Everybody listen for a wrong note.
+KID: I'm going to hold {bonus.a} up to the call box. Everybody listen for a wrong note.
 NARRATOR: {bonus.kind}
 NARRATOR: All down the hall, people start to sing. "OH, IT'S COLD, AND IT'S DARK, AND THE BEANS ARE ALL GONE..."
 [they all come in, singing]
@@ -48,10 +48,10 @@ ENDING: THE END. {extra.end}
 
 SCENE: Read: map of the world
 NARRATOR: Somebody has penciled on it: "BEACH DAY IS WHENEVER ANYBODY PUTS SOMETHING SUMMERY ON THE POLE. HOUSE RULE 13. BRING A TOWEL."
-KID: Everybody would have to come out, and take off their boots. You'd see who DIDN'T mind. You wouldn't need the radio at all.
+KID: So they'd all have to come out here, and take their boots off. In the snow. You'd see straight away who didn't MIND. We wouldn't even need the radio.
 
 SCENE: Use / Give: the summer with South Pole, too early
-KID: That would start a Beach Day. But I'd want the rest of the list done first, or we wouldn't know who we were on the beach WITH.
+KID: That'd start a Beach Day, all right. But we haven't done the rest of the list. I don't want to be on a beach with it if it's a mean one.
 
 SCENE: Beach Day
 KID: I'm putting {bonus.a} on the Pole. BEACH DAY!
@@ -74,7 +74,7 @@ ENDING: THE END. {extra.end}
 
 SCENE: Read: cupboard
 NARRATOR: "ELEVEN CUPS. PLEASE PUT ELEVEN BACK." And on the inside: "IF THE FOOD WAS HOT, AND THERE WAS MUSIC, I THINK ANYBODY WOULD OWN UP TO ANYTHING. -COOKIE."
-KID: Hot food, and music. So if Cookie got his zing, and Sparks got a song... We'd only have to PUSH the stove up to hot.
+KID: Hot food, and music. Cookie hasn't got any zing, and Sparks hasn't got any songs. But if they DID... We could just PUSH the stove up to hot, and wait.
 
 SCENE: Push / Pull: stove, too early
 COOKIE: Not until there's something to dance to! And not until I know what SORT of guest I'm feeding!
@@ -100,15 +100,15 @@ ENDING: THE END. {extra.end}
 
 SCENE: Read: window
 NARRATOR: Somebody has written in the frost, from the outside: "PULL THE BLIND. I'M EARLY."
-KID: It's backward, so it's from out THERE. ...Who's early?
+KID: It's backward. So whoever wrote it was out THERE. ...Who's early?
 
 SCENE: Pull: window, too early
-KID: There's a bit of light under the blind. I don't think we're ready for it. There's too much on that list that we haven't done.
+KID: There's a bit of light coming under the blind. I don't think we should yet. We haven't done half that list.
 
 SCENE: Early Sunrise
-KID: I'm going to pull the blind. Everybody ready?
+KID: I'm going to pull the blind. Is everybody ready?
 NARRATOR: *flappaflappaflap*
-KID: It's the SUN! It's four months early! It's got its HAT on!
+KID: It's the SUN! It's four months early! It's got a HAT on!
 [they all come in]
 NARRATOR: Everybody stands at the window, squinting. There are eleven shadows on the floor. There ought to be twelve.
 EXTRA: Ah. I never did get the hang of those. {extra.caught}
@@ -129,35 +129,35 @@ NARRATOR: "MY OTHER CAR IS ALSO STUCK. IF YOU GIVE ME A PUSH, DUCK."
 
 SCENE: Push: snow tractor, with snow on it
 NARRATOR: *fwump* All the snow comes off the roof, in one piece, onto everybody.
-KID: Oh, it is ON!
-NARRATOR: *paff* *paff* *PAFF* It goes on for some time. Gasket's hit by somebody who wasn't even throwing. Everybody's friends.
+KID: Oh, you are SO going to get it!
+NARRATOR: *paff* *paff* *PAFF* It goes on for some time. Gasket gets hit by somebody who wasn't even throwing. By the end of it, everybody's friends.
 
 
 == Midwinter's Day ==
 
 WORDS: Midwinter's Day
 a: Midwinter's Day
-end: They had the Midwinter feast after all. It was beans, but there was a candle in them.
+end: They had the Midwinter feast after all. It was beans, but somebody found a candle.
 
 SCENE: The opening, Midwinter's Day
 NARRATOR: And it's MIDWINTER'S DAY. There ought to be a feast. There's bunting up. It's frozen, so it stands up by itself.
 
 SCENE: What is: twelve plates, on Midwinter's Day
-KID: Twelve plates, with a paper hat on each one. One of the hats has been cut to fit a very odd shape.
+KID: There's a paper hat on every plate. One of them's been cut out different. I don't know whose head would fit that.
 
 REACTION: small, point
-COOKIE: It's the Midwinter feast! I've got nine kinds of beans. It's one kind, nine times.
-BLY: I've scheduled the merriment for eight o'clock. It's to be over by eight fifteen.
-VESPER: Happy Midwinter. It's all downhill from here. It's uphill, really. It's the same hill.
+COOKIE: It's the Midwinter feast! There's nine kinds of beans. All right, it's one kind. I've used nine bowls.
+BLY: I've put the party down for eight o'clock. We should be finished by eight fifteen.
+VESPER: Happy Midwinter. It's only a few more months until morning. Did that sound cheerful? I meant it to.
 SPARKS: I asked the mainland for a carol. They sent the weather.
 GASKET: Merry Midwinter! I got you a bolt! I got EVERYBODY a bolt!
 AUGER: It knocked "Jingle Bells" this morning. I didn't care for it.
 ADMIRAL: HONK. HONK. ...HONK.
 
 REACTION: lastWord, point
-CLUE: Case closed, on Midwinter's Day. That's a good title. I'm using that.
-RECORD: That's the LONGEST NIGHT OF THE YEAR, and we STAYED UP FOR ALL OF IT!
-NANA: Happy Midwinter, everybody. Nana says that from now on, it gets a tiny bit lighter every day.
+CLUE: We solved it on Midwinter's Day. "The Midwinter Mystery." No. "Murder at Midwinter." Nobody got murdered, though. I'll work on it.
+RECORD: That was the LONGEST NIGHT OF THE YEAR! And we stayed up for ALL OF IT! And nobody told us to go to BED!
+NANA: Happy Midwinter, everybody. It starts getting lighter tomorrow. Only a tiny bit. You wouldn't notice unless somebody told you.
 
 
 == The big blizzard ==
@@ -170,28 +170,28 @@ SCENE: The opening, The big blizzard
 NARRATOR: There's a blizzard, too. It's the big one. Nobody's going anywhere tonight, and neither is anybody else.
 
 SCENE: What is: window, in the blizzard
-KID: It's all just white, going sideways. Every so often a bit of it stops, and looks in.
+KID: It's just white, going sideways. Every so often a bit of it stops, and looks in.
 
 REACTION: small, point
-COOKIE: Blizzard stew tonight! It's the same as the other stew, but you eat it holding on to something.
+COOKIE: Blizzard stew tonight! It's the same stew, but you have to hold on to something while you eat it.
 BLY: Nobody's to go out in this without a rope, a buddy, and a note from me.
-VESPER: I've measured the wind. It took the thing I was measuring it with.
+VESPER: I went out to measure the wind, and it took the thing I was measuring it with.
 SPARKS: The blizzard's coming through on every channel. It's got quite a nice voice.
 GASKET: This is NOTHING! In May it blew the STAIRS away! We didn't even HAVE stairs!
-AUGER: It's howling up there, and it's knocking down here. I'm the filling.
+AUGER: It's howling up top, and it's knocking down here. I don't know which way to face.
 ADMIRAL: HONK.
 
 REACTION: lastWord, point
-CLUE: Nobody in, nobody out, in a storm. It's a classic. I couldn't have written it better.
-RECORD: I leaned on that wind with my WHOLE BODY, and I didn't fall over! For NINE SECONDS!
-NANA: I've got snow in my {nana.garment}. I've got snow in places Nana wouldn't let me mention.
+CLUE: We were all snowed in together, with one too many, and a storm. I've read that book about nine times. It's a lot colder than they say.
+RECORD: I leaned on the wind with my WHOLE BODY, and it held me UP! And then it STOPPED!
+NANA: I've got snow in my {nana.garment}. I've got snow in places I'm not going to mention.
 
 
 == The talent show ==
 
 WORDS: The talent show
 a: the talent show
-end: The talent show was won by the Admiral. He stood still for eleven minutes. There wasn't a dry eye in the house.
+end: The talent show was won by the Admiral. He stood still for eleven minutes. Some of them cried.
 
 SCENE: The opening, The talent show
 NARRATOR: And tonight's the winter TALENT SHOW. Everybody's nervous. One of them's never done it before.
@@ -200,47 +200,47 @@ SCENE: What is: dinner gong, on the night of the talent show
 KID: The dinner gong. There's a sign on it. "TONIGHT ONLY: ONE GONG MEANS YOU'RE GOOD. TWO GONGS MEANS SIT DOWN."
 
 REACTION: small, point
-COOKIE: For the talent show, I'm going to juggle eggs. We haven't got eggs. That's what makes it hard.
+COOKIE: For the talent show, I'm going to juggle eggs. We haven't got any eggs. I've been practicing with beans.
 BLY: I'll be reciting the inventory. From memory. There'll be a short interval at "S."
-VESPER: I'm doing bird calls. It's just the one bird. He's in the hall, and he's in it, too.
+VESPER: I'm doing bird calls. I only know the one bird. He's in the hall, and he says I'm not getting it right.
 SPARKS: I do impressions. *kssssshhht* That's static. *kssshhht* That's DIFFERENT static.
 GASKET: I'm going to pull a rabbit out of a hat! I've got the hat! It's stuck to my HEAD!
 AUGER: I'm going to put my ear on the floor, and tell people what it says. Nobody'll like it.
 ADMIRAL: *bows* HONK.
 
 REACTION: lastWord, point
-CLUE: For my talent, I solved a mystery. I got one gong. I'd have liked to be asked for an encore.
+CLUE: I did my talent. I solved a mystery. I got one gong. Somebody did a puppet show, and THEY got a standing ovation.
 RECORD: I did a hundred star jumps for the talent show! I got TWO GONGS! That's one more than ANYBODY!
-NANA: I did Nana's impression of Grandpa finding his glasses. I think that it lost something on the way here.
+NANA: I did my impression of Grandpa looking for his glasses. Nobody laughed. I suppose you have to know Grandpa.
 
 
 == The last word ==
 
 REACTION: lastWord, point
-CLUE: It's always somebody in the room. That's what they don't tell you on the back of the book.
-CLUE: I had it worked out from the start. I had SEVEN of us worked out, from the start.
-CLUE: No further questions. ...One. Did anybody ever find out who's on the thumb end of that photo?
-RECORD: Coldest! Darkest! Farthest down! That's THREE RECORDS, and I only packed ONE BAG!
+CLUE: It's always somebody in the room. I've read that on the back of so many books. It's not as much fun when you're in the room.
+CLUE: I knew who it was right from the start. I also knew it was six other people.
+CLUE: Wait, I've got one more question. Whose thumb is that in the photo?
+RECORD: The COLDEST! And the DARKEST! And the FARTHEST DOWN! And I only packed ONE BAG!
 RECORD: Next year I'm going to win the TOP of the world! What cereal do I have to eat?
-RECORD: Nobody has EVER had a better night than that! I'm writing it on my ARM!
+RECORD: That was the best night EVER! I'm writing it on my ARM!
 NANA: I'm going to tell Nana all of it. She'll say, "And did you say thank you?" And we did.
-NANA: Everybody count your mittens. Two each. Good. That's how you know that you've had a nice time.
-NANA: Nana was right. It's not where you go. It's how many of you come back.
+NANA: Everybody count your mittens. Two each? Good. I've got three. Whose is this?
+NANA: Is everybody on? Is everybody really on? Let me count again. I'm turning into the Commander.
 
 REACTION: partWays, bond
 [friends]
-CLUE: {you}, you were never a suspect. Well. For ten minutes. It was a nice ten minutes.
+CLUE: I never really thought it was you, {you}. Well. For about ten minutes. I felt awful.
 RECORD: {you}, you're my BEST friend! That's an official RECORD!
-NANA: {you}, you're coming to Nana's on Sunday. There's soup. It's all arranged.
+NANA: {you}, you're coming to Nana's on Sunday. There's soup. I've already told her.
 
 REACTION: partWays, bond
 [not speaking]
-CLUE: I'm keeping your file open, {you}. It's got a shove in it.
+CLUE: I'm still writing down that you pushed me, {you}. In pen.
 RECORD: That's the longest I've ever been CROSS with anybody, {you}. You can have that one.
-NANA: Nana says not to go to sleep angry, {you}. So I'm going to stay up.
+NANA: Nana says never go to sleep angry, {you}. So I suppose I'm staying up.
 
 REACTION: partWays, scare
 [if closeCall]
-CLUE: The needle was a hair away from that red line. I saw it. I'd like to stop seeing it.
+CLUE: That needle was nearly on the red line. I keep seeing it when I shut my eyes.
 RECORD: We almost drilled through the BOTTOM of the WORLD! I don't want that record! Somebody ELSE have it!
-NANA: We turned it off, didn't we? Tell me again that we turned it off.
+NANA: We did turn it off, didn't we? Tell me again that we turned it off.

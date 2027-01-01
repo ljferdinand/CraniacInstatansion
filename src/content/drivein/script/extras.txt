@@ -21,78 +21,78 @@ lastFriday: Last Friday
 
 SCENE: Read: menu, with a special
 NARRATOR: "HOT DOG. COLD DOG. NACHOS (AIR). SPECIAL: FEED THE STAR. STARS STAY WHERE THE FOOD IS."
-KID: So when he's back in his movie, somebody could throw him a snack. He might forget what he's owed.
+KID: Stars stay where the food is? So if he was back up there, and somebody threw him something good...
 
 SCENE: Use / Give: the snack with movie screen, nobody in the movie
-KID: There's nobody in the movie to eat it. He'd have to be in there first.
+KID: There's nobody in the movie to catch it. He'd have to be in there first.
 
 SCENE: Feeding the star
 KID: Hey, big guy! CATCH!
 NARRATOR: *fwip* There goes {bonus.a}, over the cars, over the speakers, and into 1956.
 [we see the movie]
-FILM MUMMY: What is... is this for ME? Four thousand years of offerings, and nobody ever brought {bonus.kind}.
-FILM MUMMY: Forget what you owe me. I shall need a napkin.
+FILM MUMMY: What's... is this for ME? Three thousand years of offerings, and it was always figs. Nobody ever brought me {bonus.kind}!
+FILM MUMMY: Forget what you owe me. Has anybody got a napkin?
 
 SCENE: Mr. Crumb counts the cars
 CRUMB OUT: WHO'S FEEDING THE MOVIE?
 
 SCENE: Held Over
-KID: He's staying, Mr. Crumb. He says he'll do the late show, too.
-CRUMB OUT: ...He'll do TWO shows? For SNACKS?
+KID: He wants to stay, Mr. Crumb. He says he'll do the late show, too.
+CRUMB OUT: He'll do TWO shows? And he wants to be paid in SNACKS?
 [Mr. Crumb thinks about money]
-NARRATOR: The letters on the marquee change by themselves. "HELD OVER! 2ND BIG WEEK!"
+NARRATOR: By the time the lot empties, the marquee says "HELD OVER! 2ND BIG WEEK!" He used a 5 for the S.
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
-ENDING: THE END. He gets top billing and all he can eat. {them} is still out there.
+ENDING: THE END. He's got his name over the title, and all he can eat. {them} is still out there.
 [either way]
-ENDING: THE END. He gets top billing and all he can eat.
+ENDING: THE END. He's got his name over the title, and all he can eat.
 
 
 == A picture made by hand ==
 
 SCENE: Read: window
-NARRATOR: Somebody scratched it into the glass: "NO FILM? NO PROBLEM. LIGHT, POWER, A CONE ON THE LENS, AND TWO HANDS."
-KID: Hand shadows. We could make him a movie to go home to. He'd have to be wrapped first.
+NARRATOR: Somebody has scratched it into the glass: "FILM GOT EATEN AGAIN. USED A LIGHT, THE POWER, A CONE ON THE LENS, AND MY HANDS. NOBODY NOTICED. -REG"
+KID: He did the movie with his HANDS? Could we do that? We'd have to get the mummy wrapped up first.
 
 SCENE: Use / Give: the cone with projector, too early
-KID: A cone on the lens, and hand shadows. But I'd want the light on, the power on, and him all wrapped up. Then we'd have a show.
+KID: So I put the cone on the lens and make shadows. But I'd need the light going, and the power on, and he's got to be wrapped up first. There's no point if he can't go in.
 
 SCENE: Making a picture by hand
-KID: Cone on the lens. Light on. Now, everybody, hands UP!
+KID: Okay, the cone's on, the light's on. Everybody put your hands up! Do something Egyptian!
 NARRATOR: *click* ...*hummmmm*
 
 SCENE: Shadow Play
-KID: That's a pyramid. That's a palm tree. That's... a rabbit. Sorry. I only know the one.
-MUMMY: That is my HOUSE. That is my TREE. ...Whose rabbit is that?
-KID: Yours. And look what it's holding. It's {pay.a}.
+KID: That's a pyramid. That's a palm tree. That's... okay, that's a rabbit. I only know how to do a rabbit.
+MUMMY: That's my house! That's my tree! ...I don't remember a rabbit.
+KID: He's yours. Look, he's bringing you {pay.a}.
 MUMMY: I accept the rabbit.
 [the mummy walks home; a pause]
-NARRATOR: Forty cars honked. Mr. Crumb billed all of them.
+NARRATOR: Forty cars honked. Mr. Crumb wrote down all forty license plates.
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
-ENDING: THE END. Hands by two kids. Rabbit by accident. {them} is still out there.
+ENDING: THE END. There were three of them in the car. They did the shadows with four hands, and left a space. {them} is still out there.
 [either way]
-ENDING: THE END. Hands by three kids. Rabbit by accident.
+ENDING: THE END. Mrs. Pell said the rabbit was the best part.
 
 
 == Court is wherever she parks ==
 
 SCENE: Read: convertible
-NARRATOR: The license plate says "JUDGE." The bumper sticker says "COURT IS WHEREVER I PARK."
-KID: Mrs. Pell's a JUDGE? I'd love to see her listen to Mr. Crumb. He'd have to be out of his booth, and she'd need a speaker that works.
+NARRATOR: The license plate says "JUDGE." There's a bumper sticker: "COURT IS WHEREVER I PARK."
+KID: Mrs. Pell was a JUDGE? I wonder what she'd say if she heard Mr. Crumb. She'd need a speaker that works, though, and he never comes out of that booth.
 
 SCENE: Court is in session
-KID: Hey, Mr. Crumb! Tell the lady what you charge for AIR!
+KID: Hey, Mr. Crumb! What do you charge for AIR?
 CRUMB OUT: A DIME! And it's going UP!
-PELL: I heard that. My speaker works now. Order. ORDER. This parking space is in session.
+PELL: I heard that, young man. My speaker's working now. Everybody rise, please. You can stay in your cars.
 
 SCENE: Under New Management
-PELL: Thirty years of no refunds. How do you plead, dear?
-CRUMB OUT: I plead NO REFUNDS!
-PELL: Guilty. I sentence you to a vacation. And who will run the place? You, dear, with the bandages. Here, take my robe. You are showing.
-MUMMY: I have run a KINGDOM. I believe I can run a snack bar.
+PELL: Thirty years, and not one refund. How do you plead, dear?
+CRUMB OUT: NO REFUNDS!
+PELL: That's guilty. I'm sending you on a vacation. Now, somebody has to run this place. You, dear, with the bandages. Put my robe on, you're showing.
+MUMMY: I used to run Egypt. Is it a lot like that?
 [a pause]
-NARRATOR: Mr. Crumb stood at the gate with one suitcase. He honked, once. He seemed to enjoy it.
+NARRATOR: Mr. Crumb stopped at the gate with one suitcase. He looked at the sign for a while, and then he honked the horn.
 NARRATOR: {occasion.end}
 [if that kid is gone; a pause]
 ENDING: THE END. Refunds every Friday. {them} is still out there.
@@ -103,27 +103,27 @@ ENDING: THE END. Refunds every Friday.
 == The whole night, wound back ==
 
 SCENE: Read: ticket window
-NARRATOR: "ADULTS, TWO DOLLARS. KIDS, ONE. TO SEE IT ALL AGAIN, REWIND THE MARQUEE."
-KID: The MARQUEE? You can rewind the marquee?
+NARRATOR: "ADULTS, TWO DOLLARS. KIDS, ONE QUARTER. TO SEE IT ALL AGAIN, REWIND THE MARQUEE."
+KID: Rewind the MARQUEE? That's a sign. You can't rewind a sign. Can you?
 
 SCENE: Rewind: marquee, before he is wrapped
 NARRATOR: *rattle*
-KID: It moved! But I'd only be sending him home in pieces. He needs his wrapping first.
+KID: It moved! I think it'd really do it. He's still in pieces, though. I want him wrapped up before we send him anywhere.
 
 SCENE: Winding back the marquee
-KID: Here goes the whole night.
+KID: Okay. Here goes nothing.
 NARRATOR: *clack* *clack* *clackclackclackclack*
 NARRATOR: "TONIGHT ONLY." "TOMORROW ONLY." "COMING SOON."
 
 SCENE: Last Friday
 NARRATOR: The cars back out. The moon goes down on the wrong side. It's last Friday.
-ROXY: This hasn't happened yet. So I've seen it... minus one times?
-GUS: Wait. That means I haven't EATEN yet!
-DEE: Nothing's broken. NOTHING'S BROKEN. What am I supposed to DO?
+ROXY: So this hasn't happened yet? Then how many times have I seen it?
+GUS: Wait. Then I haven't EATEN yet!
+DEE: Nothing's broken. I don't have to fix anything! ...What am I supposed to do?
 [a pause]
-NARRATOR: Up on the screen he's back where he started, neatly wrapped. He looks right at the camera. He winks.
+NARRATOR: Up on the screen he's back where he started, all wrapped up. He winks at you.
 [if that kid is gone; a pause]
-ENDING: THE END. Coming soon. It didn't go back far enough for everybody. {them} is still out there.
+ENDING: THE END. It didn't go back far enough for everybody. {them} is still out there.
 [either way]
 ENDING: THE END. Coming soon.
 
@@ -131,113 +131,113 @@ ENDING: THE END. Coming soon.
 == The popcorn machine has heard them all ==
 
 SCENE: Read: supply cabinet
-NARRATOR: "STAFF: DO NOT ARGUE WITH THE POPCORN. IT ALWAYS WINS."
+NARRATOR: "STAFF: PLEASE DON'T INSULT THE POPCORN MACHINE. IT ANSWERS. KEVIN WENT HOME CRYING."
 
 SCENE: Heckle: popcorn machine
-KID: Hey! I've seen better popping in a cheap pair of SHOES!
-NARRATOR: *pop* *pop* "I'VE SEEN BETTER HAIRCUTS ON A *pop* COCONUT."
-KID: ...Okay. That's pretty good. Everybody heard that, right?
+KID: Hey! I've heard better popping from my KNEES!
+NARRATOR: *pop* *pop* "I'VE SEEN BETTER *pop* HAIRCUTS ON A COCONUT."
+KID: ...Okay, that was pretty good. Did everybody hear that?
 
 
 == Dollar night ==
 
 WORDS: Dollar night
 a: dollar night
-end: It was dollar night. Everybody got a dollar's worth.
+end: It was dollar night, and Mr. Crumb made forty-one dollars.
 
 SCENE: The opening, Dollar night
-NARRATOR: It's DOLLAR NIGHT. Everything is a dollar, including the napkins.
+NARRATOR: It's DOLLAR NIGHT. Everything is a dollar, and that includes the napkins.
 
 SCENE: What is: ticket window, on dollar night
-KID: The ticket window. "DOLLAR NIGHT. BRING A DOLLAR. BRING ANOTHER DOLLAR."
+KID: The ticket window. "DOLLAR NIGHT. BRING LOTS OF DOLLARS."
 
 REACTION: small, point
-CLERK: Everything's a dollar. The dollar menu's a dollar. To LOOK at.
+CLERK: Everything's a dollar tonight. It's a dollar to look at the menu. I don't make the rules.
 CRUMB: It's DOLLAR NIGHT! That's a dollar for asking!
-PELL: A dollar, for this? I once fined a man less for arson, dear.
-STALL MAN: Is it still dollar night? I put in a dollar. I'm waiting for change.
+PELL: A dollar, for this? I once fined a man less than that for arson, dear.
+STALL MAN: Is it still dollar night? I put a dollar under the door. I'm waiting for my change.
 
 REACTION: lastWord, point
-ROXY: One dollar. ONE dollar, and I got to be in it.
-GUS: I had four dollars. I regret nothing.
-DEE: That's a dollar's worth of movie and nine dollars' worth of repairs.
+ROXY: I got to be IN it, and it only cost a dollar.
+GUS: I had four dollars. I had SUCH a good time.
+DEE: It was one dollar to get in, and I did about fifty dollars' worth of work.
 
 
 == The fog ==
 
 WORDS: The fog
 a: the fog
-end: The fog lifted around two. It had wanted to see how it ended.
+end: The fog lifted around two. Everybody's windshields needed wiping.
 
 SCENE: The opening, The fog
-NARRATOR: There's a fog coming in tonight. It didn't pay, either.
+NARRATOR: There's a fog coming in over the fence. It hasn't paid.
 
 SCENE: What is: window, in the fog
-KID: You can see the whole lot from up here. Well, you can see the fog that's on it.
+KID: You can see the whole lot from up here, usually. Tonight it's just headlights and fog.
 
 REACTION: small, point
-CLERK: Is it foggy out, or is that the fryer? It's the fryer in here.
-CRUMB: That fog snuck in without a TICKET! I got a flashlight with its NAME on it!
+CLERK: Is it foggy out there, or is that the fryer? It's the fryer in here.
+CRUMB: That fog didn't buy a TICKET! Where's my flashlight?
 PELL: Is there a fog, dear? I thought it was my windshield. I have not cleaned it since May.
-STALL MAN: It's very quiet out there. Is it fog? Fog is quiet.
+STALL MAN: It's really quiet out there. Did everybody leave? Is it fog?
 
 REACTION: lastWord, point
-ROXY: Fog, moonlight, one lonely speaker. You can't BUY that.
-GUS: I thought it was cotton candy. I took a bite. It wasn't.
-DEE: The fog's getting in the wiring. We should go before I start fixing it.
+ROXY: The fog was so good! You'd have to pay for fog like that.
+GUS: I thought it was cotton candy. I walked around with my mouth open for a while.
+DEE: The fog's getting into the wiring. Can we go home before something else breaks?
 
 
 == The costume contest ==
 
 WORDS: The costume contest
 a: the costume contest
-end: The mummy won the costume contest. He told them it wasn't a costume. They gave him extra points.
+end: The mummy won the costume contest. He told them it wasn't a costume, and they gave him extra points for staying in character.
 
 SCENE: The opening, The costume contest
-NARRATOR: Tonight there's a COSTUME CONTEST. So far there is one entry, and he's falling apart.
+NARRATOR: There's a COSTUME CONTEST tonight. Nobody has signed up so far.
 
 SCENE: What is: menu, on the night of the contest
 KID: The menu. "COSTUME CONTEST TONIGHT. FIRST PRIZE: NACHOS. SECOND PRIZE: MORE NACHOS."
 
 REACTION: small, point
-CLERK: I'm in the contest. I'm dressed as a guy who works here.
-CRUMB: No, this ISN'T a costume! Why does everybody ASK?
-PELL: I am one of the judges, dear. I am always one of the judges.
-STALL MAN: I came as a ghost. I ran out of sheet. Don't ask.
+CLERK: I'm in the contest. I'm a guy who works here. I'm probably going to win.
+CRUMB: No, this ISN'T a costume! Why does everybody keep ASKING me that?
+PELL: I'm one of the judges, dear. Somebody always asks me to be one of the judges.
+STALL MAN: I came as a ghost. I've used up most of the sheet.
 
 REACTION: lastWord, point
-ROXY: He should've won best actor, too. He was playing HIMSELF.
-GUS: The prize was nachos. He doesn't even have a STOMACH. It isn't FAIR.
-DEE: Best costume. All one piece of cloth. I checked the seams.
+ROXY: He should've won for acting, too. I believed him the whole way through.
+GUS: The prize was nachos. What's he going to do with nachos? He hasn't got a STOMACH!
+DEE: He deserved it. Did you see those seams? I did some of those seams.
 
 
 == The last word ==
 
 REACTION: lastWord, point
-ROXY: And... scene.
-ROXY: Nobody move. Let the credits finish. There's always something after the credits.
-ROXY: I've seen it twelve times, and I never once saw it from THIS side.
-GUS: So. Breakfast?
-GUS: I saved everybody, and I'm still hungry. That's a hero's life.
-GUS: Did anybody else think he smelled like toast?
-DEE: Good. Next time, let's break something smaller.
-DEE: That'll hold. I don't know what it's holding. But it'll hold.
-DEE: I've got one screw left over. ...It's probably fine.
+ROXY: And... cut! Was that okay? Should we do it again?
+ROXY: Nobody get up! You have to sit through the names!
+ROXY: I've seen it eleven times, and I never knew what it looked like from in there.
+GUS: So who wants pancakes?
+GUS: Is anything still open? I'd eat anything. I'd eat the licorice.
+GUS: Did anybody else think he smelled kind of like toast?
+DEE: Next Friday let's just go bowling.
+DEE: I think that'll hold. I didn't check. Don't make me go back and check.
+DEE: I've got a screw left over. ...I'm sure it's fine.
 
 REACTION: partWays, bond
 [friends]
-ROXY: {you}, you were wonderful. I'm putting you in the sequel.
-GUS: {you}, you can have half of anything I ever find. HALF.
-DEE: Good working with you, {you}. I don't say that. I just said it.
+ROXY: {you}, you were so good. I mean it. I got goosebumps.
+GUS: {you}, you can have half of anything I ever find. Half!
+DEE: You did good tonight, {you}. I'm only saying it once.
 
 REACTION: partWays, bond
 [not speaking]
-ROXY: {you} and I are not speaking. It's very dramatic. Keep watching.
-GUS: I'm still mad at you, {you}. I'll be done by breakfast.
-DEE: {you}. We'll talk about the heckling. Tomorrow. With diagrams.
+ROXY: I'm still not talking to {you}. Tell {you} I said that.
+GUS: I'm still mad at you, {you}. I'll probably be done by breakfast.
+DEE: We have to talk about all that yelling, {you}. Tomorrow. I'm too tired.
 
 REACTION: partWays, scare
 [if closeCall]
-ROXY: Can we agree to never, EVER run reel seven?
-GUS: My teeth are still humming. Is that reel seven, or is that the nachos?
-DEE: Reel seven's off. I checked. I checked again. I'm going to go and check.
+ROXY: Can we please never, EVER run reel seven?
+GUS: My teeth are still buzzing. Is that from reel seven?
+DEE: Reel seven's off. I checked it twice. ...I'm just going to go check it.

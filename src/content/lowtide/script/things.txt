@@ -70,406 +70,406 @@ bellows: bellows
 == Anything ==
 
 SCENE: Pick up: anything on this page
-DOUBT: Found it. I expect somebody just put it down.
-SHELL: Come along, you. You can meet the others.
-DEAL: Finders keepers. That's a contract.
+DOUBT: Found something. I guess somebody just put it down.
+SHELL: Come on, you. You're coming with us.
+DEAL: Finders keepers! That's the law!
 
 
 == Harbor key ==
 
 SCENE: What is: harbor key
-KID: A big iron key, green at the edges. The tag says "HARBOR."
+KID: It's a big iron key. It's gone all green. The tag says "HARBOR."
 
 SCENE: Read: harbor key
-KID: "HARBOR. RETURN TO PYM. PYM WILL KNOW."
+KID: "HARBOR. RETURN TO PYM. PYM WILL KNOW." Know what?
 
 WORDS: Harbor key
 a: the harbor key
-openDoubt: It fits, it turns, it opens. Finally, something in this town that works normally.
-openShell: There. Out you come, Priscilla. I'll put you somewhere damp.
-openDeal: That lock cost six dollars. Bought in a hurry, too.
+openDoubt: It fits, it turns, it opens. Finally! Something in this town that WORKS!
+openShell: There. Out you come, Priscilla. I'll find you somewhere damp.
+openDeal: They paid six bucks for this lock. I've seen it in the catalog.
 
 
 == Bolt cutters ==
 
 SCENE: What is: bolt cutters
-KID: Bolt cutters. They're as long as my arm, and a lot more certain.
+KID: They're bolt cutters. They're as long as my arm.
 
 SCENE: Read: bolt cutters
 KID: "FOR EMERGENCIES. NOT THAT THERE ARE ANY."
 
 WORDS: Bolt cutters
 a: the bolt cutters
-openDoubt: *SNIP* There. An open gate, for a completely legal reason that I will think of later.
-openShell: *SNIP* Sorry! Sorry, lock. You were only doing your job.
-openDeal: *SNIP* Why pay for a key?
+openDoubt: *SNIP* Okay. It was like that when we got here.
+openShell: *SNIP* Sorry! Sorry, lock! You were only doing your job!
+openDeal: *SNIP* Ha! Who needs a key?
 
 
 == Big fish hook ==
 
 SCENE: What is: big fish hook
-KID: A big fish hook. You could pick a lock with that, or a fight with a tuna.
+KID: It's a big fish hook. My uncle can open his truck with one of these.
 
 SCENE: Push: big fish hook
-KID: I'm not putting my own thumb on it.
+KID: Ow. No. It's sharp.
 
 WORDS: Big fish hook
 a: a big fish hook
-openDoubt: A lock is five pins and a spring. *tick* *tick* *click* Four pins. It was a cheap one.
-openShell: *tick* *tick* *click* It gave a little sigh. I think it was tired of being shut.
-openDeal: *click* Ha! A nickel hook beats a six-dollar lock.
+openDoubt: There's just five little pins in there, and you push them up. *tick* *tick* *click* ...It only had four. Cheapskates.
+openShell: *tick* *tick* *click* Aw, it sort of sighed. I think it was tired of being shut.
+openDeal: *click* Ha! That's a nickel hook and a six-dollar lock!
 
 
 == Snowshoes ==
 
 SCENE: What is: snowshoes
-KID: Snowshoes. In a town with no snow. Everything here is ready for the wrong thing.
+KID: They're snowshoes. It doesn't snow here. I asked.
 
 SCENE: Pull: snowshoes
-KID: I'd need something soft to walk on. Like snow, or very bad ground.
+KID: I'd fall over, on regular ground. You're supposed to wear them on something you'd sink in.
 
 SCENE: Read: snowshoes
 KID: "SIZE: YES."
 
 WORDS: Snowshoes
 a: some snowshoes
-crossDoubt: Weight over area. It is only arithmetic. *glorp* ...Loud arithmetic.
+crossDoubt: See, if your feet are bigger, you don't push down as hard. It's just... *glorp* ...it's just math.
 crossShell: Look, everybody down there! I'm a DUCK! *glorp* *glorp*
-crossDeal: One pair, three kids, one path. That is what I call value.
+crossDeal: It's one pair for three people! I throw 'em back, you throw 'em back! *glorp*
 
 
 == Tennis rackets ==
 
 SCENE: What is: tennis rackets
-KID: Two tennis rackets. They're flat, they're wide, and there's a pair of them.
+KID: Two tennis rackets. I could wear these on my feet. I don't know why I'd want to, but I could.
 
 SCENE: Push: tennis rackets
-KID: Serve! ...Nobody returned it.
+KID: Serve! ...Aw, come on. Somebody's supposed to hit it back.
 
 WORDS: Tennis rackets
 a: two tennis rackets
-crossDoubt: Tie one to each foot. This is a perfectly normal way to cross a harbor. *glorp*
-crossShell: *glorp* *glorp* Love-fifteen! Love-thirty! Everybody in the mud is watching!
-crossDeal: *glorp* I'll sell them again after. 'As worn at sea.'
+crossDoubt: You tie one on each foot. Don't laugh. *glorp* I said don't LAUGH.
+crossShell: *glorp* *glorp* Love-fifteen! Love-thirty! Everybody in the mud's watching!
+crossDeal: *glorp* I'm selling these after. I'm saying they were in the Olympics.
 
 
 == Baking trays ==
 
 SCENE: What is: baking trays
-KID: Two baking trays, as big as doormats. You could go tobogganing on them.
+KID: They're baking trays. They're as big as doormats! We used to go sledding on ours.
 
 SCENE: Read: baking trays
-KID: "CHOWDER HOUSE. BISCUITS ONLY." Well, it nearly says that. It's mostly burnt.
+KID: "CHOWDER HOUSE. BISCUITS ONLY." I think. It's pretty burnt.
 
 WORDS: Baking trays
 a: two baking trays
-crossDoubt: Trays. Spread the load, and slide. I'm not skating, I'm conducting an experiment.
-crossShell: *shhhlip* *shhhlip* It's like skating! On soup!
-crossDeal: *shhhlip* Dot will never miss them. If Dot does, they were a rental.
+crossDoubt: Okay, so it's just like sledding, but flat. And it's mud. And... whoa! Whoa, whoa!
+crossShell: *shhhlip* *shhhlip* It's like skating! On SOUP!
+crossDeal: *shhhlip* Dot'll never know. We'll wash them. We'll sort of wash them.
 
 
 == Giant light bulb ==
 
 SCENE: What is: giant light bulb
-KID: A light bulb the size of my head. It must be for something enormous.
+KID: That's a light bulb. It's as big as my HEAD! What's THAT go to?
 
 SCENE: Read: giant light bulb
 KID: "LIGHTHOUSE BULB. 10,000 WATTS. LIGHT IT ONCE, WHERE IT COUNTS."
 
 SCENE: Turn on: giant light bulb
-KID: Not out here. It's only got the one good glow in it.
+KID: Not out here. It says you can only light it once.
 
 WORDS: Giant light bulb
 a: the giant light bulb
-lightDoubt: It screws in. Righty tighty. See? A lamp with a bulb in it. No mystery.
-lightShell: Hold still, lamp. I know. It's been dark in there for days.
-lightDeal: Biggest bulb in the county, and we got it for NOTHING.
-thanks: I left a very large light bulb behind. I expect somebody will change it.
+lightDoubt: Righty tighty. There. See? It's just a lamp. It just needed a bulb. ...WOW.
+lightShell: Hold still, lamp. I know. You've been in the dark for days.
+lightDeal: That's the biggest bulb in the COUNTY, and we got it for NOTHING!
+thanks: We left them a really big light bulb. I hope they know how to change it.
 
 
 == Jar of glowworms ==
 
 SCENE: What is: jar of glowworms
-KID: A jar of glowworms. Every one of them's wide awake. You could read by it.
+KID: It's a jar of glowworms. They're all awake! You could read a comic by this.
 
 SCENE: Read: jar of glowworms
 KID: "DO NOT OPEN. THEY KNOW THE WAY OUT."
 
 SCENE: Open: jar of glowworms
-KID: They'd be gone in a second. I'll keep the lid on.
+KID: They'd all take off. I'm keeping the lid on.
 
 WORDS: Jar of glowworms
 a: a jar of glowworms
-lightDoubt: They are only insects. Insects in a lens. It is optics. ...All right, it is lovely.
+lightDoubt: It's just bugs in a magnifying glass. That's all it is. ...Okay, it's really pretty.
 lightShell: In you go. All of you. Shine as hard as you can! ...Oh, look at them. LOOK at them!
-lightDeal: They work nights, and all they want is leaves. Best deal in this whole town.
-thanks: I looked it up. A glowworm is really a beetle. It was a very normal night for the beetles.
+lightDeal: They work all night, and all they want is LEAVES! I should hire some!
+thanks: I looked it up. A glowworm's really a beetle. So that was beetles. We got home because of some beetles.
 
 
 == Birthday candles ==
 
 SCENE: What is: birthday candles
-KID: Birthday candles. A whole box. They're the kind that won't blow out.
+KID: It's a whole box of birthday candles. They're the trick kind that won't blow out. My brother got those once. He cried.
 
 SCENE: Read: birthday candles
 KID: "BURNS ONCE. BURNS WELL. MAKE A WISH."
 
 SCENE: Turn on: birthday candles
-KID: Not here. They'd be gone before anybody saw.
+KID: If I light them here, they'll just be gone.
 
 WORDS: Birthday candles
 a: the birthday candles
-lightDoubt: Forty candles and a very big lens. Any small light will do. That is just how lenses work.
-lightShell: Happy birthday, dear lighthouse! ...It is somebody's. It must be.
-lightDeal: A nickel of wax, and you could see it from the MOON. I should be in business.
-thanks: We had forty candles, and nobody made a wish. I would like that noted. ...I made a small one.
+lightDoubt: It doesn't matter how little they are. It's a really big lens. I think. I HOPE.
+lightShell: Happy birthday, dear lighthouse! ...Well, it's got to have one sometime.
+lightDeal: That's a nickel's worth of candles, and I bet you can see it from the MOON!
+thanks: We lit forty candles, and nobody made a wish. ...Okay, I made one. It was just a small one.
 
 
 == Giant cork ==
 
 SCENE: What is: giant cork
-KID: A cork as big as a bucket. I don't want to meet the bottle.
+KID: It's a cork, and it's as big as a bucket. How big's the BOTTLE?
 
 SCENE: Read: giant cork
 KID: "DO NOT REMOVE." Remove from WHAT?
 
 WORDS: Giant cork
 a: a giant cork
-fixDoubt: A cork floats. Put a floating thing in a sinking thing. That is just balance. *thup*
-fixShell: *thup* There you are, ferry. All better. Does it still hurt?
-fixDeal: *thup* Free cork, fixed ferry. I should charge the Captain for parking.
+fixDoubt: Corks float, right? So if there's a hole, and you put a cork in it... *thup* Hey! It fits!
+fixShell: *thup* There you go, ferry. Is that better? Does it still hurt?
+fixDeal: *thup* Ha! Fifty bucks at the boatyard, and we did it with a CORK!
 
 
 == Pack of gum ==
 
 SCENE: What is: pack of gum
-KID: A pack of gum, twenty sticks. It's the kind that never comes off anything.
+KID: It's a pack of gum. It's the kind that never comes off of anything. Ask my mom about the couch.
 
 SCENE: Read: pack of gum
 KID: "STICKS TO EVERYTHING. CHEW IT ONCE, AND IT'S CHEWED."
 
 SCENE: Open: pack of gum
-KID: I'd better save it. It's the sticky sort.
+KID: I'm saving it. It only works the once.
 
 WORDS: Pack of gum
 a: a whole pack of gum
-fixDoubt: We all chewed. It took ten minutes. It's a polymer. It's practically science. *splat*
-fixShell: Everybody chew! ...Now stick it on, gently. *splat* It smells of mint. She likes it.
-fixDeal: Twenty sticks of gum. *splat* That's cheaper than a boatyard, and it's MINTY.
+fixDoubt: We all had to chew. It took ten minutes, and my jaw hurts. *splat* That's not coming off. Ever.
+fixShell: Everybody chew! ...Okay, now stick it on really gently. *splat* It's mint. I think she likes it.
+fixDeal: It took all twenty sticks! *splat* That's the best quarter I ever spent, and I didn't even spend it!
 
 
 == Rubber bath mat ==
 
 SCENE: What is: rubber bath mat
-KID: A rubber bath mat, with about a hundred suction cups. It keeps trying to hold my hand.
+KID: It's a rubber bath mat. There's about a hundred suction cups on it. It won't let go of my hand.
 
 SCENE: Read: rubber bath mat
 KID: "STAYS PUT, EVEN WET."
 
 WORDS: Rubber bath mat
 a: a rubber bath mat
-fixDoubt: Rubber, with suction cups. It was built to be underwater. This is what it is FOR. *thwup*
-fixShell: *thwup* *thwup* *thwup* Every little cup is giving her a kiss.
-fixDeal: *thwup* One bath mat. Used once. Still worth a dollar.
+fixDoubt: It's rubber, and it's made to get wet, and it sticks. *thwup* Why don't they make the whole BOAT out of this?
+fixShell: *thwup* *thwup* *thwup* It's like it's giving her little kisses!
+fixDeal: *thwup* One bath mat! And I bet I could still get a dollar for it after!
 
 
 == PAID stamp ==
 
 SCENE: What is: PAID stamp
-KID: A rubber stamp. It says "PAID," backwards. There's ink on it for one good thump.
+KID: It's a rubber stamp. It says "PAID," backwards. There's just about enough ink left for one.
 
 SCENE: Read: PAID stamp
-KID: "PAID." And on the side: "ONE USE. THINK FIRST."
+KID: "PAID." And on the side, "ONE USE. THINK FIRST."
 
 SCENE: Push: PAID stamp
-KID: I haven't got a bill. ...I wonder who has.
+KID: I haven't got a bill to stamp. Does somebody in this town owe money?
 
 WORDS: PAID stamp
 a: the PAID stamp
-doDoubt: You want proof of payment? *THUMP* Proof.
-doShell: Here. It has been overdue so long. It must be so heavy. *THUMP* There.
-doDeal: Sixty years of water, and what we paid for it is one *THUMP*. That's the best deal of my LIFE.
-last: PAID. It says PAID. It is... It has been sixty years. I have never got to CLOSE one.
-after: Balance: zero. Oh, that is a beautiful number. It is so round. Take your sea, please. Sign nowhere.
+doDoubt: So if it says "paid," it's paid, right? That's how it works? *THUMP* Okay. It's paid.
+doShell: Here. That bill's been worrying you for so long. *THUMP* There. It's all done.
+doDeal: Sixty years of water, and it cost us one *THUMP*! That's the best deal of my LIFE!
+last: PAID. It says PAID. It is... I've had this one for sixty years. I've never got to CLOSE one.
+after: Balance, zero. Oh, look at it. What a lovely round number. Take your sea, please. You needn't sign.
 
 
 == Coupon ==
 
 SCENE: What is: coupon
-KID: A coupon. It smells of low tide and savings.
+KID: It's a coupon. It's all soggy.
 
 SCENE: Read: coupon
 KID: "100% OFF ANY WATER BILL. NOBODY HAS EVER USED ONE OF THESE."
 
 WORDS: Coupon
 a: a coupon
-doDoubt: It says "one sea, free, with any sea." It is a valid coupon. I read the back.
-doShell: We have a coupon. I hope that is all right. It is a bit crumpled. It has been brave.
-doDeal: READ it and WEEP. No limit, no minimum, no expiry. I have waited my whole LIFE for this.
-last: One hundred percent off. It is... in order. It does not even say "one per household."
-after: In that case, the balance is nothing, and I have been out here for nothing. How nice. Take your sea.
+doDoubt: It's a real coupon. It says any water bill. I read the back, and the back's blank.
+doShell: We've got a coupon. Is that okay? It's kind of crumpled. I tried to flatten it.
+doDeal: READ it and WEEP! No limit! No expiration date! I've been waiting my whole LIFE for this!
+last: One hundred percent off. It's... in order. It doesn't even say "one per household."
+after: Then you don't owe anything, and I've been sitting out here for no reason. Oh, thank goodness. Take your sea.
 
 
 == Ball of yarn ==
 
 SCENE: What is: ball of yarn
-KID: A ball of yarn, as blue as a sea. You could keep a lot of hands busy with that.
+KID: It's a big ball of yarn. It's really blue. My grandma can knit without even looking.
 
 SCENE: Pull: ball of yarn
-KID: If I start pulling, I won't stop.
+KID: If I start pulling on it, I'm going to be here all night.
 
 SCENE: Push: ball of yarn
 NARRATOR: *roll* *roll* *roll*
-KID: Come BACK here.
+KID: Hey! Come BACK here!
 
 WORDS: Ball of yarn
 a: a ball of yarn
-doDoubt: Knitting. Eight arms. It is a simple matter of matching supply to demand.
-doShell: Would you like to make something? You have such a lot of hands to keep warm.
-doDeal: One ball of yarn for one sea. You will not find a better rate this side of the mud.
-last: Oh! Yarn! Oh, there is so much of it, and it is in such a STATE. Here. Hold this basket.
-after: Knit one, purl one, knit one, purl one, all at ONCE! Take the sea, dears. It was only going to get wrinkled.
+doDoubt: We found some yarn. You've got eight hands, so... could you maybe do that instead?
+doShell: Would you like to make something? You've got such a lot of hands to keep warm.
+doDeal: One ball of yarn for one sea! That's a fair trade! Look how BLUE it is!
+last: Oh! Yarn! Oh, there's so much of it, and it's in such a STATE. Here. Hold this basket.
+after: Knit one, purl one, knit one, purl one, all at ONCE! Take the sea, dears. I'd only have had to iron it.
 
 
 == Jigsaw puzzle ==
 
 SCENE: What is: jigsaw puzzle
-KID: A jigsaw puzzle. Five thousand pieces, and somebody's written "ALL HERE" on the lid. It rattles.
+KID: It's a jigsaw puzzle. It's got five thousand pieces. Somebody wrote "ALL HERE" on the lid.
 
 SCENE: Read: jigsaw puzzle
-KID: "THE SEA, BY MOONLIGHT. 5,000 PIECES. 4,900 OF THEM ARE BLUE."
+KID: "THE SEA, BY MOONLIGHT. 5,000 PIECES. 4,900 OF THEM ARE BLUE." That'd take somebody years.
 
 SCENE: Open: jigsaw puzzle
-KID: Not here. Somebody would have to put it all back.
+KID: Not here. We'd lose one. You always lose one.
 
 WORDS: Jigsaw puzzle
 a: a jigsaw puzzle
-doDoubt: Five thousand pieces. If somebody likes putting things where they belong, this ought to take a while.
-doShell: It is a picture of the sea. You could tidy THIS one, and we could have the big one back?
-doDeal: Five thousand pieces, and I counted, and they're all there. You won't get THAT at a yard sale.
-last: A PUZZLE. Edges first. No, corners. No! Edges with four arms, corners with the other four!
-after: I shall be at this until spring. Do take the sea, dears. It is in the way of the table.
+doDoubt: It's five thousand pieces, and they're all in the wrong place. Doesn't that bother you?
+doShell: It's a picture of the sea. Maybe you could tidy THIS one, and we could have the big one back?
+doDeal: Five thousand pieces, and they're all THERE! You won't find that at a yard sale, lady!
+last: A PUZZLE. Edges first. No, corners. No! I'll do edges with four arms, and corners with the other four!
+after: I'll be at this until spring. Do take the sea, dears. I need the table.
 
 
 == Teapot ==
 
 SCENE: What is: teapot
-KID: A china teapot, with a round lid and a view out of the spout. It looks cozy.
+KID: It's a china teapot. It's got a round lid. If you were really little, you could live in there.
 
 SCENE: Open: teapot
-KID: Empty. It would be a nice size for somebody.
+KID: It's empty. It'd make a good house for somebody.
 
 WORDS: Teapot
 a: a teapot
-doDoubt: Consider it logically. Front door, back door, handle. It is a house. It is only a coincidence that it pours.
-doShell: I found you a new shell! It has a little hat. And a nose. You will be so handsome.
-doDeal: One owner. Lovely spout. Original lid. Make me an offer. Make me a SEA.
-last: Is that a round door? With a LID? May I? *scuttle* *clink* Oh. OH. It has a SPOUT.
-after: It is snug! It is so snug! Do take the old one. It was far too big, and it had a sea in it.
+doDoubt: So that's the front door, and that's the window, and that's the... look, it's a teapot. But you could live in it.
+doShell: I found you a new shell! It's got a little hat! And a nose! You're going to be so handsome!
+doDeal: One owner! Lovely spout! Original lid! Make me an offer! Make me a SEA!
+last: Is that a round door? With a LID? May I? *scuttle* *clink* Oh. OH. It's got a SPOUT.
+after: It's snug! Oh, it's so snug! Do take the old one. I never want to see that hallway again.
 
 
 == Birdhouse ==
 
 SCENE: What is: birdhouse
-KID: A little birdhouse, with a round door. Somebody has painted flowers on it.
+KID: It's a little birdhouse with a round door. Somebody painted flowers on it.
 
 SCENE: Read: birdhouse
-KID: "TO LET. NO BIRDS." Somebody was very disappointed.
+KID: "TO LET. NO BIRDS." I guess no birds came.
 
 WORDS: Birdhouse
 a: a birdhouse
-doDoubt: Nobody is using it. You need a house. The label says "bird." I am prepared to overlook that.
-doShell: I found you a new home! There is a perch, so I can come and visit.
-doDeal: Prime location. Wherever you put it. Round door, one room, no stairs. Going, going...
-last: A round DOOR. A round door, just my size. May I? *scuttle* *thunk* Ooh. It has a PORCH.
-after: I always wanted a porch! Leave the old one. Leave everything in it. It was mostly sea.
+doDoubt: It says it's for birds. But there's no birds in it, and you need a house. Who's going to check?
+doShell: I found you a new house! And look, there's a perch, so I can come and visit!
+doDeal: One room! Round door! No stairs! And you can hang it anywhere you LIKE! Going, going...
+last: A round DOOR! A round door, just my size. May I? *scuttle* *thunk* Ooh. It's got a PORCH.
+after: I've always wanted a porch! You can have the old one. Take everything in it. It's mostly sea.
 
 
 == Postcard ==
 
 SCENE: What is: postcard
-KID: A blank postcard, with a picture of Main Street on it. Somebody ought to write to somebody.
+KID: It's a blank postcard. It's got Main Street on the front. We could write to somebody.
 
 SCENE: Read: postcard
-KID: "DEAR" and then nothing. Somebody started this, and stopped.
+KID: "DEAR" and then there's nothing. Somebody started writing it, and they stopped.
 
 WORDS: Postcard
 a: a postcard
-doDoubt: You wanted something in writing. Here. It is short. We wrote it just now. It is still true.
-doShell: We brought you a letter. We all signed it. I drew a snail.
-doDeal: We'd have sent it, but have you SEEN what they want for a stamp?
-last: "Dear all. We are sorry. We should have told you. Come up whenever you like." ...Somebody WROTE.
-after: Sixty years of standing at the mailbox. Turn off the lamps, everybody! We have heard!
+doDoubt: You wanted something in writing. Here. It's pretty short. We didn't know how to spell "sincerely."
+doShell: We brought you a letter! We all signed it. I drew a snail.
+doDeal: We'd have mailed it, but have you SEEN what they want for a stamp?
+last: "Dear all. We're sorry. We should have told you. Come up whenever you like." ...Somebody WROTE.
+after: Sixty years I've been checking that mailbox. Turn off the lamps, everybody! We've had word!
 
 
 == Newspaper ==
 
 SCENE: What is: newspaper
-KID: "The Slack Harbor Same." It's the only one with a page nine.
+KID: It's "The Slack Harbor Same." It's just the weather, mostly. There's something really small on page nine.
 
 SCENE: Read: newspaper
-KID: "TIDE STILL EXPECTED." And on page nine, very small: a correction, for the people below.
+KID: "TIDE STILL EXPECTED." And on page nine there's a correction. It's addressed to "the people below."
 
 SCENE: Open: newspaper
 KID: It's mostly weather. It just says "weather."
 
 WORDS: Newspaper
 a: a newspaper
-doDoubt: Page nine, at the bottom. A correction. In small print, but it is there. Facts are facts.
-doShell: Look, you are in the newspaper! They spelled everybody right.
-doDeal: It was free, so I read all of it. Page nine. You will want to sit down.
+doDoubt: It's on page nine, at the bottom. It's in really small print. But it's there. Look.
+doShell: Look, you're in the newspaper! They spelled everybody's name right!
+doDeal: You guys should read page nine. Um. You might want to sit down first.
 last: "CORRECTION. In 1926 we said that everybody got out. We should have checked. We are sorry." ...Oh.
-after: It is in the PAPER. It is OFFICIAL. Turn off the lamps, everybody! We have been corrected!
+after: It's in the PAPER. It's really in the PAPER. Turn off the lamps, everybody! They know!
 
 
 == Hall pass ==
 
 SCENE: What is: hall pass
-KID: A hall pass. It must be from a very strict school.
+KID: It's a hall pass. I've got a bunch of these. Mine are mostly for the nurse.
 
 SCENE: Read: hall pass
 KID: "THE BEARER MAY GO. NOBODY IS TO STOP THEM. NOT EVEN THEMSELVES."
 
 WORDS: Hall pass
 a: a hall pass
-doDoubt: It says the bearer may leave. It does not say leave WHAT. I think that is very clear.
-doShell: Here. It means that you are allowed. You were always allowed, I think. But now it says so.
-doDeal: One pass. Good for one trip, and it does not say how many people. I checked for that.
-last: "The bearer may go." ...May GO? All of us? Nobody has ever said that. Not in all these years.
-after: You heard! Mind the step, ladies and gentlemen! We have ARRIVED!
+doDoubt: It's a hall pass. It says you can go. It's got a signature and everything. So... you can go.
+doShell: Here. This means you're allowed. I think you were always allowed. But now it says so.
+doDeal: It's good for one trip, and it doesn't say how many people! So that's ALL of you!
+last: "The bearer may go." ...May GO? All of us? Nobody's ever said that. Not in all these years.
+after: You heard! Mind the step, ladies and gentlemen! We've ARRIVED!
 
 
 == Ticket punch ==
 
 SCENE: What is: ticket punch
-KID: A ticket punch. Somebody somewhere is standing in a line, waiting for that.
+KID: It's one of those things for punching tickets. The guy on the train won't let you off without one.
 
 SCENE: Push: ticket punch
 NARRATOR: *click*
-KID: It makes a tiny hole in the shape of a heart.
+KID: Aw. It makes a little hole shaped like a heart.
 
 WORDS: Ticket punch
 a: a ticket punch
-doDoubt: You cannot get off until the tickets are punched. Well? *click* It is only procedure.
-doShell: May I do yours first? *click* It makes a little heart! They all get a little heart!
-doDeal: *click* *click* *click* No charge. Do not get used to it.
-last: *click* That is... That is the sound. That is the sound we have been waiting for.
-after: Tickets, please! *click* Mind the step! *click* We have ARRIVED! *click* We have ARRIVED!
+doDoubt: You can't get off till the tickets are punched, right? Okay, well. *click* They're punched.
+doShell: Can I do yours first? *click* It makes a little heart! Everybody gets a little heart!
+doDeal: *click* *click* *click* That's three! No charge! Who's next?
+last: *click* That's... That's the sound. That's the sound we've been waiting for.
+after: Tickets, please! *click* Mind the step! *click* We've ARRIVED! *click* We've ARRIVED!
 
 
 == Wool hat ==
 
 SCENE: What is: wool hat
-KID: A wool hat, with a pompom. It's enormous. Whose HEAD was this for?
+KID: It's a wool hat with a pompom. It's GIANT. Whose HEAD was this for?
 
 SCENE: Pull: wool hat
-KID: I pulled it on, and it came down to my knees. It was very warm in there, though.
+KID: I pulled it on, and it came down to my knees. It was really warm in there, though.
 
 WORDS: Wool hat
 a: a wool hat
-doDoubt: Heat escapes from the top. That is a fact about heads. It is probably a fact about eggs.
-doShell: There you are. Pull it down over your... over all of you. Are you warm? You look warm.
-doDeal: One hat, one size. It fits perfectly, and it was FREE. Look at that. LOOK at it.
+doDoubt: My mom says you lose all your heat out of your head. And it's pretty much ALL head.
+doShell: There you go. We'll just pull it down over your... over all of you. Are you warm? You look warm.
+doDeal: It FITS! What are the odds of THAT? Look at that! LOOK at it!
 last: *thump* ...*thump* ......*thump*
 after: *zzzzzz*
 
@@ -477,16 +477,16 @@ after: *zzzzzz*
 == Hot-water bottle ==
 
 SCENE: What is: hot-water bottle
-KID: A hot-water bottle, and it's still hot. Somebody's going to have cold feet.
+KID: It's a hot-water bottle. It's still hot! Whose is it?
 
 SCENE: Open: hot-water bottle
-KID: No. It's the hot part that's the good part.
+KID: No, the hot'd get out.
 
 WORDS: Hot-water bottle
 a: a hot-water bottle
-doDoubt: Thirty-seven degrees. That is the correct temperature for an egg. For most eggs.
-doShell: Snuggle up. There. It is nearly like having somebody. *pat* *pat*
-doDeal: It's hot, it's rubber, it's yours. All I'm asking for is a little peace and quiet.
+doDoubt: Hens just sit on them. I'm not sitting on that. Maybe this'd do it?
+doShell: Here, snuggle up. There. That's almost like having somebody. *pat* *pat*
+doDeal: It's hot, it's rubber, and it's all yours. Just go to sleep, okay? Please?
 last: *thump* ...*thump* ......*thump*
 after: *zzzzzz*
 
@@ -494,67 +494,67 @@ after: *zzzzzz*
 == Rubber lobster ==
 
 SCENE: What is: rubber lobster
-KID: A rubber lobster. It's the only lobster for miles. Its name is on the bottom: "MADE BY MACHINE."
+KID: It's a rubber lobster. It's got its name on the bottom. "MADE BY MACHINE." It looks pretty real, if you squint.
 
 SCENE: Push: rubber lobster
 NARRATOR: *squeak*
-KID: It never gets old.
+KID: That's never going to get old.
 
 WORDS: Rubber lobster
 a: a rubber lobster
 kind: *plop* ...*squeak*
-thanks: LOBSTER! Lobster, in MY pot! ...It squeaks. I do not care. It is the best I have had since Sunday.
+thanks: LOBSTER! Lobster, in MY pot! ...It squeaks. I don't care. Oh, that's the best I've had since Sunday.
 
 
 == Old boot ==
 
 SCENE: What is: old boot
-KID: An old boot. It's been at the bottom of the harbor so long that it tastes like it. I assume.
+KID: It's an old boot. It's been in the harbor for years. It smells just like the harbor, too.
 
 SCENE: Pull: old boot
-KID: I pulled it on. Somebody was here first. There are toe prints.
+KID: I pulled it on. Somebody's toes were here first. I can feel where they went.
 
 SCENE: Open: old boot
-KID: Sand, one pebble, and a smell like the whole ocean.
+KID: There's sand, and a pebble, and WOW, that smells.
 
 WORDS: Old boot
 a: an old boot
 kind: *plop* ...*glug*
-thanks: A boot! Fresh out of the harbor! Oh, taste that. Salt, and tar, and somebody's foot. THAT is the sea.
+thanks: A boot! Straight out of the harbor! Oh, taste that. That's salt, and tar, and somebody's foot. THAT'S the sea.
 
 
 == Aquarium castle ==
 
 SCENE: What is: aquarium castle
-KID: A little castle out of a fish tank. It's green, and it smells like the bottom of the sea.
+KID: It's a little castle out of a fish tank. It's all green. It smells like the bottom of a boat.
 
 SCENE: Open: aquarium castle
-KID: The drawbridge is painted on. I knocked anyway.
+KID: The drawbridge is just painted on. I knocked anyway.
 
 WORDS: Aquarium castle
 a: an aquarium castle
 kind: *plop* ...*blub*
-thanks: A little castle! And it has got real seaweed on it! Ooh, you can taste the moat.
+thanks: A little castle! And it's got real seaweed on it! Ooh, love, you can taste the moat.
 
 
 == Big seashell ==
 
 SCENE: What is: big seashell
-KID: A big seashell. Hold it up to your ear, and there's the sea. So THAT's where it went.
+KID: It's a big seashell. If you hold it up to your ear... hey! So THAT'S where it went!
 
 SCENE: Turn on: big seashell
-KID: *shhhhhhh* ...It was already on.
+KID: *shhhhhhh* ...I think it's always on.
 
 WORDS: Big seashell
 a: a big seashell
 kind: *shhhhhhh* ...*shhhhhhh*
-thanks: That is... that is waves. That is my waves. *yawn* How did you get them in there?
+thanks: That's... that's waves. Those are my waves. *yawn* How'd you get them in there?
 
 
 == Whale record ==
 
 SCENE: What is: whale record
-KID: A record. "SONGS OF THE WHALES, WITH WAVES." It's number one with whales.
+KID: It's a record. "SONGS OF THE WHALES, WITH WAVES." My aunt has this one. She plays it when she's got a headache.
 
 SCENE: Read: whale record
 KID: "SIDE A: OOOO. SIDE B: OOOO, CONTINUED. BOTH SIDES: WAVES."
@@ -562,94 +562,94 @@ KID: "SIDE A: OOOO. SIDE B: OOOO, CONTINUED. BOTH SIDES: WAVES."
 WORDS: Whale record
 a: a whale record
 kind: *crackle* "oooOOOooo..." *shhhh* "...oooOOOooo"
-thanks: Whales. And behind them... waves. *yawn* I know that one. That is a Tuesday whale.
+thanks: Whales. And there, behind them... that's waves. *yawn* I know that whale. That whale comes by on Tuesdays.
 
 
 == Broken radio ==
 
 SCENE: What is: broken radio
-KID: A broken radio. It only gets one station, and that station is "shhhhhh."
+KID: It's a broken radio. All it does is go "shhhhhh." You just can't get anything else.
 
 SCENE: Turn on: broken radio
 NARRATOR: *kssshhhhhh* ...*kssshhhhhh*
-KID: It goes in and out. It sounds like the beach.
+KID: It goes in and out. Close your eyes. It sounds just like the beach.
 
 SCENE: Fix: broken radio
-KID: It'd be a worse radio if it worked.
+KID: I kind of like it broken.
 
 WORDS: Broken radio
 a: a broken radio
 kind: *kssshhhhhh* ...*kssshhhhhh*
-thanks: Is that... It sounds just like waves on stones. *yawn* Do not fix it. Never fix it.
+thanks: Is that... That's just like waves on the stones. *yawn* Don't fix it. Don't ever fix it.
 
 
 == Pogo stick ==
 
 SCENE: What is: pogo stick
-KID: A pogo stick. The ground goes up and down, and all you have to do is hang on.
+KID: It's a pogo stick. I got about four bounces, and then I threw up a little.
 
 SCENE: Push: pogo stick
 NARRATOR: *boing* *boing* *crash*
-KID: The ground is much stiller than I am.
+KID: Ow. I'm okay!
 
 WORDS: Pogo stick
 a: a pogo stick
 kind: *boing* *boing* *boing*
-thanks: WOAH! Ha! Up she goes! That is a heavy sea! That is a REAL sea! I can feel my KNEES again!
+thanks: WOAH! Ha! Up she goes! That's a heavy sea! That's a REAL sea! I can feel my KNEES again!
 
 
 == Skateboard ==
 
 SCENE: What is: skateboard
-KID: A skateboard. One of the wheels is odd, so it never quite stands still.
+KID: It's a skateboard. One of the wheels is funny, so you can't stand still on it.
 
 SCENE: Push: skateboard
 NARRATOR: *rumble* *rumble* *thud*
-KID: It leans to the left. So do I, now.
+KID: It goes left. It ONLY goes left.
 
 WORDS: Skateboard
 a: a skateboard
 kind: *rumble* *rumble*
-thanks: She ROLLS! She rolls to port! Now she rolls to starboard! Oh, I have missed falling over PROPERLY.
+thanks: She ROLLS! She rolls to port! And there she goes to starboard! Oh, I've missed falling over PROPERLY!
 
 
 == Wobbly stool ==
 
 SCENE: What is: wobbly stool
-KID: A stool with one short leg. It rocks whichever way you're not expecting.
+KID: It's a stool with one short leg. You think you've got it, and then it goes the other way.
 
 SCENE: Push: wobbly stool
 NARRATOR: *tk* *tk*
-KID: I feel a bit seasick.
+KID: I feel kind of seasick.
 
 SCENE: Fix: wobbly stool
-KID: It would only be a stool, then.
+KID: Then it'd just be a stool.
 
 WORDS: Wobbly stool
 a: a wobbly stool
 kind: *tk* *tk* ...*tk* *tk*
-thanks: It rocks! Look at that! One short leg, and it is just like the bridge in a swell!
+thanks: It rocks! Look at that! It's just like the bridge in a swell!
 
 
 == Bicycle pump ==
 
 SCENE: What is: bicycle pump
-KID: A bicycle pump. There's a lot of air in there, if you work for it.
+KID: It's a bicycle pump. Put your hand over the end. Feel that?
 
 SCENE: Push: bicycle pump
 NARRATOR: *fsst* *fsst*
-KID: I pumped up the night a little.
+KID: It works. It blew my bangs up.
 
 WORDS: Bicycle pump
 a: a bicycle pump
 kind: *fsst* *fsst* *fsst* *fsst*
-thanks: AIR! *gasp* FRESH AIR! IT TASTES OF BICYCLE! IT IS WONDERFUL!
+thanks: AIR! *gasp* FRESH AIR! IT TASTES LIKE BICYCLE! IT'S WONDERFUL!
 
 
 == Balloon ==
 
 SCENE: What is: balloon
-KID: A red balloon, full of somebody's breath.
+KID: It's a red balloon. Somebody blew it up really tight.
 
 SCENE: Read: balloon
 KID: "SLACK HARBOR REGATTA. BRING YOUR OWN BOAT. BRING YOUR OWN WATER."
@@ -657,19 +657,19 @@ KID: "SLACK HARBOR REGATTA. BRING YOUR OWN BOAT. BRING YOUR OWN WATER."
 WORDS: Balloon
 a: a balloon
 kind: *pffffffffffff*
-thanks: AIR! *gasp* A WHOLE BIRTHDAY OF AIR! ...WHY IS MY VOICE LIKE THIS?
+thanks: AIR! *gasp* A WHOLE BIRTHDAY OF AIR! ...WHY DO I SOUND LIKE THIS?
 
 
 == Bellows ==
 
 SCENE: What is: bellows
-KID: Bellows, for a fireplace. They breathe in, they breathe out. Somebody ought to.
+KID: They're bellows. You squeeze them, and they blow on the fire. They go in and out, like they're breathing.
 
 SCENE: Push: bellows
 NARRATOR: *whoosh* ...*whoosh*
-KID: My hair moved.
+KID: Ha! It messed up my hair.
 
 WORDS: Bellows
 a: the bellows
 kind: *whoosh* ...*whoosh* ...*whoosh*
-thanks: AIR! *gasp* IT TASTES OF FIREPLACE! OH, I HAVE MISSED A CHIMNEY!
+thanks: AIR! *gasp* IT TASTES LIKE A FIREPLACE! I MISS MY FIREPLACE!

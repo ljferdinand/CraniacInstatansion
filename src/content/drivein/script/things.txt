@@ -58,27 +58,27 @@ KID: I already have it.
 == Jar of pickles ==
 
 SCENE: Pick up: jar of pickles
-ROXY: Warm pickles. My night is complete.
-GUS: Come to papa.
-DEE: I'm not eating these. I'm just holding them.
+ROXY: Pickles. In a hot trunk. Since when?
+GUS: PICKLES! I forgot I packed these!
+DEE: I'll carry them. I'm not opening them.
 
 SCENE: What is: jar of pickles
-ROXY: A jar of dills. Best before last summer.
-GUS: A whole jar. Unattended. In this economy.
-DEE: Pickles. The jar's worth more than what's in it.
+ROXY: Dill pickles. It says best before last summer.
+GUS: A whole jar of pickles, and nobody's watching them. You shouldn't tell me that.
+DEE: Pickles. That's a good jar.
 
 SCENE: Open: jar of pickles
-ROXY: If I open it, {gus} will hear.
-GUS: If I open it, there will be no pickles.
-DEE: And smell like that all night? No.
+ROXY: If I open that, {gus} will be here in about four seconds.
+GUS: I'd better not. I don't know how to eat one pickle.
+DEE: No. I'd smell like that all night.
 
 SCENE: Read: jar of pickles
-KID: "Property of the night shift. Yes, YOU."
+KID: "PROPERTY OF THE NIGHT SHIFT. THIS MEANS YOU, KEVIN."
 
 SCENE: Rewind: mummy with jar of pickles
-ROXY: He needs wrapping, not brining.
-GUS: He's already preserved.
-DEE: Wrong kind of preserving.
+ROXY: He needs wrapping up, not pickling.
+GUS: I think he's already been pickled.
+DEE: That's not the kind of preserving he needs.
 
 WORDS: Jar of pickles
 a: a jar of pickles
@@ -92,22 +92,22 @@ smell: brine
 == Tin of sardines ==
 
 SCENE: Pick up: tin of sardines
-ROXY: I can smell them through the metal.
-GUS: Tiny fish. Tiny bed. I respect it.
-DEE: Sealed tight. Good. Let us keep it that way.
+ROXY: They're leaking a little. Great. Now I smell like a dock.
+GUS: They're all tucked in so neat. I kind of don't want to wake them up.
+DEE: It's sealed. Let's leave it that way.
 
 SCENE: What is: tin of sardines
-ROXY: Sardines. A sleepover nobody wanted.
-GUS: Twelve fish, one room, no complaints.
-DEE: Sardines. The tin is better built than our car.
+ROXY: Sardines. Who brings sardines to a drive-in? {gus}, did you bring sardines?
+GUS: There's twelve of them in there, and they've got one blanket.
+DEE: Sardines. Look how well they make the tin. Why can't they make a car like that?
 
 SCENE: Open: tin of sardines
-ROXY: In front of everybody? I have a reputation.
-GUS: If I pull that key, I'll not stop.
-DEE: The key is right there. The answer is still no.
+ROXY: In the car? With the windows UP? No.
+GUS: If I pull that little key, that's it, they're gone. I know me.
+DEE: I could open it. I don't want to open it.
 
 SCENE: Read: tin of sardines
-KID: "PACKED IN OIL. PACKED IN 1971."
+KID: "PACKED IN OIL. PACKED IN 1971." I was BORN after that.
 
 WORDS: Tin of sardines
 a: a tin of sardines
@@ -121,22 +121,22 @@ smell: low tide
 == Marshmallows ==
 
 SCENE: Pick up: marshmallows
-ROXY: A pillow fight you can eat.
-GUS: Hello, my soft friends.
-DEE: They have fused into one big one. Impressive.
+ROXY: They've been in a hot car all day. It's kind of one big marshmallow now.
+GUS: Hello. Hello, all of you.
+DEE: They've melted together. You'd need a saw.
 
 SCENE: What is: marshmallows
-ROXY: Marshmallows. They bounce back. Good for them.
-GUS: Marshmallows. I'm being very brave right now.
-DEE: Marshmallows. You could caulk a window with these.
+ROXY: Marshmallows. You can squash the bag right down, and it comes back. Look.
+GUS: Marshmallows. I'm only going to carry them. I said that out loud, so it counts.
+DEE: Marshmallows. I fixed a radiator with these once. It held till Ohio.
 
 SCENE: Open: marshmallows
-ROXY: Not without a fire, and we've had enough excitement.
-GUS: If I open the bag, it's over for the bag.
-DEE: My hands would be sticky until August.
+ROXY: Not without a fire. We've got rules about that now.
+GUS: I shouldn't. I can't do just one. Nobody can do just one.
+DEE: I've still got marshmallow on me from LAST summer.
 
 SCENE: Read: marshmallows
-KID: "MAY CONTAIN MARSHMALLOW."
+KID: "MAY CONTAIN MARSHMALLOW." May?
 
 WORDS: Marshmallows
 a: a bag of marshmallows
@@ -150,27 +150,27 @@ smell: campfires
 == Licorice rope ==
 
 SCENE: Pick up: licorice rope
-ROXY: Black licorice. Somebody was being punished.
-GUS: It's candy's scary uncle. I'll take it.
-DEE: You could tow something with this.
+ROXY: Black licorice. My grandpa's the only person I know who eats this.
+GUS: Black licorice! Nobody ever fights me for it.
+DEE: That's strong. You could tow a bike with that.
 
 SCENE: What is: licorice rope
-ROXY: Six feet of black licorice. Nobody buys it twice.
-GUS: Licorice rope. It fights back. I like that in a snack.
-DEE: Licorice. Good tensile strength.
+ROXY: It must be six feet long, and it's the black kind.
+GUS: Licorice rope. You have to sort of saw at it with your back teeth. I love it.
+DEE: Licorice. I keep wanting to tie something to something.
 
 SCENE: Open: licorice rope
-ROXY: It has no wrapper. That explains the lint.
-GUS: If I start at one end, I wake up at the other.
-DEE: It's already as open as rope gets.
+ROXY: It doesn't have a wrapper. There's some carpet on it.
+GUS: If I start at this end, I'm not stopping till that end.
+DEE: It's just rope. There's nothing to open.
 
 SCENE: Read: licorice rope
-KID: "NOT FOR CLIMBING."
+KID: "NOT FOR CLIMBING." So somebody tried.
 
 SCENE: Rewind: mummy with licorice rope
-ROXY: Long enough. Far too delicious.
-GUS: I'd follow him around with a fork.
-DEE: It would hold. He would attract ants.
+ROXY: It's long enough. He'd be all sticky, though. We'd never get him off the seats.
+GUS: I'd follow him around all night with my mouth open.
+DEE: It'd hold. He'd be covered in ants by reel four.
 
 WORDS: Licorice rope
 a: a licorice rope
@@ -184,71 +184,71 @@ smell: medicine
 == Jar of fireflies ==
 
 SCENE: Jar of fireflies, wasted
-ROXY: In you go. You're going to be in pictures.
-GUS: Come on, guys. It only smells odd for a while.
-DEE: That's brighter than any bulb I ever paid for.
+ROXY: In you go, guys. You're going to be in the movies!
+GUS: In you go. It's warm in there. It smells a little like pickles, sorry.
+DEE: Hey, that's brighter than the bulb was.
 
 SCENE: Pick up: fireflies, once the fireflies are caught
-KID: We have plenty. These ones are understudies.
+KID: That's plenty. Let's leave some for the clown.
 
 SCENE: Pick up: fireflies
-KID: They slip right through my fingers. I need something with a lid.
+KID: I can't get them, they go right between my fingers. I need a jar or something, with a lid.
 
 SCENE: Use: anything with fireflies
-KID: They'd get out of that. I need something with a lid.
+KID: They'd just fly out again. I need something with a lid.
 
 SCENE: What is: fireflies
-ROXY: Fireflies! Together they're as bright as a movie bulb.
-GUS: Fireflies. Bright little fellas. I wonder if... no. No eating.
-DEE: Fireflies. You could light a room with that many.
+ROXY: Fireflies! Look how bright they are when they all go at once!
+GUS: Fireflies! My cousin ate one once. He said don't.
+DEE: Fireflies. If you had enough of them in one place, you could read by that. You could do a lot by that.
 
 SCENE: What is: jar of fireflies
-KID: A jar of fireflies. Bright enough to read by. If that lid comes off, they are gone for good.
+KID: A jar of fireflies. I can see everybody's faces by it. I've got to keep the lid on, or they're gone.
 
 SCENE: Open: jar of fireflies
-KID: And lose the whole cast? No.
+KID: No! They'd all get out!
 
 SCENE: Turn off: jar of fireflies
-KID: They don't take direction.
+KID: They just keep blinking. I don't think they know I'm the boss.
 
 WORDS: Jar of fireflies
 a: a jar of fireflies
-fitRoxy: Places, everyone!
-fitGus: There you go, guys. Big break.
-fitDee: Fits like a bulb. Buzzes like one, too.
-liveRoxy: It lives! On bugs!
-liveGus: It's going! Look at the little guys work!
-liveDee: Bug-powered cinema. I should patent that.
-on: On bugs.
-thanks: Somebody let those fireflies go. They earned it.
+fitRoxy: Places, everybody! This is a real movie!
+fitGus: In you go, guys. Your moms would be so proud.
+fitDee: Fits right where the bulb went. It's kind of buzzing.
+liveRoxy: It works! It's running on BUGS!
+liveGus: It's going! Look at the little guys! Look at them WORK!
+liveDee: It's running on bugs. Nobody at school is going to believe this.
+on: On BUGS.
+thanks: We have to let those fireflies go now. I'm going to miss them.
 
 
 == Flashlight ==
 
 SCENE: What is: flashlight
-ROXY: A big square flashlight. Not on. Not yet.
-GUS: A flashlight. I use mine to find the fridge.
-DEE: Six volts, one big bulb. Nearly a projector lamp.
+ROXY: A flashlight, one of those big square ones. It's heavy.
+GUS: A flashlight. Mine at home's just for finding the fridge.
+DEE: Six-volt lantern. That's a big bulb. I've seen projectors with worse.
 
 SCENE: Read: flashlight
-KID: "GOOD FOR ONE LAST USE. SAVE IT."
+KID: There's tape on it. "GOOD FOR ONE MORE. SAVE IT."
 
 SCENE: Turn on: flashlight
-KID: I'll save the batteries for something bigger.
+KID: I'd better not waste it. I don't think these batteries have much left.
 
 SCENE: Open: flashlight
-KID: Batteries. Two. Old enough to vote.
+KID: Two big batteries. One of them's gone kind of crusty.
 
 WORDS: Flashlight
 a: a flashlight
-fitRoxy: Stick it in on high. There. Lights!
-fitGus: It looks like the projector swallowed it. Same, buddy.
-fitDee: Taped it in pointing the right way. Mostly.
-liveRoxy: It lives! On two batteries!
-liveGus: It's going! It's a very big flashlight now!
-liveDee: Two batteries and some tape. Don't tell anyone how movies work.
-on: On two batteries.
-thanks: And the batteries are STILL going. I want to write to the company.
+fitRoxy: Put it on high and stick it in there. Okay. Ready? Lights!
+fitGus: Look, it just swallowed it. Gulp.
+fitDee: I taped it in. It's pointing the right way, mostly.
+liveRoxy: It works! It's running on a FLASHLIGHT!
+liveGus: It's going! It's like when you do a bunny on the wall, but it's a MOVIE!
+liveDee: It's running on two batteries and some tape. Let's not breathe on it.
+on: On two old batteries!
+thanks: And the flashlight's STILL going. We should write to those people.
 
 
 == Headlight ==
@@ -257,50 +257,50 @@ SCENE: Pick up: headlight, holding it
 KID: I already have it.
 
 SCENE: What is: headlight
-ROXY: Half of the car's face.
-GUS: It's like carrying a very bright pie.
-DEE: A sealed beam. Twice as bright as it needs to be. My favorite kind.
+ROXY: It's one of our headlights. The car looks like it's winking now.
+GUS: Mom's going to ask about this. I'm going to say it fell off.
+DEE: That's a good headlight. It's way too bright for that old car.
 
 SCENE: Read: headlight
-KID: "SEALED BEAM. OPEN IT AND IT IS JUST GLASS."
+KID: "SEALED BEAM. DO NOT OPEN." And somebody's written "I mean it" on there.
 
 SCENE: Turn on: headlight
-KID: It needs something to plug into.
+KID: It's got to be plugged into something.
 
 SCENE: Open: headlight
-KID: It says sealed. I'm choosing to believe it.
+KID: It says it's sealed. I don't think you can open it and still have one.
 
 WORDS: Headlight
 a: a headlight
-fitRoxy: From a station wagon to show business. Classic story.
-fitGus: The car and the movie are cousins now.
-fitDee: High beam. Those people up front are going to feel this one.
-liveRoxy: It lives! On half a car!
-liveGus: It's going! I can see my own bones!
-liveDee: High-beam cinema. This is my best work.
-on: On a station wagon.
-thanks: We should put that headlight back before anybody drives home.
+fitRoxy: It was on our car ten minutes ago, and now it's in SHOW BUSINESS!
+fitGus: It's like the projector's got one big eye now.
+fitDee: It's on high beam. I feel bad for the front row.
+liveRoxy: It works! It's running on our CAR!
+liveGus: It's going! WOW that's bright! I can see my bones!
+liveDee: High beams. They can probably see this movie from the highway.
+on: On our headlight!
+thanks: We should put that headlight back before anybody drives us home.
 
 
 == Toilet paper ==
 
 SCENE: What is: toilet paper
-KID: Toilet paper. The last two-ply in the county.
+KID: Toilet paper. It's the soft kind. In THIS restroom!
 
 SCENE: Rewind: toilet paper
-KID: It's rolled already. Somebody else here isn't.
+KID: It's already rolled up. I can think of somebody it'd look good on, though.
 
 SCENE: Use: toilet paper with sink
-KID: Wet paper is no paper.
+KID: It'd just fall apart. I think we need it dry.
 
 WORDS: Toilet paper
-a: the last roll of two-ply
-graffiti: 2-ply or he WILL unravel.
-poster: Anything? Even a guest?
-wrapRoxy: Hold still. This is two-ply.
-wrapGus: Arms up, big guy. This is the good stuff.
-wrapDee: Quit wriggling. I've wrapped pipes easier than this.
-ahh: Oh. OH. That is so supportive.
+a: a roll of two-ply
+graffiti: it has to be 2-PLY. I tried 1-ply. there was SCREAMING
+poster: Holds anything together? Like... anybody?
+wrapRoxy: Hold still. I've seen them do this. You have to start at the feet.
+wrapGus: Arms up, big guy! It's the soft kind!
+wrapDee: Quit wriggling. I'm nearly round.
+ahh: Oh. OH. It's quilted!
 
 
 == Roll of tickets ==
@@ -309,169 +309,169 @@ SCENE: Pick up: roll of tickets, holding it
 KID: I already have it.
 
 SCENE: What is: roll of tickets
-ROXY: Four hundred tickets on one roll. Longer than a football field.
-GUS: A roll of tickets. None of them say popcorn.
-DEE: Heavy paper, one long strip. That could hold something together.
+ROXY: That's a lot of tickets. I bet this would go round the whole lot. I bet it'd go round anything.
+GUS: A giant roll of tickets. Do you think they'd take these at the fair?
+DEE: It's good heavy paper, and it's all one strip. You could hold something together with that.
 
 SCENE: Read: roll of tickets
-KID: "ADMIT ONE. PROPERTY OF W. CRUMB, WHO WANTS IT BACK."
+KID: "ADMIT ONE. PROPERTY OF W. CRUMB, WHO WILL WANT IT BACK."
 
 SCENE: Rewind: roll of tickets
-KID: It's rolled already. Somebody else here isn't.
+KID: It's already rolled up. I can think of somebody it'd look good on, though.
 
 SCENE: Open: roll of tickets
-KID: It just gets longer.
+KID: I keep pulling, and it keeps coming.
 
 WORDS: Roll of tickets
 a: a whole roll of tickets
-graffiti: ANYTHING that comes on a ROLL.
-poster: We're out of two-ply. It must be the idea that counts.
-wrapRoxy: Admit one. Admit one. Admit one. Admit one...
-wrapGus: Congratulations. You're now four hundred people.
-wrapDee: Perforated. That's handy for the elbows.
-ahh: ADMIT ONE. All over me. I have never felt so welcome.
+graffiti: no paper left. use ANYTHING on a ROLL. tickets work
+poster: They're out of the two-ply, though. What else comes on a roll?
+wrapRoxy: Admit one. Admit one. Admit one. Turn around. Admit one...
+wrapGus: There! Now you can go on all the rides.
+wrapDee: It tears easy, so don't bend your elbows much.
+ahh: "Admit one." "Admit one." It says so all over me! Nobody has ever been this glad to have me.
 
 
 == Endless scarf ==
 
 SCENE: What is: endless scarf
-ROXY: Forty feet of scarf, and one loose thread. If anybody pulls that, it's over.
-GUS: You could wrap a whole person in this. Or me.
-DEE: One continuous strand. One loose end. Nobody touch the loose end.
+ROXY: Mrs. Pell's scarf. It goes on forever. There's a loose thread, and I'm not going anywhere near it. I know what movie I'm in.
+GUS: It's so soft. You could wrap up a whole person in this. You could wrap up me.
+DEE: That's forty feet, easy, and it's all one piece of yarn. Nobody pull the end.
 
 SCENE: Rewind: endless scarf
-KID: That's how you un-knit a scarf. No.
+KID: That'd unravel it. She's been at it since 1961.
 
 SCENE: Open: endless scarf
-KID: It has been open since 1961.
+KID: It's a scarf. It's as open as it gets.
 
 SCENE: Give: endless scarf to Mrs. Pell
-KID: She said to keep it.
+KID: I tried. She says it's mine now.
 
 WORDS: Endless scarf
 a: my knitting
-graffiti: Knit one, purl two, SAVE HIM.
-poster: We're out of two-ply. Something softer, maybe.
-wrapRoxy: Round and round. Stripes suit you.
-wrapGus: You look like the best Christmas present.
-wrapDee: Forty feet, and it fits. She knits to code.
-ahh: It is WARM. Three thousand years, and nobody ever thought of warm.
+graffiti: knit one, purl two, keep him WARM
+poster: They're out of the two-ply, though. He'd probably like something warmer, anyway.
+wrapRoxy: Round and round... Oh, you look good in stripes!
+wrapGus: You look so cozy. I'm kind of jealous.
+wrapDee: Forty feet, and it just fits. She's really good at this.
+ahh: It's WARM. Oh, it's warm! Three thousand years in a stone room, and nobody ever thought to knit me something!
 
 
 == Quarter ==
 
 SCENE: What is: quarter
-ROXY: A quarter. Exactly one kid's admission.
-GUS: A quarter. One ticket, or half a hot dog.
-DEE: A quarter. That's what a kid's ticket costs here.
+ROXY: A quarter. That's what it costs a kid to get in.
+GUS: A quarter. That's one ticket, or half a hot dog. I've had half a hot dog.
+DEE: A quarter. That's a kid's ticket, if Mr. Crumb believes you're a kid.
 
 SCENE: Read: quarter
-KID: "In God We Trust." Everybody else pays cash.
+KID: It's from 1965. Somebody's scratched a little face on it.
 
 SCENE: Use: quarter with restroom
-KID: It spits it out. Tokens only. Even the door won't take money.
+KID: It spat it out. It only takes tokens.
 
 SCENE: Unlock: restroom with quarter
-KID: It spits it out. Tokens only. Even the door won't take money.
+KID: It spat it out. It only takes tokens.
 
 SCENE: Use: quarter with fuse socket
-KID: That's how barns burn down. It needs a real fuse.
+KID: My uncle did that with a penny once. He's got a different house now. It needs a real fuse.
 
 SCENE: Bribe: Mr. Crumb with quarter
-CRUMB: I'll take it, but you won't get it back. Think hard, pal.
+CRUMB: I'll take it, pal. But I'm telling you now, I don't give money back. Nobody's EVER gotten it back.
 
 WORDS: Quarter
 a: a quarter
 thing: his money back
 want: I want my money back
 until: I get my money back
-opening: This picture is TERRIBLE. I was IN it, and I want my money back!
-gripe: I paid one quarter for a front seat, and I want it BACK.
-wrong: That is not twenty-five cents.
-glyph: A coin
+opening: This picture is TERRIBLE! I'm IN it, I paid a quarter to sit here and WATCH it, and I want my money back!
+gripe: I paid a whole quarter for a front seat, and I've been looking at my own feet ever since. I want it BACK.
+wrong: That is not my twenty-five cents.
+glyph: That's a coin, I think
 marquee: KIDS 1 QUARTER.
-marqueeEgo: One quarter. You get what you pay for.
-later: Out here? In front of everyone? Later. In my own tomb.
-payRoxy: One quarter. Kid's admission. Paid in full.
-payGus: Here. It's the only money I've ever given anybody.
-payDee: Your refund, sir. Don't tell Mr. Crumb.
+marqueeEgo: One quarter? He's been going on about his money all night. Is THAT all it was?
+later: Not out here, where everybody can see! Bring it to me at home. I have a tomb.
+payRoxy: Here's your quarter, sir. We're very sorry about the movie.
+payGus: Here. I was going to get half a hot dog with that, so, you know. Enjoy it.
+payDee: Here's your money back. Don't tell Mr. Crumb.
 ahh: My... my money back.
-never: Three thousand years, and nobody ever once gave me my money back.
-crumb: Did somebody give out a REFUND?
-end: The mummy got his money back. Nobody else ever has.
+never: I complained to three different pharaohs. They all said no refunds.
+crumb: Did somebody give that man a REFUND?
+end: The mummy got his money back. He's the only customer who ever has.
 
 
 == Box of popcorn ==
 
 SCENE: What is: box of popcorn
-ROXY: A box of popcorn. It's still warm. It shouldn't be.
-GUS: Popcorn, and it isn't for me. This is what growing up feels like.
-DEE: Popcorn. It shifts when I tilt it. It also shifts when I don't.
+ROXY: A box of popcorn. It's still warm. They don't sell it warm, do they?
+GUS: Popcorn, and it's not for me. Okay. I can do this. Somebody talk to me.
+DEE: Popcorn. I felt it move. I'm going to hold it away from me a little.
 
 SCENE: Open: box of popcorn
-ROXY: It's open. It's looking at me.
-GUS: If I start, there will be no box. Somebody hold this.
-DEE: It's open. I've counted it. {gus} knows I counted it.
+ROXY: It's open. I think one of them's looking at me.
+GUS: Don't let me. If I have one, that's the whole box. You know it is.
+DEE: It's open. And I know how many are in there, {gus}.
 
 SCENE: Read: box of popcorn
-KID: "FRESH." It has quotation marks on the box, too.
+KID: It says "FRESH." Somebody put the quotation marks on by hand.
 
 WORDS: Box of popcorn
 a: a box of popcorn
 thing: his popcorn
 want: I was promised POPCORN
 until: I get my popcorn
-opening: This picture is TERRIBLE. I was IN it, and nobody ever brought me my popcorn!
-gripe: Everybody out there is EATING. I can hear them. For three thousand years.
-wrong: That is not buttered.
-glyph: A puffy cloud in a box
+opening: This picture is TERRIBLE! I'm IN it, and they promised me popcorn, and did anybody bring me popcorn? NO!
+gripe: They're all out there EATING. Every night. I can hear the crunching.
+wrong: There's no butter on that.
+glyph: That's a box, with little clouds in it
 marquee: FREE POPCORN FOR THE CAST.
-marqueeEgo: For the cast? Somebody is owed a snack.
-later: Out here? With these FINGERS? They would come off. Later, in my own tomb.
-payRoxy: One box. Extra butter. On the house.
-payGus: Take it. Take it before I change my mind.
-payDee: Popcorn for the cast. It's in the contract.
-ahh: My... my popcorn.
-never: It is stale. It is PERFECT.
-crumb: Did somebody give away POPCORN?
-end: The mummy got his popcorn. He says it needs salt.
+marqueeEgo: For the cast? Hey, he's IN the cast. So did he ever get any?
+later: I can't eat out here. With these fingers? It'd be a catastrophe. Bring it to me at home. I have a tomb.
+payRoxy: Here you go. Extra butter. I love your work.
+payGus: Take it. No, take it. TAKE it. I can't look.
+payDee: Popcorn. They should've given you this years ago.
+ahh: My popcorn. You brought me my popcorn.
+never: It's stale. Oh, it's just how I imagined it.
+crumb: Did somebody give away FREE POPCORN?
+end: The mummy got his popcorn. He wrote in to say it needed salt.
 
 
 == Good pillow ==
 
 SCENE: What is: good pillow
-ROXY: A proper pillow. It smells of lavender and long movies.
-GUS: A pillow. Looks like a marshmallow. Isn't. I checked.
-DEE: A good pillow. The tag is the only thing holding the seam shut.
+ROXY: Mrs. Pell always has one of these. You can't sit in a car for two movies without a pillow.
+GUS: It's a really good pillow. I thought it was a big marshmallow for a second.
+DEE: A pillow. That seam's about to go. I'd leave the tag on.
 
 SCENE: Read: good pillow
-KID: "DO NOT OPEN. IT IS ALL FEATHERS AND IT IS ALL AT ONCE."
+KID: "DO NOT OPEN. IT IS ALL FEATHERS AND THEY ALL COME OUT AT ONCE."
 
 SCENE: Open: good pillow
-KID: Then it's a bag, and a lot of birds.
+KID: It'd be feathers everywhere. Then I'd just have a bag.
 
 SCENE: Use: good pillow
-KID: No naps. I've seen how those movies end.
+KID: I'm not falling asleep here. Not tonight.
 
 WORDS: Good pillow
 a: a good pillow
 thing: a decent pillow
 want: I want a PILLOW
 until: I get a decent pillow
-opening: This picture is TERRIBLE. I was IN it! Three thousand years on a stone slab, and not ONE pillow!
-gripe: Have you ever slept on a ROCK? With your arms like THIS?
-wrong: I cannot sleep on that.
-glyph: A cushion
+opening: This picture is TERRIBLE! I'm IN it! I've been lying on a stone slab for three thousand years, and did anybody think of a PILLOW?
+gripe: Have YOU ever slept on a rock? With your arms like THIS?
+wrong: I can't sleep on that!
+glyph: That's a cushion, maybe
 marquee: BRING YOUR OWN PILLOW.
-marqueeEgo: Somebody around here must have one to spare.
-later: Out here? In front of everyone? I snore. Later. In my own tomb.
-payRoxy: Goose down. Only the best for the talent.
-payGus: Fluffed it myself.
-payDee: Proper neck support. You will feel the difference by the next dynasty.
-ahh: It is... soft.
-never: Three thousand years, and nobody ever once asked about my neck.
+marqueeEgo: That poor mummy. He keeps rubbing his neck. Has anybody got a pillow in their car?
+later: I'm not lying down out HERE. I snore. Bring it to me at home. I have a tomb.
+payRoxy: It's goose down. I hope it's okay. I loved you in reel two.
+payGus: I fluffed it for you.
+payDee: That goes under your neck. Not your head, your neck. There.
+ahh: Oh, it's SOFT.
+never: They gave me gold. They gave me cats. You're the first one who ever asked about my neck.
 crumb: Is somebody SLEEPING on my property?
-end: The mummy got his pillow. He sleeps through all his own scenes now.
+end: The mummy got his pillow. He sleeps through most of reel three now.
 
 
 == Reel three ==
@@ -480,15 +480,15 @@ SCENE: Pick up: reel three, holding it
 KID: I already have it.
 
 SCENE: What is: reel three
-KID: Reel three of "Curse of the Loose Thread." Keep it shut. Film hates light.
+KID: This is reel three of "Curse of the Loose Thread"! I can't open it, though. If light gets on it, it's ruined.
 
 SCENE: Read: reel three
-ROXY: "REEL 3. THE TOMB. DO NOT RUN BACKWARD." Well, now I want to.
-GUS: "REEL 3. DO NOT RUN BACKWARD." Or what?
-DEE: "DO NOT RUN BACKWARD." So it CAN run backward.
+ROXY: "REEL 3. THE TOMB. DO NOT RUN BACKWARD." Why? What happens if you run it backward?
+GUS: "REEL 3. DO NOT RUN BACKWARD." I wasn't going to. Now I kind of want to.
+DEE: "DO NOT RUN BACKWARD." I didn't know you COULD.
 
 SCENE: Open: reel three
-KID: Film hates light, and so would everybody waiting for this one.
+KID: If light gets on it, it's ruined. I'm keeping it shut.
 
 WORDS: Reel three
 a: reel three
@@ -497,20 +497,20 @@ a: reel three
 == Glass fuse ==
 
 SCENE: What is: glass fuse
-ROXY: Some kind of glass doodad. {dee} would know.
-GUS: A tiny jar with nothing in it. {dee} would know.
-DEE: A thirty-amp fuse. Same kind they use in old breaker boxes.
+ROXY: It's a little glass tube with some wire in it. {dee} would know. {dee} probably has a favorite.
+GUS: It's like a teeny jar with nothing in it. I'll show {dee}.
+DEE: That's a thirty-amp fuse. Old breaker boxes take those.
 
 SCENE: Read: glass fuse
 ROXY: "30A." Is that a grade?
-GUS: "30A." Thirty of what?
-DEE: "30A." Heavy duty. And only good for one mistake.
+GUS: "30A." I don't know what that is. I got a 30 in spelling.
+DEE: "30A." That's a heavy one. You only get to blow it once, though.
 
 SCENE: Use: glass fuse with projector
-KID: The fuse doesn't go in here. There must be a breaker box somewhere.
+KID: It doesn't go in here. I think fuses go in a breaker box.
 
 SCENE: Use: glass fuse with popcorn machine
-KID: That machine has had enough excitement.
+KID: I'm not giving that machine anything. Look at it.
 
 WORDS: Glass fuse
 a: a glass fuse
@@ -519,10 +519,10 @@ a: a glass fuse
 == Restroom token ==
 
 SCENE: What is: restroom token
-KID: A brass token. It says "ONE VISIT. MAKE IT COUNT."
+KID: It's a brass token for the restroom. "GOOD FOR ONE VISIT."
 
 SCENE: Read: restroom token
-KID: "ONE VISIT. MAKE IT COUNT."
+KID: "GOOD FOR ONE VISIT."
 
 WORDS: Restroom token
 a: a restroom token
@@ -531,18 +531,18 @@ a: a restroom token
 == Empty jar ==
 
 SCENE: What is: empty jar
-ROXY: An empty jar, with a lid. It still has a smell.
-GUS: The saddest jar in the world.
-DEE: An empty jar with a good tight lid.
+ROXY: It's just a jar. It's still got the lid, though.
+GUS: It's empty. It used to be full, and now it's empty. That happens to me a lot.
+DEE: An empty jar. Good tight lid on it.
 
 SCENE: Open: empty jar
-KID: Best kept shut until there's something in it.
+KID: I could, but there's nothing in there to let out.
 
 SCENE: Give: empty jar to snack clerk
-CLERK: Don't show me that. It's a sad jar now.
+CLERK: Aw, there's none left? Why'd you show me that?
 
 SCENE: Use: empty jar with projector
-KID: It would fit where the bulb goes. But it's an empty jar. No light in it.
+KID: It's about the right size to go where the bulb goes. But it's just an empty jar. It doesn't light up.
 
 WORDS: Empty jar
 a: an empty jar
@@ -551,34 +551,34 @@ a: an empty jar
 == Paper cone ==
 
 SCENE: What is: paper cone
-ROXY: A paper cone. Holds ice, or sound, I suppose.
-GUS: A snow cone without the snow. So, a cone.
-DEE: A paper cone. Same shape as what is inside a speaker.
+ROXY: It's a paper cone. You can make your voice really loud with these. HELLO! See?
+GUS: A snow cone with no snow in it. I keep looking in there anyway.
+DEE: A paper cone. You know what's got one of these in it? A speaker.
 
 WORDS: Paper cone
 a: a paper cone
-fix: A paper cone for a paper cone.
+fix: And it's just a paper cup! Well, I never.
 
 
 == Party hat ==
 
 SCENE: What is: party hat
-ROXY: A party hat. The saddest cone in show business.
-GUS: A party hat. Where there's a hat, there was cake.
-DEE: A paper cone with an elastic. Same shape as what is inside a speaker.
+ROXY: A party hat. The elastic really hurts your chin.
+GUS: A party hat! So where's the cake?
+DEE: It's a paper cone with some elastic on it. You could fix a speaker with that.
 
 SCENE: Use: party hat
-KID: Woo.
+KID: It's on. Do I look fun?
 
 SCENE: Give: party hat to mummy
-MUMMY: It is not my birthday. I do not REMEMBER my birthday.
+MUMMY: Is it my birthday? I don't know when my birthday is! Nobody wrote it down!
 
 SCENE: Pick up: paper cones
-CLERK: Sorry, those are display only. Somebody wore the rest home as hats.
+CLERK: No, sorry, those are glued down. People kept wearing them home.
 
 SCENE: What is: paper cones
-KID: Paper cones, glued to the counter. A cone like that would come in handy.
+KID: They glued the paper cones to the counter! I kind of needed a paper cone.
 
 WORDS: Party hat
 a: a party hat
-fix: It sounds like a birthday in there now.
+fix: Everybody on it sounds like they're at a party!

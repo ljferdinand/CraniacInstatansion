@@ -80,6 +80,13 @@ export const spelled: Lexicon = {
   thumbprint: 'TH AH1 M P R IH2 N T', trapdoor: 'T R AE1 P D AO2 R', whiteboard: 'W AY1 T B AO2 R D',
   // The trailer, played backward.
   ylno: 'IH0 L N OW1', hserf: 'HH S ER1 F', gnipparw: 'N IH1 P AH0 R AW2', nac: 'N AE1 K', dnes: 'D N EH1 Z', mih: 'M IH1', kcab: 'K AE1 B',
+  // From the script pass: how people really talk.
+  "boatyard'd": 'B OW1 T Y AA2 R D AH0 D', bossing: 'B AO1 S IH0 NG', cheapskates: 'CH IY1 P S K EY2 T S', clonk: 'K L AA1 NG K', crackly: 'K R AE1 K L IY0', daybook: 'D EY1 B UH2 K',
+  "else'll": 'EH1 L S AH0 L', ew: 'IY1 UW0', eww: 'IY1 UW0 UW0', fibbing: 'F IH1 B IH0 NG', filmstrip: 'F IH1 L M S T R IH2 P', fizzing: 'F IH1 Z IH0 NG', fizzy: 'F IH1 Z IY0', funnies: 'F AH1 N IY0 Z',
+  goosebumps: 'G UW1 S B AH2 M P S', hellooo: 'HH AH0 L OW1 OW1', hmmmm: 'HH M M M M', hmph: 'HH M F', "hot'd": 'HH AA1 T AH0 D', "how've": 'HH AW1 AH0 V', knocker: 'N AA1 K ER0',
+  "nothing'll": 'N AH1 TH IH0 NG AH0 L', shush: 'SH AH1 SH', "somebody'd": 'S AH1 M B AA2 D IY0 D', sorries: 'S AA1 R IY0 Z', squashes: 'S K W AA1 SH IH0 Z', squish: 'S K W IH1 SH', "this'd": 'DH IH1 S AH0 D',
+  tingles: 'T IH1 NG G AH0 L Z', twanging: 'T W AE1 NG IH0 NG', untwist: 'AH0 N T W IH1 S T', "water'd": 'W AO1 T ER0 D', wedging: 'W EH1 JH IH0 NG', "wren'd": 'R EH1 N D', zingy: 'Z IH1 NG IY0', clipboards: 'K L IH1 P B AO2 R D Z', "diver'll": 'D AY1 V ER0 AH0 L', "dot'll": 'D AA1 T AH0 L',
+  zs: 'Z IY1 Z', zzzz: 'Z Z Z Z',
   // Spelled one way and said two. This is the one we use more.
   read: 'R IY1 D', live: 'L IH1 V', use: 'Y UW1 Z', wind: 'W IH1 N D', record: 'R EH1 K ER0 D', lead: 'L IY1 D',
 };

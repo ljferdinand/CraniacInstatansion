@@ -63,7 +63,7 @@ paperBag: paper bag
 == Anything ==
 
 SCENE: Pick up: anything on this page
-BADGE: Be prepared, they say. They never said for this.
+BADGE: I guess this'll be useful for something.
 TAPE: *rustle* Got it.
 DARE: MINE!
 
@@ -71,306 +71,306 @@ DARE: MINE!
 == Cellar key ==
 
 SCENE: What is: cellar key
-BADGE: A big black key. The tag says "CELLAR."
-TAPE: A big black key. It rings in D.
-DARE: A big old key! It weighs as much as my shoe!
+BADGE: A big black key. There's a tag on it. "CELLAR."
+TAPE: A big black key. *ting* That's a D.
+DARE: It's HUGE! It weighs as much as my shoe!
 
 SCENE: Read: cellar key
 KID: "CELLAR. I MEAN IT."
 
 WORDS: Cellar key
 a: the cellar key
-openBadge: Righty... no. Lefty. There.
-openTape: Listen to that. *clunk* Beautiful.
-openDare: It WORKS! I was going to use my head!
+openBadge: Righty... no. Lefty. There it goes.
+openTape: Listen to that. *clunk* Oh, that's nice.
+openDare: It WORKS! I was just going to run at it!
 
 
 == Skeleton key ==
 
 SCENE: What is: skeleton key
-KID: A skeleton key. It fits most old locks. This whole house is old locks.
+KID: A skeleton key. They fit pretty much any old lock. And this whole house is old locks.
 
 SCENE: Read: skeleton key
-KID: It has a tiny skull on it. It's smiling. They all do that.
+KID: There's a little skull on it. He's smiling.
 
 WORDS: Skeleton key
 a: a skeleton key
-openBadge: A skeleton key opens anything old. The door qualifies.
-openTape: It rattled, and then the DOOR rattled. They know each other.
-openDare: Skeleton key! Go on, bones!
+openBadge: It's the right kind of lock. Okay. Here goes.
+openTape: It's rattling. I think it's just about... yeah. Did you hear that?
+openDare: Skeleton key! Go, bones, GO!
 
 
 == Hatpin ==
 
 SCENE: What is: hatpin
-KID: A long steel hatpin. You could pick a lock with that. I mean, one could.
+KID: It's a hatpin, a really long one. You could pick a lock with this. I mean, if you knew how.
 
 SCENE: Use: hatpin
-KID: I have no hat.
+KID: I don't have a hat.
 
 WORDS: Hatpin
 a: a long hatpin
-openBadge: I have a badge for this. We do not talk about that badge.
-openTape: Left. Left. *tick* There. You can hear when it gives up.
-openDare: I saw this in a movie! ...It WORKED? It never works!
+openBadge: I've got a badge for this. They gave it to me, and then they asked for it back.
+openTape: Left. Left a bit more. *tick* There. You can hear it let go.
+openDare: I saw this in a movie! ...It WORKED? It WORKED!
 
 
 == Flashlight ==
 
 SCENE: What is: flashlight
-KID: A flashlight. There's one good long shine left in it. One.
+KID: A flashlight. It's getting kind of yellow. I bet I could turn it on about once.
 
 SCENE: Read: flashlight
-KID: "ONE USE LEFT. DO NOT WASTE IT LOOKING AT YOUR OWN CHIN."
+KID: "LOW BATTERY. ONE MORE GO. DON'T WASTE IT MAKING FACES."
 
 SCENE: Turn on: flashlight
-KID: Not up here. I'm saving it for somewhere dark.
+KID: I can see fine up here. I'm saving it for somewhere dark.
 
 WORDS: Flashlight
 a: a flashlight
-hangBadge: Clip it on, point it down. By the book.
+hangBadge: Clip it on, and point it down. Is that okay? Can everybody see?
 hangTape: There. It buzzes a little. I like it.
-hangDare: LIGHTS! ...Oh. Oh, wow. Lights off?
-thanks: I left my light down there. It can keep it.
+hangDare: LIGHTS! ...Oh. Oh, wow. Can we turn the lights off?
+thanks: I left my flashlight down there. It's okay. They can have it.
 
 
 == Lantern ==
 
 SCENE: What is: lantern
-KID: A lantern. The oil in it is good for one lighting. It sloshes, but only just.
+KID: It's an old lantern. There's only a tiny bit of oil left. You can hear it slosh.
 
 SCENE: Read: lantern
-KID: "FILL ONCE. LIGHT ONCE." Everything in this house has a rule.
+KID: "FILL ONCE. LIGHT ONCE." Even the lantern's got rules.
 
 SCENE: Turn on: lantern
-KID: Not yet. There's only one lighting in it.
+KID: There's only enough oil to light it once. I'd better wait.
 
 WORDS: Lantern
 a: a lantern
-hangBadge: A lantern goes on a hook. There is a diagram in the handbook.
-hangTape: It hisses. That's one more thing hissing down here.
-hangDare: LIGHTS! ...Oh. Oh, wow. Lights off?
-thanks: Somebody left a good lantern in that cellar. It was us.
+hangBadge: Hang it up. Nobody bump it. Nobody touch it, {dare}.
+hangTape: It hisses. That makes two things down here that hiss.
+hangDare: LIGHTS! ...Oh. Oh, wow. Can we turn the lights off?
+thanks: That was a really good lantern. I wish we'd gone back for it.
 
 
 == Night-light ==
 
 SCENE: What is: night-light
-KID: A night-light, shaped like the moon. It runs on one tiny battery and hope.
+KID: It's a little night-light, shaped like the moon. I had one just like this.
 
 SCENE: Read: night-light
 KID: "FOR CELLARS, CLOSETS, AND UNDER THE BED. ONE NIGHT ONLY."
 
 SCENE: Turn on: night-light
-KID: It's for one night only. I'll wait until it's really dark.
+KID: It's only good for one night. I'll wait till it's really dark.
 
 WORDS: Night-light
 a: a night-light
-hangBadge: It is a small moon with a face. It will have to do.
-hangTape: It plays a lullaby when you plug it in. Down HERE. Great.
-hangDare: It's a little moon! It's SMILING! ...It's the only thing down here that is.
-thanks: That night-light is the bravest thing in the house.
+hangBadge: It's kind of small. At least it's got a nice face.
+hangTape: It plays a lullaby when you plug it in. Down HERE. Oh, I hate that.
+hangDare: It's a little moon! It's SMILING! ...Why's it SMILING?
+thanks: That little night-light's still going. I can see it from here.
 
 
 == String of lights ==
 
 SCENE: What is: string of lights
-KID: A string of holiday lights. Forty feet of wire, with cheer on it. Neatly coiled. Keep it that way.
+KID: Holiday lights. There must be forty feet of wire on this. Somebody coiled it all up. I'd better not mess it up.
 
 SCENE: Read: string of lights
-KID: "DO NOT PULL. EVER. IT KNOTS OUT OF SPITE."
+KID: "DO NOT PULL! YOU KNOW WHAT HAPPENED LAST YEAR!"
 
 SCENE: Turn on: string of lights
-KID: One bulb is out, so they're all out. It's only wire. Wire will do.
+KID: One bulb's out, so they're all out. The wire's still good, though.
 
 WORDS: String of lights
 a: a string of holiday lights
 long: something with bulbs on it
-fixBadge: Red to red, green to green. The phone is festive now.
-fixTape: It hums! That is a dial tone! In three colors!
+fixBadge: Red to red, and green to green. Is that how phones work? It's working!
+fixTape: It hums! That's a dial tone! And it BLINKS!
 fixDare: It's a PARTY phone!
 
 
 == Piano wire ==
 
 SCENE: What is: piano wire
-KID: A piano wire. It carries a sound from one end to the other. Pull it, though, and it will snap.
+KID: It's a piano wire. Put it up to your ear. You can hear everything that touches the other end. You don't want to pull on it, though.
 
 SCENE: Push: piano wire
 NARRATOR: *pinnnng*
 
 WORDS: Piano wire
 a: a piano wire
-long: something that can hold a note
-fixBadge: A loop at each end, and a half hitch. Perfect.
-fixTape: Middle C, all the way to the exchange. Best line in the county.
+long: something that holds a note
+fixBadge: You make a loop at each end, and then a half hitch. I knew I'd need a half hitch.
+fixTape: That's middle C, and it goes all the way to the phone company. Listen to how clear that is!
 fixDare: TWANG! ...Hey! It has a dial tone!
 
 
 == Tinsel ==
 
 SCENE: What is: tinsel
-KID: A rope of tinsel. Real metal, the old kind. It'll carry a spark. It'll carry a voice. It'd melt in a second, too.
+KID: It's the old kind of tinsel, with real metal in it. My grandpa says you could get a shock off this. It'd melt like nothing, though.
 
 SCENE: Open: tinsel
-KID: There's no inside to it. It's all outside.
+KID: There's nothing in there. It's just more tinsel.
 
 WORDS: Tinsel
 a: a rope of tinsel
 long: something shiny
-fixBadge: It is metal. Metal carries. That is just science.
-fixTape: It crackles. But there's a dial tone under it. Hear that?
+fixBadge: It's real metal, so it ought to work. Everybody stand back. ...Oh. It works!
+fixTape: It's all crackly. But there's a dial tone under it. Hear that?
 fixDare: It's the fanciest phone I ever SAW!
 
 
 == Oil can ==
 
 SCENE: What is: oil can
-KID: A can of oil. Good for hinges. The cap's loose, so nobody open it.
+KID: A can of oil, for hinges. The cap's really loose. Nobody tip it.
 
 SCENE: Read: oil can
-KID: "FOR DOORS THAT TALK."
+KID: "FOR DOORS THAT TALK TOO MUCH."
 
 WORDS: Oil can
 a: an oil can
-oilBadge: One drop on each hinge. All right, nine drops.
-oilTape: *glip* *glip* Now listen. ...Nothing. That is the sound of a good hinge.
-oilDare: EVERYBODY STAND BACK! ...It just sort of opened.
+oilBadge: One drop on each hinge. Okay, maybe nine drops.
+oilTape: *glip* *glip* Now listen. ...See? Nothing. That's really good oil.
+oilDare: EVERYBODY STAND BACK! ...Oh. It just opened.
 
 
 == Stick of butter ==
 
 SCENE: What is: stick of butter
-KID: A stick of butter. The slipperiest thing in the kitchen, and the floor is trying.
+KID: It's butter. It's all over my hands already. It's so slippery.
 
 SCENE: Read: stick of butter
 KID: "NOT YET."
 
 WORDS: Stick of butter
 a: a stick of butter
-oilBadge: Rub it in with the grain. This is a waste of toast.
-oilTape: Buttered hinges. No squeak at all. You can not even tape it.
+oilBadge: Rub it right in. I feel bad, this is perfectly good butter.
+oilTape: It doesn't even squeak. Aw. I was going to tape the squeak.
 oilDare: I'm BUTTERING a DOOR! This is the best day of my LIFE!
 
 
 == Hair tonic ==
 
 SCENE: What is: hair tonic
-KID: Hair tonic. It is mostly oil, and it smells like somebody's uncle.
+KID: It's hair tonic. It's pretty much oil. It smells like my uncle.
 
 SCENE: Read: hair tonic
-KID: "SLICKS DOWN ANYTHING."
+KID: "ONE DAB SLICKS DOWN ANYTHING."
 
 SCENE: Use: hair tonic
-KID: I like my hair how it is. It's doing its best.
+KID: I like my hair how it is.
 
 WORDS: Hair tonic
 a: a bottle of hair tonic
-oilBadge: It says "scalp only." I am going to ignore that.
-oilTape: It fizzes. The hinge went "ahh."
-oilDare: Smells like a barber shop! Go, door, GO!
+oilBadge: It says "scalp only." I don't think the door minds.
+oilTape: It's fizzing. I think the hinge just went "ahh."
+oilDare: It smells like a BARBER shop! Go, door, GO!
 
 
 == Jar of mustard ==
 
 SCENE: What is: jar of mustard
-KID: A jar of mustard. The hot kind. It would put anything in its place.
+KID: It's mustard. The really hot kind. That'd make anybody quit talking.
 
 SCENE: Read: jar of mustard
-KID: "NOT YET." Then when?
+KID: "NOT YET." That's what they all say.
 
 WORDS: Jar of mustard
 a: a jar of mustard
-doBadge: Even strokes. Corner to corner.
-doTape: *splorp* I am so glad I am taping this.
+doBadge: I'm so sorry. I'm really sorry about this. Hold still.
+doTape: *splorp* Oh, I'm so glad I'm taping this.
 doDare: MUSTARD! MUSTARD! MUSTARD!
 last: No! Not the MUSTARD! Nobody takes orders from something with MUST-
-after: And now it's lunch. That's the whole spell. It was only ever a ham.
+after: It's just lunch now. That's all it ever was. It was a ham.
 
 
 == Apple ==
 
 SCENE: What is: apple
-KID: A red apple. Just the size of a mouth. An open one. One that won't stop talking.
+KID: It's a red apple. It's about as big as somebody's mouth. If they had it open. If they wouldn't stop talking.
 
 WORDS: Apple
 a: an apple
-doBadge: Excuse me. Open wide.
-doTape: *pop* Oh, that is a GOOD sound.
+doBadge: Excuse me. Open wide, please.
+doTape: *pop* Oh, that's a GOOD sound.
 doDare: Hey, HAM! Eat THIS!
 last: I forbid you to put that in my mmf. MMF. Mmmmmmf.
-after: It can't give an order with its mouth full. Good manners win again.
+after: It can't boss anybody around with its mouth full.
 
 
 == Wooden nickel ==
 
 SCENE: What is: wooden nickel
-KID: A wooden nickel. "Don't take any," they always say. A machine might.
+KID: It's a wooden nickel. I bet you could fool a machine with that, if it was dark.
 
 SCENE: Read: wooden nickel
 KID: "GOOD FOR NOTHING. 1957."
 
 WORDS: Wooden nickel
 a: a wooden nickel
-doBadge: It says "coins only." It never said what KIND.
+doBadge: It says "coins only." I feel like this is lying.
 doTape: *clink* ...*clunk* ...*crunch* Got it.
 doDare: Keep the CHANGE!
 last: THANK YOU FOR YOUR... THIS IS NOT... THIS IS WOOD. THIS IS W-W-W-W-
-after: It choked on it. Thirty years of orders, and it took five cents. Fake ones.
+after: It choked on it! Thirty years, and all it took was five cents. FAKE cents!
 
 
 == Cardboard sign ==
 
 SCENE: What is: cardboard sign
-KID: A sign that says "OUT OF ORDER." The tape on the back is still sticky.
+KID: It's a sign that says "OUT OF ORDER." There's tape on the back, and it's still sticky.
 
 SCENE: Read: cardboard sign
-KID: "OUT OF ORDER." Small print: "STICKS ONCE. CHOOSE WISELY."
+KID: "OUT OF ORDER." And there's small print. "STICKS ONCE. SO THINK ABOUT IT."
 
 WORDS: Cardboard sign
 a: an OUT OF ORDER sign
-doBadge: There. It is official now.
+doBadge: There. Now it's official.
 doTape: *riiip* *pat* *pat* And... quiet.
 doDare: You're OUT OF ORDER! HA! It SAYS so!
 last: I AM NOT OUT OF ORDERS. I HAVE MANY ORD... IT IS ON A SIGN. I MUST OBEY.
-after: It believes anything that is printed. So that is where the family gets it.
+after: It just BELIEVED it. It believes anything if it's on a sign. So does the whole family, I guess.
 
 
 == Red checker ==
 
 SCENE: What is: red checker
-KID: One red checker. A checker on a chess board would drive somebody up the wall.
+KID: It's just one checker. You know what'd be funny? Putting that on somebody's chess board.
 
 WORDS: Red checker
 a: a red checker
-doBadge: I believe this is a legal move. In checkers.
+doBadge: I think that's a legal move. In checkers.
 doTape: *tok* Hear that? It stopped ticking.
 doDare: KING ME!
-last: That is not a... where does it... it has no FACE. How does it MOVE?
-after: It's thinking. It'll be thinking about that for another thirty years.
+last: That's not a... where does that... it hasn't got a FACE. How does it MOVE?
+after: It's still trying to work it out. I don't think it's going to.
 
 
 == Domino ==
 
 SCENE: What is: domino
-KID: A domino. The double four. It's from the wrong game, whatever the game is.
+KID: It's a domino. The double four. I don't know where the rest of them went.
 
 SCENE: Push: domino
-KID: It fell over. It seemed pleased.
+KID: It fell over. That's all they do, really.
 
 WORDS: Domino
 a: a domino
-doBadge: Double four. Your turn.
-doTape: *tick* ...*tick tick tick tick tick* Oh, that is lovely. They ALL fell.
+doBadge: Double four. It's your turn.
+doTape: *tick* ...*tick tick tick tick tick* Oh, that's so good. They ALL fell over.
 doDare: TIMBERRRRR!
-last: That is not even the right SHAPE. Take it away. Take... no. No! Not the bishops!
-after: Every last piece fell over. It can't give orders lying down.
+last: That's not even the right SHAPE. Take it away. Take... no. No! Not the bishops!
+after: They all fell down! Every single one! Nobody stand them up.
 
 
 == Bicycle bell ==
 
 SCENE: What is: bicycle bell
-KID: A bicycle bell. It still works.
+KID: It's a bicycle bell. It still works and everything.
 
 SCENE: Push: bicycle bell
 NARRATOR: *bring bring*
@@ -388,7 +388,7 @@ love: It's a BICYCLE! It's a doorbell for people who are LEAVING!
 == Dinner bell ==
 
 SCENE: What is: dinner bell
-KID: A little brass dinner bell. I will ring it quietly, or we will be fed.
+KID: It's a little brass dinner bell. If I ring it, I think she'll feed us.
 
 SCENE: Use: dinner bell
 NARRATOR: *ting-a-ling*
@@ -398,13 +398,13 @@ WORDS: Dinner bell
 a: a dinner bell
 ring: *ting-a-ling*
 kind: something that means soup
-love: It rings, and there is SOUP! What a bell!
+love: It rings, and then there's SOUP! What a BELL!
 
 
 == Cowbell ==
 
 SCENE: What is: cowbell
-KID: A cowbell. The cow is not included.
+KID: It's a cowbell. There's some hair on it.
 
 SCENE: Use: cowbell
 NARRATOR: *TONK*
@@ -422,48 +422,48 @@ love: TONK! It goes TONK! None of mine go TONK!
 == Earmuffs ==
 
 SCENE: What is: earmuffs
-KID: Pink earmuffs. With these on, you would not hear a thing. Or an order.
+KID: Pink earmuffs. I can't hear a thing with these on. WHAT? No, I'm saying I can't HEAR.
 
 WORDS: Earmuffs
 a: a pair of earmuffs
-thanks: Pink. Fluffy. SILENT.
+thanks: They're pink. They're fluffy. I can't hear a THING.
 kind: fluffy
 
 
 == Cotton balls ==
 
 SCENE: What is: cotton balls
-KID: Cotton balls. They go in the ears, if you have had enough.
+KID: Cotton balls. My dad puts them in his ears when my sister practices.
 
 SCENE: Open: cotton balls
-KID: They'd go everywhere.
+KID: They'd go all over the floor.
 
 WORDS: Cotton balls
 a: a bag of cotton balls
-thanks: One in each ear, and one for luck.
+thanks: One in each ear. Oh. Oh, that's LOVELY.
 kind: soft
 
 
 == Tea cozy ==
 
 SCENE: What is: tea cozy
-KID: A knitted tea cozy. It'd go right down over a pair of ears.
+KID: It's a knitted thing for a teapot. It'd fit right down over your ears.
 
 SCENE: Use: tea cozy
-KID: I put it on. I heard nothing. I looked wonderful.
+KID: I can't hear anything in this. I like it in here.
 
 WORDS: Tea cozy
 a: a tea cozy
-thanks: It goes right down over the ears. And the eyes. Better still.
+thanks: It goes right down over my ears. And my eyes! It's NIGHT in here!
 kind: knitted
 
 
 == Warm milk ==
 
 SCENE: What is: warm milk
-BADGE: A bottle of warm milk. It was in the ICEBOX. I have questions.
-TAPE: Warm milk. I yawned just looking at it.
-DARE: Warm milk. I dare me to drink it. Somebody stop me.
+BADGE: It's a bottle of milk, and it's warm. They keep it in the ICEBOX. How's it warm?
+TAPE: Warm milk. My mom gives me that when I can't... *yaaawn* ...sorry.
+DARE: Warm milk. Dare me to drink it? I'm going to drink it. No, I'll fall asleep. Somebody stop me!
 
 WORDS: Warm milk
 a: a bottle of warm milk
@@ -474,7 +474,7 @@ kind: warm
 == Mug of cocoa ==
 
 SCENE: What is: mug of cocoa
-KID: Cocoa, extra sleepy. That is what it says on the mug.
+KID: Cocoa. It smells so good. It's making my eyes go funny.
 
 SCENE: Read: mug of cocoa
 KID: "WORLD'S MOST TIRED UNCLE."
@@ -488,13 +488,13 @@ kind: chocolate
 == Volume of rules ==
 
 SCENE: What is: volume of rules
-KID: The House Rules, volume nine: Spoons. I read one line and my knees went.
+KID: It's the House Rules, volume nine. It's all about spoons. I read one page, and I had to sit down.
 
 SCENE: Read: volume of rules
-KID: "Rule 4,112. Concerning spoons. A spoon is..." Hm? What? I was resting my eyes.
+KID: "Rule 4,112. Concerning spoons. A spoon is..." Huh? What? I'm awake.
 
 SCENE: Open: volume of rules
-KID: "Rule 4,112. Concerning spoons. A spoon is..." Hm? What? I was resting my eyes.
+KID: "Rule 4,112. Concerning spoons. A spoon is..." Huh? What? I'm awake.
 
 WORDS: Volume of rules
 a: volume nine of the house rules
@@ -505,39 +505,39 @@ kind: boring
 == Joke glasses ==
 
 SCENE: What is: joke glasses
-KID: Joke glasses, with a big nose and a mustache. Your own mother wouldn't know you.
+KID: Joke glasses. They've got a big nose and a mustache on them. Nobody'd ever know it was you.
 
 SCENE: Use: joke glasses
-BADGE: How do I look? ...That bad?
-TAPE: It pinches. I sound like a duck.
-DARE: I'm a BANKER!
+BADGE: How do I look? ...Really?
+TAPE: It pinches. I sound like a duck. Hang on, I want to get this.
+DARE: I'm a BANKER! Give me your HOUSE!
 
 WORDS: Joke glasses
 a: a pair of joke glasses
 kind: with a mustache on it
-love: A MUSTACHE. Worms do not have those. It is PERFECT.
+love: A MUSTACHE! Worms don't have mustaches! It's PERFECT!
 worn: the joke glasses, over the sunglasses
 
 
 == Flowerpot ==
 
 SCENE: What is: flowerpot
-KID: A flowerpot with a plastic daisy in it. Upside down, it's nearly a hat. You could hide under that.
+KID: It's a flowerpot with a plastic daisy. If you turned it upside down, you could wear it. You could hide under there all day.
 
 SCENE: Use: flowerpot
-KID: I'd only get dirt in my ears.
+KID: I'd get dirt in my ears.
 
 WORDS: Flowerpot
 a: a flowerpot
 kind: with a daisy in it
-love: I'm a DAISY. Who looks twice at a daisy? Nobody.
+love: I'm a DAISY! Nobody ever looks at a daisy twice!
 worn: a flowerpot, with a daisy on top
 
 
 == Paper bag ==
 
 SCENE: What is: paper bag
-KID: A paper bag with two eyeholes. Somebody has gone out in this. Somebody who wanted to be groceries.
+KID: It's a paper bag with two eyeholes cut in it. So somebody's been walking around in this. And it WORKED?
 
 SCENE: Read: paper bag
 KID: "GROCERIES."
@@ -545,5 +545,5 @@ KID: "GROCERIES."
 WORDS: Paper bag
 a: a paper bag
 kind: with eyeholes in it
-love: It says GROCERIES. I'm GROCERIES now. This changes everything.
+love: It says GROCERIES! I'm GROCERIES now! Oh, this changes everything!
 worn: a paper bag that says GROCERIES
