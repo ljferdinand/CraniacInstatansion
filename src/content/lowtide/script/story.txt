@@ -106,23 +106,25 @@ deepOut: way back
 
 SCENE: The opening
 NARRATOR: The ferry home sails from Slack Harbor at high tide. It was supposed to be Sunday.
-NARRATOR: The sea went out on Sunday. It hasn't come back in.
-NARRATOR: Everybody in town says it's fine. They say it before you ask.
+NARRATOR: On Sunday the tide went out at Slack Harbor, the way it does. It kept going.
+NARRATOR: By dark you couldn't see the water anymore, and by morning you couldn't hear it.
+NARRATOR: It's Tuesday now. Everybody in town says it's fine but there's something about the look in their eyes... the way they say it...
 
 SCENE: Meanwhile, past the mud
-NARRATOR: Meanwhile, a mile out, where it used to be deep...
-PYM: Good evening. I don't mean to rush you. I only came to ask how much longer.
+NARRATOR: Meanwhile, a mile out, where there ought to be sixty feet of water over your head...
+PYM: Good evening. I don't mean to trouble you. It's only that people have started to worry. Do you know when the ocean is coming back?
 THIEF: {thief.order}
-PYM: Quite. And nobody goes poking about at what was UNDER it. That was our arrangement.
-PYM: I'll tell them it's running late.
+PYM: Quite. And you haven't said anything to anybody? No one ever talks about what's been sitting at the bottom of the ocean all these years. We all agreed not to.
+THIEF: {thief.hush}
+PYM: I suppose I'll tell everyone the tide's running late.
 
 
 == The end ==
 
 SCENE: Everything on the plaque is done
-DOUBT: That's the whole plaque. So now we ring the bell, and the sea comes back. I can't believe I said that out loud.
-SHELL: We lit the light, we fixed the ferry, and we asked everybody. I think we can ring it now. Do it gently, okay?
-DEAL: That's all four! We did everything it said! Somebody go and ring that BELL!
+DOUBT: So that's everything on the plaque. Now somebody rings the bell. It's not going to do anything. I just want to be there when it doesn't do anything.
+SHELL: That's all four. We can ring it now. ...Do you think anybody's still out there to hear it?
+DEAL: That's the whole list! Somebody go and ring that bell, before they think of a number five!
 
 SCENE: The good ending
 KID: Everybody grab the rope. On three. One, two, THREE.
@@ -130,19 +132,21 @@ NARRATOR: *BONG* ... *BONG* ... *BONG*
 [a pause]
 DOUBT (only): Nothing. See? I told you. It's only a...
 SHELL (only): Shh. Listen.
+NARRATOR: *tk* ...*tk* ...*tk* It's the rope on the flagpole. There's a little wind.
+NARRATOR: You hear it before you see it. All down Main Street, doors are opening. People come out and stand in the road in their slippers, and nobody says it's fine.
 [the first thin line of water, and then more of it]
-NARRATOR: It comes in slowly, like somebody getting home late with their shoes in their hand.
+NARRATOR: First there's only a shine on the mud. Then the shine has an edge, and the edge is moving.
 [the sea is back]
 CAPTAIN: Well, now. There you are.
 CAPTAIN: I suppose somebody had better say it, and I'm the captain. {under.secret}
-CAPTAIN: There. That's all it was. We could have said so years ago.
+CAPTAIN: There. I thought that'd be harder.
 [over by the gate]
-NARRATOR: The "Perseverance" shudders, and comes up off the mud, and floats.
+NARRATOR: The "Perseverance" creaks, and comes up off the mud, and floats.
 GULL: WET! WET! WET!
 NARRATOR: {occasion.end}
 [back to the kids; DOUBT says something from the "lookBack" reactions; DEAL says something from the "lookBack" reactions; if that kid is gone; a pause]
-NARRATOR: The ferry isn't allowed to leave anybody behind. The Captain waits for one more as long as there's water.
-NARRATOR: Then the tide starts to turn, and there isn't any more waiting.
+NARRATOR: The Captain holds the ferry for one more. Nobody asks how long.
+NARRATOR: Then the tide starts to turn, and it won't wait, and she has to go.
 ENDING: THE END. {thief.end} {under.end} {them} is still out there.
 [either way]
 ENDING: THE END. {thief.end} {under.end}
@@ -170,13 +174,13 @@ DOUBT: {beacon.lightDoubt}
 SHELL: {beacon.lightShell}
 DEAL: {beacon.lightDeal}
 [the light goes round, once, over all that mud; a pause]
-KID: Did you see that? Way out past the mud, something big turned around and looked at us.
+KID: Hey. Did you see that? When it went over the far end, something flashed back. Way out past the mud. It was like a window. ...There's no houses out there.
 
 SCENE: Patching the ferry
 DOUBT: {patch.fixDoubt}
 SHELL: {patch.fixShell}
 DEAL: {patch.fixDeal}
-KID: I think she'll float. If there's ever anything to float on.
+KID: I think she'll float. If there's ever an ocean again.
 
 SCENE: Getting the sea away from whoever has it
 DOUBT: {goal.doDoubt}
@@ -186,7 +190,7 @@ DEAL: {goal.doDeal}
 THIEF: {goal.last}
 [a pause; and it lets go]
 THIEF: {goal.after}
-NARRATOR: The sea doesn't move yet. It stands up a little straighter, like somebody waiting to be called.
+NARRATOR: Nothing happens. Then, a long way out, a whole lot of birds get up off the water at once.
 
 SCENE: Settling things with what was under it
 DOUBT: {goal.doDoubt}
@@ -196,21 +200,21 @@ DEAL: {goal.doDeal}
 UNDER: {goal.last}
 [a pause; and that is that]
 UNDER: {goal.after}
-KID: That's all it wanted? Somebody could've done that years ago!
+KID: Shh. ...That's all it took? Somebody could've done that years ago!
 
 WORDS: When the lamp is lit already
-thanks: That lamp was already lit when we got here. So somebody was up there every night, still hoping. I don't know why that gets me.
+thanks: That lamp was already lit when we got here. So somebody'd been going up there every night. I keep thinking about that.
 
 
 == Doors, gates and mud ==
 
 SCENE: Walk to: harbor gate
-KID: It's locked. You can see a ladder on the other side, going down to where the water was.
+KID: It's locked. There's a ladder on the other side, going down to where the water was. I can't see the bottom of it.
 
 SCENE: Walk to: deep mud
-DOUBT: It's just mud, it can't... whoa. Whoa! I went in up to my knee! How do the birds do it? They've got those big flat feet.
-SHELL: It took my shoe! Hey! ...Ducks don't sink in this stuff. I wish I had feet like a duck.
-DEAL: I took one step, and it kept my shoe! Forget it. Not unless we get something big and flat to stand on.
+DOUBT: It's just mud, it can't... whoa. Whoa! I'm in up to my knee! Hang on, there's bird tracks. The skinny ones just stop. The duck went right across.
+SHELL: It took my shoe! Hey! ...There's bird tracks. A duck went all the way over. The one with the skinny feet only went halfway.
+DEAL: I took one step, and it kept my shoe! And some DUCK walked right across! It didn't even slow down!
 
 SCENE: What is: harbor gate, once it is open
 KID: The gate's open. That ladder goes all the way down.
@@ -219,39 +223,39 @@ SCENE: Open: harbor gate, once it is open
 KID: It's open already.
 
 SCENE: What is: harbor gate
-DOUBT: They locked the gate to the harbor. Why would you lock it? There's nothing in there anymore.
-SHELL: The harbor gate's locked. Oh, there's a barnacle on the lock! Hi. I'm going to call you Priscilla.
-DEAL: Look at the size of that padlock. Nobody buys a padlock like that for some mud.
+DOUBT: They locked the gate to the harbor. It's an old padlock. The keyhole's so big you can see the little pins in there, going up and down.
+SHELL: There's a barnacle on the lock. Hi. I'm going to call you Priscilla. ...She's still shut tight. They only open up when there's water.
+DEAL: Look at the size of that padlock. Who are they keeping out? ...They ARE keeping somebody out, right?
 
 SCENE: Open: harbor gate
-KID: It's locked. Somebody must have the key. Or I guess you could just bust it.
+KID: It's locked. Something's scratched all around the keyhole. It's on the harbor side, too.
 
 SCENE: Read: harbor gate
 KID: "HARBOR CLOSED. NOTHING IS MISSING. -PYM, HARBOR MASTER." I didn't say anything was missing.
 
 SCENE: Push / Pull: harbor gate
 NARRATOR: *clank* *clank*
-KID: That padlock's not messing around.
+KID: It won't budge. I don't like how far down that echo went.
 
 SCENE: Unlock: harbor gate with anything, once it is open
-KID: It's open already. Leave it alone before it changes its mind.
+KID: It's open already. I'm not going to be the one who locks it.
 
 SCENE: Unlock: harbor gate with anything
-KID: That's not going to open a padlock.
+KID: I can't even scratch it with that. The loop on top's as thick as my finger.
 
 SCENE: Use: anything with harbor gate
-KID: That won't do anything to a padlock. We'd have to find the key, or pick it, or cut it off.
+KID: I can't even scratch it with that. The loop on top's as thick as my finger.
 
 SCENE: What is: deep mud, once there is a path
 KID: That's our way across. Don't stop in the middle. It goes "glorp."
 
 SCENE: What is: deep mud
 DOUBT: It's really deep mud. It's just dirt and water. There's no reason it should make that noise.
-SHELL: There's bubbles coming up all over. There's somebody living in there! There's a LOT of somebodies!
+SHELL: There's bubbles coming up all over. Somebody's breathing down there. It's a LOT of somebodies.
 DEAL: I can see eleven shoes stuck in there. I counted. There isn't even a pair.
 
 SCENE: Use: anything with deep mud
-KID: It'd just sink, and I'd go in after it. I need something wide and flat. One for each foot.
+KID: I put one corner of it down, and it was gone to the handle. There's bird tracks going over the top, though. That's some duck.
 
 SCENE: What is: way to the lighthouse
 KID: That goes up to the lighthouse. It's two hundred and twelve steps. I counted, because I had to stop a lot.
@@ -260,13 +264,13 @@ SCENE: What is: Chowder House
 KID: The Chowder House. There's a line painted on the wall that says "HIGH WATER, 1926." It's up over the door.
 
 SCENE: What is: harbor office
-KID: The harbor office. They've got every single light on. Nobody else does.
+KID: The harbor office. Every light's on. They're on in the daytime, too. I asked.
 
 SCENE: Read: harbor office
 KID: "HARBOR OFFICE. OPEN. COME IN AND BE REASSURED."
 
 SCENE: What is: gift shop
-KID: It's a gift shop. "GIFTS OF THE SEA." I guess they're souvenirs now.
+KID: It's a gift shop. "GIFTS OF THE SEA." Somebody's going to have to fix that sign.
 
 SCENE: What is: arcade
 KID: It's the penny arcade. The music's going, and there isn't anybody in there.
@@ -287,35 +291,35 @@ SCENE: What is: harbor bell, once it is time
 KID: The harbor bell. We did everything it says on the plaque. So we get to ring it!
 
 SCENE: What is: harbor bell
-DOUBT: That's the harbor bell. They say it calls the sea in. How? The sea hasn't got EARS.
-SHELL: The harbor bell. They ring it at high tide. I guess nobody's rung it all week. There's a plaque next to it.
-DEAL: That's solid brass. That's got to be four hundred dollars. And it's just hanging there! What's that plaque say?
+DOUBT: That's the harbor bell. They ring it at high tide. So does the bell bring the tide in, or is that just when the guy gets to work?
+SHELL: The harbor bell. I put my hand on it, and it was humming. I don't think anybody's rung it all week.
+DEAL: That's solid brass. You'd get four hundred dollars for that. Look at the rope, though. It's worn down to a string, right about where you'd grab it.
 
 SCENE: Read: harbor bell
 KID: "I CALL THE SEA." And then smaller, "SEE PLAQUE FIRST."
 
 SCENE: Push / Pull / Use: harbor bell, too soon
 NARRATOR: *dnk*
-KID: That was nothing. It went *dnk*. I think we're supposed to do the stuff on the plaque first.
+KID: It just went *dnk*. Like a pot. There's all that stuff on the plaque you're supposed to do first.
 
 SCENE: What is / Read: plaque
-KID: "TO BRING IN THE SEA. RING THE BELL LAST. BEFORE THAT..."
+KID: "IF THE SEA SHOULD LEAVE AGAIN." ...AGAIN? "RING THE BELL LAST. BEFORE THAT..."
 [if the great lamp is dark]
 KID: "ONE. LIGHT THE LIGHT, SO IT CAN FIND ITS WAY HOME." It's still dark up there.
 [otherwise]
-KID: "ONE. LIGHT THE LIGHT, SO IT CAN FIND ITS WAY HOME." We did that one!
+KID: "ONE. LIGHT THE LIGHT, SO IT CAN FIND ITS WAY HOME." We did that one.
 [if there's a hole in the ferry]
 KID: "TWO. MEND THE FERRY, SO IT HAS SOMETHING TO CARRY." She's still got a hole in her.
 [otherwise]
-KID: "TWO. MEND THE FERRY, SO IT HAS SOMETHING TO CARRY." We did that!
+KID: "TWO. MEND THE FERRY, SO IT HAS SOMETHING TO CARRY." Did that.
 [if somebody still has the sea]
-KID: "THREE. ASK WHOEVER HAS IT. ASK NICELY." So somebody HAS it?
+KID: "THREE. FIND WHOEVER IS OUT THERE IN ITS PLACE. ASK NICELY." Out THERE? There's nobody out there. There's nothing out there.
 [otherwise]
-KID: "THREE. ASK WHOEVER HAS IT. ASK NICELY." We did. We were really nice.
+KID: "THREE. FIND WHOEVER IS OUT THERE IN ITS PLACE. ASK NICELY." We asked. I don't know if it did anything, but we asked.
 [if whatever was under it is still waiting]
-KID: "FOUR. ASK WHATEVER IS UNDER IT. ASK THAT FIRST NEXT TIME." Next time? What happened LAST time?
+KID: "FOUR. SEE TO WHAT IS SITTING AT THE BOTTOM OF THE SEA. DO THAT FIRST NEXT TIME." I don't like that one.
 [otherwise]
-KID: "FOUR. ASK WHATEVER IS UNDER IT. ASK THAT FIRST NEXT TIME." Okay. We asked.
+KID: "FOUR. SEE TO WHAT IS SITTING AT THE BOTTOM OF THE SEA. DO THAT FIRST NEXT TIME." We did that. I don't want there to BE a next time.
 
 SCENE: What is: town sign
 KID: It's the town sign. Somebody's been painting on it. My finger came away blue.
@@ -327,13 +331,13 @@ SCENE: Push / Pull / Fix: town sign
 KID: It's stuck in there good.
 
 SCENE: What is: complaint box
-KID: It's a complaint box. They painted over the slot! There's a cord hanging off it, though.
+KID: It's a complaint box. They painted over the slot. There's a cord hanging off it, though. It's the only thing out here that isn't dusty.
 
 SCENE: Read: complaint box
 KID: "COMPLAINTS. THERE ARE NONE."
 
 SCENE: Open: complaint box
-KID: There's one letter in here. It's from 1957. "The sea is too loud." Well, they got their wish.
+KID: There's one letter in here. It's from 1957. "The sea is too loud." ...I hope they didn't MAIL it to anybody.
 
 SCENE: Push / Pull / Use: complaint box
 KID: I'd like to complain, but I don't think anybody's listening.
@@ -342,7 +346,7 @@ SCENE: What is: ticket booth
 KID: It's the ticket booth. We've got three tickets for home. Well, we've got three tickets.
 
 SCENE: Read: ticket booth
-KID: "NEXT FERRY: HIGH TIDE." And there's a card under it. "NEXT HIGH TIDE: SOON!!"
+KID: "NEXT FERRY: HIGH TIDE." And there's a card under it. "NEXT HIGH TIDE: SOON!!" Nobody puts two of those when they mean it.
 
 SCENE: Open: ticket booth
 CAPTAIN: Occupied! Don't pull on that! I'm leaning on it!
@@ -357,7 +361,7 @@ SCENE: Pick up / Use: spare hat
 CAPTAIN: That's the spare. Leave it on the hook, please. I hope nobody ever needs it.
 
 SCENE: What is: flagpole
-KID: It's a flagpole. There's no flag on it. There's no wind, either. I think it went with the water.
+KID: It's a flagpole. There's no flag on it. The rope's just hanging there. It hasn't moved since we got here.
 
 SCENE: Read: flagpole
 KID: "IN CASE OF EMERGENCY, RAISE FLAG." Somebody crossed out "EMERGENCY." They didn't put anything instead.
@@ -383,42 +387,42 @@ SCENE: Use: anything with nest
 GULL: MINE! NOT YOURS! MINE!
 
 SCENE: What is: lobster pot
-KID: It's a lobster pot on a rope. It's just hanging there. It doesn't even get to the bottom now.
+KID: It's a lobster pot on a rope. It's just hanging there. It's a really short rope, if you look at how far down that is.
 
 SCENE: Pull: lobster pot
 KID: Heave... It's empty. Okay, back down you go.
 
 SCENE: Open: lobster pot
-KID: There's no lobsters. There's a note. "GONE WITH THE SEA. BACK WHEN IT IS."
+KID: There's no lobsters. Something's bent the bars. From the inside.
 
 SCENE: What is: lighthouse
-DOUBT: The lighthouse. It's just a tall building with a lamp on it. {shell} says it's lonely. It's a BUILDING.
-SHELL: The lighthouse is dark. It must be awful, standing there all night with nothing to look at.
+DOUBT: The lighthouse. It's just a tall building with a lamp on it. I guess they shut it off. There's no boats. ...You'd think that'd be when you'd want it ON.
+SHELL: The lighthouse is dark. My grandpa says you never, ever let one go dark. He wouldn't say why.
 DEAL: You can probably see everything from up there, and they don't even charge! I'd charge!
 
 SCENE: What is: moon
-DOUBT: The moon's supposed to pull the tide in. We did it in school. So either the moon's broken, or somebody's fibbing.
-SHELL: The moon looks kind of lost. I bet it's looking for itself in the water.
-DEAL: The moon's just hanging there. Doesn't it have a JOB?
+DOUBT: The moon pulls the tide in. We did it in school. It's right there. It's pulling. So what's it pulling ON?
+SHELL: It's nearly full. My grandpa says that's when the water's supposed to come up the highest.
+DEAL: That's the biggest moon I ever saw. They could've put that in the brochure, instead of an ocean.
 
 SCENE: Pick up: moon
 KID: Sure. You give me a boost.
 
 SCENE: Push / Pull: moon
 DOUBT: It's supposed to be pulling on US.
-SHELL: I don't want to bother it. It's having a bad week, too.
+SHELL: I can cover it up with my thumb. That's as close as I get.
 DEAL: If I can't get it home on the ferry, I don't want it.
 
 SCENE: What is: where the sea was
-DOUBT: Tides go out. That's normal. They go out for six hours, and they come back. That one's been out since SUNDAY.
-SHELL: Look at it all, just lying out there with nothing over it. There's a little crab walking in circles.
-DEAL: They lost a whole SEA! If I lost a sea, I'd want my money back!
+DOUBT: I keep looking for where it starts. There's always a PLACE where it starts. That's just mud, all the way to the sky.
+SHELL: There's crabs all over. They're all facing the same way. They're facing out.
+DEAL: You know how big an ocean is? I don't. Nobody does! And it's GONE! And they've still got the gift shop open!
 
 SCENE: Use: where the sea was
 KID: That's a long way down. I think you go through the gate.
 
 SCENE: What is: Captain Lull
-KID: That's Captain Lull. The Captain runs our ferry. That's our ferry down there, lying on its side.
+KID: That's Captain Lull, who runs our ferry. That's the ferry down there, on its side.
 
 SCENE: Give: anything to Captain Lull
 CAPTAIN: That's kind of you. I don't take tips till we float.
@@ -449,7 +453,7 @@ KID: No way. I like my fingers.
 == Main Street ==
 
 SCENE: What is: mailbox
-KID: It's a mailbox. It's leaning. Have you noticed everything on this street leans toward the water?
+KID: It's a mailbox. Somebody's taped the slot shut. Somebody else has been peeling up the tape.
 
 SCENE: Read: mailbox
 KID: "NEXT COLLECTION: BY BOAT." Oh. Oh, no.
@@ -473,19 +477,19 @@ SCENE: Open / Pull / Use: newspaper box
 KID: It's sold out. I guess people really wanted to read that.
 
 SCENE: What is: notice board
-KID: It's the town notice board. It's all stuff about not worrying. There's a little card in the corner that's sort of damp.
+KID: It's the town notice board. It's all stuff about not worrying. There's one little card in the corner that's soaking wet.
 
 SCENE: Read: notice board
-KID: "NO SWIMMING UNTIL FURTHER NOTICE. NO QUESTIONS EITHER." And there's this little damp card: {thief.gossip}
+KID: "NO SWIMMING UNTIL FURTHER NOTICE. NO QUESTIONS EITHER." And there's a little card under it, and the ink's all run: {thief.gossip}
 
 SCENE: Pick up: notice board
 KID: They bent all the pins over at the back. I can't get any of it off.
 
 SCENE: What is: gift shop window
-KID: They've got ships in bottles, and sand in bottles, and a bottle in a bottle. "EVERYTHING FROM THE SEA."
+KID: They've got ships in bottles, and sand in bottles, and a bottle in a bottle. "EVERYTHING FROM THE SEA." Well, yeah. It's all anybody's got left.
 
 SCENE: What is: street lamp
-KID: There's a line painted on that lamp post, too. "HIGH WATER." It's way up over my head.
+KID: There's a line painted on that lamp post. "HIGH WATER." It's way up over my head. I'd be drowned. So would my dad.
 
 SCENE: Turn off: street lamp
 KID: It's really dark without it. Leave it on.
@@ -494,7 +498,7 @@ SCENE: What is: wet footprints
 KID: Those are wet footprints. They're bare feet. They come up from the harbor, and they stop in the middle of the road.
 
 SCENE: Read: wet footprints
-KID: Left, right, left, right, left. And that's it. They don't go anywhere.
+KID: Left, right, left, right, left. And that's it. It hasn't rained. They ought to be dry by now.
 
 SCENE: Use / Push: wet footprints
 KID: They're the same size as mine. I'm going to stop doing that.
@@ -503,10 +507,10 @@ KID: They're the same size as mine. I'm going to stop doing that.
 == The Chowder House ==
 
 SCENE: What is: chowder pot
-KID: You could take a bath in that pot. It's bubbling, but it doesn't smell like anything.
+KID: You could take a bath in that pot. It's bubbling, but I can't smell anything.
 
 SCENE: Open: chowder pot
-KID: It's chowder. I see a potato. There's another potato. It doesn't smell like anything.
+KID: It's chowder. I see a potato. There's another potato. I put my whole face in the steam, and it doesn't smell like anything.
 
 SCENE: Use: chowder pot
 DOT: You can't have a spoon till there's chowder, love, and I won't call that chowder.
@@ -531,19 +535,19 @@ NARRATOR: *creeeak*
 KID: It's just ice. And there's more ice under the ice.
 
 SCENE: What is: ice chest
-KID: It's an ice chest for the fish. There's no fish in it. Nobody's been able to go out.
+KID: It's an ice chest for the fish. There's no fish in it. There's a lot of ice, though, for no fish.
 
 SCENE: Read: ice chest
 KID: "FISH ONLY." There's a dent in the ice, and it's shaped just like a fish.
 
 SCENE: What is: porthole
-KID: That's a porthole. It looks out on a bunch of mud.
+KID: That's a porthole. She's hung a dish towel over it. It's just mud out there. I looked.
 
 SCENE: Open: porthole
 DOT: Leave it shut, love. It's too quiet out there. I don't like hearing it.
 
 SCENE: What is: counter
-KID: There's nine stools, and there's nine cups. Oh, and she's put out three more. I think those are for us.
+KID: There's nine stools, and there's nine cups. Oh, and she's put out three more. We didn't say we were coming.
 
 SCENE: What is: Dot
 KID: That's Dot. This is her place. She's been stirring that pot since we walked in.
@@ -571,7 +575,7 @@ TIDEWELL: You shake it, you buy it.
 KID: ...I was only going to do it a little.
 
 SCENE: What is: jars
-KID: He's selling jars of sea. There must be forty of them. I think that's all the sea there is.
+KID: Forty jars of sea, two hundred dollars each. "WHILE SUPPLIES LAST." ...I don't think that's funny.
 
 SCENE: Read: jars
 KID: "GENUINE SEA. TWO DOLLARS." He's crossed out the two. "TWO HUNDRED."
@@ -624,19 +628,19 @@ SCENE: Read: harbor book
 KID: "ARRIVED. ARRIVED. ARRIVED." There's another column, for "LEFT." There's nothing in that one.
 
 SCENE: Use: harbor book
-KID: I'm not signing that. Nobody in there ever left.
+KID: I'm not signing that. I want to go in the other column.
 
 SCENE: What is: tide table
-KID: It's a tide table for the whole year. Somebody's been rubbing stuff out.
+KID: It's a tide table for the whole year. Somebody's been at it with an eraser. There's crumbs all over the floor.
 
 SCENE: Read: tide table
-KID: "SATURDAY, HIGH. SUNDAY, LOW. MONDAY, LOW. TUESDAY, WE'LL SEE."
+KID: "SATURDAY, HIGH. SUNDAY, LOW. MONDAY, LOW. TUESDAY, WE'LL SEE." He's rubbed out Sunday so many times there's a hole in the paper.
 
 SCENE: What is: office window
 KID: You ought to be able to see the harbor from here. Somebody's taped a picture of the harbor over the glass.
 
 SCENE: What is: rack, Mr. Pym in the office
-KID: That's Mr. Pym's rack. I can't see what's on it. He keeps moving in front of me.
+KID: That's Mr. Pym's rack. I took a step that way, and he took a step that way, too.
 
 SCENE: What is: rack
 KID: That's Mr. Pym's rack. He's put a label on every hook. They all say "NOT FOR YOU."
@@ -648,7 +652,7 @@ SCENE: Pick up: rack
 KID: It's screwed to the wall. He's put numbers on the screws.
 
 SCENE: What is: lost and found
-KID: That's the lost and found. It's huge. How much stuff can one town lose?
+KID: That's the lost and found. It's huge. How much stuff can one town lose? ...Okay. I heard it.
 
 SCENE: Read: lost and found
 KID: "LOST: SEE FOUND. FOUND: SEE MR. PYM. SEA: NOT LOST."
@@ -669,7 +673,7 @@ SCENE: Open: desk
 PYM: That's where I keep my sandwiches. They're fine, too.
 
 SCENE: What is: Mr. Pym
-KID: That's Mr. Pym. He's the harbor master. He's got mud up to his knees. He saw me looking.
+KID: That's Mr. Pym. He's the harbor master. The mud goes all the way up to his knees. He went behind the desk when I looked.
 
 SCENE: Give: anything to Mr. Pym
 PYM: Thank you, no. Everybody here has everything they need.
@@ -704,7 +708,7 @@ NARRATOR: *flash* ...*whirr*
 KID: I look awful. My eyes are shut in all four. ...I'm crying in three of them. I wasn't crying.
 
 SCENE: What is: claw machine
-KID: It's a claw machine. All the prizes are looking up at the claw.
+KID: It's a claw machine. The toys are all piled up in the far corner. It's as far as they can get from the claw.
 
 SCENE: Read: claw machine
 KID: "THE CLAW TAKES. SOMETIMES IT GIVES."
@@ -739,28 +743,28 @@ KID: There's nothing in it but a spider. Ten thousand tickets for a spider! It's
 == The lighthouse ==
 
 SCENE: What is: great lamp, once it is lit
-KID: Look at it go! You could see that from anywhere. I bet even the sea can see it.
+KID: It goes over the town, and it goes over the mud, and you can't even see where it stops.
 
 SCENE: Turn off: great lamp, once it is lit
-KID: No! Something out there's looking at that.
+KID: No! If there's something out there, I want to see it. I think I want to see it.
 
 SCENE: Turn on: great lamp, once it is lit
 KID: It's on. That's as bright as it gets.
 
 SCENE: What is: great lamp
-DOUBT: Well, no wonder it's dark. There's no bulb in it. It's just a great big lens with nothing to shine.
-SHELL: The lamp's dark. There's nothing in there at all. How's anybody supposed to find us?
-DEAL: All that glass, and nobody put a light in it! I bet you could stick anything in there and it'd look huge.
+DOUBT: Well, no wonder it's dark. There's no bulb in it. I struck a match to look, and the whole wall lit up. That's some lens.
+SHELL: The lamp's dark. There's a little stand in the middle, and nothing on it. I've got a glow-in-the-dark star in my pocket. I held it up, and there were stars all over the ceiling.
+DEAL: That glass is taller than my dad, and there's nothing in the middle but a little stand. Also like my dad. I held my watch up to it, the kind that glows, and the whole ceiling went green!
 
 SCENE: Read: great lamp
 KID: "REPLACE WHEN DARK." Replace it with WHAT?
 
 SCENE: Turn on / Push / Use: great lamp
 NARRATOR: *click* *click*
-KID: Nothing. It's empty. It wants something in there that'll shine.
+KID: The switch works. There's just nothing on the stand.
 
 SCENE: Use: anything with great lamp
-KID: That's not going to shine. We want something you could see from a long way off.
+KID: It's just sitting there in the dark. My watch did better than that.
 
 SCENE: What is: raincoat
 KID: There's a yellow raincoat on that hook. It hasn't been wet since Sunday. It's gone kind of crunchy.
@@ -772,22 +776,22 @@ SCENE: What is: log
 KID: It's the lighthouse log. You're supposed to write down what the sea's doing.
 
 SCENE: Read: log
-KID: "SUNDAY, NINE AT NIGHT. NO SEA. LOOKED AGAIN. NO SEA." And then lower down: {under.trace}
+KID: "SUNDAY, NINE AT NIGHT. NO SEA. LOOKED AGAIN. NO SEA." And then lower down: {under.trace} And then it just says, "MONDAY. DID NOT LOOK."
 
 SCENE: What is: telescope
-KID: It's a telescope. Somebody left it pointing way out past the mud.
+KID: It's a telescope. It's all dusty, except for the part you look in.
 
 SCENE: Use: telescope
-KID: Mud. Mud. That's more mud. And then... {thief.trace}
+KID: Mud. Mud. More mud. And then... {thief.trace}
 
 SCENE: What is: view of the town
-KID: You can see the whole town from up here. Every house has its back to the harbor.
+KID: You can see the whole town from up here. Every shutter on this side's nailed shut. There's light in the cracks. ...One of them just went dark.
 
 SCENE: What is: view of the harbor
-KID: You can see right out past the mud. There's something standing up out there, like a wall.
+KID: It's mud, all the way out. And then there's this dark line, right across. It's got the moon on it. ...Is that the ocean? Why's it UP like that?
 
 SCENE: What is: Wren
-KID: That's Wren. Wren looks after the light. Well, there isn't a light.
+KID: That's Wren, who looks after the light and is totally normal and not strange. There isn't a light.
 
 SCENE: Give: anything to Wren
 WREN: Hm? Oh. No, thanks. I'd only fall over it.
@@ -802,24 +806,24 @@ SCENE: What is: hole in the ferry, once it is patched
 KID: We patched it. It looks terrible, but it's holding.
 
 SCENE: What is: hole in the ferry
-DOUBT: There's the hole. The water went out, and the ferry came down on a rock. So it won't float, even if there WAS a sea.
-SHELL: Oh, the poor ferry. Look, it's only a little hole. She must've been so surprised.
-DEAL: It's about this big. The boatyard'd want fifty bucks to fix that. I bet we could stuff something in it.
+DOUBT: She came down on a rock, and it went through like a cookie cutter. There's a perfectly round hole. You could stick a bucket in it, or something bucket-shaped.
+SHELL: Oh, look at her side. It's a perfectly round hole. I ran my finger all the way around, and there isn't one splinter.
+DEAL: That's a perfectly round hole. The boatyard'd want fifty bucks. Fifty bucks, for one big bathtub plug!
 
 SCENE: Open / Use: hole in the ferry
-KID: It's open enough already. We need to stop it up with something.
+KID: I put my whole arm in. I didn't touch anything. I took my arm out.
 
 SCENE: Fix: hole in the ferry with anything, once it is patched
 KID: It's fine with one. Leave it.
 
 SCENE: Fix: hole in the ferry with anything
-KID: The water'd come right through that. It wants something rubbery, or something sticky. A big cork, maybe.
+KID: It won't stay in. It's so smooth all around the edge, it just slides back out. I've had worse.
 
 SCENE: Use: anything with hole in the ferry
-KID: The water'd come right through that. It wants something rubbery, or something sticky. A big cork, maybe.
+KID: It won't stay in. It's so smooth all around the edge, it just slides back out. I've had worse.
 
 SCENE: What is: ferry
-KID: That's our ferry, the "Perseverance." She's lying on her side in the mud, like a dog that's been told to stay.
+KID: That's our ferry, the "Perseverance." There's a green line on her, where the water came up to. It's over my head. We'd all be underwater right now.
 
 SCENE: Read: ferry
 KID: "PERSEVERANCE. SLACK HARBOR." And there's a little arrow that says "THIS WAY UP." It's pointing at the town.
@@ -829,7 +833,7 @@ KID: I can't push a FERRY!
 
 SCENE: What is: sandwich
 DOUBT: There's a sandwich hanging in the air. It's on a string. The string goes up, and... where's it go? I don't get it.
-SHELL: Aw, somebody left a sandwich! It's cheese. It's on a string, so the crabs can't get it, I guess.
+SHELL: Somebody left a sandwich! It's cheese. None of the crabs will go near it. They'll eat ANYTHING.
 DEAL: A free sandwich! ...Wait a minute. Why's it free?
 
 SCENE: Read: sandwich
@@ -840,7 +844,7 @@ NARRATOR: *twang*
 KID: Hey! It pulled BACK!
 
 SCENE: What is: still pool
-KID: There's some water left in that hole. It's really flat. I can see my whole face.
+KID: There's some water left in that hole. I jumped up and down next to it, and it didn't even ripple.
 
 SCENE: Read: still pool
 KID: I can read my shirt in it. It isn't backwards. ...Shouldn't it be backwards?
@@ -859,7 +863,7 @@ SCENE: Read: sea chest
 KID: "PROPERTY OF WHOEVER GETS THE LID UP."
 
 SCENE: What is: rowboat
-KID: It's a rowboat. They tied it up really tight. Where's it going to go?
+KID: It's a rowboat. They tied it up really tight. That's five different knots.
 
 SCENE: Read: rowboat
 KID: "ROOM FOR" something. The rest of the paint's come off.
@@ -871,7 +875,7 @@ SCENE: Push / Pull: rowboat
 KID: It rocked. ...How'd it rock? It's sitting on dirt.
 
 SCENE: What is: mud sign
-KID: There's a sign in front of the deep mud. It's sinking, too.
+KID: There's a sign in front of the deep mud. There's a taller sign behind it, and it's only the top.
 
 SCENE: Read: mud sign
 KID: "DEEP MUD. WALK FLAT OR NOT AT ALL."
@@ -898,13 +902,13 @@ SCENE: Read: chain
 KID: There isn't anything on the chain. There's a tag.
 
 SCENE: Pull: chain
-KID: I don't think anybody should pull on that.
+KID: It's pulled tight. So something's pulling on the other end. I'm not pulling back.
 
 SCENE: Push: chain
 KID: I'm leaving that right where it is.
 
 SCENE: Open / Use: chain
-KID: No, thank you. That's holding something.
+KID: No, thank you. I don't know what that's holding.
 
 SCENE: What is / Read: tag
 KID: "NO. DO NOT."
@@ -914,17 +918,19 @@ KID: I'm leaving the tag on. People need to read that.
 
 SCENE: What is: bones
 DOUBT: It's just a whale. It's the bones of a big whale. A really, REALLY big... It's a whale, okay?
-SHELL: Those bones are huge! There's somebody living in every single one. Hi! Hi, you guys!
-DEAL: Those are RIBS. You could park a bus in there. You could charge people to park in there!
+SHELL: Those bones are huge! There's a crab living in every single one. Hi! Hi, you guys! ...They've all got their doors shut.
+DEAL: Those are RIBS. You could park a bus in there. ...Something did. It's in there.
 
 SCENE: Push / Pick up: bones
 KID: I'm not touching that. What if it wakes up?
 
 SCENE: What is: the rest of the sea
-KID: That's the rest of the sea. It's just standing there, like a wall. There's a fish looking at me.
+DOUBT: It just stops. It goes up, and it stops. There's got to be a sandbar holding it, like a dam. There HAS to be. I'm not going over there to check.
+SHELL: It's so dark in there. It goes all the way up. Something big went by, and it took a really long time to go by.
+DEAL: I found it! I found the ocean! ...I don't want it. Who do we tell?
 
 SCENE: Push: the rest of the sea
-KID: It's cold, and it's leaning on me. I'm going to stop touching it now.
+KID: It's freezing, and it's leaning on my hand. I'm going to stop touching it now. I'm going to do it really slowly.
 
 
 == Friends ==
@@ -950,7 +956,7 @@ SCENE: Push / Pull: something carried
 KID: I'd better hang on to that.
 
 SCENE: Push / Pull: a person
-KID: That'd be rude. They're all so POLITE here.
+KID: You push grown-ups, and they call your mom.
 
 SCENE: Pick up: a person
 KID: I don't think they'd like that. And I'd hurt my back.
@@ -959,7 +965,7 @@ SCENE: Pick up: something carried
 KID: I've already got it.
 
 SCENE: Open: a person
-KID: They won't open up. Nobody here will. You ask them something, and they tell you about the weather.
+KID: They won't open up. You ask them something, and they tell you about the weather. There isn't any weather.
 
 SCENE: Close: anything
 KID: It's shut already.
@@ -974,7 +980,7 @@ SCENE: Unlock: anything with anything
 KID: There's no lock on it.
 
 SCENE: Fix: a person
-KID: They say they're fine. Everybody here says they're fine.
+KID: They say they're fine. They've all been saying it since we got here. Nobody asked.
 
 SCENE: Fix: anything with anything
 KID: I don't think that'd fix it.
