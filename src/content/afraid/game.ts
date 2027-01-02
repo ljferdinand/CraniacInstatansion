@@ -10,7 +10,7 @@ import * as street from './rooms/street.ts';
 import * as title from './rooms/title.ts';
 import * as worry from './rooms/worry.ts';
 import { rules } from './rules.ts';
-import { ANSEL, GUARD, KIDS, VESPER, WORRALL, open, talk } from './script.ts';
+import { AGAIN, ANSEL, GUARD, KIDS, VESPER, WORRALL, flag, open, talk } from './script.ts';
 import { ansel, biscuit, juniper, pip, vesper, worrall } from './sprites.ts';
 import { tunes } from './tunes.ts';
 import { verbs } from './verbs.ts';
@@ -44,6 +44,7 @@ const rooms: Room[] = [
       thing('ipoBell', [304, 40, 32, 64]),
       thing('bins', [344, 56, 48, 48]),
       thing('gate', [400, 24, 56, 80], { ...way(undefined, 'lockable'), images: [lobby.parts.gateOpen] }),
+      { ...scenery('doorway', [0, 32, 40, 72], [lobby.parts.doorway]), stand: spot(28, 112, 'W') },
       thing('toStreet', [0, 32, 40, 72], way(spot(28, 112, 'W'))),
       thing('tablet', [48, 56, 24, 48]),
       thing('figTree', [80, 24, 40, 80]),
@@ -197,6 +198,8 @@ export const night: Game = {
       { cut: 'lobby', x: 220 },
       { wait: 60 },
       ...cue('The opening', 5),
+      { if: [flag(AGAIN)], then: cue('The opening', 7), else: cue('The opening', 6) },
+      ...cue('The opening', 8),
       { place: 'ansel', room: 'chapel', at: spot(236, 116, 'W') },
       { place: 'worrall', room: 'chapel', at: spot(116, 116, 'E') },
       { cut: 'chapel', x: 160 },
@@ -209,5 +212,10 @@ export const night: Game = {
       talk('whereFrom', 'fear'),
       talk('thePlan', 'pip'),
     ],
+  },
+  moments: {
+    lull: [{ face: 'ego', to: 'S' }, { wait: 30 }, talk('lull')],
+    cameBack: [{ face: 'ego', to: 'S' }, { wait: 30 }, talk('cameBack')],
+    tookBack: [{ wait: 30 }, talk('tookBack')],
   },
 };

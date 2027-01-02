@@ -16,6 +16,10 @@ globe(c, 194, 42);
   c.rect(0, 32, 20, 72, BLACK).stamp(out.rect(0, 58, 18, 8, DARK).toImage(), 1, 35).rect(9.5, 34, 1, 70, BLACK).rect(0, 32, 20, 3, SILVER).rect(19, 32, 1, 72, SILVER).rect(7, 66, 1.5, 12, AMBER).rect(11.5, 66, 1.5, 12, AMBER);
   c.rect(2, 46, 7, 11, YELLOW).rect(3, 48, 5, 1, DARK).rect(3, 50, 4, 1, DARK).rect(3, 52, 5, 1, DARK);
 }
+/** The front door, wide open, with nobody in it. */
+const doorway = c.cut(0, 32, 20, 72);
+doorway.stamp(city(new Canvas(17, 66, BLACK), 60, 3).rect(0, 58, 17, 8, DARK).toImage(), 1.5, 3);
+doorway.rect(1, 3, 1, 69, SILVER).rect(2, 3, 0.5, 69, BLACK).rect(18, 3, 1, 69, SILVER).rect(17.5, 3, 0.5, 69, BLACK).rect(1, 69, 18, 3, LIGHT);
 // The tablet, on a stalk.
 soft(c, 28, 78, 4, 26, [SILVER, MID]);
 soft(c, 24, 57, 12, 23, [DARK, INK]).ramp(25.5, 60, 9, 16, [WHITE, PALE]).text(26, 62, 'HI', TEAL).rect(26, 69, 8, 1, LIGHT).rect(26, 71, 7, 1, LIGHT).rect(26, 73, 6, 2, CYAN);
@@ -88,6 +92,6 @@ c.oval(110, 114, 20, 6, MAROON).oval(110, 114, 19, 5, BRICK).oval(110, 114, 15, 
 // Two small feet, in paint, on the floor. Stand here.
 c.rect(108, 113, 1.5, 3, CREAM).rect(111, 113, 1.5, 3, CREAM);
 export const image = c.toImage();
-export const parts = { gateOpen: gate(true).toImage(), relicOn: relic(1).toImage(), relicHello: relic(2).toImage(), caseOpen: caseOpen.toImage() };
+export const parts = { gateOpen: gate(true).toImage(), relicOn: relic(1).toImage(), relicHello: relic(2).toImage(), caseOpen: caseOpen.toImage(), doorway: doorway.toImage() };
 /** Once somebody has said hello: the case open, the gate open, and two marks on the floor that nobody is standing on. */
 export const after = c.cut(0, 0, 240, 136).stamp(parts.relicHello, 96, 48).stamp(parts.caseOpen, 124, 48).stamp(parts.gateOpen, 200, 24).toImage();

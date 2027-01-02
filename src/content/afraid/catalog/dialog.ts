@@ -20,8 +20,10 @@ const talks: Talk[] = [
   once('arrive', 'point'), once('greet', 'point'),
   // A friend who saw that.
   once('aside', 'point'),
+  // Nobody is playing just now, or somebody is again.
+  always('lull'), always('cameBack'), always('tookBack'),
   // Everybody else: something they noticed, what they say when nobody needs anything from them, and what they say to a thank-you.
-  once('notice', 'point'), always('small'), always('thanked'),
+  once('notice', 'point'), always('small'), always('thanked'), once('atPeace', 'point'),
   // Things that don't work. The first of them isn't supposed to.
   always('noThank'), always('noPickup'), always('noUse'), always('noOpen'), always('noGive'), always('noPush'),
   // The last word.

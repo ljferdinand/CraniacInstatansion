@@ -26,6 +26,9 @@ export const NOTES = ['push', 'open', 'unlock', 'turnon', 'pull', 'close', 'use'
 export const noteLeft = (verb: string) => `left${verb[0].toUpperCase()}${verb.slice(1)}`;
 export const noteFound = (verb: string) => `found${verb[0].toUpperCase()}${verb.slice(1)}`;
 
+/** Set from the start for somebody who has seen a night through before. */
+export const AGAIN = 'again';
+
 export const CRADLE: Spot = { x: 176, y: 114, face: 'S' };
 export const GUARD: Spot = { x: 344, y: 112, face: 'S' };
 export const VESPER: Spot = { x: 176, y: 112, face: 'S' };

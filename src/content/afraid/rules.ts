@@ -28,9 +28,31 @@ const refusesBoth = (thing: string, name: string): Rule[] => ['use', 'give'].map
 // ---- Saying hello ----
 
 /** What the notes on the case ask for: power, the key, and nobody else on the line. */
-export const ready: Cond[] = ['relicOn', 'founderListens', 'cradleCalm'].map((f) => flag(f));
-/** What the kids say once the last of the three is done. */
-export const tally: Step = { if: ready, then: cue('Everything on the notes is done') };
+const TASKS = ['relicOn', 'founderListens', 'cradleCalm'];
+/** All of it is done. */
+export const ready: Cond[] = TASKS.map((f) => flag(f));
+/** Only these of the three are done. */
+const only = (...done: string[]): Cond[] => TASKS.map((f) => flag(f, done.includes(f)));
+/** Somebody comes in, and isn't there. */
+const someone: Step[] = [
+  { cut: 'lobby', x: 160 },
+  { wait: 60 },
+  { state: 'doorway', to: 1 },
+  ...cue('One thing on the notes is done'),
+  { state: 'doorway', to: 0 },
+  { wait: 30 },
+  ...cue('One thing on the notes is done', 2),
+  { back: true },
+  ...cue('One thing on the notes is done', 3),
+];
+/**
+ * What happens as each of the three gets done. The night has somebody else in it, and everybody slowly works out who: whoever is playing. All of it hangs on flags that
+ * were there anyway, so there's nothing more to prove.
+ */
+export const tally: Step = {
+  if: ready, then: cue('Everything on the notes is done'),
+  else: TASKS.flatMap((f): Step[] => [{ if: only(f), then: someone }, { if: only(...TASKS.filter((t) => t !== f)), then: cue('Two things on the notes are done') }]),
+};
 
 const toLobby: Step[] = [
   put('hope', 'lobby', 176, 122, 'E'), put('fear', 'lobby', 200, 126, 'E'), put('pip', 'lobby', 236, 116, 'W'),
@@ -39,6 +61,9 @@ const toLobby: Step[] = [
 const toBarn: Step[] = [put('hope', 'barn', 148, 118, 'E'), put('fear', 'barn', 176, 122, 'E'), put('pal', 'barn', 236, 116, 'W'), { cut: 'barn', x: 160 }];
 /** Nothing that was started tonight goes on without them. */
 const allQuiet: Step[] = [{ set: 'switchOn', to: false }, { set: 'humming', to: false }, { rewind: 'switchClock' }, { state: 'bigSwitch', to: 0 }];
+
+/** Pip stops looking at anybody in the picture. */
+const lookOut: Step[] = [{ wait: 30 }, { face: 'pip', to: 'S' }, { wait: 60 }];
 
 /** Pip says what the computer said in 1987, and stays behind with the guest book. */
 const sayHello: Step[] = [
@@ -72,6 +97,10 @@ const sayHello: Step[] = [
   { cut: 'after', x: 220 },
   { wait: 60 },
   ...cue('The good ending', 8),
+  ...lookOut,
+  ...cue('The good ending', 9),
+  { wait: 60 },
+  ...cue('The good ending', 10),
   { back: true },
 ];
 /** With Pip gone, there's one other person who is staying. */
@@ -112,17 +141,19 @@ const leave = (verb: (typeof NOTES)[number]): Step[] => [
   { set: noteLeft(verb), to: true },
   ...cue(LEFT, NOTES.indexOf(verb) + 2),
   ...cue('Leaving the next one a verb'),
-  { wait: 60 },
+  ...lookOut,
   ...cue('Leaving the next one a verb', 2),
+  { wait: 60 },
+  ...cue('Leaving the next one a verb', 3),
   put('guard', 'roof', 344, 112, 'N'),
   put('pip', 'roof', 372, 114, 'N'),
   { cut: 'roof', x: 320 },
   { state: 'fireworks', to: 1 },
   { wait: 60 },
   { state: 'fireworks', to: 2 },
-  ...cue('Leaving the next one a verb', 3),
-  ...KIDS.map((gone): Step => ({ if: [flag(lost(gone))], then: [{ wait: 60 }, ...cue('Leaving the next one a verb', 4, { as: 'theEnd', blanks: { them: gone } })] })),
-  ...cue('Leaving the next one a verb', 5, { as: 'theEnd' }),
+  ...cue('Leaving the next one a verb', 4),
+  ...KIDS.map((gone): Step => ({ if: [flag(lost(gone))], then: [{ wait: 60 }, ...cue('Leaving the next one a verb', 5, { as: 'theEnd', blanks: { them: gone } })] })),
+  ...cue('Leaving the next one a verb', 6, { as: 'theEnd' }),
 ];
 const OTHERS = Object.keys(VERBS).filter((v) => !['whatis', 'read', 'thank'].includes(v));
 const PAIRED = ['use', 'give', 'unlock'];
@@ -175,6 +206,7 @@ const doors: Rule[] = [
   ]),
   when([flag('gateOpen')], pair('unlock', 'gate', '*', ...cue('Unlock / Use: security gate with anything, once it is open'))),
   pair('unlock', 'gate', '*', ...cue('Unlock / Use: security gate with anything')),
+  when([flag('relicOn')], on('whatis', 'toStreet', ...cue('What is: front door, later on'))),
   ...says('toStreet', 'front door', 'whatis', 'read', 'push pull use'),
   ...says('toLobby', 'way in', 'whatis', 'read'),
   ...says('toGate', 'way to the lobby', 'whatis'),
@@ -195,6 +227,7 @@ const inTheLobby: Rule[] = [
     ...cue('What is / Read: sticky notes', 8))),
   ...says('notes', 'sticky notes', 'pickup pull', 'thank'),
   when(ready, on('whatis', 'relic', ...cue('What is: old computer, once it is time'))),
+  when([flag('relicOn')], on('read', 'relic', ...cue('Read: old computer, once it is on'))),
   ...says('relic', 'old computer', 'whatis', 'read', 'thank'),
   ...any(typing, 'relic', ...cue('Use / Turn on / Push / Open: old computer, too soon')),
   when([flag('relicOn')], pair('use', '*', 'relic', ...cue('Use: anything with old computer, once it is on'))),
@@ -204,6 +237,7 @@ const inTheLobby: Rule[] = [
   ...refusesBoth('guestBook', 'guest book').map((r) => ({ ...r, do: cue('Use / Give: anything with guest book') })),
   ...says('tablet', 'sign-in tablet', 'whatis', 'read', 'use push', 'thank'),
   ...says('figTree', 'fig tree', 'whatis', 'read', 'push pull open pickup', 'thank'),
+  when([flag('founderListens')], on('whatis', 'wallFaces', ...cue('What is: wall of faces, later on'))),
   ...says('wallFaces', 'wall of faces', 'whatis', 'read'),
   ...says('lostBox', 'lost and found', 'whatis', 'read', 'open pickup pull'),
   ...says('ipoBell', 'big brass bell', 'whatis', 'read', 'push pull use', 'thank'),
@@ -286,6 +320,7 @@ const inTheNursery: Rule[] = [
 const onTheRoof: Rule[] = [
   ...says('guardChair', 'folding chair', 'whatis', 'read', 'use push pull open', 'thank'),
   ...says('hives', 'beehives', 'whatis', 'read', 'push pull open pickup', 'thank'),
+  when([flag('cradleCalm')], on('use', 'telescope', ...cue('Use: telescope, later on'))),
   ...says('telescope', 'telescope', 'whatis', 'read', 'use'),
   ...says('city', 'city', 'whatis', 'read'),
   ...says('sky', 'sky', 'whatis', 'read'),

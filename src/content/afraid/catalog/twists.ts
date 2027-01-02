@@ -16,7 +16,7 @@ const inCradle = (id: string, name: string, goal: string, color: number, costume
   id, kind: 'cradle', goals: [goal], words: words(`${name[0].toUpperCase()}${name.slice(1)}`, WORDS),
   actor: { id, name: word('Names of whatever is in the cradle', id), color, voice, traits: ['person'], at: { room: 'nursery', ...CRADLE }, stand: { x: 140, y: 118, face: 'E' }, costume },
   rules: [
-    when([flag('cradleCalm')], on('whatis', id, ...cue('What is: whatever is in the cradle, once it has hung up'))),
+    when([flag('cradleCalm')], on('whatis', id, ...cue('What is: whatever is in the cradle, once it has hung up'), talk('atPeace', id))),
     when([flag('metCradle', false)], on('whatis', id, { set: 'metCradle', to: true }, ...cue('What is: whatever is in the cradle, the first time'), ...cue(`What is: ${name}`))),
     on('whatis', id, ...cue(`What is: ${name}`), talk('small', id)),
     ...says(id, name, 'read', 'push pull', 'open', 'use pickup', 'thank'),

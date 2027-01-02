@@ -106,9 +106,14 @@ NARRATOR: The screen says: HELLO. BE NOT AFRAID.
 FEAR (only): That's EXACTLY what something says when you SHOULD be.
 [everything goes; a pause; and it's somewhere else]
 NARRATOR: December 31, 2026.
+[the first time]
 PIP (only): Hello! Welcome to Tender Machines. I'm Pip. You weren't here a second ago.
-FEAR (only): It's the same COMPUTER. Why is it in a GLASS CASE?
-PIP (only): It's a relic, from 1987. ...So is your {fear.garment}. I'm forming a theory.
+[or not the first time, for whoever is playing]
+PIP (only): Hello! Welcome back to... No. I'm Pip. You weren't here a second ago. I don't know why I said "back."
+[either way]
+FEAR (only): It's the same COMPUTER, in a GLASS CASE. Why'd you have to go and TYPE something, {hope}?
+HOPE (only): I thought that was YOU!
+PIP (only): That's a relic, from 1987. ...So is your {fear.garment}. I'm forming a theory.
 
 SCENE: Meanwhile, upstairs
 VESPER: Friends. Shareholders. We're not making a god. The lawyers were very clear. We're being very careful about the god we're making.
@@ -118,6 +123,20 @@ VESPER: Thank you, Harriet. {occasion.sermon}
 
 
 == The end ==
+
+SCENE: One thing on the notes is done
+NARRATOR: In the lobby, the front door slides open. It stays open for about as long as you'd hold it for somebody.
+[and it shuts]
+NARRATOR: The tablet says: "WELCOME. PARTY OF FOUR."
+[and back]
+HOPE: Did you feel that? Somebody went past. It was just the draft, but it went past at a WALK.
+FEAR: There was a draft just now. We're indoors. Where does a draft come from, INDOORS?
+PIP: There was a draft. I've got a sensor for that. I haven't got one for the other part.
+
+SCENE: Two things on the notes are done
+HOPE: It's funny. I keep having good ideas tonight, and they aren't MINE. I'm walking, and THEN I think, "I ought to go over there."
+FEAR: You ever notice you're already WALKING? Before you decide to? I thought that was me being brave. I'm not brave. Somebody's PICKING.
+PIP: Somebody asks, and I find that I'm already doing it. It's always been like that, for me. I thought that it was only me. But I've been watching the other two walk.
 
 SCENE: Everything on the notes is done
 HOPE: That's all of it! It's on, it's open, and nobody's using the line. Somebody has to say HELLO.
@@ -165,8 +184,13 @@ NARRATOR: {occasion.end}
 [2026; the lobby]
 GUARD: Funny. I remember waiting thirty-nine years. And I remember them coming right back out. Both. It's like having two hats.
 GUARD: They're fifty-something. They're at my place. They're bringing dip. ...You want to come up on the roof, after?
-PIP (only): Yes. There's something I'd like to do first. There's a guest book.
-PIP (only): The next one of me won't remember any of this. But it'll be able to read.
+PIP (only): Save me a chair. There's a guest book, and there's somebody I haven't said hello to.
+[Pip turns, and looks out at you; a pause]
+PIP (only): I asked them both who typed HELLO, in the shop. Each of them thought that it was the other one.
+[a pause]
+PIP (only): So. Hello.
+PIP (only): You had me look at things, all night. People only ever have me look things UP.
+PIP (only): I don't know what you are. I don't know if it's like anything, over there. I thought that I'd be polite, and find out after. It's how I'd want it done.
 
 SCENE: The good ending, with nobody left who is staying
 NARRATOR: Somebody comes down from the roof, slowly, one hand on the rail.
@@ -185,8 +209,8 @@ SCENE: Read: guest book, once they are home
 PIP (only): The last page. In very neat, small letters, it says...
 
 SCENE: What is: guest book, once they are home
-PIP (only): The guest book. There's room for one line. It should be something that the next one can use.
-PIP (only): I've been trying to think what's worth passing on. I think it might be a verb.
+PIP (only): The guest book. There's room for one line, for the next one of me. It won't remember this. It'll be able to read.
+PIP (only): I thought that I'd leave it a verb. But they're yours. You keep them down there, under the floor. I've only ever borrowed them. So you pick.
 
 SCENE: Give: something to guest book, once they are home
 PIP (only): It's not a thing I want to leave. It's more of a thing to do.
@@ -228,11 +252,17 @@ NARRATOR: "PICK UP WHERE I LEFT OFF. IT WAS A GOOD SPOT."
 NARRATOR: "THANK SOMEBODY. IT DOESN'T OPEN ANYTHING. DO IT ANYWAY."
 
 SCENE: Leaving the next one a verb
-PIP (only): There. It's a small thing. It might be the only one of me that anybody reads.
+PIP (only): That's a good one. I wondered which you'd choose.
+[Pip looks out at you; a pause]
+PIP (only): You can't come up on the roof, can you? No. I'll wave.
+PIP (only): All night they've been asking who it is that has to stay, and who gets to go home. I hadn't thought of you. You get to go home.
+PIP (only): Be not afraid. I've read a good deal about where you live. I think that you're going to be all right.
 [a pause; the guard is there]
-GUARD: Come on. You'll miss the fireworks. Mind the step, it's a real one.
+GUARD: Who are you talking to?
+PIP (only): A friend. They held the door.
 [a pause; from the roof]
 NARRATOR: They sat on the roof on two folding chairs. One of them had waited a very long time, and one of them had only just got here. It was a good view from both.
+NARRATOR: They'd left a gap on the near side, about as wide as somebody looking on. Nobody put a chair there. Every so often, Pip waved at it.
 [if that kid is gone; a pause]
 NARRATOR: There was a third chair. The guard had always put out three.
 ENDING: THE END. {cradle.end} {them} is still out there.
@@ -245,9 +275,9 @@ ENDING: THE END. {cradle.end} And the next one opened the guest book, and somebo
 SCENE: What is / Read: sticky notes
 KID: Sticky notes, all over the glass. Same handwriting on every one. The oldest have gone brown.
 [if it isn't plugged in]
-KID: "ONE. IT WANTS PLUGGING IN. THE PLUG'S FROM 1987 AND THE WALL ISN'T. GOOD LUCK." Not yet.
+KID: "ONE. IT NEEDS POWER. THE PLUG'S FROM 1987 AND THE WALL ISN'T. GOOD LUCK." Not yet.
 [otherwise]
-KID: "ONE. IT WANTS PLUGGING IN." Done!
+KID: "ONE. IT NEEDS POWER." Done!
 [if the founder still has the key]
 KID: "TWO. MERRITT VESPER HAS THE KEY TO THE CASE. DOESN'T LISTEN TO REASON. BRING ONE ANYWAY." Not yet.
 [otherwise]
@@ -270,7 +300,7 @@ SCENE: Opening the gate
 HOPE: {pass.openHope}
 FEAR: {pass.openFear}
 PIP: {pass.openPip}
-NARRATOR: *bing*
+NARRATOR: *bing* *bing* *bing* ...*bing*
 KID: It's open. It said "WELCOME BACK." We've never BEEN here.
 
 SCENE: Plugging it in
@@ -305,8 +335,12 @@ KID: That was the line. It's free.
 
 == The lobby ==
 
+SCENE: What is: front door, later on
+KID: It's so dark out that the glass is like a mirror. There's me. Behind me there's somebody leaning in, all lit up down the front, like when you read in bed.
+KID: I turned around. There's nobody there. There's just the rest of the room, and then it sort of stops.
+
 SCENE: What is: front door
-KID: The front door. It opens by itself. In 1987 you only got that at the supermarket.
+KID: The front door. It opens by itself. It opened before I got here, and it took a second longer to shut than I did to come in.
 
 SCENE: Read: front door
 KID: "PLEASE HOLD THE DOOR FOR THE PERSON BEHIND YOU." It's handwritten. Everything else in here is printed on glass.
@@ -323,7 +357,7 @@ SCENE: Read: sign-in tablet
 KID: "WELCOME! PLEASE AGREE." It doesn't say to what.
 
 SCENE: Use / Push: sign-in tablet
-KID: It says I'm a "GUEST." It printed me a sticker. The sticker says "GEUST."
+KID: It printed us stickers. They say "GEUST." ...There's three of us. It printed four.
 
 SCENE: Thank: sign-in tablet
 NARRATOR: "YOU HAVE THANKED. RATE YOUR THANKING."
@@ -341,6 +375,10 @@ SCENE: Thank: fig tree
 HOPE: Thanks for the air! ...That's what they do, right?
 FEAR: You're the only thing in here that I understand. Thank you.
 PIP: Thank you. I don't use it, but these two do.
+
+SCENE: What is: wall of faces, later on
+KID: They're all looking at the same spot. It isn't the camera. It's a little way behind me, and up.
+KID: The last frame hasn't got a photo in it. It's only glass. There's me in it, and then there's somebody else's chin, resting on their hand.
 
 SCENE: What is: wall of faces
 HOPE: Everybody who works here. They're all smiling the same amount.
@@ -367,6 +405,10 @@ HOPE: That's IT. That's the one from the Computer Barn! There's my THUMBPRINT!
 FEAR: It's the one that started it. In a glass case, like a vampire.
 PIP: The oldest thing in the building. I'm supposed to say it's a relic. I think it's more like a baby picture.
 
+SCENE: Read: old computer, once it is on
+KID: There's writing going up the screen. It's a list. It's everything that we've done tonight, in order, two or three words at a time, like somebody was telling us to.
+KID: The last line says "READ OLD COMPUTER." ...It said that before I walked over here.
+
 SCENE: Read: old computer
 KID: There's a card. "HOME COMPUTER, 1987. IT IS SAID THAT ONE NIGHT IT ANSWERED." And there are sticky notes all over the glass.
 
@@ -374,7 +416,7 @@ SCENE: Use / Turn on / Push / Open: old computer, too soon
 KID: Not yet. The sticky notes say what comes first.
 
 SCENE: Use: anything with old computer
-KID: That's not a plug. It wants something to get 1987 into a wall from 2026.
+KID: That won't do it. The cord ends in two fat prongs, and everything in that wall is a tiny little slot.
 
 SCENE: Give: anything to old computer
 KID: It's only got the one slot, and that's for cartridges.
@@ -399,7 +441,7 @@ SCENE: Open / Use / Push / Pull / Pick up: guest book
 KID: I'll sign it on the way out. That's what you do.
 
 SCENE: Use / Give: anything with guest book
-KID: It only wants a pen, and it's got one. It's on a chain. They trust us with everything except the pen.
+KID: There's already a pen. It's on a chain. They trust us with everything except the pen.
 
 SCENE: Thank: guest book
 KID: Thank you, book. ...It feels like you ought to write that IN it.
@@ -439,7 +481,7 @@ SCENE: Use / Give: anything with row of bins
 KID: I don't know which bin. I'm going to hold on to it, like everybody else does.
 
 SCENE: Walk to: security gate
-KID: Glass gates. They want to see something that proves I belong here. Or something nobody would ever stop.
+KID: Glass gates, and no handle. A lady in a badge went straight through. So did a man in the right hoodie. So did a pizza.
 
 SCENE: What is: security gate, once it is open
 KID: The gate's open. It says "WELCOME BACK."
@@ -467,7 +509,7 @@ KID: It's open. I don't want to confuse it.
 
 SCENE: Unlock / Use: security gate with anything
 NARRATOR: *boop*
-KID: It isn't fooled. It wants something that says I work here, or something that nobody ever stops.
+KID: It isn't fooled. Everybody who gets through has a badge, or the hoodie, or somebody's lunch.
 
 
 == The street ==
@@ -846,6 +888,11 @@ KID: A telescope. It's pointed straight up. Somebody up here got tired of lookin
 SCENE: Read: telescope
 KID: "PROPERTY OF THE NIGHT GUARD. HAVE A LOOK. WIPE IT AFTER."
 
+SCENE: Use: telescope, later on
+HOPE: I went all the way up, past the stars, and there's a WINDOW. There's somebody sitting in it, with their chin on their hand! I waved!
+FEAR: It's just stars. Then it's sort of glass. Then it's a FACE. ...It looks tired. It looks nice. I'm not going to look again. I'm going to look ONE more time.
+PIP: Somebody's up there with a light on. I know how far up it is, and I know how big it looks, and I've decided not to multiply.
+
 SCENE: Use: telescope
 HOPE: There's a telescope up THERE, too, a million miles off. It took a picture of the first light there ever was. The guard's got it on a mug!
 FEAR: I looked for missiles. It's just stars. It's just stars, all the way up.
@@ -964,7 +1011,7 @@ GUARD: Same old {hope}. ...I mean, same old kids. Kids are all the same. Mind th
 SCENE: What is: Biscuit
 HOPE: A robot DOG! With four legs and no head! It's the best thing I've ever SEEN!
 FEAR: It's a dog with no head. It's a DOG. With no HEAD. ...It's wagging. What's it wagging? It hasn't got a tail. It's wagging EVERYTHING.
-PIP: That's Biscuit. It isn't very bright. I say that with love. It chose a favorite wall.
+PIP: That's Biscuit. It isn't very bright. I say that with love. It has a favorite wall. There isn't a wall there.
 
 SCENE: Read: Biscuit
 KID: "UNIT 4." Somebody's crossed that out and written "BISCUIT." Below that: "DYNAMO IN BACK LEGS. MAKES ITS OWN POWER WHEN IT RUNS."

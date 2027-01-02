@@ -194,6 +194,7 @@ export function fill(game: Game, casting: Cast): Game {
     ...(pieces ? { pieces: walk(pieces) as Game['pieces'] } : {}),
     ...(game.clocks ? { clocks: walk(game.clocks) as Game['clocks'] } : {}),
     start: walk(game.start) as Game['start'],
+    ...(game.moments ? { moments: walk(game.moments) as Game['moments'] } : {}),
     actors: game.actors.map(({ castAs, asIs, ...a }) => {
       const part = cast[castAs?.role ?? a.id];
       if (part && castAs?.later) return { ...a, costume: older(part, castAs.later) };
