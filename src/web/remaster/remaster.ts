@@ -9,14 +9,14 @@ import jerseyBig from '@fontsource/jersey-15/files/jersey-15-latin-400-normal.wo
 import { actorRoom, inPlace, inventory } from '../../core/logic.ts';
 import { DOOMED, type World, pose } from '../../core/world.ts';
 import { PALETTE, ROOM_TOP, colorOf } from '../../format/screen.ts';
-import type { Page, View } from '../view.ts';
+import type { Deck, Page, View } from '../view.ts';
 import { effectsOf } from './effects.ts';
 import { creatureOf } from './pixel/creatures.ts';
 import { Live, type Sheet, sheet } from './pixel/live.ts';
 import { picture } from './pixel/old.ts';
 import { S, STUFF } from './pixel/paint.ts';
 import script from './pixel/painter.worker';
-import { ROOM, ROW, type Spot, board, lastRow, panel, pointer, spotAt } from './pixel/panel.ts';
+import { ROOM, ROW, type Spot, bigKey, bigThing, bigWord, board, lastRow, panel, pointer, spotAt } from './pixel/panel.ts';
 import type { Light } from './pixel/rooms/art.ts';
 import { artsOf } from './pixel/rooms/index.ts';
 import { Studio } from './pixel/studio.ts';
@@ -37,6 +37,17 @@ const SMALL = 620;
 
 export class Remastered implements View {
   readonly sound = new Score();
+  /** The picture and the marquee stay. The keys and the case become buttons. */
+  readonly deck: Deck = {
+    rows: 152,
+    top: 0,
+    key: (name, names, look, down, w, h) => {
+      const dot = Math.max(1, Math.floor(Math.min(w / bigWord(names), h / 42)));
+      return bigKey(name, look, down, Math.round(w / dot), Math.round(h / dot));
+    },
+    thing: bigThing,
+    click: () => this.sound.effect('click'),
+  };
   /** What's on the page, and the small screen behind it. */
   private readonly canvas = document.createElement('canvas');
   private readonly out = this.canvas.getContext('2d', { alpha: false })!;
