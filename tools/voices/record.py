@@ -3,26 +3,36 @@ Records every line that has no recording yet, with Qwen3-TTS copying the voices 
 
   python tools/voices/record.py drivein [--named] [--minutes 30] [--who crumb,pell]
 
+`npm run voices -- update` does this for you, and everything before and after it.
+
 A line whose words changed has a new name, so only those are recorded again. Every take is listened to by a speech recognizer, which also says where
 to cut a line that is shown in two pages. What it couldn't make out after three takes is listed in recordings/<game>/check.txt.
 """
-import argparse, glob, json, os, re, time, warnings
+import argparse, contextlib, glob, io, json, os, re, time, warnings
 warnings.filterwarnings('ignore')
 import librosa, numpy as np, sherpa_onnx, soundfile as sf, torch
-from qwen_tts import Qwen3TTSModel
+# It complains about a speedup that isn't made for Macs.
+with contextlib.redirect_stdout(io.StringIO()): from qwen_tts import Qwen3TTSModel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RATE = 24000
 MOODS = ['plain', 'big', 'hushed']
-# How the recognizer and the voice need names spelled.
-SOUNDS = {'lupe': 'Loopay', 'rafi': 'Rahfee', 'pell': 'Pell'}
-SAID = {'loopay': 'lupe', 'loopy': 'lupe', 'rahfee': 'rafi', 'raffi': 'rafi', 'raffie': 'rafi'}
+# How the voice needs names spelled, and what the recognizer may write down when it hears them.
+SOUNDS, SAID = {}, {}
+for row in open(f'{HERE}/sounds.txt', encoding='utf8'):
+    if '=' not in row or row.startswith('#'): continue
+    word, sounds = row.split('=', 1); sounds = [x.strip() for x in sounds.split(',')]
+    SOUNDS[word.strip().lower()] = sounds[0]; SAID.update({x.lower(): word.strip().lower() for x in sounds})
 
 ap = argparse.ArgumentParser()
 ap.add_argument('game'); ap.add_argument('--minutes', type=float, default=1e9); ap.add_argument('--who'); ap.add_argument('--named', action='store_true')
-ap.add_argument('--batch', type=int, default=16); ap.add_argument('--limit', type=int)
-ap.add_argument('--model', default='Qwen/Qwen3-TTS-12Hz-1.7B-Base'); ap.add_argument('--ears', default='vendor/parakeet')
+ap.add_argument('--batch', type=int); ap.add_argument('--limit', type=int)
+ap.add_argument('--model', default='vendor/qwen' if os.path.exists('vendor/qwen/config.json') else 'Qwen/Qwen3-TTS-12Hz-1.7B-Base'); ap.add_argument('--ears', default='vendor/parakeet')
 ap.add_argument('--out', default='recordings'); ap.add_argument('--recut', action='store_true', help='only check where long lines were cut')
+
+def sayable(text):
+    """Whether there are words in it, and not only *stage noises*."""
+    return bool(words(re.sub(r'\*[^*]*\*', ' ', text)))
 
 def mood(text):
     loud = len(re.findall(r"\b[A-Z][A-Z']{2,}\b", text)) + text.count('!')
@@ -140,12 +150,20 @@ def main():
     lines = json.load(open(f'build/sheets/{a.game}/lines.json'))
     path = lambda who, name: f'{a.out}/{a.game}/{who}/{name}.flac'
     who = a.who and a.who.split(',')
+    a.batch = a.batch or (12 if device == 'mps' else 16)
+    # Moods picked by hand, on the listening page.
+    picked = json.load(open(f'{a.out}/{a.game}/moods.json')) if os.path.exists(f'{a.out}/{a.game}/moods.json') else {}
     if a.recut: return recut([l for l in lines if not who or l['who'] in who], path, Ears(a.ears, torch.get_num_threads()))
-    todo = [l for l in lines if (a.named or not l['named']) and (not who or l['who'] in who) and any(p['name'] and not os.path.exists(path(l['who'], p['name'])) for p in l['pages'])]
-    todo = [l for l in todo if words(spoken(' '.join(p['text'] for p in l['pages'])))]
+    todo = [l for l in lines if (a.named or not l['named']) and (not who or l['who'] in who) and any(p['name'] and sayable(p['text']) and not os.path.exists(path(l['who'], p['name'])) for p in l['pages'])]
     if a.limit: todo = todo[:a.limit]
     print(f'{len(todo)} lines to record on {device}', flush=True)
     if not todo: return
+    # What was hard to make out last time gets another chance.
+    unclear = f'{a.out}/{a.game}/check.txt'
+    if os.path.exists(unclear):
+        again = tuple(f"{l['who']} | {' '.join(p['text'] for p in l['pages'])} | " for l in todo)
+        keep = [row for row in open(unclear, encoding='utf8') if not row.startswith(again)]
+        open(unclear, 'w', encoding='utf8').writelines(keep)
     model = Qwen3TTSModel.from_pretrained(a.model, device_map=device, dtype=torch.bfloat16 if device != 'mps' else torch.float16)
     ears = Ears(a.ears, torch.get_num_threads())
     prompts = {}
@@ -156,7 +174,7 @@ def main():
         l['text'] = ' '.join(p['text'] for p in l['pages'])
         # Spoken backwards: said forwards, and then turned around.
         l['flip'] = len(l['pages']) == 1 and bool(re.match(r'[.!?][a-z]', l['text']))
-        l['say'] = spoken(l['text'][::-1] if l['flip'] else l['text']); l['mood'] = mood(l['text']); l['best'] = None; l['tries'] = 0
+        l['say'] = spoken(l['text'][::-1] if l['flip'] else l['text']); l['mood'] = next((MOODS.index(picked[k]) for k in (f"{l['who']}/{p['name']}" for p in l['pages']) if k in picked), mood(l['text'])); l['best'] = None; l['tries'] = 0
     # Lines of about the same length go together, so that none of them waits for another.
     groups = [todo[i:i + a.batch * 40] for i in range(0, len(todo), a.batch * 40)]
     done = made = 0
@@ -184,10 +202,10 @@ def main():
                 pages = [p for p in l['pages']]
                 ends = [0] + cut(y, [p['text'] for p in pages], want, h, at) + [len(y)]
                 for p, s, e in zip(pages, ends, ends[1:]):
-                    if not p['name'] or not words(re.sub(r'\*[^*]*\*', ' ', p['text'])): continue
+                    if not p['name'] or not sayable(p['text']): continue
                     # A page that another line has too keeps its first recording.
                     if not os.path.exists(path(l['who'], p['name'])): save(path(l['who'], p['name']), y[s:max(e, s + 480)])
-                if score > max(1, len(want) * 0.12): open(f'{a.out}/{a.game}/check.txt', 'a').write(f"{l['who']} | {l['text']} | {' '.join(w for w, _ in h)}\n")
+                if score > max(1, len(want) * 0.12): open(f'{a.out}/{a.game}/check.txt', 'a', encoding='utf8').write(f"{l['who']} | {l['text']} | {' '.join(w for w, _ in h)}\n")
                 l['best'] = None; done += 1
             queue = sorted(queue + again, key=lambda l: len(l['say']))
             spent = time.time() - t0

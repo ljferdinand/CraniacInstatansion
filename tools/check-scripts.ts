@@ -1,6 +1,6 @@
 /**
  * Reads the scripts and lists everything that's wrong with them, by file and line: npm run check:scripts
- * The builds do the quick half of this first, and stop if there is anything.
+ * The builds do the quick half of this first, and stop if there is anything. Name a scenario to have only its nights looked at, which is quicker.
  */
 import { recast } from '../src/cast/cast.ts';
 import { FILES, type File } from '../src/content/scripts.ts';
@@ -28,9 +28,10 @@ export function stopOnMistakes(): void {
 }
 
 /** Whatever is left turns up once enough nights are put together. Finds the line it's about by the blank it mentions. */
-function onNights(): string[] {
+function onNights(only?: string): string[] {
   const all = new Set<string>();
   for (const { scenario } of shows) {
+    if (only && scenario.base.id !== only) continue;
     for (let i = 0; i < 100; i++) {
       const seed = `S${i}`;
       try {
@@ -49,7 +50,7 @@ function onNights(): string[] {
 
 if (process.argv[1] === import.meta.filename) {
   const all = found();
-  if (!all.length) all.push(...onNights());
+  if (!all.length) all.push(...onNights(process.argv[2]));
   if (all.length) {
     console.error(all.join('\n'));
     process.exit(1);
