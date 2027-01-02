@@ -66,7 +66,7 @@ name: the clerk
 order: When somebody pays the bill, sir. You can't leave an ocean running for sixty years and not expect a letter.
 hush: I haven't said a word. I've filed it. ...I can hear it, though, sir. Under the desk. I've stopped taking my shoes off.
 hello: Good evening. Slack Harbor? You are sixty years behind on your water. It's been shut off at the main. All of it.
-excuse: It's nothing personal. I turned off a river once. They wrote me a very nice letter, and then they stopped writing.
+excuse: It's nothing personal. I turned off a river once. They wrote me a very nice letter, and then they stopped.
 seenDoubt: They turned off the SEA? Because nobody paid the BILL? ...I kept saying there'd be a normal explanation. I want a different one.
 seenShell: Hi. Have you been out here by yourself this whole time? In the dark? ...What did you do with all the fish?
 seenDeal: Sixty YEARS? And nobody even asked for a discount?

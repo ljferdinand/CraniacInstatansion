@@ -489,7 +489,9 @@ SCENE: What is: gift shop window
 KID: They've got ships in bottles, and sand in bottles, and a bottle in a bottle. "EVERYTHING FROM THE SEA." Well, yeah. It's all anybody's got left.
 
 SCENE: What is: street lamp
-KID: There's a line painted on that lamp post. "HIGH WATER." It's way up over my head. I'd be drowned. So would my dad.
+DOUBT: There's a line painted on that lamp post. "HIGH WATER." It's way up over my head. I'd be drowned. So would my dad.
+SHELL: There's a line painted on that lamp post. "HIGH WATER." It's way up over my head. That'd be nice.
+DEAL: There's a line painted on that lamp post. "HIGH WATER." It's way up over my head. I'd be drowned. So would my dad.
 
 SCENE: Turn off: street lamp
 KID: It's really dark without it. Leave it on.

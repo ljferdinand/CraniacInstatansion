@@ -209,7 +209,9 @@ thanks: I looked it up. A glowworm's really a beetle. So that was beetles. We go
 == Birthday candles ==
 
 SCENE: What is: birthday candles
-KID: They're the trick kind that won't blow out. My brother got those once. He cried when the house burned down.
+DOUBT: They're the trick kind that won't blow out. My brother got those once. He cried when the house burned down.
+SHELL: They're the trick kind that won't blow out. We could never get ours to light in the first place.
+DEAL: They're the trick kind that won't blow out. My brother got those once. He cried when the house burned down.
 
 SCENE: Read: birthday candles
 KID: "BURNS ONCE. BURNS WELL. MAKE A WISH."
@@ -243,7 +245,9 @@ fixDeal: *thup* Ha! Fifty bucks at the boatyard, and we did it with a CORK!
 == Pack of gum ==
 
 SCENE: What is: pack of gum
-KID: It's a pack of gum. It's the kind that never comes off of anything. We had to leave my aunt at the movies.
+DOUBT: It's a pack of gum. It's the kind that never comes off of anything. We had to leave my aunt at the movies.
+SHELL: It's a pack of gum. It's the kind that never comes off of anything. I put some on a rock once. It's still there. So's my cousin.
+DEAL: It's a pack of gum. It's the kind that never comes off of anything. We had to leave my aunt at the movies.
 
 SCENE: Read: pack of gum
 KID: "STICKS TO EVERYTHING. CHEW IT ONCE, AND IT'S CHEWED."

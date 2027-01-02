@@ -35,7 +35,7 @@ DOUBT: They keep saying it's fine. The OCEAN is gone, and that lady asked me if 
 
 REACTION: sizeUp, point
 [talking to doubt]
-SHELL: That's {doubt}, in {doubt.wearing}. {doubt} didn't believe in Santa when we were FOUR. {doubt} told everybody.
+SHELL: That's {doubt}, in {doubt.wearing}. {doubt} didn't believe in Santa in KINDERGARTEN. {doubt} told everybody.
 DEAL: That's {doubt}, in {doubt.wearing}. Ask {doubt} anything. Go on. You'll be here all night.
 
 REACTION: sizeUp, point
@@ -261,7 +261,7 @@ DEAL: We've got a sea, and nothing to float on it! Somebody fix that FERRY!
 REACTION: chat, point
 [if seaFree; if belowCalm; if not lampLit]
 DOUBT: That plaque says to light the lamp, so it can find its way home. It's a sea. It hasn't got EYES. ...We'd better light it, though.
-SHELL: It's so dark out there. My mom leaves the porch light on for us. She left it on for my dad for a whole year.
+DOUBT: It's really dark out there. My mom leaves the porch light on. She left it on for my dad for a whole year.
 DEAL: All that's left is that lamp! Somebody find something shiny! Come ON!
 
 REACTION: chat, point
@@ -298,6 +298,19 @@ DEAL: Everybody in this town wants something. Did you notice? They all keep look
 DEAL: I asked what they'd take for the lighthouse. They said they'd think about it!
 DEAL: Nobody here'll say "ocean." They say "out there." My uncle does that about jail.
 DEAL: I've got a nickel, and a button, and a ticket home. You want to buy a ticket home?
+
+REACTION: chat, point
+DOUBT: The bus driver asked how old we were. {shell} said "sixty." The driver laughed. I laughed. {shell} didn't.
+DOUBT: I've known {shell} since kindergarten. I've never been over to the house. ...Huh.
+SHELL: It's Tuesday? ...I was supposed to call my dad on Sunday.
+SHELL: My dad and I aren't talking. He didn't want me to move out.
+SHELL: My dad said I was too young to live by myself. I'm SIXTY.
+SHELL: I've been in fourth grade a lot.
+SHELL: {doubt} went forty seconds without breathing. I did, too, but I got bored and stopped.
+SHELL: My old bed used to snap shut by itself. My dad said you get used to it.
+SHELL: Everybody here's always drying off. You're only going to get wet again.
+SHELL: There's a light, way out there. My dad always leaves one on. ...It's probably a boat.
+DEAL: {shell} gets the senior discount at the movies! They just GIVE it! I've been trying that for YEARS!
 
 REACTION: jab, point
 DOUBT: You were leaning. I straightened you out.
