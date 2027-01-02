@@ -61,6 +61,11 @@ test('nobody can say HELLO until the notes are done, and then only somebody who 
   assert.equal(world.state.ended, null);
 });
 
+test('the guest book can be reached, however wide the guard is', () => {
+  // In these two nights the guard used to stand right in front of it.
+  for (const seed of ['GN8SF', '36MB9']) assert.equal(act(night(seed, scenario).game, night(seed, scenario).solution.moves!).state.ending, 'theEnd', seed);
+});
+
 test('no doom is a false alarm', () => {
   const p = plan(scenario, 'K7Q2M');
   assert.equal(solve(assemble(scenario, { ...p, endings: [] }), { pastDoom: true }).falseAlarm, null);

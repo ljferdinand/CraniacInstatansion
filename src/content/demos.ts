@@ -1,6 +1,6 @@
 /** Nights the game can play by itself, to show one way to win and everything that can go wrong. */
 import { newSeed, recast } from '../cast/cast.ts';
-import { play, settle } from '../core/autoplay.ts';
+import { OutOfSight, play, settle } from '../core/autoplay.ts';
 import type { Move } from '../core/solver.ts';
 import { World } from '../core/world.ts';
 import type { Scenario } from '../generator/catalog.ts';
@@ -31,14 +31,20 @@ export const demoNames = (scenario: Scenario): Map<string, string> => new Map<st
 
 /**
  * Deals a new night along with the moves that win it. Those are worked out without the bad endings, and about one time in five they
- * would walk into one, so this plays them through and deals again if they do.
+ * would walk into one, so this plays them through and deals again if they do. So it does if they can't be clicked: they may use something
+ * from where it lies on somebody at the other end of the room, where a person would pick it up first.
  */
 export function freshDemo(scenario: Scenario): Run {
   for (;;) {
     const run = generate(scenario, newSeed());
     const world = new World(recast(run.game, run.seed));
     settle(world);
-    for (const move of run.solution.moves!) if (!world.state.ended) play(world, move);
+    try {
+      for (const move of run.solution.moves!) if (!world.state.ended) play(world, move);
+    } catch (e) {
+      if (e instanceof OutOfSight) continue;
+      throw e;
+    }
     if (world.state.ending === 'theEnd') return run;
   }
 }
