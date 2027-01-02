@@ -43,7 +43,7 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | What is (look) | Right click |
 | Switch kids | The verb New kid |
 | Turn music off, or make people speak, babble or keep quiet | The buttons under the game, or **Settings** (browser only) |
-| Switch the Drive-In, Dredge Hill or Low Tide between Original and Remastered | **Settings**: the gear, or `Esc` (browser only) |
+| Switch the Drive-In, Dredge Hill, Low Tide or Chiaroscuro between Original and Remastered | **Settings**: the gear, or `Esc` (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
 **With fingers** (browser only), the verbs and what you're carrying become large buttons next to the picture, in the original look and in the remasters.
@@ -77,14 +77,14 @@ catalog, run `npm run build:demos` to work the demos out again, or `npm run buil
 
 ## The remasters
 
-Drive-In of the Damned, The House on Dredge Hill and Low Tide can also be played as high resolution pixel art: four dots for every one the original has, every place and person redrawn, people who move
+Drive-In of the Damned, The House on Dredge Hill, Low Tide and Chiaroscuro can also be played as high resolution pixel art: four dots for every one the original has, every place and person redrawn, people who move
 like the real people they were traced from, word balloons, a band instead of a sound chip, voices with a modeled throat, footsteps and weather. It is the
 same game underneath, so the nights, puzzles, lines, endings and saves are the same too. Pick it on the cover, or switch in **Settings** at any moment: the
 night carries on from exactly where it was. It is for the browser only.
 
 It lives in `src/web/remaster`:
 
-- `pixel/` has the painter, which knows color ramps, textures and lamps but no smooth edges, and everything painted with it: `rooms/` (the house is in `rooms/dredge/`, Slack Harbor in `rooms/lowtide/`), `things.ts`,
+- `pixel/` has the painter, which knows color ramps, textures and lamps but no smooth edges, and everything painted with it: `rooms/` (the house is in `rooms/dredge/`, Slack Harbor in `rooms/lowtide/`, the Abbey in `rooms/chiaroscuro/`), `things.ts`,
   `creatures.ts` for whoever isn't a person, the panel and the balloons. A place is painted once, on a thread of its own, and lamps, flies and flames are drawn over it for every picture.
 - `roto/` has the people: `motion.ts` is the recorded motion, and `figure.ts` draws anybody in any frame of it. [Its README](src/web/remaster/roto/README.md)
   says where the recordings come from.
@@ -159,7 +159,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
-| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is the remastered Drive-In, Dredge Hill and Low Tide: `pixel/`, `roto/` and `sound/` |
+| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is the remastered Drive-In, Dredge Hill, Low Tide and Chiaroscuro: `pixel/`, `roto/` and `sound/` |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
 | `src/scumm` | The ScummVM exporter |
 

@@ -434,5 +434,66 @@ export const cuts: Record<string, (s: Skull) => void> = {
       const far = 11.4 + chance(n, 1, 5) * 3; s.ball(x * far * 1.06, 15.6 + up * (far + 1), -2 + z * far * 0.92 - d * Math.max(0, 0.6 - up), 4 + chance(n, 2, 5) * 1.6, c);
     }
   },
+
+  // ---- The abbey ----
+
+  prophet(s) {
+    // It was short when the clock stopped. It didn't take the hint.
+    const w = combed(s.k, '#eceaf0', 43, { streaks: 30, shine: 0 });
+    s.shell(hairline((d, a, v, sn, c) => { if (v > 17.6 - Math.cos(a * 6.28) * 1.4) { d.gone = true; return; } w(d, a, v, sn, c); }, { fringe: 26, sides: 9, nape: 3 }), { grow: 1.5, from: 2, to: 19, part: PART.hair });
+    for (const d of [-1, 1]) hang(s, d * 9, 14, -2, 15, [2.2, 3, 2.6, 0.5], w, { out: d * 0.6, back: -1.5 });
+    hang(s, 0, 12, -9.6, 15, [6, 7, 6, 2], w, { back: -0.6 });
+    s.shell((d, a, v, sn, c) => { const t = Math.abs(a) * 360; if (v > (t < 18 ? 3.4 : t < 46 ? 4.6 + (t - 18) * 0.17 : 12) || t > 98) { d.gone = true; return; } w(d, a, v, sn, c); if (v > 3 && t < 18) d.tone -= 1; }, { grow: 1.8, from: -2, to: 13 });
+    const l = combed(s.k, '#eceaf0', 44, { streaks: 9, along: 2, shine: 0.35 });
+    for (const [x, long, wide, z] of [[-4.6, 15, 3, 5.4], [4.6, 15, 3, 5.4], [-2.2, 22, 3.2, 6.6], [2.4, 21, 3.2, 6.6], [0, 27, 3.6, 7.4]]) hang(s, x, 1.6, z, long, [wide, wide * 1.1, wide * 0.9, 0.4], l, { out: -x * 0.4, back: 1, flat: 0.6 });
+    for (const d of [-1, 1]) s.lock([[d * 0.4, 5.6, 9.4], [d * 3, 5, 9], [d * 5.4, 2.6, 7.6]], [1, 1.3, 0.3], l, 0.7);
+  },
+  haystack(s) {
+    const c = curly(s.k, '#3c2a30', 47, 1.1);
+    cap(s, '#3c2a30', { fringe: 18, sides: 8, nape: 2 }, 1.8, 47, c);
+    for (const d of [-1, 1]) for (const [h, z] of [[12, -1], [7.4, -3], [3.4, -5]]) s.ball(d * 10, h, z, 3.4, c);
+    const { f, k } = s;
+    const [straw, band] = [k.mat('#dcb860'), k.mat('#4c8c50')];
+    const ring = (h: number, r: number, v: number): Ring => ({ at: s.at(0, h, -1.4), side: mul(f.side, r), out: mul(f.out, r), v });
+    // Somebody has been sleeping in it, and not a person.
+    k.r.tube([ring(18.4, 10.6, 0), ring(18, 19, 0.16), ring(16.4, 24.5, 0.3), ring(17.2, 24.8, 0.34), ring(19.6, 18, 0.46), ring(20.2, 11, 0.56), ring(26.4, 10, 0.78), ring(29.4, 6.6, 0.92), ring(30, 0.1, 1)], (d, a, v) => {
+      d.mat = v > 0.56 && v < 0.67 ? band : straw;
+      if (d.mat === straw) d.tone += (Math.floor(a * 84) + Math.floor(v * 40)) % 2 ? 0.55 : -0.55;
+      if (v < 0.3) d.tone -= 1.8;
+      if (v > 0.3 && v < 0.35 && chance(Math.floor(a * 70), 1, 5) > 0.72) d.gone = true;
+    }, PART.brim);
+    for (const [x, z, t] of [[7, 7, 5], [9, 4, 3]]) s.lock([[x, 22.6, z], [x + t * 0.7, 25, z + 1], [x + t, 28.6, z]], [0.6, 1.8, 0.2], k.plain('#74ac54', 0), 0.4, f.out, PART.brim);
+  },
+  shuttle(s) {
+    const c = combed(s.k, '#e6e2f0', 51, { streaks: 26 });
+    cap(s, '#e6e2f0', { fringe: 20, sides: 11, nape: 6, rag: 0.5, part: -1 }, 1.4, 51, c);
+    s.ball(0, 26.6, -5.6, [6.2, 5.4, 5.8], (d, a, v, sn, cc) => { c(d, a, v, sn, cc); d.tone += Math.sin(a * 19 + v * 10) > 0.3 ? 0.8 : -0.9; });
+    // What a hairpin would be if it had work to do.
+    s.lock([[-9.6, 24, -5], [-5, 26, -3.4], [0, 27.6, -2], [5, 29.2, -3.4], [9.8, 30.8, -5]], [0.2, 1.3, 1.5, 1.3, 0.2], s.k.plain(DYE.gold, 0.4), 0.6, s.f.out, PART.extra);
+    for (const d of [-1, 1]) s.lock([[d * 8.4, 17, 4], [d * 9.9, 11.6, 3], [d * 9, 6.6, 4]], [1.2, 0.9, 0.2], c, 0.6);
+  },
+  pushback(s) {
+    const c = combed(s.k, '#6c4430', 53, { streaks: 20 });
+    cap(s, '#6c4430', { fringe: 21.4, sides: 11, nape: 4, rag: 1.6 }, 1.5, 53, c);
+    for (let n = 0; n < 34; n++) {
+      const a = n * 2.39996; const up = 1 - ((n + 0.5) / 34) * 1.25; const r = Math.sqrt(Math.max(0, 1 - up * up));
+      const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+      if (z > 0.35 && up < 0.5) continue;
+      s.ball(x * 10.4, 15.6 + up * 10.6, -2.4 + z * 9.8, 2.7 + chance(n, 1, 6) * 1.1, curly(s.k, '#6c4430', 54, 1.2));
+    }
+    // A pen, behind an ear, and it has been looked for.
+    s.lock([[9.6, 15.6, 5], [10.4, 15, -3], [11.2, 19, -11]], [0.5, 0.6, 1.9], s.k.plain(DYE.white, 0), 0.5, s.f.side, PART.extra);
+  },
+  woolly(s) {
+    const g = combed(s.k, '#9c6c40', 57, { streaks: 26, shine: 0 });
+    cap(s, '#9c6c40', { fringe: 18, sides: 8, nape: 4 }, 1.2, 57, g);
+    s.shell((d, a, v, sn, c) => { const t = Math.abs(a) * 360; if (v > (t < 18 ? 3.4 : t < 46 ? 4.6 + (t - 18) * 0.18 : 13) || t > 98) { d.gone = true; return; } g(d, a, v, sn, c); if (v > 3 && t < 18) d.tone -= 1; }, { grow: 2, from: -2, to: 14 });
+    for (const [x, h, z, r] of [[0, -2, 6.2, 4], [-4.4, -0.6, 5, 3.5], [4.4, -0.6, 5, 3.5], [0, -5, 5.6, 2.8], [-2.8, -3.8, 5.4, 2.8], [2.8, -3.8, 5.4, 2.8]]) s.ball(x, h, z, [r, r * 1.1, r * 0.8], (d, a, v, sn, c) => { g(d, a, v, sn, c); d.tone += Math.sin(sn * 9 + x) * 0.8; });
+    // Wool in both ears. He hears everything you say, a bit late.
+    for (const d of [-1, 1]) s.ball(d * 11, 11.4, 0, [2.2, 2.4, 2.2], curly(s.k, '#f4f0ea', 58, 2), PART.extra);
+    const dyes = ['#c84c3c', '#ecc860', '#4c98a4', '#e8e0d0'].map((x) => s.k.mat(x));
+    s.shell((d, a, v) => { if (v < 17.4) { d.gone = true; return; } const cuff = v < 20.4; d.mat = cuff ? dyes[0] : dyes[[1, 0, 2, 3][Math.floor((v - 20.4) / 1.5) % 4]]; d.tone += Math.sin(a * 150) > 0 ? 0.5 : -0.7; if (cuff && v > 20) d.tone -= 1.6; }, { grow: 2.4, top: 4, from: 16, part: PART.brim });
+    s.ball(0, 31.6, -1.8, 3.5, (d, a, v) => { d.mat = dyes[1]; d.tone += (chance(Math.floor(a * 12), Math.floor(v * 7), 5) - 0.5) * 2.6; }, PART.extra);
+  },
 };
 export type { V3 };

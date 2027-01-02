@@ -54,6 +54,17 @@ Object.assign(GROWN, {
 // Before anybody is cast for the night, somebody has to hold the flashlight.
 Object.assign(FIRST, { doubt: FIRST.roxy, shell: FIRST.gus, deal: FIRST.dee });
 
+/** The abbey, where it has been the same evening for some time. They are all very glad somebody came. */
+Object.assign(GROWN, {
+  keeper: { look: { head: adult({ shape: 'long', brows: 'thick', nose: 'long' }), skin: 'tan', hair: 'prophet', wear: 'hourrobe', grown: true }, walk: 'plain', lively: 0.3 },
+  gardener: { look: { head: adult({ mouth: 'grin' }), skin: 'brown', hair: 'haystack', wear: 'dewcloak', grown: true }, walk: 'plain', lively: 0.3 },
+  weaver: { look: { head: adult({ shape: 'heart', eyes: 'sleepy', brows: 'thin', mouth: 'lips' }), skin: 'pale', hair: 'shuttle', wear: 'loomshawl', grown: true }, walk: 'plain', lively: 0.3 },
+  archivist: { look: { head: adult({ brows: 'worried', nose: 'wide' }), skin: 'deep', hair: 'pushback', wear: 'chartrobe', extra: 'spectacles', grown: true }, walk: 'plain', lively: 0.4 },
+  ringer: { look: { head: adult({ shape: 'pear', brows: 'thick', nose: 'wide', mouth: 'grin' }), skin: 'tan', hair: 'woolly', wear: 'seacoat', grown: true }, walk: 'plain', lively: 0.7 },
+} satisfies Record<string, Role>);
+// Before anybody is cast for the evening, somebody has to hold the lantern.
+Object.assign(FIRST, { prism: FIRST.roxy, chord: FIRST.gus, veil: FIRST.dee });
+
 /** Ways of walking that other scenarios' outfits have, for a kid who got lost. */
 const WALK: Partial<Record<GaitName, Clip>> = { roll: 'swagger', wade: 'march', scuttle: 'rattle', glide: 'plain', toll: 'bowl', tread: 'plain', scurry: 'jog' };
 

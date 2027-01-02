@@ -309,4 +309,7 @@ export interface Game {
   /** The talk for a friend who has just seen something happen. */
   aside?: string;
   start: { kid: string; do: Step[] };
+  /** What a kid does when whoever is playing hasn't done anything for a while, comes back to a saved game, or takes a choice back. Only the browser player has these. */
+  moments?: Partial<Record<Moment, Step[]>>;
 }
+export type Moment = 'lull' | 'cameBack' | 'tookBack';

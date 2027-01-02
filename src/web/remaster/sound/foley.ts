@@ -80,6 +80,12 @@ const wade = over(0.5, (rate, roll) => {
   const f = filter('low', 320 + roll() * 80, 0.8, rate);
   return (t) => f(hiss(roll)) * Math.sin(Math.min(1, t / 0.5) * Math.PI) ** 2 * 1.5 + Math.sin(TAU * 62 * t) * hit(t, 0.02, 0.06) * 0.5;
 });
+/** A leather sole on a floor that has been walked smooth, in a place that hears it. */
+const slabs = over(0.3, (rate, roll) => {
+  const [knock, sole] = [filter('band', 760 + roll() * 120, 2, rate), filter('band', 2600, 0.7, rate)];
+  const [hz, toe] = [205 + roll() * 30, 0.085 + roll() * 0.02];
+  return (t) => { const n = hiss(roll); return knock(n) * (hit(t, 0, 0.011) * 3 + hit(t, toe, 0.01) * 1.5) + sole(n) * (hit(t, 0, 0.005) + hit(t, toe, 0.03) * 0.24) + Math.sin(TAU * hz * t) * hit(t, 0, 0.03) * 0.34; };
+});
 const snow = over(0.26, (rate, roll) => {
   const f = [filter('band', 1500, 1.1, rate), filter('band', 3100, 1.4, rate)];
   let k = 0;
@@ -88,7 +94,8 @@ const snow = over(0.26, (rate, roll) => {
 
 /** What the ground is made of, by place. */
 export const feet: Record<string, Made> = { outdoors: gravel, snackBar: tile, restroom: tile, booth: boards, behind: grass, tomb: stone, house: boards, car: grass, scullery: tile, attic: boards, cellar: stone,
-  pier: boards, street: stone, chowder: boards, shop: boards, office: boards, arcade: tile, lighthouse: stone, floor: mud, deep: mud, under: wade, globe: snow, shell: wade };
+  pier: boards, street: stone, chowder: boards, shop: boards, office: boards, arcade: tile, lighthouse: stone, floor: mud, deep: mud, under: wade, globe: snow, shell: wade,
+  cloister: stone, nave: slabs, garden: grass, belfry: stone, scriptorium: stone, sanctum: slabs };
 
 // ---- What just happened ----
 
@@ -227,6 +234,23 @@ export const effects: Record<Effect, Made> = {
     return (t) => { let x = 0; for (const [at, hz, l] of links) if (t >= at && t < at + 0.25) { const u = t - at; x += ((Math.sin(TAU * hz * u) + 0.6 * Math.sin(TAU * hz * 2.76 * u)) * 0.34 + f(hiss(roll)) * 1.1) * hit(t, at, 0.035) * l; } return x; };
   }),
   horn: (rate, seed) => foghorn(rate, seed),
+  /** A wick, and then a good deal more than a wick. */
+  flame: over(1.5, (rate, roll) => {
+    const f = [filter('low', 420, 0.8, rate), filter('band', 1300, 0.7, rate)];
+    let k = 0;
+    return (t) => { const n = hiss(roll); if (roll() < 0.0011) k = 1; k *= 0.95; const e = Math.sin(Math.min(1, t / 1.5) ** 0.45 * Math.PI); return (f[0](n) * 2.4 + f[1](n) * 0.8) * e * (0.8 + 0.2 * Math.sin(TAU * 13 * t)) + n * k * 0.5; };
+  }),
+  /** Glass that has found the note it was made with. */
+  shimmer: over(3, (_, roll) => {
+    const all = [587, 880, 1175, 1480, 1760, 2349].map((hz, i) => ({ hz, at: i * 0.09 + roll() * 0.05, p: roll() * TAU, slow: 3 + roll() * 3 }));
+    return (t) => { let x = 0; for (const o of all) if (t > o.at) { const u = t - o.at; x += Math.sin(TAU * o.hz * u + o.p) * Math.min(1, u / 0.12) * Math.exp(-u * 1.5) * (0.75 + 0.25 * Math.sin(TAU * o.slow * u)); } return x * 0.16; };
+  }),
+  /** What color sounds like, when it goes. */
+  ash: over(2.8, (rate, roll) => {
+    const [f, low] = [filter('band', 3400, 0.6, rate), filter('low', 190, 0.8, rate)];
+    let k = 0;
+    return (t) => { const e = Math.sin(Math.min(1, t / 2.8) * Math.PI); if (roll() < 0.004 * e) k = 0.4 + roll(); k *= 0.965; const n = hiss(roll); return f(n) * (k * 1.5 + 0.22 * e) + low(n) * e * 1.5; };
+  }),
 };
 
 // ---- Places ----
@@ -412,6 +436,54 @@ const inside = over(9, (rate, roll) => {
   const f = [310, 620, 1180].map((hz) => filter('band', hz, 3.4, rate));
   return (t) => { const n = hiss(roll); const e = 0.55 + 0.45 * Math.sin((TAU * t) / 4); return (f[0](n) * 0.9 + f[1](n) * 0.7 * e + f[2](n) * 0.5 * e ** 3) * (0.5 + e); };
 });
+/** A fountain, a long way down to the sea, and one cricket who isn't sure. */
+const basinAir = over(9, (rate, roll) => {
+  const [sea, spray, low] = [filter('band', 520, 0.5, rate), filter('band', 2500, 0.8, rate), filter('low', 260, 0.7, rate)];
+  const drops = Array.from({ length: 70 }, () => [roll() * 9, 620 + roll() * 1200, 0.2 + roll() * 0.8]);
+  return (t) => {
+    const n = hiss(roll);
+    const swell = 0.5 + 0.5 * Math.sin((TAU * t) / 8);
+    let x = sea(n) * 0.2 * swell ** 2 + low(n) * 0.2 + spray(n) * 0.05;
+    for (const [at, hz, l] of drops) if (t > at && t < at + 0.1) { const u = t - at; x += Math.sin(TAU * hz * u * (1 + 4 * u)) * hit(t, at, 0.02) * l * 0.12; }
+    const k = (t % 2) / 0.05; if (k < 3) x += Math.sin(TAU * 4300 * t) * Math.sin((k % 1) * Math.PI) ** 2 * 0.03;
+    return x;
+  };
+});
+const nightAir = over(7, (rate, roll) => {
+  const all = Array.from({ length: 4 }, () => ({ hz: 3500 + roll() * 900, wait: 0.9 + roll() * 0.9, p: roll(), loud: 0.05 + roll() * 0.1 }));
+  const [leaves, low] = [filter('band', 3000, 0.5, rate), filter('low', 340, 0.6, rate)];
+  return (t) => {
+    const n = hiss(roll);
+    let x = leaves(n) * (0.07 + 0.05 * Math.sin((TAU * t) / 3)) + low(n) * 0.14;
+    for (const c of all) { const u = ((t / c.wait + c.p) % 1) * c.wait; const k = u / 0.05; if (k < 3) x += Math.sin(TAU * c.hz * t) * Math.sin((k % 1) * Math.PI) ** 2 * c.loud; }
+    return x;
+  };
+});
+/** A bowl of coals that are keeping somebody's place. */
+const hearth = over(7, (rate, roll) => {
+  const [f, g] = [filter('low', 300, 0.8, rate), filter('high', 1400, 0.7, rate)];
+  let k = 0;
+  return (t) => { const n = hiss(roll); if (roll() < 0.00016) k = 0.4 + roll() * 0.6; k *= 0.95; return f(n) * (0.3 + 0.08 * Math.sin(TAU * t * 1.5)) + g(n * k) * 0.9; };
+});
+/** The whole room is a bowl, and somebody ran a finger round it once. */
+const bowl = over(9, (rate, roll) => {
+  const f = filter('low', 150, 0.8, rate);
+  return (t) => { const slow = Math.sin((TAU * t) / 8); return f(hiss(roll)) * 0.5 + (Math.sin(TAU * 73.5 * t) * (0.1 + 0.03 * slow) + Math.sin(TAU * 147.25 * t) * 0.05 * (1 - slow) + Math.sin(TAU * 220.5 * t) * 0.02 * (1 + slow)); };
+});
+/** Somebody else's bell, over the water. There isn't anybody else. */
+const farBell: Made = over(4, () => (t) => { let x = 0; for (const [k, l, gone] of [[0.5, 0.6, 1.5], [1, 1, 1], [1.2, 0.5, 0.8], [2, 0.4, 0.4]]) x += Math.sin(TAU * 294 * k * t) * l * hit(t, 0.01, gone); return x * 0.3; });
+const glint: Made = (rate, seed) => { const roll = chance(seed); return chime(...Array.from({ length: 3 }, (_, i): [number, number] => [i * 0.19 + roll() * 0.1, [1175, 1397, 1760, 2093, 2349][Math.floor(roll() * 5)]]))(rate, seed); };
+/** One string of the harp, when the wind leans on it. */
+const string: Made = over(3.4, (_, roll) => {
+  const hz = [294, 349, 440, 587][Math.floor(roll() * 4)];
+  return (t) => { const e = Math.sin((t / 3.4) * Math.PI) ** 2; return (Math.sin(TAU * hz * t) + 0.6 * e * Math.sin(TAU * hz * 2 * t) + 0.4 * e * e * Math.sin(TAU * hz * 3 * t)) * e * 0.4; };
+});
+/** There, and back, and a beat to push it home. */
+const loom: Made = over(1.5, (rate, roll) => {
+  const [slide, knock] = [filter('band', 1900, 0.9, rate), filter('band', 520, 1.8, rate)];
+  return (t) => { const n = hiss(roll); const go = (at: number) => (t > at && t < at + 0.16 ? Math.sin(((t - at) / 0.16) * Math.PI) : 0); return slide(n) * (go(0) + go(0.75)) * 0.5 + knock(n) * (hit(t, 0.17, 0.014) + hit(t, 0.92, 0.014) + hit(t, 0.42, 0.03) * 1.5 + hit(t, 1.17, 0.03) * 1.5) * 2; };
+});
+const page: Made = over(0.6, (rate, roll) => { const f = filter('band', 3100, 0.6, rate); return (t) => f(hiss(roll)) * (Math.sin(Math.min(1, t / 0.45) * Math.PI) ** 2 * (0.5 + 0.5 * Math.sin(t * 90) ** 2) + hit(t, 0.45, 0.02) * 1.2) * 0.9; });
 const tinkle: Made = (rate, seed) => { const roll = chance(seed); return chime(...Array.from({ length: 4 }, (_, i): [number, number] => [i * 0.13 + roll() * 0.08, [1319, 1568, 1976, 2349, 2637][Math.floor(roll() * 5)]]))(rate, seed); };
 
 export const places: Record<string, Place> = {
@@ -441,4 +513,11 @@ export const places: Record<string, Place> = {
   under: { bed: round(pressure, 8), loud: 0.6, wet: 0.3, echo: { seconds: 2.4, dark: 0.8, before: 0.01 }, strays: [{ make: fizz, every: [1.5, 6], loud: 0.2 }, { make: whale, every: [12, 30], loud: 0.16 }] },
   globe: { bed: round(wind(620, 0.4), 8), loud: 0.3, wet: 0.5, echo: { seconds: 1.4, dark: 0, before: 0.004, slaps: [[0.012, 0.6], [0.024, 0.4]] }, strays: [{ make: tinkle, every: [3, 9], loud: 0.1 }] },
   shell: { bed: round(inside, 8), loud: 0.5, wet: 0.6, echo: { seconds: 3.6, dark: 0.3, before: 0.03, slaps: [[0.16, 0.5], [0.32, 0.35], [0.48, 0.25]] }, strays: [{ make: drip, every: [2, 6], loud: 0.16 }] },
+  /** The Abbey, where it has been the same evening for some time. Out of doors, that's the sea, a fountain, and something small in the grass. */
+  cloister: { bed: round(basinAir, 8), loud: 0.42, wet: 0.16, echo: { seconds: 1.3, dark: 0.5, before: 0.02, slaps: [[0.09, 0.35], [0.17, 0.16]] }, strays: [{ make: owl, every: [26, 60], loud: 0.08 }, { make: farBell, every: [30, 70], loud: 0.1 }, { make: creak, every: [18, 46], loud: 0.08 }] },
+  nave: { bed: round(wind(150, 0.7), 8), loud: 0.26, wet: 0.44, echo: { seconds: 4.4, dark: 0.35, before: 0.036, slaps: [[0.06, 0.2]] }, strays: [{ make: ember, every: [0.6, 3], loud: 0.1 }, { make: creak, every: [16, 40], loud: 0.1 }, { make: drip, every: [14, 34], loud: 0.06 }] },
+  garden: { bed: round(nightAir, 6), loud: 0.34, wet: 0.13, echo: { seconds: 0.9, dark: 0.6, before: 0.012 }, strays: [{ make: drip, every: [2, 7], loud: 0.14 }, { make: glint, every: [5, 15], loud: 0.06 }, { make: owl, every: [24, 58], loud: 0.1 }, { make: blurp, every: [12, 30], loud: 0.06 }] },
+  belfry: { bed: round(wind(390, 0.7), 8), loud: 0.4, wet: 0.24, echo: { seconds: 1.6, dark: 0.4, before: 0.016, slaps: [[0.05, 0.3]] }, strays: [{ make: string, every: [6, 17], loud: 0.16 }, { make: creak, every: [7, 20], loud: 0.16 }, { make: gull, every: [34, 80], loud: 0.03 }] },
+  scriptorium: { bed: round(hearth, 6), loud: 0.4, wet: 0.18, echo: { seconds: 0.9, dark: 0.55, before: 0.008 }, strays: [{ make: loom, every: [5, 14], loud: 0.12 }, { make: page, every: [7, 22], loud: 0.1 }, { make: creak, every: [20, 46], loud: 0.1 }] },
+  sanctum: { bed: round(bowl, 8), loud: 0.4, wet: 0.5, echo: { seconds: 5, dark: 0.3, before: 0.05, slaps: [[0.21, 0.35], [0.43, 0.2]] }, strays: [{ make: drip, every: [2, 7], loud: 0.16 }, { make: glint, every: [7, 20], loud: 0.06 }, { make: whale, every: [30, 70], loud: 0.05 }] },
 };

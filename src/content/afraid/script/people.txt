@@ -308,7 +308,7 @@ storybook: There are no tooth marks. There are no teeth. It just likes to have i
 lipstick: It has been drawing on the wall. It's all circles. They're pretty good circles.
 
 SCENE: What is: Biscuit, before the trade
-KID: Biscuit's got something, and it's keeping it. It crouches down, and it hops. It wants somebody to THROW something.
+KID: Biscuit's got something, and it's keeping it. It crouches down, hops back, and aims itself at my hands. A dog does that when you've got a ball behind your back.
 
 SCENE: What is: Biscuit, once the trade
 KID: Biscuit's running in a circle around the beanbags. It's been going for ten minutes. It's the happiest thing on the floor.
@@ -373,7 +373,7 @@ REACTION: chat, point
 [news: printerIdle; if not printed]
 HOPE: There's a machine on the floor that makes ANYTHING! I'm going to ask it for something! I'm going to ask it NOW!
 FEAR: That printer makes whatever you ask, if you ask like you believe in it. That's your department, {hope}. If you're listening.
-PIP: The printer wants a dreamer. I'd put {hope} in front of it, and stand back.
+PIP: I think that the printer's waiting for a dreamer. I'd put {hope} in front of it, and stand back.
 
 
 == The emergency cabinet ==
@@ -389,7 +389,7 @@ rootBeer: "RATIONS (MORALE)."
 sprayPaint: "FOR WRITING HELP ON THE ROOF."
 
 SCENE: What is: emergency cabinet, before it is open
-KID: An emergency cabinet. It won't open until somebody writes down what an emergency IS. It wants somebody who's really thought about it.
+KID: An emergency cabinet. It won't open until somebody writes down what an emergency IS. The form's nine pages. Everybody's given up on page one.
 
 SCENE: Open / Unlock / Push / Pull / Use: emergency cabinet, once it is open
 KID: It's empty. Now THAT'S an emergency.

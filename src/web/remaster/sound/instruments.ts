@@ -139,7 +139,16 @@ export const pizzicato: Instrument = (n) => {
   return shaped(s, filter('peak', 480, 1.6, n.rate, 6), filter('high', 90, 0.7, n.rate), (x) => x * 0.95);
 };
 
+/** A harp: long gut strings, plucked in the middle with the soft part of a finger, and nobody stops them. */
+export const harp: Instrument = (n) => {
+  const s = string({ ...n, seconds: n.seconds + 0.9 }, { ring: 3.6, dull: 0.4, at: 0.42, pick: 0.34, damp: 0.5 });
+  const second = string({ ...n, hz: n.hz * 1.0015, seconds: n.seconds + 0.9, seed: n.seed + 9 }, { ring: 3, dull: 0.44, at: 0.3, pick: 0.28, damp: 0.5 });
+  for (let i = 0; i < s.length && i < second.length; i++) s[i] += second[i] * 0.5;
+  return shaped(s, filter('peak', 240, 1.1, n.rate, 4), filter('peak', 1400, 0.9, n.rate, 2.5), filter('high', 70, 0.7, n.rate), (x) => Math.tanh(x * 1.1) * 0.95);
+};
+
 // ---- Bows, breath and hands in the air ----
+
 
 /** Six players who almost agree, with a wooden box each. */
 const bowed = (attack: number, open: number, shake: number, tremble = 0): Instrument => (n) => {
@@ -236,6 +245,52 @@ export const choir: Instrument = (n) => {
     for (const v of voices) x += v.play(n.hz * v.off * (1 + 0.006 * Math.sin(TAU * v.fast * t + v.turn)));
     x = x / 7 + (roll() - 0.5) * 0.12;
     out[i] = (a(x) * 2.2 + b(x) * 1.3 + c(x) * 0.25) * swell(t, 0.8, n.seconds, 1.2) * 1.6;
+  }
+  return out;
+};
+/** Wet fingers on the rims of glasses. A note doesn't start, so much as turn out to have been there. */
+export const glasses: Instrument = (n) => {
+  const out = room(n, 1.3);
+  const roll = chance(n.seed + Math.round(n.hz));
+  const rim = filter('band', Math.min(9000, n.hz * 4.2), 5, n.rate);
+  const [beat, turn] = [0.7 + roll() * 0.9, roll() * TAU];
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    const p = TAU * n.hz * t;
+    // A glass is never quite round, so each one has two notes that are nearly the same.
+    const x = Math.sin(p) + 0.45 * Math.sin(p * (1 + beat / n.hz) + turn) + 0.1 * Math.sin(2 * p + 1) + 0.16 * Math.sin(2.76 * p) * Math.min(1, t / 0.5) + rim(roll() * 2 - 1) * 0.16;
+    out[i] = x * swell(t, 0.34, n.seconds, 1.3) * (0.9 + 0.1 * Math.sin(TAU * (3.1 + beat) * t + turn)) * 0.45;
+  }
+  return out;
+};
+/** Two strings and a wheel that rubs them, somewhere under the floor: the note, and the one a fifth above it. */
+export const bourdon: Instrument = (n) => {
+  const out = room(n, 1.1);
+  const roll = chance(n.seed);
+  const strings = [[1, 1], [1.0024, 0.8], [1.5, 0.34], [2.003, 0.3]].map(([k, loud]) => ({ k, loud, play: saw(n.rate) }));
+  const fs = [filter('low', 760, 0.7, n.rate), filter('peak', 210, 1.2, n.rate, 5), filter('high', 34, 0.7, n.rate)];
+  const wheel = filter('band', 900, 0.9, n.rate);
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    let x = 0;
+    for (const s of strings) x += s.play(n.hz * s.k) * s.loud;
+    x = x * 0.3 + wheel(roll() * 2 - 1) * 0.05 * (0.6 + 0.4 * Math.sin(TAU * 1.3 * t));
+    for (const f of fs) x = f(x);
+    out[i] = Math.tanh(x * 1.1) * swell(t, 0.7, n.seconds, 1.1) * (0.88 + 0.12 * Math.sin(TAU * 0.41 * t + n.seed)) * 0.9;
+  }
+  return out;
+};
+/** A harp that the wind plays. It only ever finds the notes that were in the string already. */
+export const windHarp: Instrument = (n) => {
+  const out = room(n, 1.8);
+  const roll = chance(n.seed + Math.round(n.hz));
+  const tones = [1, 2, 3, 4, 5].map((k) => ({ f: [filter('band', n.hz * k, 90, n.rate), filter('band', n.hz * k * 1.002, 90, n.rate)], at: roll() * TAU, fast: 0.3 + roll() * 0.5, loud: [1, 0.9, 0.7, 0.35, 0.2][k - 1] }));
+  for (let i = 0; i < out.length; i++) {
+    const t = i / n.rate;
+    const gust = roll() * 2 - 1;
+    let x = 0;
+    for (const o of tones) x += (o.f[0](gust) + o.f[1](gust)) * o.loud * (0.5 + 0.5 * Math.sin(TAU * o.fast * t + o.at));
+    out[i] = Math.tanh(x * 3.4) * swell(t, 0.5, n.seconds, 1.8) * 0.8;
   }
   return out;
 };
@@ -360,6 +415,11 @@ export const musicBox = bars([[1, 0.9, 1.1], [2.01, 0.12, 0.5], [6.2, 0.22, 0.14
 export const toyPiano = bars([[1, 0.8, 0.28], [2.76, 0.5, 0.2], [5.4, 0.3, 0.09], [8.9, 0.1, 0.04]], 0.8, 0, 0.5);
 /** A bell in a town that isn't there any more. */
 export const bell = bars([[0.5, 0.5, 2.6], [1, 0.8, 1.8], [1.19, 0.5, 1.4], [1.5, 0.25, 1], [2, 0.5, 0.9], [2.74, 0.25, 0.5], [4.1, 0.15, 0.3]], 0.2, 0, 2.8);
+
+/** Long tubes on cords, struck once with something soft. */
+export const tubes = bars([[1, 0.9, 2.2], [2.76, 0.32, 0.9], [5.4, 0.14, 0.4], [8.93, 0.06, 0.16]], 0.14, 0, 2.6);
+/** The great bell: as much iron as four people could pull up a tower. It hums a long time after it has stopped. */
+export const tenor = bars([[0.5, 0.7, 5], [1, 0.8, 3], [1.2, 0.6, 2.4], [1.5, 0.3, 1.6], [2, 0.6, 1.5], [2.5, 0.2, 0.9], [2.67, 0.22, 0.8], [3.01, 0.2, 0.7], [4.17, 0.2, 0.45], [5.43, 0.12, 0.3]], 0.5, 0, 5);
 
 /** Something big and electrical that ought to be off. */
 export const mains: Instrument = (n) => {

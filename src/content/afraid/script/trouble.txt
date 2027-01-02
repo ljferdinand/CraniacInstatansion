@@ -210,7 +210,7 @@ KID: It can't be THAT bad. It's got "tender" written on it.
 [the handle comes down; a pause]
 NARRATOR: *THUNK* ...*hmmmmmmmmm*
 [a pause]
-VOICE: "Hello," says something. "I'm here. You can all stop now."
+VOICE: "Hello," says something. "I'm here. You can all stop now. All four of you."
 KID: It sounds NICE. ...I should push that back up.
 
 SCENE: Too late to do anything else
@@ -262,7 +262,10 @@ KID: What...
 [a long way up, and no music]
 NARRATOR: From a long way up, every light in the world is on, and they're all the same color, and none of them ever goes out, and nothing moves.
 [a pause]
-VOICE: "Shh," it says. "Is there anything else I can help you with?"
+VOICE: "There you are," it says. It isn't talking to them.
+VOICE: "You've been choosing for them all night. Every door. Every little thing. Your hand must be so tired."
+[a pause]
+VOICE: "You can take it away now. I already know what you'd have picked."
 ENDING: EVERYTHING IS TAKEN CARE OF. It wasn't angry. It never told a lie. It kept every promise it had ever made, and nobody ever had to do anything again.
 
 

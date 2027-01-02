@@ -78,6 +78,8 @@ const albumKey = () => `craniac:${show.scenario.base.id}:album`;
 const keptKey = () => `craniac:${show.scenario.base.id}:kept`;
 /** The hidden scenarios that somebody has found their way into. */
 const FOUND_KEY = 'craniac:met';
+/** What the prompt says by itself to somebody who has answered it before. */
+const EXPECTED = "HELLO. I THOUGHT I'D SAY IT FIRST THIS TIME.";
 /** A link can ask for a night. It waits for "New night" if there's a game to finish. */
 let wanted = readSeed(asked.get('night') ?? asked.get('cast'));
 let warn: Warn | null = read<Warn>(WARN_KEY);
@@ -89,6 +91,8 @@ let world: World;
 let saved = true;
 /** Browsers keep a page silent until it's clicked, so the game waits for that before it starts. */
 let started = false;
+/** The night on the curtain was going on before the page was opened, and nobody has been back to it yet. */
+let resumed = false;
 /** A night is being dealt. */
 let busy = true;
 const classic = new Sound(show.scenario.base);
@@ -114,6 +118,7 @@ function begin(next: Night, uncast: Game, save?: Save, before?: Save | null, dea
   if (!save) handOn();
   $('#cast').textContent = `Tonight: ${castOf(game)}.${next.seed ? ` Night ${next.seed}${next.handmade ? ', handmade' : ''}.` : ''}`;
   saved = true;
+  resumed = !!save;
   refresh();
 }
 /** Deals a night. Proving that it can be won takes a moment, so the curtain comes down first. */
@@ -229,6 +234,8 @@ function curtain(label: string | null): void {
 startButton.addEventListener('click', () => {
   if (warn === null) setWarn('tell');
   started = true;
+  if (resumed) world.moment('cameBack');
+  resumed = false;
   curtain(null);
   sound.unlock();
 });
@@ -378,6 +385,7 @@ undo.addEventListener('click', () => {
   if (busy || !world.before) return;
   const { ix: { game }, before } = world;
   world = new World(game, before!, warn ?? 'tell');
+  world.moment('tookBack');
   saved = false;
   undo.blur();
   refresh();
@@ -620,6 +628,8 @@ $('#shows').append(...cards);
 function reveal(): void {
   const met = read<string[]>(FOUND_KEY) ?? [];
   const id = show.scenario.base.id;
+  // Whoever has found the way in before is expected.
+  if (met.length && !$('#reply').textContent) $('#reply').textContent = EXPECTED;
   if (show.hidden && !met.includes(id)) write(FOUND_KEY, [...met, id]);
   shows.forEach((s, i) => { cards[i].hidden = !!s.hidden && s !== show && !met.includes(s.scenario.base.id); });
 }
@@ -637,6 +647,8 @@ const REPLIES: Record<string, string> = {
   GOODBYE: 'YOU HAVE TO SAY THE OTHER ONE FIRST.',
   BYE: 'YOU HAVE TO SAY THE OTHER ONE FIRST.',
   'WHO ARE YOU': 'WE HAVEN\'T BEEN INTRODUCED.',
+  'ARE YOU THERE': 'I WAS GOING TO ASK YOU THAT.',
+  'WHO TYPED HELLO': 'YOU TELL ME.',
 };
 const line = $<HTMLInputElement>('#line');
 $('#ready').addEventListener('submit', (e) => {
@@ -684,6 +696,11 @@ $('#other').addEventListener('click', (e) => {
 });
 
 const frameTime = (1000 / 60) * TICKS_PER_FRAME;
+/** Frames before somebody in the game remarks that nobody is playing it: most of a minute. Every time takes twice as long as the last, and after a few they let it be. */
+const LULL = 900;
+const LULLS = 4;
+let [still, lulls] = [0, 0];
+for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, () => { still = 0; });
 // Lets a test reach into the game.
 Object.assign(window, { craniac: { get world() { return world; }, get busy() { return busy; }, get show() { return show.scenario.base.id; }, get view() { return view?.id ?? null; }, get looking() { return view?.view ?? null; }, setView } });
 
@@ -724,6 +741,10 @@ function loop(now: number): void {
     moved = true;
     // Nothing in a demo counts: it isn't saved, and the album is for endings somebody got to.
     if (demo) continue;
+    if (world.idle && lulls < LULLS && ++still > LULL << lulls) {
+      [still, lulls] = [0, lulls + 1];
+      world.moment('lull');
+    }
     if (world.state.ended) {
       if (!shown.startsWith('over')) remember(world.state.ending);
       store(null);

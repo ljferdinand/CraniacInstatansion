@@ -7,7 +7,7 @@ import { recast } from '../src/cast/cast.ts';
 import { play, settle } from '../src/core/autoplay.ts';
 import { type Move, solve } from '../src/core/solver.ts';
 import { World } from '../src/core/world.ts';
-import { NOTES, noteFound, noteLeft } from '../src/content/afraid/script.ts';
+import { AGAIN, NOTES, noteFound, noteLeft } from '../src/content/afraid/script.ts';
 import { showOf } from '../src/content/shows.ts';
 import { assemble, plan } from '../src/generator/generate.ts';
 import { act, night } from './night.ts';
@@ -75,13 +75,12 @@ test('every verb can be left in the guest book, and the next night finds it ther
   const { game, solution } = night('BBBBB', scenario);
   const at = solution.moves!.findIndex((m) => m?.a === 'lastBook');
   const before = act(game, solution.moves!.slice(0, at)).save();
-  assert.equal(show.keeps!.length, NOTES.length);
   for (const verb of NOTES) {
     // The verb's own key in the game is what gets left, whether or not it asks for a second thing.
     const world = new World(game, JSON.parse(JSON.stringify(before)));
     play(world, { verb, a: 'lastBook' });
     assert.equal(world.state.ending, 'theEnd', verb);
-    assert.deepEqual(show.keeps!.filter(([end]) => world.state.flags[end]), [[noteLeft(verb), noteFound(verb)]]);
+    assert.deepEqual(show.keeps!.filter(([end]) => world.state.flags[end]), [[noteLeft(verb), noteFound(verb)], [noteLeft(verb), AGAIN]]);
     const next = new World(game);
     next.state.flags[noteFound(verb)] = true;
     settle(next);
@@ -91,6 +90,39 @@ test('every verb can be left in the guest book, and the next night finds it ther
     const found = next.transcript.slice(n).map((t) => t.text);
     assert.ok(found.length && written.some((t) => found.includes(t)), verb);
   }
+});
+
+test('somebody who has been here before is nearly recognized', () => {
+  const { game } = night('BBBBB', scenario);
+  const opening = (again: boolean) => {
+    const world = new World(game);
+    world.state.flags[AGAIN] = again;
+    settle(world);
+    return world.transcript.map((t) => t.text).join(' ').replaceAll('\n', ' ');
+  };
+  assert.doesNotMatch(opening(false), /why I said "back/);
+  assert.match(opening(true), /why I said "back/);
+});
+
+test('nobody playing, somebody coming back and a choice taken back change nothing but what was said', () => {
+  const { game } = night('BBBBB', scenario);
+  const world = new World(game);
+  settle(world);
+  const { state } = world.save();
+  for (const id of ['lull', 'cameBack', 'tookBack'] as const) {
+    const said = world.transcript.length;
+    world.moment(id);
+    settle(world);
+    assert.ok(world.transcript.length > said, id);
+    assert.ok(world.transcript.slice(said).every((t) => t.present), id);
+    assert.deepEqual(world.save().state, state, id);
+  }
+  // A click is never kept waiting.
+  world.moment('lull');
+  world.tick();
+  world.order({ verb: 'whatis', a: 'notes' });
+  settle(world);
+  assert.equal(world.did.length, 1);
 });
 
 test('the friend who stays is the friend who held the door', () => {

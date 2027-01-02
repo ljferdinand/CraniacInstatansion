@@ -397,7 +397,7 @@ export class Remastered implements View {
     const { who, text } = speech.it;
     const age = t - speech.since;
     const plain = text.replace(/\s+/g, ' ').trim();
-    if (world.state.ended && who === 'narrator') return finale(g, world.state.ended, !world.state.ending || world.state.ending === 'theEnd', t - this.ended, world.room.id);
+    if (world.state.ended && who === 'narrator') return finale(g, world.state.ended, !world.state.ending || world.state.ending === 'theEnd', t - this.ended, world.room.id, world.ix.game.id);
     if (who === 'narrator') return caption(g, plain, age, big, { low: world.room.id === 'title', alarm: plain === DOOMED, heard: /^["“].*["”]$/.test(plain) });
     const at = this.at.get(who);
     if (at?.here) return balloon(g, plain, at, age, big);

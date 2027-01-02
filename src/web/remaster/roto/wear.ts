@@ -1,9 +1,10 @@
 /** The Drive-In's sixteen outfits, and what people who work there wear, tailored for solid people. The words, and the ways of walking, stay with the originals in src/cast. */
 import { ARM, DYE, Kit, LEG, PART, type V3, letter, taper } from './kit.ts';
-import { type Cloth, type Dab, add, mixed, mul } from './raster.ts';
+import { type Cloth, type Dab, add, cross, mixed, mul, square, sub, unit } from './raster.ts';
 import { chance, cloud } from './ramps.ts';
 import { ACROSS } from './drape.ts';
 import { ashore } from './ashore.ts';
+import { abbey } from './abbey.ts';
 
 const C = DYE;
 export type Shoe = { kind: 'sneaker' | 'boot' | 'shoe' | 'sandal' | 'bare' | 'foot'; color: string; sole?: string };
@@ -13,7 +14,8 @@ export interface Wear {
   top: string;
   /** Painted over the color: s from -1 on their right to 1 on their left, c above 0 in front, v from 0 at the neck to 1 at the hips. */
   chest?: Paint;
-  legs: { color: string; to?: number; wide?: readonly [number, number, number]; sock?: { color: string; from: number }; paint?: (d: Dab, k: Kit, s: number, c: number, v: number, i: number) => void };
+  /** `from` is where they start, under something long enough that nobody will ever know. */
+  legs: { color: string; from?: number; to?: number; wide?: readonly [number, number, number]; sock?: { color: string; from: number }; paint?: (d: Dab, k: Kit, s: number, c: number, v: number, i: number) => void };
   sleeve: { color: string; to: number; wide?: readonly [number, number, number]; cuff?: string; paint?: (d: Dab, k: Kit, s: number, c: number, v: number, i: number) => void };
   shoe: Shoe;
   glove?: string;
@@ -22,6 +24,8 @@ export interface Wear {
   girth?: number;
   collar?: { color: string; deep: number };
   more?: (k: Kit) => void;
+  /** Where the left and the right hand are when they are full: to the left, up and forward from the neck, as the chest turns. */
+  holds?: readonly [V3 | null, V3 | null];
 }
 
 const set = (d: Dab, k: Kit, hex: string, tone = 0): void => { d.mat = k.mat(hex); d.tone += tone; };
@@ -494,6 +498,7 @@ export const wears: Record<string, Wear> = {
   },
 
   ...ashore,
+  ...abbey,
 };
 
 function jeans(d: Dab, _k: Kit, s: number, c: number, v: number): void {
@@ -530,20 +535,40 @@ function knit(d: Dab, _k: Kit, s: number, _c: number, _v: number): void { if (Ma
 const SLEEVE = [4.5, 3.9, 3.4] as const;
 const TROUSER = [6.5, 5.1, 4.4] as const;
 
+/** Brings a hand to where something is being carried, and the elbow along with it. */
+function hold(k: Kit, i: 0 | 1, [x, y, z]: V3): void {
+  const { chest, neck, arms, hands } = k.b;
+  const arm = arms[i];
+  const [upper, fore] = [Math.hypot(...sub(arm.b, arm.a)), Math.hypot(...sub(arm.c, arm.b))];
+  const to = add(add(add(neck, chest.side, x), chest.up, y), chest.out, z);
+  const far = Math.min(upper + fore - 0.5, Math.hypot(...sub(to, arm.a)));
+  const dir = unit(sub(to, arm.a));
+  const cos = (upper ** 2 + far ** 2 - fore ** 2) / (2 * upper * far);
+  const sag = square(add([0, -1, 0], chest.side, i ? -0.5 : 0.5), dir);
+  const b = add(arm.a, unit(add(mul(dir, cos), sag, Math.sqrt(Math.max(0, 1 - cos * cos)))), upper);
+  const c = add(arm.a, dir, far);
+  arms[i] = { a: arm.a, b, c, hint: unit(add(mul(chest.out, -0.5), sag)) };
+  const up = unit(sub(c, b));
+  const out = square(chest.up, up);
+  hands[i] = { at: c, side: cross(up, out), up, out };
+  k.b.thumbs[i] = unit(add(out, up, 0.9));
+}
+
 /** Everything below the neck. Material 1 is skin. */
 export function dress(k: Kit, wear: Wear): void {
   const { b } = k;
   const skin = k.plain(1, 0);
   k.girth = wear.girth ?? 1;
+  wear.holds?.forEach((to, i) => { if (to) hold(k, i as 0 | 1, to); });
   for (const i of [0, 1] as const) {
     // Legs, and what's on them.
     const leg = b.legs[i];
-    const { color, to = 1, wide = TROUSER, sock, paint } = wear.legs;
+    const { color, from = 0, to = 1, wide = TROUSER, sock, paint } = wear.legs;
     if (to < 1 || wear.shoe.kind === 'bare') k.limb(leg, 0, 1, LEG, skin, PART.leg[i]);
     if (sock) { const m = k.plain(sock.color, 0.4); k.limb(leg, sock.from, 1, (t) => LEG(t) + 0.5, (d, a, v, s, c) => { m(d, a, v, s, c); if (near(v, sock.from + 0.03, 0.012)) set(d, k, C.red); if (v < sock.from + 0.06) d.tone += Math.sin(a * 60) > 0 ? 0 : -0.5; }, PART.leg[i], 'end'); }
     if (to > 0) {
       const m = k.plain(color, 1, i + 3);
-      k.limb(leg, 0, to === 1 ? 1.01 : to, taper(wide[0] * 0.84, wide[1], wide[2]), (d, a, v, s, c) => { m(d, a, v, s, c); paint?.(d, k, s, c, v, i); }, PART.leg[i]);
+      k.limb(leg, from, to === 1 ? 1.01 : to, taper(wide[0] * 0.84, wide[1], wide[2]), (d, a, v, s, c) => { m(d, a, v, s, c); paint?.(d, k, s, c, v, i); }, PART.leg[i]);
     }
     foot(k, i, wear.shoe);
 
