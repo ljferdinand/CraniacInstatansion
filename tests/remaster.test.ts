@@ -13,6 +13,8 @@ import { tunes as dredgeTunes } from '../src/content/dredge/tunes.ts';
 import { voices as dredgeVoices } from '../src/content/dredge/voices.ts';
 import { tunes as lowtideTunes } from '../src/content/lowtide/tunes.ts';
 import { voices as lowtideVoices } from '../src/content/lowtide/voices.ts';
+import { tunes as chiaroscuroTunes } from '../src/content/chiaroscuro/tunes.ts';
+import { voices as chiaroscuroVoices } from '../src/content/chiaroscuro/voices.ts';
 import { speakerOf } from '../src/core/speech.ts';
 import type { Game } from '../src/format/types.ts';
 import { generate } from '../src/generator/generate.ts';
@@ -35,7 +37,7 @@ import { VOICE_RATE, say } from '../src/web/remaster/sound/voice.ts';
 const nights: Game[] = shows.filter((s) => remastered.includes(s.scenario.base.id)).flatMap((show) => [
   show.scenario.base, ...(show.handmade ? [show.handmade.night] : []), ...['K7Q2M', 'BCDF2', 'BCDFG'].map((seed) => recast(generate(show.scenario, seed).game, seed)),
 ]);
-const tunes = [...new Map([...driveinTunes, ...dredgeTunes, ...lowtideTunes].map((t) => [t.id, t])).values()];
+const tunes = [...new Map([...driveinTunes, ...dredgeTunes, ...lowtideTunes, ...chiaroscuroTunes].map((t) => [t.id, t])).values()];
 
 const loudest = (s: Float32Array) => s.reduce((a, x) => Math.max(a, Number.isFinite(x) ? Math.abs(x) : Infinity), 0);
 
@@ -61,7 +63,7 @@ test('every outfit and haircut has been redrawn', () => {
 });
 
 test('every place has a picture without holes, and nothing that moves in it breaks', () => {
-  for (const [game, id] of [['drivein', 'title'], ['drivein', 'snackBar'], ['drivein', 'tomb'], ['drivein', 'highway'], ['dredge', 'title'], ['dredge', 'kitchen'], ['dredge', 'cellar'], ['dredge', 'overlook'], ['lowtide', 'title'], ['lowtide', 'pier'], ['lowtide', 'deep'], ['lowtide', 'brink']]) {
+  for (const [game, id] of [['drivein', 'title'], ['drivein', 'snackBar'], ['drivein', 'tomb'], ['drivein', 'highway'], ['dredge', 'title'], ['dredge', 'kitchen'], ['dredge', 'cellar'], ['dredge', 'overlook'], ['lowtide', 'title'], ['lowtide', 'pier'], ['lowtide', 'deep'], ['lowtide', 'brink'], ['chiaroscuro', 'title'], ['chiaroscuro', 'cloister'], ['chiaroscuro', 'sanctum'], ['chiaroscuro', 'ecStage']]) {
     const { w, h, data } = composed(game, id);
     assert.deepEqual([w, h], [640, 272]);
     for (let i = 3; i < data.length; i += 4) assert.equal(data[i], 255, `${id} of ${game}`);
@@ -127,7 +129,7 @@ test('every instrument, noise and place makes a sound that fits', () => {
 });
 
 test('everybody can speak, for as long as their lips move, and silence stays silent', () => {
-  for (const [id, voice] of Object.entries({ ...driveinVoices, ...dredgeVoices, ...lowtideVoices })) {
+  for (const [id, voice] of Object.entries({ ...driveinVoices, ...dredgeVoices, ...lowtideVoices, ...chiaroscuroVoices })) {
     const said = say('Tonight only. Bring a sweater.', speakerOf(voice), lexicon)!;
     const peak = loudest(said.samples);
     assert.ok(peak > 0.3 && peak <= 1, `${id}: ${peak}`);

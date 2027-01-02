@@ -75,6 +75,7 @@ export class Paint {
   private gray = false;
   /** Somebody drawn elsewhere, dot by dot, ABGR. */
   private raw: Uint32Array | null = null;
+  private last: ((color: readonly [number, number, number], x: number, y: number) => readonly [number, number, number]) | null = null;
   private readonly washes: { color: RGB; much: (x: number, y: number) => number }[] = [];
 
   /** A sheet that shows part of a room, in room units. */
@@ -278,6 +279,11 @@ export class Paint {
     this.washes.push({ color: rgb(color), much: typeof much === 'number' ? () => much : much });
     return this;
   }
+  /** What becomes of every pixel in the end, after the lamps and the washes. x and y in pixels. */
+  after(how: NonNullable<Paint['last']>): this {
+    this.last = how;
+    return this;
+  }
   /** Puts down a drawing that has colors of its own, by its top left corner in room units. */
   paste(dots: Uint32Array, wide: number, x: number, y: number, within: readonly [x: number, y: number, w: number, h: number] = [0, 0, 1e4, 1e4]): this {
     this.raw ??= new Uint32Array(this.w * this.h);
@@ -298,7 +304,7 @@ export class Paint {
   /** Words centered on a point, or starting there, one dot to a pixel. */
   text(words: string, x: number, y: number, stuff: Stuff, tone = BASE, { font = 'say' as Font, left = false, glows = false, gap = 0, lean = 0, shade = 0 } = {}): this {
     const wide = measure(words, font, gap);
-    const tall = { big: 15, say: 10, tiny: 5, scream: 22, shriek: 33 }[font];
+    const tall = { big: 15, say: 10, tiny: 5, scream: 22, shriek: 33, vow: 19, verse: 27 }[font];
     let at = Math.round(x * S - (left ? 0 : wide / 2));
     gap = Math.round(gap);
     const line = Math.round(y * S + tall / 2);
@@ -380,6 +386,7 @@ export class Paint {
         const a = Math.max(0, Math.min(1, Math.round((much(x / S, y / S) + settle(x, y) * 0.07) * 14) / 14));
         r += (color[0] - r) * a; g += (color[1] - g) * a; b += (color[2] - b) * a;
       }
+      if (this.last) [r, g, b] = this.last([r, g, b], (i % w) + this.ox, Math.floor(i / w) + this.oy);
       out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255;
     }
     return out;
