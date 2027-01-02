@@ -67,7 +67,8 @@ const sayHello: Step[] = [
   talk('lookBack', 'fear'),
   ...cue('The good ending', 7),
   put('pip', 'after', 236, 116, 'E'),
-  put('guard', 'after', 268, 116, 'W'),
+  // On the far side of the guest book. In front of it, a wide enough coat hides the last thing there is to do.
+  put('guard', 'after', 324, 116, 'W'),
   { cut: 'after', x: 220 },
   { wait: 60 },
   ...cue('The good ending', 8),

@@ -9,6 +9,9 @@ export interface Click {
   y: number;
 }
 
+/** Something a move needs can't be clicked: somebody stands in front of it, or the two things it takes are too far apart. */
+export class OutOfSight extends Error {}
+
 /** Frames before giving up on something finishing: three minutes of play. */
 const PATIENCE = 2700;
 
@@ -66,7 +69,7 @@ export function* playing(world: World, move: Move, glide = false, after: (click:
     for (let tries = 0; !thingSpot(world, id) && holder(world.state, id) !== world.state.ego; tries++) {
       const object = world.ix.objects.get(id);
       const x = object ? object.x + object.w / 2 : world.bodies.get(id)!.x;
-      if (tries > 8) throw new Error(`Can't get ${id} on screen`);
+      if (tries > 8) throw new OutOfSight(`Can't get ${id} on screen`);
       // Click bare ground near the edge of the screen in that direction.
       const right = x > world.ego.x;
       const y = ROOM_TOP + ROOM_H - 6;
@@ -81,7 +84,9 @@ export function* playing(world: World, move: Move, glide = false, after: (click:
     for (const way of [-1, 1] as const) {
       while (!thingSpot(world, id) && world.canScroll(way)) yield* click({ x: INV_ARROW_X + 4, y: INV_Y + (way < 0 ? 4 : 12) }, 'scroll');
     }
-    yield* click(thingSpot(world, id)!, world.ix.thing(id).name);
+    const spot = thingSpot(world, id);
+    if (!spot) throw new OutOfSight(`${id} left the screen`);
+    yield* click(spot, world.ix.thing(id).name);
   }
 }
 
