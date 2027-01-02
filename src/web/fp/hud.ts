@@ -71,7 +71,32 @@ const CSS = `
   .fp-map { bottom: 6px; right: 6px; width: 62%; height: 222px; aspect-ratio: auto; }
   .fp-map button { font-size: 10.5px; padding: 5px 3px 2px; max-width: 58px; }
   .fp-who { bottom: 12px; left: 6px; }
-}`;
+}
+[data-large] #stage[data-view=windshield] { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; }
+[data-large] .fp { --low: 312px; font-size: 15px; }
+[data-large] :is(.fp-verbs, .fp-tools, .fp-more, .fp-who, .fp-map) button { min-height: 44px; min-width: 44px; }
+[data-large] .fp-low { background: #120d08; box-sizing: border-box; padding: 6px 0; height: var(--low); display: flex; flex-direction: column; }
+[data-large] .fp-rows { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; flex: 1; min-height: 0; }
+[data-large] .fp-verbs { grid-template-columns: repeat(5, 1fr); }
+[data-large] .fp-verbs button { text-align: center; padding: 4px 1px 2px; font-size: 13.5px; }
+[data-large] .fp-pockets { max-width: none; max-height: none; margin: 0; flex: 1; min-height: 76px; flex-wrap: nowrap; justify-content: flex-start; overflow: auto hidden; touch-action: pan-x; }
+[data-large] .fp-pockets button { flex: 0 0 76px; }
+[data-large] .fp-clock { right: 2%; }
+[data-large] .fp-menu { display: block; }
+[data-large] .fp > canvas, [data-large] .fp-six { inset: 0 0 var(--low); height: calc(100% - var(--low)); }
+[data-large] .fp-tools { bottom: calc(var(--low) + 6px); flex-direction: row; }
+[data-large] .fp-map { width: 62%; height: calc(var(--low) - 16px); bottom: 6px; aspect-ratio: auto; }
+[data-plan=side] .fp { --side: clamp(228px, 32vw, 380px); }
+[data-plan=side] .fp-low { inset: 0 0 0 auto; width: var(--side); height: 100%; }
+[data-plan=side] .fp-verbs { grid-template-columns: repeat(3, 1fr); }
+[data-plan=side] .fp > canvas, [data-plan=side] .fp-six { inset: 0 var(--side) 0 0; width: calc(100% - var(--side)); height: 100%; }
+[data-plan=side] .fp-tools { bottom: 8px; left: calc((100% - var(--side)) / 2); }
+[data-plan=side] .fp-talk { inset: 14% calc(var(--side) + 3%) auto 3%; font-size: 1.1em; }
+[data-large] #stage[data-view=windshield]:has(#gear) .fp-clock { right: 2%; }
+[data-large][data-plan=side] #stage[data-view=windshield]:has(#gear) .fp-clock { right: calc(var(--side) + 2%); }
+[data-plan=side] .fp-map { width: calc(var(--side) - 12px); height: 60%; }
+[data-plan=side] .fp-who { bottom: 8px; left: 8px; }
+.fp-menu { display: none; }`;
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, name = '', text = ''): HTMLElementTagNameMap[K] => {
   const e = document.createElement(tag);
@@ -89,6 +114,7 @@ export interface Asks {
   camera(id: string): void;
   become(kid: string): void;
   leave(): void;
+  settings(): void;
   scares(): void;
   /** A picture of something to carry. */
   picture(id: string): string;
@@ -141,7 +167,9 @@ export class Hud {
     out.addEventListener('click', () => asks.leave());
     this.jumps.title = 'Whether anything is allowed to jump at you';
     this.jumps.addEventListener('click', () => { asks.scares(); this.jumps.blur(); });
-    this.more.append(out, this.jumps);
+    const menu = el('button', 'fp-menu', 'Menu');
+    menu.addEventListener('click', () => { asks.settings(); menu.blur(); });
+    this.more.append(menu, out, this.jumps);
     for (const [id, x, y] of CAMERAS) {
       const b = el('button', '', '');
       b.dataset.cam = id;

@@ -11,11 +11,34 @@ export interface Page {
   readonly open: boolean;
   /** For a click or tap while it isn't open: hurries a demo along, and otherwise does nothing. */
   press(): void;
+  /** Opens the settings. */
+  settings(): void;
   /** Back to the classic look. */
   leave(): void;
 }
 
+/** Big buttons for fingers, drawn the way a look draws everything else. The page lays them out next to the picture. Sizes are in the screen's own pixels. */
+export interface Deck {
+  /** How many of the 200 rows of the screen stay when the buttons move off it, and the row the room starts at. */
+  rows: number;
+  top: number;
+  /** A verb. `names` are all of them, so that they can agree on a size. */
+  key(name: string, names: string[], look: 'key' | 'hot' | 'lit', down: boolean, w: number, h: number): HTMLCanvasElement;
+  /** Something that's carried: 0 is lying there, 1 is pointed at, and 2 is in use. Without a picture, its name has to do. */
+  thing?(id: string, name: string, look: 0 | 1 | 2): HTMLCanvasElement;
+  /** Whether that picture has the name in it. */
+  named?: boolean;
+  /** What pressing one sounds like. */
+  click?(): void;
+}
+
 export interface View {
+  /** Without one, a view has to bring buttons that fingers can hit. */
+  deck?: Deck;
+  /** For a view that looks around: turns the head, each way from -1 to 1. */
+  turn?(x: number, y: number): void;
+  /** And turns it to the next thing to one side, which it names. */
+  glance?(way: -1 | 1): string | null;
   /** What it sounds like. Without one, the classic sound carries on. Made once, when the view is first shown. */
   sound?: Sound;
   /** Puts its elements on the stage, which is as big as the classic screen. The curtain stays on top of them. */

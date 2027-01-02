@@ -8,6 +8,7 @@ import { assemble, generate, plan } from '../generator/generate.ts';
 import { playing } from '../core/autoplay.ts';
 import { render } from '../core/render.ts';
 import { openDesk, rehearsed } from './desk.ts';
+import { Input } from './input/index.ts';
 import { Sound } from './sound.ts';
 import type { Page, View } from './view.ts';
 import { views } from './views.ts';
@@ -217,7 +218,7 @@ const startButton = $<HTMLButtonElement>('#start');
 function curtain(label: string | null): void {
   cover.hidden = label === null;
   gear.hidden = !cover.hidden;
-  startButton.textContent = label;
+  startButton.textContent = label && input.large ? label.replace('Click', 'Tap') : label;
   startButton.disabled = busy;
   // Asked once, before the first night. After that it's under the game.
   $('#ask').hidden = warn !== null || busy || !!demo;
@@ -258,6 +259,7 @@ let viewed: World | null = null;
 const page: Page = {
   get open() { return started && !busy && !demo && !desk.open && !settings.open; },
   press() { if (demo) world.skip(); },
+  settings: () => openSettings(),
   leave() {
     const kept = remembered();
     // From a secret one, back to whatever was chosen before.
@@ -311,6 +313,7 @@ function present(id: string | null): void {
   settings.dataset.view = stageElement.dataset.view = view?.id ?? 'classic';
   showLooks();
   canvas.style.visibility = view ? 'hidden' : '';
+  input.changed();
   if (view && world) view.view.show(stageElement, (viewed = world), page);
   else if (world) draw();
 }
@@ -408,6 +411,27 @@ function remember(ending: string | null): void {
   if (left.length) write(keptKey(), left);
 }
 
+// ---- Fingers and controllers: see input/ ----
+
+const CONTROLS_KEY = 'craniac:controls';
+const input = new Input({
+  page,
+  world: () => world ?? null,
+  view: () => view?.view ?? null,
+  demo: () => !!demo || !$('#projector').hidden,
+  settings: openSettings,
+  kept: read(CONTROLS_KEY),
+  keep: (c) => write(CONTROLS_KEY, c),
+  // The ones under the game are out of sight there.
+  extras: [['#undo', 'Take it back'], ['#again', 'Same night again'], ['#restart', 'New night'], ['#other', 'Other scenarios']].map(([id, label]) => ({
+    label,
+    shown: () => (id === '#undo' || id === '#again' ? !$(id).hidden : world.state.ended !== null),
+    press: () => $(id).click(),
+  })),
+});
+// Whatever starts something else closes the settings it was in.
+for (const id of ['#undo', '#again', '#demo', '#edit', '#other']) $(id).addEventListener('click', () => settings.close(), true);
+
 const soundLabels: (() => void)[] = [];
 for (const kind of ['music', 'voices'] as const) {
   const [button, also] = [$<HTMLButtonElement>(`#${kind}`), $<HTMLButtonElement>(`[data-sound=${kind}]`)];
@@ -436,6 +460,7 @@ restart.addEventListener('blur', () => ask(false));
 restart.addEventListener('click', () => {
   if (busy) return;
   if (!sure && !world.state.ended) return ask(true);
+  settings.close();
   store(null);
   fresh();
   ask(false);
@@ -735,6 +760,7 @@ function loop(now: number): void {
       setView(null);
     }
   }
+  input.frame(now);
   requestAnimationFrame(loop);
 }
 if (rehearsed()) {

@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Craniac Instansion</title>
 <meta name="claude:search" content="A playable retro point-and-click adventure in the style of 1980s Commodore 64 games like Maniac Mansion. Five scenarios to choose from: The House on Dredge Hill, an old mansion; Drive-In of the Damned, with a movie mummy on the loose, in its original look or remastered as high resolution pixel art with rotoscoped people; Low Tide, a harbor town that has lost its sea and says it is fine; Chiaroscuro, a dreamy twilight abbey; and Station Zero, an Antarctic whodunit with one guest too many. Every night deals new puzzles and kids. A demo mode shows every way to win, lose a kid or ruin a night. Characters speak, and any line can be rewritten.">
 <style>
   :root { color-scheme: dark; }
   body {
-    margin: 0; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 16px;
+    margin: 0; min-height: 100vh; min-height: 100dvh; box-sizing: border-box;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     background: #352879; color: #cfc9ee; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace;
   }
@@ -86,6 +87,114 @@
   #use { background: #6c5eb5; color: #fff; }
   button { font: inherit; color: inherit; background: none; border: 1px solid #6c5eb5; padding: 2px 10px; cursor: pointer; }
   button:hover, button:focus-visible { background: #6c5eb5; color: #fff; }
+  #padHints, [data-pad] footer .how { display: none; }
+  [data-pad] #padHints { display: contents; }
+  [data-pad] :is(button, select, input, summary, textarea):focus { outline: 3px solid #fff; outline-offset: 2px; }
+  [data-pad] #shows button:focus { opacity: 1; }
+  #settings details { border-top: 1px solid #6c5eb5; }
+  #settings summary { min-height: 44px; line-height: 44px; }
+  #settings ul { margin: 0 0 12px; padding-left: 1.2em; }
+  #settings li { margin-bottom: 6px; }
+  #settings input[type=range] { width: 9em; }
+  #settings input[type=checkbox] { width: 24px; height: 24px; margin: 0; }
+  #settings footer { justify-content: stretch; gap: 8px; padding-top: 12px; border-top: 1px solid #6c5eb5; }
+  #settings footer > :is(span:not(#cast), [data-settings], #music, #voices, label) { display: none; }
+  #settings footer > button { flex: 1 1 45%; min-height: 44px; }
+  #settings footer > :is(#cast, #album) { flex: 1 0 100%; }
+
+  /* Over the picture: names, rings, and a controller's pointer. Each look has its own ink. */
+  body { --ink: #cfc9ee; --paper: #000; --glow: #b8c76f; --letters: 700 15px/1.2 ui-monospace, Menlo, Consolas, monospace; }
+  body:has(#stage[data-view=remastered]) { --ink: #1c0c1e; --paper: #ffecba; --glow: #ffcc68; --letters: 22px/1 'Jersey 10', ui-monospace, monospace; }
+  body:has(#stage[data-view=windshield]) { --ink: #ffd98a; --paper: #120d08; --glow: #ffd98a; --letters: 16px/1.2 'Special Elite', monospace; }
+  #glass { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #cover, #gear { z-index: 2; }
+  #glass .label, #glass .names b, .ghost { position: absolute; left: 0; top: 0; font: var(--letters); color: var(--ink); background: var(--paper); white-space: nowrap; }
+  #glass .label { padding: 5px 10px; font-size: 1.25em; border: 2px solid var(--glow); }
+  #glass .ring, #glass .names i { position: absolute; box-sizing: border-box; border: 2px solid var(--glow); box-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000; }
+  #glass .names i { border-width: 1px; opacity: 0.8; }
+  #glass .names b { z-index: 1; padding: 1px 4px; font-size: 13px; }
+  body:has(#stage[data-view=remastered]) #glass .names b { font-size: 17px; }
+  .ghost { position: fixed; z-index: 9; pointer-events: none; padding: 4px 8px; margin: -66px 0 0 -30px; }
+  .ghost:has(canvas) { padding: 0; }
+  .ghost canvas { width: 60px; height: auto; aspect-ratio: auto; background: none; }
+  #cursor { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: linear-gradient(#fff, #fff) 50% 0 / 2px 9px, linear-gradient(#fff, #fff) 50% 100% / 2px 9px, linear-gradient(#fff, #fff) 0 50% / 9px 2px, linear-gradient(#fff, #fff) 100% 50% / 9px 2px; background-repeat: no-repeat; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+  #cursor[data-on] { background-image: linear-gradient(var(--glow), var(--glow)), linear-gradient(var(--glow), var(--glow)), linear-gradient(var(--glow), var(--glow)), linear-gradient(var(--glow), var(--glow)); }
+  #cursor[data-busy] { opacity: 0.4; }
+  [data-pad] [data-under] { outline: 3px solid var(--glow); }
+  #wheel { position: absolute; inset: auto 2% 3%; z-index: 2; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 8px; max-height: 80%; overflow: auto; font: var(--letters); background: #000e; color: #cfc9ee; border: 2px solid var(--glow); }
+  #wheel[data-kind=pockets] { grid-template-columns: repeat(4, 1fr); }
+  #wheel span { padding: 8px 4px; text-align: center; border: 1px solid #6c5eb5; }
+  #wheel span[data-on] { background: var(--glow); color: #000; border-color: #fff; }
+  #wheel span[data-gone] { visibility: hidden; }
+  #tip { position: fixed; z-index: 8; left: 50%; bottom: 10px; transform: translateX(-50%); width: max-content; max-width: 92vw; box-sizing: border-box; margin: 0; padding: 8px 12px; font: var(--letters); color: var(--ink); background: var(--paper); border: 2px solid var(--glow); pointer-events: none; }
+  #letters { width: 30em; max-width: 94vw; box-sizing: border-box; padding: 14px; background: #352879; color: inherit; border: 2px solid #cfc9ee; }
+  #letters output { display: block; min-height: 1.5em; margin-bottom: 10px; padding: 4px 8px; font-size: 20px; white-space: pre; background: #000; }
+  #letters div { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+  #letters button { min-height: 44px; padding: 0; }
+  #letters button:nth-last-child(-n+3) { grid-column: span 3; }
+
+  /* Big buttons. Sizes come from input/layout.ts. */
+  #deck { display: none; }
+  body[data-large] { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); gap: 6px; overscroll-behavior: none; }
+  [data-large] #cover { position: fixed; inset: 0; z-index: 5; min-height: 0; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); gap: 12px; }
+  [data-large] #cover button { min-height: 44px; }
+  [data-large] #start { position: sticky; bottom: 0; background: #352879; }
+  @media (max-height: 500px) {
+    [data-large] #shows { grid-area: shows; flex-wrap: nowrap; gap: 8px; }
+    [data-large] #shows button { flex: 0 1 200px; padding: 5px; }
+    /* The pictures have the titles on them. */
+    [data-large] #shows strong { position: absolute; clip-path: inset(50%); }
+    [data-large] #shows span { display: none; }
+    [data-large] #cover:not([hidden]) { display: grid; grid-template: 'shows shows' auto 'ask looks' 1fr 'ask start' auto 'ready ready' auto / 1.5fr 1fr; align-content: safe center; align-items: center; justify-items: center; gap: 6px 20px; }
+    [data-large] #ask { grid-area: ask; font-size: 14px; line-height: 1.35; gap: 0; }
+    [data-large] #ask[hidden] ~ .looks { grid-column: 1 / -1; }
+    [data-large] #ask[hidden] ~ #start { grid-column: 1 / -1; }
+    [data-large] #cover .looks { grid-area: looks; }
+    [data-large] #start { grid-area: start; }
+    [data-large] #ready { grid-area: ready; }
+  }
+  [data-large] #cover fieldset label { min-height: 36px; display: flex; align-items: center; gap: 8px; }
+  [data-large] #settings :is(button, select) { min-height: 44px; }
+  [data-large] #stage #gear { display: none; }
+  [data-large] #stage:not([data-view=windshield]) { width: var(--room); max-width: none; aspect-ratio: 320 / var(--rows); min-height: 0; overflow: hidden; flex: none; }
+  [data-large] #stage:not([data-view=windshield]) > canvas { height: calc(100% * 200 / var(--rows)) !important; bottom: auto !important; }
+  [data-large] #stage:not([data-view=windshield]) #glass { pointer-events: auto; }
+  body[data-large]:has(#stage:not([data-view=windshield])) { display: grid; align-content: center; justify-content: center; justify-items: center; }
+  body[data-large]:has(#stage:not([data-view=windshield])) #deck { display: contents; }
+  body[data-plan=side]:has(#stage:not([data-view=windshield])) { grid-template: 'stage verbs' auto 'strip verbs' auto / auto auto; }
+  body[data-plan=side][data-side=left]:has(#stage:not([data-view=windshield])) { grid-template: 'verbs stage' auto 'verbs strip' auto / auto auto; }
+  body[data-plan=beside]:has(#stage:not([data-view=windshield])) { grid-template: 'stage stage' auto 'strip verbs' auto / auto auto; }
+  body[data-plan=beside][data-side=left]:has(#stage:not([data-view=windshield])) { grid-template: 'stage stage' auto 'verbs strip' auto / auto auto; }
+  body[data-plan=below]:has(#stage:not([data-view=windshield])) { grid-template: 'stage' auto 'verbs' auto 'strip' auto / auto; }
+  [data-large] #stage { grid-area: stage; }
+  #deck .verbs, #deck .after { grid-area: verbs; }
+  #deck .verbs { display: grid; gap: 6px; align-content: center; }
+  #deck button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #deck canvas { width: 100%; height: 100%; aspect-ratio: auto; cursor: inherit; background: none; pointer-events: none; touch-action: inherit; }
+  #deck .verbs button { width: var(--key-w); height: var(--key-h); padding: 0; border: 0; background: none; }
+  #deck [data-gone] { visibility: hidden; }
+  #deck[data-busy] .verbs, #deck[data-busy] .pockets { opacity: 0.5; }
+  #deck .after { display: none; flex-direction: column; justify-content: center; gap: 8px; width: 100%; }
+  #deck[data-over] .after { display: flex; }
+  #deck[data-over] .verbs { visibility: hidden; }
+  #deck .strip { grid-area: strip; display: flex; gap: 6px; width: var(--strip-w); height: var(--strip-h); }
+  #deck .pockets { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, var(--tile)); grid-auto-columns: max-content; gap: 6px; overflow: auto hidden; touch-action: pan-x; overscroll-behavior: contain; scrollbar-width: none; }
+  #deck .pockets p { margin: auto 0; opacity: 0.7; }
+  #deck .pockets button { height: var(--tile); min-width: 64px; max-width: 118px; padding: 2px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: var(--letters); font-weight: 400; font-size: 14px; line-height: 1.1; touch-action: pan-x; color: #70a4b2; background: #000; border: 1px solid #345868; overflow: hidden; }
+  #deck .pockets button[data-look='1'] { color: #b8c76f; border-color: #b8c76f; }
+  #deck .pockets button[data-look='2'] { color: #000; background: #b8c76f; }
+  #deck .pockets canvas { flex: 1; min-height: 0; width: auto; max-width: 100%; object-fit: contain; }
+  #deck .pockets button:has(canvas) { width: 86px; padding: 3px; }
+  #deck .pockets button:has(canvas) span { max-width: 100%; max-height: 2.1em; overflow: hidden; flex: none; }
+  #deck :is(.strip > button, .after button) { flex: none; min-width: 60px; max-width: 84px; padding: 2px 6px; font: var(--letters); font-weight: 400; color: #cfc9ee; background: #000; border: 1px solid #6c5eb5; }
+  #deck .after button { max-width: none; min-height: 48px; }
+  body[data-large]:has(#stage[data-view=remastered]) { background: #150c24; }
+  body:has(#stage[data-view=remastered]) #deck :is(.pockets, .after) button { font-weight: 400; }
+  body:has(#stage[data-view=remastered]) #deck .pockets button { font-size: 16px; line-height: 0.95; color: #fff4dc; background: #201434; border: 2px solid #3b285a; }
+  body:has(#stage[data-view=remastered]) #deck .pockets button[data-look='1'] { border-color: #ffcc68; }
+  body:has(#stage[data-view=remastered]) #deck .pockets button[data-look='2'] { background: #f6aa44; color: #200814; }
+  body:has(#stage[data-view=remastered]) #deck :is(.strip > button, .after button) { color: #fff4dc; border: 0; background: #4a3072; box-shadow: inset 0 2px 0 #7c5ca8, inset 0 -4px 0 #241440; }
+  body:has(#stage[data-view=remastered]) #deck .pockets p { font: var(--letters); color: #cbb6dc; }
 </style>
 </head>
 <body>
@@ -117,10 +226,11 @@
   <button type="button" id="stop">Stop the demo</button>
 </div>
 <footer>
-  <span>Pick a verb, then a thing.</span>
-  <span>New kid: switch between the three.</span>
-  <span>Right click: What is.</span>
-  <span>Click or press . to skip speech.</span>
+  <span class="how">Pick a verb, then a thing.</span>
+  <span class="how">New kid: switch between the three.</span>
+  <span class="how">Right click: What is.</span>
+  <span class="how">Click or press . to skip speech.</span>
+  <span id="padHints"></span>
   <span>It saves as you go.</span>
   <span id="cast"></span>
   <button type="button" data-settings title="Also the Escape key">Settings</button>
@@ -141,6 +251,27 @@
   <div class="setting"><span>Music</span><button type="button" data-sound="music">on</button></div>
   <div class="setting"><span>Voices</span><button type="button" data-sound="voices">speech</button></div>
   <label class="setting"><span>If I ruin it</span><select name="warn"><option value="quiet">don't tell me</option><option value="tell" selected>tell me</option><option value="undo">let me take it back</option></select></label>
+  <label class="setting"><span>Large buttons, for fingers</span><select data-control="large"><option value="auto">on a touch screen</option><option value="on">always</option><option value="off">never</option></select></label>
+  <label class="setting sided"><span>Verbs on the</span><select data-control="side"><option value="right">right</option><option value="left">left</option></select></label>
+  <details id="fingers"><summary>Playing with fingers</summary>
+    <ul>
+      <li>Tap a verb, then a thing. Tap the floor to walk.</li>
+      <li>Press and slide to see what's under your finger. It happens when you let go, and sliding off calls it off.</li>
+      <li>Hold still to name everything you can touch.</li>
+      <li>Tap something twice to open or shut it, or else to look at it.</li>
+      <li>Drag what you're carrying up, onto a thing to use it there or onto a person to give it. Tap another verb first to do that instead.</li>
+      <li>Tap the picture to skip a line of speech.</li>
+    </ul>
+  </details>
+  <details id="controller"><summary>Controller</summary>
+    <label class="setting"><span>Pointer speed</span><input type="range" min="1" max="10" data-control="speed"></label>
+    <label class="setting"><span>Ignore a stick's wobble</span><input type="range" min="5" max="40" step="5" data-control="dead"></label>
+    <label class="setting"><span>Swap the sticks</span><input type="checkbox" data-control="swap"></label>
+    <label class="setting"><span>Vibration</span><input type="checkbox" data-control="shake"></label>
+    <label class="setting"><span>Names of the buttons</span><select data-control="maker"><option value="auto">work it out</option><option value="xbox">Xbox</option><option value="playstation">PlayStation</option><option value="nintendo">Nintendo</option><option value="deck">Steam Deck</option></select></label>
+    <div id="actions"></div>
+    <button type="button" id="standard">Put the buttons back</button>
+  </details>
   <button type="button" id="carryOn">Carry on</button>
 </dialog>
 <dialog id="desk" aria-label="The script">

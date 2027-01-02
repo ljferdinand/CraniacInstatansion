@@ -115,20 +115,7 @@ export function panel(g: CanvasRenderingContext2D, world: World, top: number, ho
     const down = over && hover.pressed;
     const look = on ? 'lit' : over ? 'hot' : 'key';
     g.globalAlpha = dim;
-    put(g, `${look} ${down} ${v.name} ${face}`, bx, by, VERBS.w - 1, VERBS.h - 1, (p) => {
-      const stuff = { lit: LIT, hot: HOT, key: KEY }[look];
-      const [kw, kh, d] = [VERBS.w - 1, VERBS.h - 1, down ? 1 : 0];
-      const cut = (a: number, b: number, c: number, e: number) => [a + 1, b, a + c - 1, b, a + c - 1, b + 0.5, a + c - 0.5, b + 0.5, a + c - 0.5, b + 1, a + c, b + 1, a + c, b + e - 1, a + c - 1, b + e, a + 1, b + e, a, b + e - 1, a, b + 1];
-      // The side of the key, and its top.
-      p.fill(cut(0.5, 0.5 + d, kw - 1, kh - 1 - d), stuff, 1, { ink: true });
-      p.fill(cut(0.5, 0.5 + d, kw - 1, kh - 3), stuff, (a, b, u, q) => 4.3 - q * 1.5 - u * 0.5 + rough(0.3, 9, i)(a, b), { edge: 1.3 });
-      p.box(2, 1 + d, kw - 5, 0.5, stuff, 6.4);
-      let at = Math.round(kw * S / 2 - wide(v.name, face) / 2);
-      for (const word of v.name.split(' ')) {
-        p.text(word, at / S, (kh - 3) / 2 + 0.5 + d, look === 'lit' ? ['#200814', '#200814'] : ['#4a3060', '#fff4dc'], look === 'lit' ? 3 : look === 'hot' ? 7 : 6, { font: face, left: true, shade: look === 'lit' ? 0 : 2.4, glows: true });
-        at += measure(word, face) + SPACE;
-      }
-    });
+    put(g, `${look} ${down} ${v.name} ${face}`, bx, by, VERBS.w - 1, VERBS.h - 1, (p) => keycap(p, [v.name], look, down, VERBS.w - 1, VERBS.h - 1, face, i));
     g.globalAlpha = 1;
     if (on) live.glow(bx + VERBS.w / 2, by + VERBS.h / 2, 26, '#ff9a3c', 0.18 + drift(t * 6, 3) * 0.06, 0.6);
   });
@@ -139,16 +126,7 @@ export function panel(g: CanvasRenderingContext2D, world: World, top: number, ho
     const used = world.first === id && world.wantsSecond;
     const look = used ? 2 : over ? 1 : 0;
     g.globalAlpha = dim;
-    put(g, `thing ${id} ${look}`, l, u, SHELF.w, SHELF.h, (p) => {
-      const [c, r] = [SHELF.w / 2, SHELF.h / 2];
-      // A lamp in the lid of the case.
-      const back = look === 2 ? LIT : look ? ['#3a2040', '#563052', '#7c4a64', '#a46c70', '#c89480', '#e6bc94', '#fae0b4', '#fff6dc'] : ['#1c1230', '#2c1c42', '#402a56', '#5a3e6a', '#78587c', '#98788e', '#bc9ea4', '#e0c8c0'];
-      p.box(0.5, 0.5, SHELF.w - 1, SHELF.h - 1, back, (_, __, a, b) => 5.6 - Math.hypot((a - 0.5) * 3.4, b * 3.6) * 0.95, { ink: true, glows: true });
-      p.box(0.5, SHELF.h - 2.5, SHELF.w - 1, 2, back, 3.4, { glows: true }).box(0.5, SHELF.h - 2.5, SHELF.w - 1, 0.5, back, look ? 7 : 5.6, { glows: true });
-      const paint = things[id];
-      if (paint) paint(p, c, r - 0.5 - (look ? 0.5 : 0));
-      else tag(p, world.ix.object(id).name, c, r);
-    });
+    put(g, `thing ${id} ${look}`, l, u, SHELF.w, SHELF.h, (p) => tile(p, id, world.ix.object(id).name, look));
     g.globalAlpha = 1;
     if (look) live.glow(l + SHELF.w / 2, u + 3, 14, '#ffd890', 0.28, 0.7);
   });
@@ -160,6 +138,56 @@ export function panel(g: CanvasRenderingContext2D, world: World, top: number, ho
       p.fill([4.5, q(1), 8.5, q(5.5), 6, q(5.5), 6, q(11), 3, q(11), 3, q(5.5), 0.5, q(5.5)], over ? LIT : HOT, (_, __, u, v) => 6 - u * 1.4 - v, { ink: true, edge: 1 });
     });
   }
+}
+
+type Look = 'key' | 'hot' | 'lit';
+/** A verb on its key, in one line or two. */
+function keycap(p: Paint, lines: string[], look: Look, down: boolean, kw: number, kh: number, face: Font, seed: number): void {
+  const stuff = { lit: LIT, hot: HOT, key: KEY }[look];
+  const d = down ? 1 : 0;
+  const cut = (a: number, b: number, c: number, e: number) => [a + 1, b, a + c - 1, b, a + c - 1, b + 0.5, a + c - 0.5, b + 0.5, a + c - 0.5, b + 1, a + c, b + 1, a + c, b + e - 1, a + c - 1, b + e, a + 1, b + e, a, b + e - 1, a, b + 1];
+  // The side of the key, and its top.
+  p.fill(cut(0.5, 0.5 + d, kw - 1, kh - 1 - d), stuff, 1, { ink: true });
+  p.fill(cut(0.5, 0.5 + d, kw - 1, kh - 3), stuff, (a, b, u, q) => 4.3 - q * 1.5 - u * 0.5 + rough(0.3, 9, seed)(a, b), { edge: 1.3 });
+  p.box(2, 1 + d, kw - 5, 0.5, stuff, 6.4);
+  lines.forEach((line, n) => {
+    let at = Math.round(kw * S / 2 - wide(line, face) / 2);
+    const y = (kh - 3) / 2 + 0.5 + d + (n - (lines.length - 1) / 2) * 8.5;
+    for (const word of line.split(' ')) {
+      p.text(word, at / S, y, look === 'lit' ? ['#200814', '#200814'] : ['#4a3060', '#fff4dc'], look === 'lit' ? 3 : look === 'hot' ? 7 : 6, { font: face, left: true, shade: look === 'lit' ? 0 : 2.4, glows: true });
+      at += measure(word, face) + SPACE;
+    }
+  });
+}
+/** Something in the case: 0 is lying there, 1 is pointed at, and 2 is in use. */
+function tile(p: Paint, id: string, name: string, look: 0 | 1 | 2): void {
+  const [c, r] = [SHELF.w / 2, SHELF.h / 2];
+  // A lamp in the lid of the case.
+  const back = look === 2 ? LIT : look ? ['#3a2040', '#563052', '#7c4a64', '#a46c70', '#c89480', '#e6bc94', '#fae0b4', '#fff6dc'] : ['#1c1230', '#2c1c42', '#402a56', '#5a3e6a', '#78587c', '#98788e', '#bc9ea4', '#e0c8c0'];
+  p.box(0.5, 0.5, SHELF.w - 1, SHELF.h - 1, back, (_, __, a, b) => 5.6 - Math.hypot((a - 0.5) * 3.4, b * 3.6) * 0.95, { ink: true, glows: true });
+  p.box(0.5, SHELF.h - 2.5, SHELF.w - 1, 2, back, 3.4, { glows: true }).box(0.5, SHELF.h - 2.5, SHELF.w - 1, 0.5, back, look ? 7 : 5.6, { glows: true });
+  const paint = things[id];
+  if (paint) paint(p, c, r - 0.5 - (look ? 0.5 : 0));
+  else tag(p, name, c, r);
+}
+
+// ---- The same keys and the same case, as buttons for fingers. `dots` is how many of the picture's pixels go across, `tall` how many down ----
+
+/** How many dots the longest word takes, so that all keys can have the same letters. */
+export const bigWord = (names: string[]): number => Math.max(...names.flatMap((n) => n.split(' ')).map((w) => measure(w, 'big'))) + 5;
+export function bigKey(name: string, look: Look, down: boolean, dots: number, tall: number): Sheet {
+  const [w, h] = [dots / S, tall / S];
+  const words = name.split(' ');
+  const room = dots - 5;
+  const [face, lines]: [Font, string[]] = measure(name, 'big') + (words.length - 1) * SPACE <= room ? ['big', [name]] : words.length > 1 && tall > 40 && words.every((word) => measure(word, 'big') <= room) ? ['big', words] : ['say', [name]];
+  const p = new Paint(w, h);
+  keycap(p, lines, look, down, w, h, face, name.length);
+  return shown(p);
+}
+export function bigThing(id: string, name: string, look: 0 | 1 | 2): Sheet {
+  const p = new Paint(SHELF.w, SHELF.h);
+  tile(p, id, name, look);
+  return shown(p);
 }
 
 /** For something nobody has drawn: its name, on a tag. */
