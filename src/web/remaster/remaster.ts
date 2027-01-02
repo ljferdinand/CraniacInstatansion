@@ -306,7 +306,9 @@ export class Remastered implements View {
     const slow = Math.max(1, Math.min(2.5, this.cost / 0.02));
     for (const b of present) {
       const actor = ix.actor(b.id);
-      const role = roleOf(actor);
+      // A game's own creature first: two games may use one name for different people.
+      const creature = creatureOf(ix.game.id, b.id);
+      const role = creature ? null : roleOf(actor);
       const walker = this.walkers.get(b.id) ?? new Walker(b.id, b);
       this.walkers.set(b.id, walker);
       const talking = said?.who === b.id;
@@ -322,7 +324,6 @@ export class Remastered implements View {
       if (!role) {
         const img = pose(world, b);
         walker.move(part, moment, null);
-        const creature = creatureOf(ix.game.id, b.id);
         if (creature) {
           const to = moment.look ? Math.max(-1, Math.min(1, (moment.look.x - walker.x) / 50)) : 0;
           const { mouth, top } = creature(live, walker.x, walker.y, { t, open: moment.talk ? moment.talk.open : null, to, dark: states.gloom === 1 });

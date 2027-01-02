@@ -2,6 +2,7 @@
 import { type Live, drift } from './live.ts';
 import { type Paint, S, STUFF, chance, cloud } from './paint.ts';
 import { BONE, GREENWARE, IRON, MAHOGANY, PLUM, WALNUT } from './rooms/dredge/house.ts';
+import { neighbors } from './rooms/lowtide/neighbors.ts';
 
 /** What one of them is doing right now. `open` is how far its mouth is, if it's talking, and `to` which way it looks, from -1 to 1. */
 export interface Doing { t: number; open: number | null; to: number; dark: boolean }
@@ -206,6 +207,6 @@ const portrait: Creature = (l, x, y, { t, open, to }) => {
   return { mouth: [cx, cy + 4], top: cy - 16 };
 };
 
-const all: Record<string, Record<string, Creature>> = { dredge: { sly, ham, machine, chess, lodger, portrait } };
+const all: Record<string, Record<string, Creature>> = { dredge: { sly, ham, machine, chess, lodger, portrait }, lowtide: neighbors };
 /** Null for anybody nobody has painted. */
 export const creatureOf = (game: string, id: string): Creature | null => all[game]?.[id] ?? null;

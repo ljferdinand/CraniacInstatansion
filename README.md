@@ -43,7 +43,7 @@ Then open `build/web/index.html` in a browser. It is one file, needs no server, 
 | What is (look) | Right click |
 | Switch kids | The verb New kid |
 | Turn music off, or make people speak, babble or keep quiet | The buttons under the game, or **Settings** (browser only) |
-| Switch the Drive-In or Dredge Hill between Original and Remastered | **Settings**: the gear, or `Esc` (browser only) |
+| Switch the Drive-In, Dredge Hill or Low Tide between Original and Remastered | **Settings**: the gear, or `Esc` (browser only) |
 | Skip speech | Click (browser only) or `.` |
 
 **With fingers** (browser only), the verbs and what you're carrying become large buttons next to the picture, in the original look and in the remasters.
@@ -77,20 +77,47 @@ catalog, run `npm run build:demos` to work the demos out again, or `npm run buil
 
 ## The remasters
 
-Drive-In of the Damned and The House on Dredge Hill can also be played as high resolution pixel art: four dots for every one the original has, every place and person redrawn, people who move
+Drive-In of the Damned, The House on Dredge Hill and Low Tide can also be played as high resolution pixel art: four dots for every one the original has, every place and person redrawn, people who move
 like the real people they were traced from, word balloons, a band instead of a sound chip, voices with a modeled throat, footsteps and weather. It is the
 same game underneath, so the nights, puzzles, lines, endings and saves are the same too. Pick it on the cover, or switch in **Settings** at any moment: the
 night carries on from exactly where it was. It is for the browser only.
 
 It lives in `src/web/remaster`:
 
-- `pixel/` has the painter, which knows color ramps, textures and lamps but no smooth edges, and everything painted with it: `rooms/` (the house is in `rooms/dredge/`), `things.ts`,
+- `pixel/` has the painter, which knows color ramps, textures and lamps but no smooth edges, and everything painted with it: `rooms/` (the house is in `rooms/dredge/`, Slack Harbor in `rooms/lowtide/`), `things.ts`,
   `creatures.ts` for whoever isn't a person, the panel and the balloons. A place is painted once, on a thread of its own, and lamps, flies and flames are drawn over it for every picture.
 - `roto/` has the people: `motion.ts` is the recorded motion, and `figure.ts` draws anybody in any frame of it. [Its README](src/web/remaster/roto/README.md)
   says where the recordings come from.
 - `sound/` has the band, the voices and the feet.
 
-The lettering was turned into dots by `tools/build-letters.ts` from Jersey 10, Jersey 15, Tiny5, Creepster, Oleo Script and New Rocker, all under the SIL Open Font
+### Recorded voices
+
+The remasters can play recordings of the lines, from an actor or from anything else that talks. Lines without one are still spoken by the modeled throat.
+
+1. `npm run voices -- sheet drivein` writes a sheet for each character to `build/sheets/drivein`: every line, and what to call its recording.
+2. Put recordings in `recordings/drivein/<character>/`, as `.wav`, `.mp3`, `.flac` or another usual kind.
+3. After `npm run build`, `npm run voices -- pack drivein` compresses them, evens out how loud they are, and puts them next to the page. It needs ffmpeg and
+   [Velvet](https://github.com/marcoarment/velvet-mp3), a public domain MP3 encoder (`brew install marcoarment/tap/velvetmp3` or `cargo install velvetmp3`). `KBPS=64` before
+   the command makes larger files that sound better; it's 48 otherwise. Recordings of lines that were rewritten since are left out.
+
+The page only fetches the lines that can be said on the night being played.
+
+Until there are actors, `tools/voices/record.py` records the lines with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache License 2.0). It copies the voices in
+`tools/voices/cast`, three moods for each character, and `tools/voices/casting.json` says who has which. It needs Python with `pip install qwen-tts sherpa-onnx`, and the
+speech recognizer from `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2` (sherpa-onnx's `asr-models` release on GitHub) unpacked in `vendor/parakeet`:
+
+```sh
+npm run voices -- sheet drivein
+python tools/voices/record.py drivein           # every line without a name in it
+python tools/voices/record.py drivein --named   # and then those with names
+```
+
+It can be stopped at any time and carries on where it was. To recast somebody, replace their three clips and the words in `cast/lines.json`, and delete their recordings.
+
+A recording belongs to the exact words of a line. Change the line, and it goes back to the modeled voice until somebody records it again. Run `sheet` again to
+see how many are done. Browsers only let a page fetch its recordings from a server, so a page opened from disk plays without them.
+
+The lettering was turned into dots by `tools/build-letters.ts` from Jersey 10, Jersey 15, Tiny5, Creepster, Oleo Script, New Rocker, Piedra, Black Ops One and Cinzel Decorative, all under the SIL Open Font
 License, from [Fontsource](https://fontsource.org).
 
 ## The title screens
@@ -149,7 +176,7 @@ Put `COMPARE_GAME=dredge` in front to compare the house instead of the Drive-In,
 | `src/script` | Reads the scripts, hands them to the rules, and finds mistakes in them. See [docs/scripts.md](docs/scripts.md) |
 | `src/generator` | Deals a night from a catalog, and proves it. It knows nothing about any one scenario |
 | `src/cast` | The mix-and-match kids: `heads.ts`, `hair.ts`, `outfits.ts`, `wardrobe.ts` (who wears what where), `names.ts`, and `cast.ts`, which rolls and draws them |
-| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is the remastered Drive-In and Dredge Hill: `pixel/`, `roto/` and `sound/` |
+| `src/web` | The page. `view.ts` says what another way of showing a night has to do, `views.ts` lists them, and `remaster/` is the remastered Drive-In, Dredge Hill and Low Tide: `pixel/`, `roto/` and `sound/` |
 | `src/core` | Rules, solver, movement, drawing, the synthesizer and the talking (`phonetics.ts`, `speech.ts`), with no browser code |
 | `src/scumm` | The ScummVM exporter |
 

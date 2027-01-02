@@ -3,6 +3,7 @@ import { ARM, DYE, Kit, LEG, PART, type V3, letter, taper } from './kit.ts';
 import { type Cloth, type Dab, add, mixed, mul } from './raster.ts';
 import { chance, cloud } from './ramps.ts';
 import { ACROSS } from './drape.ts';
+import { ashore } from './ashore.ts';
 
 const C = DYE;
 export type Shoe = { kind: 'sneaker' | 'boot' | 'shoe' | 'sandal' | 'bare' | 'foot'; color: string; sole?: string };
@@ -491,6 +492,8 @@ export const wears: Record<string, Wear> = {
       k.lump(at, [1.3, 1.5, 1], k.plain(C.gold, 0), PART.extra);
     },
   },
+
+  ...ashore,
 };
 
 function jeans(d: Dab, _k: Kit, s: number, c: number, v: number): void {

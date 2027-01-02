@@ -311,13 +311,14 @@ export class Paint {
     }
     return this;
   }
-  /** One of the big signs, by its middle. The tone is asked for each dot, with how far down the letters it is. */
+  /** One of the big signs, by its middle. The tone is asked for each dot, with how far down the letters it is. NaN leaves a dot as it was. */
   sign(name: Sign, x: number, y: number, stuff: Stuff, tone: number | ((v: number, x: number, y: number) => number) = BASE, { glows = false, dx = 0, dy = 0, fat = 0 } = {}): this {
     const g = SIGNS[name];
     const [l, t] = [Math.round(x * S - g[3] / 2) + dx, Math.round(y * S - g[4] / 2) + dy];
     glyph([g[0], 0, 0, g[3], g[4], g[5]], l, t, (a, b) => {
       const v = (b - t) / g[4];
       const s = typeof tone === 'number' ? tone : tone(v, a, b);
+      if (Number.isNaN(s)) return;
       for (let j = -fat; j <= fat; j++) for (let i = -fat; i <= fat; i++) if (!fat || Math.abs(i) + Math.abs(j) <= fat * 1.5) this.px(a + i, b + j, stuff, s, glows);
     });
     return this;

@@ -362,5 +362,77 @@ export const cuts: Record<string, (s: Skull) => void> = {
     const ring = (h: number, x: number, d: number, v: number): Ring => ({ at: s.at(0, h, -1.6), side: mul(f.side, x), out: mul(f.out, d), v, box: 2.2 });
     k.r.tube([ring(19.4, 10.4, 11.2, 0), ring(25.6, 9.4, 11.8, 0.7), ring(28.6, 5.4, 10.8, 0.96), ring(28.2, 0.4, 9, 1)], (d, _a, v, sn) => { d.mat = Math.abs(v - 0.14) < 0.07 ? red : w; if (Math.abs(Math.abs(sn) - 0.02) < 0.03 && v > 0.3) d.tone -= 1.4; if (Math.abs(v - 0.5) < 0.03) d.tone -= 0.8; }, PART.extra);
   },
+
+  // ---- Slack Harbor ----
+
+  pomade(s) {
+    // Parted with a ruler.
+    const c = combed(s.k, TINT.black, 35, { streaks: 34 });
+    cap(s, TINT.black, { fringe: 20.8, sides: 12, nape: 6, rag: 0.2, part: 1 }, 1.1, 35, (d, a, v, sn, cs) => { c(d, a, v, sn, cs); if (Math.abs(sn - 0.34) < 0.035 && v > 20 && cs > -0.4) { d.mat = 1; d.tone -= 0.4; } });
+    for (const n of [0, 1, 2]) s.lock([[3.4, 24.6 - n * 0.3, 4 - n * 3], [-2, 26.6, 4.4 - n * 3], [-7.4, 23.4, 3.6 - n * 3.2], [-9.4, 18, 1 - n * 3]], [0.8, 2, 2.2, 0.8], combed(s.k, TINT.black, 36 + n, { streaks: 8, along: 2, shine: 0.34 }), 0.5, s.f.out);
+  },
+  skipper(s) {
+    // The beard first. It was here before he was.
+    const w = combed(s.k, '#eceaf0', 31, { streaks: 26, shine: 0 });
+    cap(s, '#eceaf0', { fringe: 18, sides: 9, nape: 4 }, 1.3, 31, w);
+    s.shell((d, a, v, sn, c) => { const t = Math.abs(a) * 360; if (v > (t < 18 ? 3.6 : t < 46 ? 4.8 + (t - 18) * 0.18 : 13) || t > 100) { d.gone = true; return; } w(d, a, v, sn, c); if (v > 3 && t < 18) d.tone -= 1; }, { grow: 2, from: -2, to: 14 });
+    for (const [x, h, z, r] of [[0, -2, 6.4, 4.2], [-4.6, -0.4, 5, 3.8], [4.6, -0.4, 5, 3.8], [0, -5.6, 6, 3.4], [-3, -4.2, 5.6, 3.2], [3, -4.2, 5.6, 3.2], [0, -8.6, 5.6, 2]]) s.ball(x, h, z, [r, r * 1.15, r * 0.8], (d, a, v, sn, c) => { w(d, a, v, sn, c); d.tone += Math.sin(sn * 9 + x) * 0.7; });
+    // A white cap with a black band, an anchor, and a visor that has seen weather.
+    const { f, k } = s;
+    const [white, band, gold] = [k.mat(DYE.white), k.mat('#232a4c'), k.mat(DYE.gold)];
+    const ring = (h: number, r: number, v: number, z = -1.6): Ring => ({ at: s.at(0, h, z), side: mul(f.side, r), out: mul(f.out, r * 1.06), v });
+    k.r.tube([ring(18.6, 10.5, 0), ring(22.4, 10.7, 0.3), ring(23.4, 12.6, 0.42), ring(26, 14, 0.62, -1), ring(28.6, 12.4, 0.8, -1), ring(29.6, 7, 0.94, -1), ring(29.8, 0.1, 1, -1)], (d, a, v, sn, c) => { d.mat = v < 0.33 ? band : white; if (v > 0.33) d.tone += (cloud(a * 8, v * 4, 3) - 0.5) * 1.4 - (v < 0.44 ? 1.2 : 0); if (c > 0 && v < 0.5 && v > 0.06 && Math.hypot(sn * 4.4, (v - 0.27) * 4.4) < 0.9) { d.mat = gold; d.tone += 1; } }, PART.extra);
+    const brim = (z: number, wide: number, h: number, v: number): Ring => ({ at: s.at(0, h, z), side: mul(f.side, wide), out: mul(f.up, 0.7), v, box: 3 });
+    k.r.tube([brim(5, 9, 18.8, 0), brim(8.4, 9, 18.6, 0.3), brim(11.4, 7.8, 17.6, 0.65), brim(13, 4.6, 17, 0.9), brim(13.4, 0.4, 16.8, 1)], (d, _a, v, _sn, c) => { d.mat = band; d.tone += c < 0 ? -2 : v > 0.6 ? 1.6 : 0; }, PART.brim);
+  },
+  topper(s) {
+    // Silk, once. The weed is his own.
+    cap(s, '#4c7c74', { fringe: 18, sides: 10, nape: 4 }, 1.2, 39);
+    const { f, k } = s;
+    const [silk, band] = [k.mat('#2e3c58'), k.mat('#c08a3c')];
+    const ring = (h: number, r: number, v: number): Ring => ({ at: s.at(0, h, -1.6), side: mul(f.side, r), out: mul(f.out, r * 1.05), v });
+    k.r.tube([ring(20, 10.4, 0), ring(20.2, 16, 0.06), ring(21.4, 16, 0.12), ring(21.6, 10.4, 0.2), ring(33, 10.8, 0.8), ring(37, 11.8, 0.95), ring(37.4, 0.1, 1)], (d, a, v) => { d.mat = v > 0.22 && v < 0.38 ? band : silk; if (Math.abs(a - 0.07) < 0.03 && v > 0.2) d.tone += 1.8; d.tone += (cloud(a * 9, v * 5, 4) - 0.5) * 1.2; }, PART.extra);
+    const w = k.plain('#4c8444', 1.4, 3);
+    for (const [x, h, z, l] of [[6, 31, 9, 11], [8.6, 28, 6, 15], [-9, 30, 4, 10]]) hang(s, x, h, z, l, [1.3, 1.6, 1.2, 0.3], w, { out: x * 0.2 });
+  },
+  pillbox(s) {
+    cap(s, '#3c5c70', { fringe: 19, sides: 11, nape: 5 }, 1.1, 41);
+    const { f, k } = s;
+    const [red, gold] = [k.mat('#9c3c38'), k.mat(DYE.gold)];
+    const ring = (h: number, r: number, v: number): Ring => ({ at: s.at(0, h, -1.6), side: mul(f.side, r), out: mul(f.out, r * 1.05), v });
+    k.r.tube([ring(19.4, 10.5, 0), ring(28, 10.9, 0.8), ring(29, 9.6, 0.94), ring(29.2, 0.1, 1)], (d, _a, v, sn, c) => { d.mat = v < 0.16 || Math.abs(v - 0.74) < 0.05 || (c > 0 && Math.hypot(sn * 5, (v - 0.44) * 5) < 1) ? gold : red; }, PART.extra);
+  },
+  cook(s) {
+    const c = curly(s.k, TINT.set, 15);
+    cap(s, TINT.set, { fringe: 20, sides: 10, nape: 4 }, 1.6, 1, c);
+    for (const [x, h, z] of [[9.8, 15, 1], [-9.8, 15, 1], [10.6, 10.4, -2.4], [-10.6, 10.4, -2.4], [9, 6, -5], [-9, 6, -5], [4, 6.4, -10], [-4, 6.4, -10], [0, 10, -11.6]]) s.ball(x, h, z, 3.4, c);
+    const { f, k } = s;
+    const [white, red] = [k.mat(DYE.white), k.mat(DYE.red)];
+    const ring = (h: number, r: number, v: number): Ring => ({ at: s.at(0, h, -1.8), side: mul(f.side, r), out: mul(f.out, r * 1.06), v });
+    // Starched in 1951. The red goes round twice.
+    k.r.tube([ring(18.8, 10.6, 0), ring(24.4, 10.6, 0.34), ring(25.6, 12.6, 0.46), ring(29.4, 13.6, 0.66), ring(32, 11.4, 0.84), ring(33, 6, 0.96), ring(33.1, 0.1, 1)], (d, a, v) => { d.mat = v > 0.1 && v < 0.24 ? red : white; if (v > 0.38) d.tone += Math.sin(a * 70) * 0.8 * (v < 0.7 ? 1 : 0.4) - (v < 0.46 ? 1.2 : 0); }, PART.extra);
+  },
+  visor(s) {
+    cuts.bald(s);
+    const { f, k } = s;
+    const green = ['#0c3424', '#14543a', '#1f7a50', '#36a468', '#68cc84', '#a8ecac', '#e0ffd4', '#ffffff'];
+    const m = k.mat(...green);
+    s.shell((d, _a, v) => { if (Math.abs(v - 19) > 1.3) { d.gone = true; return; } d.mat = k.mat(DYE.ink); }, { grow: 1.7, from: 16, to: 22, part: PART.extra });
+    const brim = (z: number, wide: number, h: number, v: number): Ring => ({ at: s.at(0, h, z), side: mul(f.side, wide), out: mul(f.up, 0.6), v, box: 3 });
+    // Everything he looks at is the color of money.
+    k.r.tube([brim(5, 9.6, 19.6, 0), brim(9, 10, 19.4, 0.3), brim(13, 9, 18.4, 0.65), brim(15.6, 5.4, 17.4, 0.9), brim(16, 0.4, 17.2, 1)], (d, a, v, _sn, c) => { d.mat = m; d.tone += c < 0 ? -1.6 : 0.6 + (Math.abs(a - 0.06) < 0.03 ? 1.6 : 0); void v; }, PART.brim);
+  },
+  storm(s) {
+    // It has been up in the wind for some time, and has decided to stay that way.
+    const c = curly(s.k, '#d8562c', 33, 1.1);
+    cap(s, '#d8562c', { fringe: 19.6, sides: 11, nape: 3 }, 2.2, 1, c);
+    const d = s.k.drag;
+    for (let n = 0; n < 40; n++) {
+      const a = n * 2.39996; const up = 1 - ((n + 0.5) / 40) * 1.5; const r = Math.sqrt(Math.max(0, 1 - up * up));
+      const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+      if (z > 0.3 && up < 0.52) continue;
+      const far = 11.4 + chance(n, 1, 5) * 3; s.ball(x * far * 1.06, 15.6 + up * (far + 1), -2 + z * far * 0.92 - d * Math.max(0, 0.6 - up), 4 + chance(n, 2, 5) * 1.6, c);
+    }
+  },
 };
 export type { V3 };
