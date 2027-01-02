@@ -12,7 +12,7 @@ const says = saying(cue);
 /** The lists in the script begin with a capital, as titles do. */
 const titled = (name: string) => `${name[0].toUpperCase()}${name.slice(1)}`;
 
-const THIEF_WORDS = ['name', 'order', 'hello', 'excuse', 'seenDoubt', 'seenShell', 'seenDeal', 'trace', 'gossip', 'wants', 'done', 'tale', 'end'] as const;
+const THIEF_WORDS = ['name', 'order', 'hush', 'hello', 'excuse', 'seenDoubt', 'seenShell', 'seenDeal', 'trace', 'gossip', 'wants', 'done', 'tale', 'end'] as const;
 const UNDER_WORDS = ['name', 'hello', 'seenDoubt', 'seenShell', 'seenDeal', 'trace', 'gossip', 'wants', 'secret', 'done', 'end'] as const;
 
 const thief = (id: string, name: string, goal: string, color: number, costume: Actor['costume'], voice: Actor['voice'], ...groups: string[]): Twist => ({

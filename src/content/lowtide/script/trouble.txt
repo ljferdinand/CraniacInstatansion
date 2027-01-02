@@ -64,13 +64,13 @@ KID: ...Guys? Is anybody there? ...It's just me now.
 KID: ...{them}? Come on, {them}, where ARE you?
 
 SCENE: The photo booth
-NARRATOR: "FOUR POSES. ONE OF THEM IS YOURS." Somebody has scratched into the frame, "don't smile back."
+NARRATOR: "FOUR POSES. FOUR TRIES TO GET IT WRONG." Somebody has scratched into the frame, "don't smile back."
 KID: Back at WHO?
 [a moment later]
 KID: The curtain moved. There's nobody in there, and it moved. I'm going to count to ten from out here.
 [a moment later]
 DOUBT: It's just a camera and a light bulb. Look, I'll sit down. I'll show you.
-SHELL: Nobody ever takes its picture. Aw. I'll just do one.
+SHELL: We don't have any pictures of all of us. I'll go first. Make me laugh.
 DEAL: Four pictures for a PENNY? Move over!
 [a moment later]
 NARRATOR: *flash* ...*flash* ...*flash*
@@ -106,7 +106,7 @@ KID: ...I wasn't going to.
 KID: My reflection's smiling. I'm not. I'm really, really not. I'm going to back up now. ...It isn't backing up.
 [a moment later]
 DOUBT: It's just light bouncing off. If I wave, it waves. Watch.
-SHELL: You look so cold in there. Here. Take my hand.
+SHELL: There's somebody IN there. They look so cold. Here. Take my hand.
 DEAL: Hey, good-looking. Put 'er there!
 [a moment later]
 NARRATOR: There isn't a splash. There isn't even a ripple.
@@ -118,13 +118,13 @@ NARRATOR: From this side, it's only a reflection. But there isn't anybody standi
 NARRATOR: *tap* ...*tap* ...*tap*
 
 SCENE: The rowboat
-NARRATOR: It's under the seat, in very small letters. "SHE GOES OUT WITH THE TIDE. SHE DOESN'T CARE WHICH TIDE."
+NARRATOR: It's under the seat, in very small letters. "SHE GOES OUT WITH THE TIDE. IT DOESN'T HAVE TO BE THIS ONE."
 KID: There isn't a tide. ...There isn't one, is there?
 [a moment later]
 KID: It rocked! I put one foot in, and it ROCKED, and I heard water. I'm getting out. I'm out.
 [a moment later]
 DOUBT: It's a boat, and it's on dry land. What's it going to do, sink? I'm sitting down.
-SHELL: You must miss it so much. I'll sit with you for a while. We can pretend.
+SHELL: It's the only dry seat in the whole harbor. I'll just sit for a minute. Come sit with me.
 DEAL: There's nobody in it! That's a free boat! I call captain!
 [a moment later]
 NARRATOR: *creak* ...*plash* ...*creak* ...*plash*
@@ -152,9 +152,9 @@ KID: There's bottle caps stuck all around the rim. They spell "GERALD EATS WHAT 
 SCENE: Dropping it in the still pool
 KID: I wonder how deep it is...
 [and it is wasted; a pause]
-KID: It didn't splash. It didn't sink, either. It's just gone, and my reflection's holding it. Hey! Give it back!
+KID: It didn't splash. It didn't make ANY noise. My reflection's holding it. Hey! Give it back!
 [a moment later]
-KID: There's white pebbles around the edge. They say "WHAT I TAKE I KEEP."
+KID: There's white pebbles all around the edge. They spell "DON'T DROP THINGS IN. WE TRIED A ROPE. WE TRIED A LONGER ROPE."
 
 
 == Putting it in the chowder ==
@@ -277,8 +277,8 @@ KID: "PAID." And on the side, "ENOUGH INK FOR ONE. DO NOT TRY IT OUT TO SEE."
 == High Tide ==
 
 SCENE: Read: harbor bell
-KID: "I CALL THE SEA. IT COMES WHEN IT'S CALLED, WHETHER OR NOT ANYBODY IS READY." And then, "SEE PLAQUE FIRST."
-KID: So we'd better be ready. Don't anybody ring that yet.
+KID: "I CALL THE SEA. SHE COMES WHEN SHE'S CALLED, WHETHER OR NOT ANYBODY IS READY." And then, "SEE PLAQUE FIRST."
+KID: We're standing right in front of it. ...Don't anybody ring that yet.
 
 SCENE: High Tide
 KID: It's just a bell. I'm only going to ring it a little.
@@ -288,7 +288,7 @@ KID: See? Nothing. It's just...
 [a long pause]
 KID: Did it get really quiet?
 [the sea is there]
-NARRATOR: It comes back all at once. It doesn't make a sound.
+NARRATOR: The ocean comes back all at once. It doesn't make a sound.
 [we see it from underneath; three lights, going down]
 NARRATOR: Three flashlights, sinking.
 [a little further; if somebody was gone already]
@@ -452,7 +452,7 @@ ENDING: PUT AWAY. Third shelf, behind the pickles. She dusts you on Thursdays.
 == Good Acoustics ==
 
 SCENE: Read: Mr. Pinch
-KID: There's a card in the window of the shell. "VISITORS WELCOME. BRING A STRING. NOBODY BRINGS A STRING."
+KID: There's a card by the door of the shell. "VISITORS WELCOME. BRING A STRING. NOBODY BRINGS A STRING."
 
 SCENE: Good Acoustics
 KID: I'm just going to stick my head in. HELLO?
@@ -526,7 +526,7 @@ ENDING: BOARDING. Any moment now.
 == Mama ==
 
 SCENE: Read: the egg
-KID: Somebody wrote on it in chalk. "DO NOT KNOCK. IT THINKS THE FIRST THING IT SEES IS ITS MOTHER."
+KID: Somebody wrote on it in chalk. "DO NOT KNOCK. WHATEVER IT SEES FIRST, IT WILL FOLLOW HOME."
 
 SCENE: Mama
 NARRATOR: *knock* *knock*
@@ -628,7 +628,7 @@ KID: That was a plug. Oh, that was a PLUG. I should push that back.
 SCENE: The Plug
 NARRATOR: *glug*
 [some time later]
-KID: The ground just swallowed. Did anybody else feel that?
+KID: Did you feel that? It was like when you swallow. Only it was the GROUND.
 [some time later]
 NARRATOR: *glug* ...*glug* ...*glug*
 KID: That's the drain! Somebody go push that chain BACK!
@@ -640,7 +640,7 @@ NARRATOR: The chain snaps. The short end stays. The long end goes down the hole,
 [some time later]
 KID: We can't put it back. We can't put it BACK! RUN! Up the ladder! RUN!
 [we see where the plug was]
-NARRATOR: There's a whirlpool where the plug was. It isn't in any hurry.
+NARRATOR: There's a whirlpool where the plug was. It's only as big as a dinner plate. Then it's as big as a house.
 [some time later]
 KID: Don't look at it! Just keep GOING!
 [some time later, and no music at all]
@@ -660,4 +660,4 @@ NARRATOR: It opens its eye.
 [a long pause]
 KID: ...It's looking for whoever did it.
 [a very long pause]
-ENDING: THE PLUG. It had only been asleep.
+ENDING: THE PLUG. Nobody ever talked about what was sitting at the bottom of the ocean. It had only been asleep.

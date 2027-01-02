@@ -12,23 +12,23 @@
 == The first minute ==
 
 REACTION: firstLook, point
-DEAL: Hey! There's no SEA! I paid for a trip to the seaside! I want half my money back!
-DEAL: Where's the water? The brochure had WATER in it! It was on the FRONT!
+DEAL: Hey! Where'd the OCEAN go? I paid for a trip to the seaside! I want half my money back!
+DEAL: Where's the OCEAN? There was an ocean in the brochure! There was a guy in a sailboat!
 DEAL: Our ticket home says "high tide only." Does that look like high tide to you? We got robbed!
 DEAL: This is a harbor? This is a big hole with a gift shop!
-DEAL: I saved up a whole nickel for one of those inner tubes. ...I guess I've got a nickel.
+DEAL: I saved up a whole nickel for one of those inner tubes. ...That'd be a long way to fall, in an inner tube.
 
 REACTION: whereFrom, point
-SHELL: Oh, no. The ferry fell over. It's just lying there in the mud, all on its side.
-SHELL: Look at the barnacles! They're all still holding on. I don't think anybody told them.
-SHELL: Listen. There's no waves. It sounds like when somebody's trying not to cry.
-SHELL: It left all its shells. You wouldn't leave your shells if you were only going out for a minute.
+SHELL: The ferry's lying on its side. They didn't even tie it up. Nobody thought they'd have to.
+SHELL: Look at the barnacles on the posts. They go all the way up over our heads. That's how deep it was.
+SHELL: Listen. ...No, I mean there isn't anything to listen to.
+SHELL: There's fish down there, just lying on the mud. They look so surprised.
 
 REACTION: thePlan, point
-DOUBT: There's got to be a normal explanation. Maybe it's a drain. There's a plaque over there by the bell, maybe it's about the tides. Let's go look.
-DOUBT: A sea can't just LEAVE. Somebody must know something. Look, there's a sign by that bell. Let's start there.
-DOUBT: Okay. The ferry needs the sea, and we need the ferry, and my mom's picking us up at ten. So let's find out where it went. What's that plaque say?
-DOUBT: They keep saying it's fine. It's NOT fine, there's a boat on its SIDE. Come on, there's a plaque by that bell. Let's see if THAT'll tell us anything.
+DOUBT: Tides go out. I know that. But you can still SEE them. That just goes down and down. ...There's a plaque over by that bell. Come on. I don't want to stand here.
+DOUBT: There's a normal explanation. There's always a... That's the whole OCEAN. Where would it GO? Look, there's a sign by that bell. Let's start there.
+DOUBT: Okay. The ferry can't sail without an ocean, and my mom's picking us up at ten. I'm not telling her about this. What's that plaque say?
+DOUBT: They keep saying it's fine. The OCEAN is gone, and that lady asked me if I'd had a nice trip. Come on, there's a plaque by that bell.
 
 
 == Kids and each other ==
@@ -53,7 +53,7 @@ DOUBT: Hi, {you}. You've got mud on {you.wearing}. It's just mud. I think it's j
 DOUBT: {you}! Has anything normal happened to you yet?
 DOUBT: You're still here, {you}? Good. Stuff keeps going missing in this town.
 SHELL: {you}! Hold out your hand! This is Kevin. He's a periwinkle.
-SHELL: Hi, {you}! I found a crab that looks just like you! In a nice way!
+SHELL: Hi, {you}! I found a crab that looks just like you! It pinched me!
 SHELL: Hey, {you}. You look so cozy in {you.wearing}. You look like you live in there.
 DEAL: {you}! What've you got? What do you want for it?
 DEAL: Hey, {you}, nice threads. I know a guy who'd give you a dollar for {you.wearing}.
@@ -98,27 +98,33 @@ DEAL: I ought to charge you for this. ...Fine. I won't.
 
 REACTION: chat, point
 [news: gotSea]
-DOUBT: We got {thief.name} to let go of the sea. I said that out loud, and it sounded even dumber.
-SHELL: We got the sea back! {thief.name} was really nice about it. It's just waiting for somebody to call it.
-DEAL: We got a whole OCEAN! You know what we paid? You know what we PAID?
+DOUBT: We talked to {thief.name}, and then a bunch of birds took off. That's all that happened. It was probably the birds.
+SHELL: We got {thief.name} to let go of the ocean. I think we did. Something turned over, way out. I don't know if it's coming.
+DEAL: We got a whole OCEAN! You know what we paid? You know what we PAID? ...Nobody tell them it was that cheap.
 
 REACTION: chat, point
 [news: askedBelow]
-DOUBT: We asked what was under there, and it told us. That's all we did! The whole town's been tiptoeing around, and nobody ever ASKED!
-SHELL: {under.name} feels so much better now. I think it just wanted somebody to ask.
-DEAL: All those years, all that whispering, and it cost us ONE question!
+DOUBT: We went down there and saw to it. That's all anybody had to do. The whole town's been tiptoeing around for YEARS!
+SHELL: It's so much quieter down there now. I didn't know how loud it was till it stopped.
+DEAL: All those years, all that whispering, and we did it in five minutes! For FREE!
+
+REACTION: chat, point
+[knows askedBelow; if egg is in harborFloor]
+DOUBT: I timed that rock. It's twelve to the minute now. That's just what the log said. I wish I hadn't read the log.
+SHELL: I put my ear down on the mud, over by that big rock. You have to wait a really long time between thumps now.
+DEAL: That rock's warm again. You could rent out SPOTS on that.
 
 REACTION: chat, point
 [news: hullSound]
 DOUBT: The ferry ought to float now. I can't really check. There's no water.
-SHELL: We put a big Band-Aid on the ferry. She was really brave.
+SHELL: We patched the ferry! I knocked on it. It's a good knock.
 DEAL: The ferry's fixed! It didn't cost us a cent! I checked my pockets twice!
 
 REACTION: chat, point
 [news: lampBright]
 DOUBT: The lighthouse is on! It's mostly lighting up mud. But it's ON.
-SHELL: The light's going around again! Everything looks up when it goes by.
-DEAL: The big lamp's on! You can see it from EVERYWHERE! They should put an ad on it!
+SHELL: The light's going around again! All the crabs turn and look when it goes by. Every time.
+DEAL: The big lamp's on! You can see it from EVERYWHERE! Anybody could see it! ...Anything.
 
 REACTION: chat, point
 [news: rackEmpty]
@@ -129,7 +135,7 @@ DEAL: We cleaned out that rack! ...Okay, it was ONE thing. But we cleaned it out
 REACTION: chat, point
 [news: dotHappy]
 DOUBT: Dot's chowder tastes like the sea again. I saw what went in there. Don't have the chowder.
-SHELL: Dot's so happy she cried in the soup. I think that's why it's so salty.
+SHELL: Dot cried right in the soup, she was so happy. I had a bowl. It's pretty good.
 DEAL: Dot's soup's GOOD now! There's going to be a line out the door! We should get a cut!
 
 REACTION: chat, point
@@ -146,13 +152,13 @@ DEAL: We sold a sailor a WOBBLE! I'm telling my grandkids!
 
 REACTION: chat, point
 [news: diverHappy]
-DOUBT: The diver's got air now. How long was the diver just STANDING there?
+DOUBT: The diver's got air now. How long was the diver just STANDING there? ...How long can you DO that?
 SHELL: The diver can breathe! It got all foggy in there, and then there was a little smiley face drawn on the glass.
 DEAL: We traded AIR! For a real THING! I'm never going to top that!
 
 REACTION: chat, point
 [news: owlBeaten]
-DOUBT: That owl said it knew everything, so somebody asked it where the sea went, and it broke. I rest my case.
+DOUBT: That owl said it knew everything, so somebody asked it where the ocean went, and it broke. I rest my case. I don't feel better.
 SHELL: The owl broke. {doubt} asked it one question, and a spring came out. I gave it a pat.
 DEAL: We beat the owl that knows everything! With a QUESTION! Those are FREE!
 
@@ -170,44 +176,44 @@ DEAL: THREE CENTS! And he gave us a BAG! Tell everybody!
 
 REACTION: chat, point
 [news: sawThief; if not seaFree]
-DOUBT: I saw who's got the sea. It's {thief.name}. It's out past the mud. I know how it sounds. But I think we could get it back with {thief.wants}.
-SHELL: It's {thief.name}! The whole sea's just sitting out there! I don't think it was to be mean. I think it'd all be okay with {thief.wants}.
-DEAL: I met who took it! {thief.name}! And everybody's got a price, right? This one's {thief.wants}!
+DOUBT: There's somebody out past the mud. It's {thief.name}. I know how it sounds. I keep thinking, if we brought {thief.wants}... I can't believe I'm the one saying this.
+SHELL: I met {thief.name}, out past the mud, right next to the ocean. I think it was sort of an accident. I bet {thief.wants} would help.
+DEAL: There's a guy out past the mud! Well, {thief.name}! And everybody's got a price, right? This one's {thief.wants}!
 
 REACTION: chat, point
 [news: sawUnder; if not belowCalm]
-DOUBT: You know what was under the sea? {under.name}. And the whole town KNEW! They've been waiting down there for {under.wants}. That's IT!
-SHELL: Did you meet {under.name}? It's been so long, and nobody ever came. I think it'd help if we had {under.wants}.
-DEAL: {under.name}'s just been sitting down there, waiting! For {under.wants}! Nobody in this town pays what they owe!
+DOUBT: You know what's sitting at the bottom of the harbor? {under.name}. And the whole town KNEW! I keep thinking about it. I keep thinking somebody should bring {under.wants}.
+SHELL: Did you see {under.name}? Down there, all this time. I wonder if {under.wants} would help.
+DEAL: You see {under.name} down there? They took a VOTE not to talk about it! All it'd take is {under.wants}, and nobody'd spring for it!
 
 REACTION: chat, point
 [news: mudDeep; if not mudCrossed]
-DOUBT: There's really deep mud at the far end of the harbor. Ducks can walk on it. I watched one. They've got those big flat feet.
-SHELL: The mud at the end's too deep. I lost a sock. If we had big flat feet like a duck, we could walk right over the top.
-DEAL: That mud ate my shoe! I'm not going back in there without something big and flat to stand on.
+DOUBT: There's really deep mud at the far end of the harbor. I saw the tracks. The skinny bird went in, and the duck went over. It's the FEET.
+SHELL: The mud at the end's too deep. I lost a sock. There's duck tracks going right over the top, though, and they hardly even make a dent.
+DEAL: That mud ate my shoe! A DUCK got across! It's got feet like dinner plates, and it never paid for shoes in its LIFE!
 
 REACTION: chat, point
 [news: ferryHoled; if not ferryFixed]
-DOUBT: There's a hole in our ferry. So even if the sea comes back, she's just going to sink. We've got to plug it up with something. Rubber, or a cork, or something sticky.
-SHELL: The poor ferry's got a hole in her side! We can't leave her like that. We need to stick something on it. Something really sticky.
+DOUBT: There's a hole in our ferry. It's perfectly round, and it's really smooth. You'd need something that'd really hang on. Rubber, maybe. Or a great big cork. Nobody's got a cork that big.
+SHELL: The ferry's got a big round hole in her side. I tried holding my {shell.garment} over it, and it slid right off. It'd have to be something really sticky.
 DEAL: The ferry's got a HOLE in it! A boatyard'd want fifty bucks! I bet you could plug it with a cork, or some gum, or an old rubber something!
 
 REACTION: chat, point
 [news: lampOut; if not lampLit]
-DOUBT: The lighthouse is dark because there's nothing IN it. Nobody up there even went and got a bulb. I bet anything bright would do, with a lens that big.
-SHELL: The big lamp's empty. It's so sad. We should put something in there that glows.
-DEAL: They've got a LIGHTHOUSE with no LIGHT in it! What kind of a business is that? We'd have to bring our own! Who's got something shiny?
+DOUBT: The lighthouse is dark because there's nothing IN it. It's just a big lens. I struck one match up there, and it lit up the whole ceiling.
+SHELL: There's nothing in the big lamp. Not even a bulb. I've got a star that glows in the dark, and I held it up there, and it went all over the ceiling.
+DEAL: They've got a LIGHTHOUSE with no LIGHT in it! What kind of a business is that? My WATCH lit up the ceiling in there! It's a two-dollar watch!
 
 REACTION: chat, point
 [news: gateShut; if not gateOpen]
-DOUBT: We can't get down to where the water was. There's a gate on the pier, and it's locked. Who locks up MUD?
+DOUBT: We can't get down to where the water was. There's a gate on the pier with a big old padlock. You can see right in the keyhole. You can see the little pins.
 SHELL: The gate on the pier's locked. Priscilla's sitting right on the lock, and she won't tell me where the key is. ...She's a barnacle.
 DEAL: That gate on the pier's locked up tight. There's got to be a key. And if there's no key, my uncle's got three other ways.
 
 REACTION: chat, point
 [news: sawRuin]
 DOUBT: We needed that. I went back and looked everywhere. I don't think we can do it now.
-SHELL: I think we wrecked it. Everything's so quiet. It's even quieter than before.
+SHELL: I think we wrecked it. It's so quiet. It's even quieter than before.
 DEAL: That was a bad trade. I don't think we get that one back.
 
 REACTION: chat, point
@@ -254,8 +260,8 @@ DEAL: We've got a sea, and nothing to float on it! Somebody fix that FERRY!
 
 REACTION: chat, point
 [if seaFree; if belowCalm; if not lampLit]
-DOUBT: The sea's out there in the pitch dark. How's it supposed to find us? We've got to get that lighthouse going. I know. I KNOW how that sounds.
-SHELL: It'll be looking for the light. My mom leaves the porch light on for us.
+DOUBT: That plaque says to light the lamp, so it can find its way home. It's a sea. It hasn't got EYES. ...We'd better light it, though.
+SHELL: It's so dark out there. My mom leaves the porch light on for us. She left it on for my dad for a whole year.
 DEAL: All that's left is that lamp! Somebody find something shiny! Come ON!
 
 REACTION: chat, point
@@ -278,19 +284,19 @@ DEAL: No deal, {you}. Not on anything. Not for a whole hour.
 
 REACTION: chat, point
 DOUBT: Have you noticed they all say "fine" the same way? I think they practiced.
-DOUBT: You know how much water that is? It's thirty billion tons. You can't LOSE that.
+DOUBT: You know how much water's in an ocean? We had it in school. I forget. The teacher had to use both sides of the board.
 DOUBT: There's a normal explanation for all of this. There's a different one for each thing, though, and that bothers me.
 DOUBT: The moon's still pulling. It has to be. So what's pulling the other way?
-DOUBT: I asked Mr. Pym to see the tide table. Somebody had ironed it.
+DOUBT: They ring that bell every high tide, right? So does the bell bring the tide in, or does the tide just bring in the guy who rings the bell?
 SHELL: I've got four new shells! That's Kevin, and that's Priscilla's cousin, and those two are still thinking about it.
-SHELL: The limpets all have their doors shut tight. They know something.
-SHELL: Do you think the sea's lonely out there? I'd be lonely.
+SHELL: The limpets all have their doors shut tight. They only do that when something's coming.
+SHELL: Do you think there's anything left out there? Or did it all go? The whales and everything?
 SHELL: There's a hermit crab by the steps, and he lives in a teacup! He's so proud of it.
-SHELL: I put my ear on the mud. I think it's sleeping. Most of it.
+SHELL: I put my ear on the mud. I don't think I'm going to do that again.
 DEAL: They're selling jars of sea at the gift shop. In JARS! Why didn't I think of that? I was here SATURDAY!
 DEAL: Everybody in this town wants something. Did you notice? They all keep looking at our pockets.
 DEAL: I asked what they'd take for the lighthouse. They said they'd think about it!
-DEAL: Nobody here'll say "sea." They say "out there." My uncle does that when he owes somebody.
+DEAL: Nobody here'll say "ocean." They say "out there." My uncle does that about jail.
 DEAL: I've got a nickel, and a button, and a ticket home. You want to buy a ticket home?
 
 REACTION: jab, point
@@ -353,24 +359,30 @@ DEAL: I'd pay you to push me right off this pier.
 REACTION: arrive, point
 [here: pier]
 DOUBT: I don't like looking down through the boards. There's supposed to be water down there.
-DOUBT: There's no wind, and there's no waves. It's like standing in a postcard.
+DOUBT: There's no wind at all. Look at the rope on that flagpole. It's just hanging there.
 SHELL: Hi, moon. Hi, Gerald. Hi, everybody on the posts.
-SHELL: You can still smell where it was.
+SHELL: You can still smell it. It's like a house after somebody moves out.
 DEAL: All that mud, and I didn't see one quarter! Didn't anybody ever make a wish?
-DEAL: They could charge for that view, if there was anything in it.
+DEAL: That's a mile of beach! Nobody's on it! Why's nobody ON it?
 
 REACTION: arrive, point
 [here: pier; if lampLit]
 DOUBT: The light comes around every eleven seconds. I've been counting. It's kind of nice.
-SHELL: Look, the light's on! It's out there looking for it!
+SHELL: Look, the light's on! It goes all the way out. I keep waiting for it to hit something.
 DEAL: Look at that lamp go! That's got to be costing somebody!
+
+REACTION: arrive, point
+[here: pier; if seaFree; if belowCalm]
+DOUBT: I'm not saying anything's different. I'm just going to stand back from the edge.
+SHELL: Gerald's facing the other way. He's been looking at the town all night, and now he's looking out there.
+DEAL: There's people at the windows! They're all at the WINDOWS! They're not even pretending!
 
 REACTION: arrive, point
 [here: street]
 DOUBT: Everybody's home, and all their lights are on. So how come nobody's looking out the window?
-DOUBT: The curtains moved. All of them did. It could be a draft. It could be a really big draft.
-SHELL: The whole street's leaning toward the harbor. I think it misses it.
-SHELL: There's a snail in the middle of the road. Come on, buddy. Off you go.
+DOUBT: The curtains moved. All of them, all the way down the street. There isn't any wind.
+SHELL: All the shutters on the harbor side are nailed shut. The nails are still shiny.
+SHELL: The snails are all going uphill. I counted nine. None of them are coming back.
 DEAL: There's four shops, and there's nobody in any of them. They're going to be DESPERATE.
 DEAL: Everything's open, and nobody's buying anything. What are they all waiting for?
 
@@ -378,10 +390,10 @@ REACTION: arrive, point
 [here: chowder]
 DOUBT: It's warm in here. I think I'll stand by the stove and think for a minute.
 DOUBT: She's put out twelve bowls. There were nine a minute ago. Did you see her do it?
-SHELL: It smells like onions. And kind of like when you've been crying.
+SHELL: It smells like onions. There's nine stools, and she's put out twelve bowls.
 SHELL: Hi! Are snails okay in here? They're really quiet.
 DEAL: Free refills? FREE refills? You guys go on without me!
-DEAL: I've had worse soup than that! I've had it at SCHOOL!
+DEAL: Is that soup? I've had worse soup than that! I've had it at SCHOOL! A kid DIED! ...He didn't die. He moved.
 
 REACTION: arrive, point
 [here: shop]
@@ -389,17 +401,17 @@ DOUBT: This stuff used to be right outside. You could just pick it up.
 DOUBT: "Genuine sea." How would you even tell?
 SHELL: Oh, no. All these shells are empty. Nobody's home in any of them.
 SHELL: He put price tags on the sand dollars! They're ALREADY dollars!
-DEAL: Now THIS is my kind of place! Look at these prices! They're CRAZY!
-DEAL: Don't touch anything, and don't look like you want anything. Let me do the talking.
+DEAL: Look at these prices! They're CRAZY! He's the only one in town who's having a good week!
+DEAL: Now this is my kind of place. Don't touch anything, and don't look like you want anything.
 
 REACTION: arrive, point
 [here: office]
 DOUBT: They taped a picture of the harbor over the window. The real one's right behind it!
 DOUBT: Nobody's this neat. My dad gets like this when he's hiding a parking ticket.
-SHELL: He's got mud on his shoes. So he's been out there to look at it. He MISSES it.
+SHELL: He's got mud on his shoes. It's the gray kind. I only saw that down there, where the water was.
 SHELL: It's so neat in here. Where would a spider even go?
 DEAL: Every drawer's locked! What's he got in there?
-DEAL: He's sweating. Look at him. He's really sweating.
+DEAL: He's sweating. Look at him. My dad looked like that when the bank called.
 
 REACTION: arrive, point
 [here: office; if pym is not in office]
@@ -410,16 +422,16 @@ DEAL: There's nobody at the desk! Go go go!
 REACTION: arrive, point
 [here: arcade]
 DOUBT: It's all lit up. I looked behind it, and none of it's plugged in. I'm not looking behind it again.
-DOUBT: A machine can't know EVERYTHING. I'd like to see it do long division.
-SHELL: Everything's blinking at us! Hi! Hi! Hi!
-SHELL: All the toys in the claw machine are holding hands. Look.
+DOUBT: A machine can't know everything. I'd like to see it do long division.
+SHELL: Everything's lit up, and nobody's playing. It started up when I came in. I didn't touch it.
+SHELL: All the toys in the claw machine are holding hands. They weren't a second ago.
 DEAL: A PENNY arcade! Finally, something I can afford!
 DEAL: These things are all rigged. I LOVE these things.
 
 REACTION: arrive, point
 [here: lightRoom]
 DOUBT: I got two hundred and twelve steps. Did anybody else get two hundred and twelve?
-DOUBT: You can see everything from up here. There's just a big hole where the sea goes.
+DOUBT: You can see everything from up here. I keep looking for water. There isn't any. There isn't any ANYWHERE.
 SHELL: It goes round and round on the way up. It's like being inside a really tall shell.
 SHELL: Wren looks so tired. I came up the whole way on tiptoe.
 DEAL: Would you look at that! You could charge a quarter for that! It'd be fifty cents with a sea in it!
@@ -429,10 +441,10 @@ REACTION: arrive, point
 [here: harborFloor]
 DOUBT: I'm standing on the bottom of the sea in my sneakers. I didn't think I'd be saying that today.
 DOUBT: You know when you walk into a room, and everybody stops talking? It's like that.
-SHELL: Oh, wow! Look at everybody! Watch your feet, they're ALL out!
+SHELL: Oh, wow. Watch your feet, they're all out!
 SHELL: There's an anemone here, and it's holding a teaspoon. It won't say why.
 DEAL: It's finders keepers for a whole MILE! Where do I START?
-DEAL: This is all the stuff anybody ever dropped off a boat! I need bigger pockets!
+DEAL: This is all the stuff anybody ever dropped off a boat! ...That's a shoe. That's a LOT of shoes.
 
 REACTION: arrive, point
 [here: harborFloor; if gurgling]
@@ -442,17 +454,17 @@ DEAL: I don't want any of it! Leave it! Get back UP there!
 
 REACTION: arrive, point
 [here: deep]
-DOUBT: That's a wall of water. It's just standing there. What's holding it UP?
-DOUBT: Something's looking at the back of my head. I think it's a fish. I'm going to say it's a fish.
-SHELL: There it is. There's the sea. Oh, it's so TALL.
-SHELL: Hello, bones. I bet you were somebody really nice.
-DEAL: So THIS is where they've been keeping it!
+DOUBT: There it is. It's all just standing there. What's holding it UP?
+DOUBT: Something's looking at the back of my head. I think it's a fish. I hope it's a fish.
+SHELL: Oh. ...That's the ocean. That's the whole ocean. Why isn't it falling over?
+SHELL: Hello, bones. I bet you were somebody really nice. ...I bet you were somebody really BIG.
+DEAL: That's it? That's ALL of it? Nobody move. Nobody even SNEEZE.
 DEAL: Okay, let me do the talking. ...On second thought, somebody else do the talking.
 
 REACTION: arrive, point
 [here: deep; if gurgling]
 DOUBT: The chain! Push it! That way! IN!
-SHELL: It hurts! It's hurting the whole sea! Put it back, put it BACK!
+SHELL: It's all going down! Everything's going DOWN! Put it back, put it BACK!
 DEAL: The chain! PUSH the chain! NOW!
 
 REACTION: arrive, point
@@ -496,14 +508,20 @@ DEAL: She won't let me pay! I don't know what to DO!
 REACTION: greet, point
 [here: harborFloor]
 DOUBT: Watch your feet. Something bit me. I didn't get a good look at it.
-SHELL: I met nine people, and they're all snails!
+SHELL: I met nine snails, nine!
 DEAL: I found a spoon, and a boot, and half a clock! I'm RICH!
 
 REACTION: greet, point
 [here: deep]
 DOUBT: Don't talk too loud, okay? I don't know what's holding that up.
 SHELL: There's a fish in there who keeps looking at me. I named him Walter.
-DEAL: I offered a dollar for it. Nobody even looked up!
+DEAL: I said "hello" at it. It rippled. I'm not saying anything else.
+
+REACTION: greet, point
+[here: deep; if crab is in deep; if not seaFree]
+DOUBT: I don't like how loud that shell is. It's just an echo. It's an echo of something, though.
+SHELL: Come here and listen to this shell. You don't even have to put your ear up to it.
+DEAL: You hear that shell? There's nobody in there big enough to make that noise!
 
 REACTION: greet, point
 [knows sawRuin]
@@ -531,37 +549,43 @@ REACTION: aside, point
 DOUBT: I'm pretty sure we needed that.
 DOUBT: ...No. I keep trying to think of how that's okay. It isn't.
 SHELL: Oh. ...Oh, {you}. I don't think that's coming back.
-SHELL: Did you feel that? It's like the whole town just breathed out.
+SHELL: Did you feel that? Everybody in town just shut their doors. All at once.
 DEAL: No. No, no, no. Get it BACK!
 DEAL: Can we undo that? What would it cost to undo that?
 
 REACTION: aside, point
 [just saw gotSea]
-DOUBT: That worked! You just TALKED to it, and it WORKED!
-SHELL: You can go, sea! ...I think it's shy. Somebody's got to call it.
-DEAL: SOLD! One sea! Going, going, OURS!
+DOUBT: That's it? That worked? Did it work? How do you TELL?
+SHELL: Did you hear that? ...I thought I heard something. Way out.
+DEAL: SOLD! One ocean! ...Do they deliver?
 
 REACTION: aside, point
 [just saw askedBelow]
 DOUBT: That's IT? Sixty years they wouldn't talk about it, and that was IT?
-SHELL: There. There. That's better, isn't it?
-DEAL: That's them paid back. Huh. That feels kind of good.
+SHELL: Shh. Listen. ...It's so quiet now.
+DEAL: That's all it cost? I'd have paid a DIME!
+
+REACTION: aside, point
+[just saw askedBelow; if egg is in harborFloor]
+DOUBT: Hot springs do that. They thump for a while, and then they quit. There's one out west, you can set your watch by it. ...So that's probably all it was.
+SHELL: It's slowing down. Shh. ...Did you hear that? It sighed. I know rocks don't.
+DEAL: We fixed a ROCK. Nobody's going to believe me. I don't even know who to BILL.
 
 REACTION: aside, point
 [just saw hullSound]
 DOUBT: I think that'll float. I mean, I'd go second.
-SHELL: All better! She's smiling! That's just how the front goes, but she IS!
+SHELL: There's a limpet right next to the hole, and you went around him. That was nice.
 DEAL: That's fifty bucks at a boatyard! And we did it for NOTHING!
 
 REACTION: aside, point
 [just saw lampBright]
 DOUBT: Good. I hate it when I can't see what's out there. ...Oh. Okay. Maybe I didn't need to see that.
-SHELL: Ohhh. Look. It goes for MILES.
+SHELL: Ohhh. Look. It goes for miles. There's still no water.
 DEAL: Would you look at THAT! We should sell tickets!
 
 REACTION: aside, point
 [just saw heCame]
-DOUBT: He's running all the way out here. So there's nobody in his office. I'm just saying.
+DOUBT: Look at him go. He ran right out of there. He left the door open and everything.
 SHELL: Poor Mr. Pym. ...Be quick, though.
 DEAL: He FELL for it! Office! Office! OFFICE!
 
@@ -615,8 +639,8 @@ DEAL: And THAT'S how it's done!
 
 REACTION: aside, point
 [just saw gateWide]
-DOUBT: Okay. That's the bottom of the sea, down there. Everybody stay calm. I'm talking to me.
-SHELL: We're going to meet EVERYBODY!
+DOUBT: Okay. That's the bottom of the sea, down there. Everybody stay calm. {doubt}, stay calm.
+SHELL: It goes a really long way down. It smells like a cellar.
 DEAL: All that stuff down there's been LOST! That means it's FREE!
 
 
@@ -819,8 +843,8 @@ REACTION: notice, point
 DIVER: GOOD PATCH. I GAVE IT A KNOCK. IT'S SOUND.
 
 REACTION: small, point
-CAPTAIN: Where's the sea? It's at the cleaners. That's what they told me to say. I said nobody'd believe it.
-CAPTAIN: I've never lost a passenger. I've mislaid an ocean, but I've never lost a passenger.
+CAPTAIN: They told me to say it's out for repairs. I told them, nobody's going to believe that. I told them, I don't believe that.
+CAPTAIN: I've never lost a passenger. I had the ocean right there on Sunday, and I never lost a passenger.
 CAPTAIN: She sails at high tide. I don't MAKE the tide. I just sell the tickets.
 CAPTAIN: You want to look at that plaque by the bell. My grandmother used to say it in her sleep. We never asked her why.
 
@@ -831,7 +855,7 @@ CAPTAIN: I might be sick! Oh, it's good to be home!
 
 REACTION: small, point
 GULL: GONE! SEA GONE! NOBODY LISTENS TO GERALD!
-GULL: TOWN KNEW! TOWN ALWAYS KNEW! ASK DOWN BELOW!
+GULL: TOWN KNEW! TOWN ALWAYS KNEW! TOWN TOOK VOTE! GERALD NOT INVITED!
 GULL: FRENCH FRY? FRENCH FRY! ...NO FRENCH FRY.
 GULL: GERALD SAW! GERALD SEES ALL! GERALD WANTS A FRENCH FRY!
 
@@ -842,8 +866,8 @@ GULL: SHELL FRIEND GOOD! OTHERS OKAY!
 REACTION: small, point
 DOT: It's just the slow season, love. It always is, when there's no... when there's nobody about.
 DOT: Nothing's wrong, love. Eat up. Don't look out of the window.
-DOT: I don't talk about what's under it, love. We had a vote. I promised.
-DOT: It'll be back. It only popped out.
+DOT: We don't talk about what's down there, love. We had a vote. I promised my mother.
+DOT: It'll be back, love. It's only the tide. Tides come back. ...Don't they?
 
 REACTION: small, point
 [if potDone]
@@ -861,7 +885,7 @@ REACTION: small, point
 PYM: I slept last night. All the way through! I'd forgotten it takes so long.
 
 REACTION: small, point
-TIDEWELL: The sea? It's out for restocking.
+TIDEWELL: The ocean? It's out for restocking.
 TIDEWELL: I had two hundred snorkels delivered on Monday. Don't talk to me about Monday.
 TIDEWELL: You want secrets? Secrets are extra. And I'd have to ask the others.
 TIDEWELL: I'm not worried. Do I look worried? This is just my face.
@@ -873,7 +897,7 @@ TIDEWELL: It's coming BACK? But I've just put the prices UP!
 REACTION: small, point
 WREN: I only shut my eyes for a minute. It was there when I shut them. *yawn* Don't tell Pym.
 WREN: There are lights down there, some nights. *yawn* I write it all in the log. Nobody reads it.
-WREN: If the lamp was lit, it might see its way back. *yawn* I haven't got anything to put in it.
+WREN: My mother kept that lamp lit forty years. *yawn* She never would say what for.
 WREN: I count waves to get to sleep. *yawn* None. None. None. None.
 
 REACTION: small, point
@@ -882,7 +906,7 @@ WREN: *zzz* ...port... *zzz* ...starboard... *zzz*
 WREN: *zzz* ...mind the rocks... *zzz*
 
 REACTION: small, point
-DIVER: I WAS LOOKING FOR A WRECK. THEN IT GOT VERY EASY.
+DIVER: I WAS LOOKING FOR A WRECK. THEN IT GOT VERY EASY. I STOPPED LOOKING.
 DIVER: THERE'S A CHAIN OUT PAST THE MUD. I DON'T TOUCH IT. I'VE BEEN DIVING FORTY YEARS AND I DON'T TOUCH IT.
 DIVER: I'VE SEEN WHAT'S UNDER THERE. I SAID HELLO. IT WAS VERY POLITE.
 DIVER: IS IT RAINING? I CAN NEVER TELL.
@@ -898,37 +922,61 @@ REACTION: small, point
 UNDER: {under.hello}
 
 REACTION: small, point
-[if clerk is in deep]
+[if clerk is in deep; if not seaFree]
 CLERK: I don't make the rules. I only look after them.
 CLERK: Every wave is itemized. Would you like to see? It's nine hundred boxes.
 
 REACTION: small, point
-[if octopus is in deep]
+[if octopus is in deep; if not seaFree]
 OCTOPUS: Three of those fish were in the wrong ORDER, dear. I've spoken to them.
 OCTOPUS: You'd be amazed what people drop, dear. I've got forty-one left boots.
 
 REACTION: small, point
-[if crab is in deep]
+[if crab is in deep; if not seaFree]
 CRAB: The echo's the worst of it. I say good night, and it goes on saying it back for an hour.
 CRAB: There's lovely big rooms. I've never been in them. I live by the door.
 
 REACTION: small, point
-[if mayor is in harborFloor]
+[if mayor is in harborFloor; if not belowCalm]
 MAYOR: The rent's very reasonable. Nobody has ever asked for it.
 MAYOR: We had a parade in 1930. We thought somebody might look down.
 MAYOR: Do they still ring the bell? We set our clocks by it. We've been a bit adrift since Sunday.
 
 REACTION: small, point
-[if ship is in harborFloor]
+[if ship is in harborFloor; if not belowCalm]
 SHIP: We're ever so nearly there.
 SHIP: I've done the crossword. I've done it eleven thousand times.
 SHIP: The orchestra's asked if it can stop. I said, "when we dock."
 
 REACTION: small, point
-[if egg is in harborFloor]
+[if egg is in harborFloor; if not belowCalm]
 EGG: *thump*
 EGG: *thump* *thump*
 EGG: *thump* ...*wriggle* ...*thump*
+
+REACTION: small, point
+[if clerk is in deep; if seaFree]
+CLERK: Nobody's ever said thank you before. I haven't got a form for it.
+
+REACTION: small, point
+[if octopus is in deep; if seaFree]
+OCTOPUS: I do like to see a thing go back where it was, dear. Mostly where it was.
+
+REACTION: small, point
+[if crab is in deep; if seaFree]
+CRAB: I said good night, and it only said it back once. I think that was me.
+
+REACTION: small, point
+[if mayor is in harborFloor; if belowCalm]
+MAYOR: Do knock, next time you're passing over.
+
+REACTION: small, point
+[if ship is in harborFloor; if belowCalm]
+SHIP: Mind the step. Mind the step. Oh, I do like saying it.
+
+REACTION: small, point
+[if egg is in harborFloor; if belowCalm]
+EGG: ............*thump*
 
 
 == Things that don't work ==
@@ -939,9 +987,9 @@ DOUBT: It's stuck on. I tried to get my fingernails under it.
 DOUBT: It'd wreck my {doubt.garment}. And then what would I do with it?
 DOUBT: It's way heavier than it looks. Why's it so heavy?
 SHELL: Somebody's living on the back of it. We can't move them now!
-SHELL: It looks happy there.
+SHELL: I said hi. It didn't say anything. I'm leaving it alone.
 SHELL: I don't have any more room. Everybody'd have to squish.
-SHELL: It's holding on like a limpet. Good for you!
+SHELL: It's stuck on like a limpet. I got my fingers under it, and something got its fingers under mine.
 DEAL: I wouldn't take it if you paid me. ...How much would you pay me?
 DEAL: It's nailed down! Who'd want to steal THAT?
 DEAL: Nobody'd give you a dime for it.
@@ -952,9 +1000,9 @@ DOUBT: Why would that do anything?
 DOUBT: I tried it. Nothing happened. I kind of figured.
 DOUBT: I don't think that'd work. Even here.
 DOUBT: No. It's just two things touching.
-SHELL: I don't think they like each other.
+SHELL: I don't think those go together.
 SHELL: I introduced them. It was kind of awkward.
-SHELL: Maybe if we left them alone together? ...No.
+SHELL: I held them together and counted to ten. Nope.
 SHELL: Aw. That's not what it's for.
 DEAL: That's not a deal. That's just a mess!
 DEAL: Two for one, and I still wouldn't take it!
@@ -965,7 +1013,7 @@ REACTION: noOpen, point
 DOUBT: It doesn't open. Good. I didn't want to know.
 DOUBT: There's no lid on it. I looked for one.
 DOUBT: If that opened, I'd have a LOT of questions.
-SHELL: It's shut. Maybe it's shy.
+SHELL: It's shut. I don't want to pull too hard.
 SHELL: I knocked. I don't think anybody's home.
 SHELL: It's closed up tight, like a clam. Let's leave it alone.
 DEAL: I can't get it open! They probably charge for that!
@@ -976,7 +1024,7 @@ REACTION: noGive, point
 DOUBT: It didn't take it. Well, it hasn't got any hands.
 DOUBT: I held it out for a while. People were looking.
 DOUBT: I don't think it needs anything.
-SHELL: It's shy. We'll try again when it knows us.
+SHELL: It doesn't want it. I don't know why I asked.
 SHELL: I think that was a "no, thank you."
 SHELL: Well, it was nice to offer.
 DEAL: What, for FREE?
@@ -987,9 +1035,9 @@ REACTION: noPush, point
 DOUBT: It didn't move. At least SOMETHING around here stays put.
 DOUBT: It's really stuck. What's it stuck to?
 DOUBT: I pushed it. It's still there. Okay.
-SHELL: I gave it a little nudge. I don't think it minded.
+SHELL: I gave it a little push. It's cold. Everything's cold.
 SHELL: There's something asleep under there. Leave it alone.
-SHELL: It's holding on so HARD!
+SHELL: It won't go! My feet are just sliding!
 DEAL: It won't budge! I offered it a nickel and everything!
 DEAL: I'm not pushing that for nothing!
 DEAL: HNNGH! ...I'm not getting paid enough for this. I'm not getting PAID!
@@ -998,7 +1046,7 @@ REACTION: noFix, point
 DOUBT: I don't think it's broken. I think that's just how it is here.
 DOUBT: I don't know what it's supposed to look like. I don't know what ANY of this is supposed to look like.
 SHELL: I gave it a hug. That's all I know how to do.
-SHELL: I don't think it's broken. I think it's just sad.
+SHELL: I don't think it's broken. I think it's just old. My grandpa says that about himself.
 DEAL: It's not broken, it's "vintage"! That's DOUBLE!
 DEAL: If you fix it once, they'll want you to fix it every time!
 
@@ -1010,7 +1058,7 @@ DOUBT: There's a normal explanation. ...You know what? I don't even want it.
 DOUBT: I'm just going to tell people the tide was late. Nobody'd believe the rest. I don't.
 DOUBT: {beacon.thanks}
 SHELL: Bye, Gerald! Bye, Priscilla! Bye, everybody on the steps!
-SHELL: It's so happy to be back! Look at it! It's all SPARKLY!
+SHELL: Listen to that! In and out, in and out! It's so LOUD!
 DEAL: We saved a whole ocean, and it cost me a nickel! And I've still GOT the nickel!
 DEAL: I'd come back. Off season, though. When it's cheaper.
 DEAL: They ought to give us the KEYS to this town! I'd settle for the soup!
@@ -1035,6 +1083,6 @@ DEAL: I told the diver to call me about more air. I said I know a guy. I'm the g
 
 REACTION: lookBack, point
 [knows askedBelow]
-DOUBT: I'm going to start asking people stuff. Just out loud. It works way better than I thought.
-SHELL: I waved at what was under there. I think it waved back.
-DEAL: You know what it cost them to say sorry? NOTHING! And they'd been putting it off for YEARS!
+DOUBT: The wind changed. You felt that, right? The wind changed, and THEN it came in. I'm just saying.
+SHELL: I waved at where it was, down there. I don't know why. The water went all smooth.
+DEAL: You know what we could get for that bell? ...No. Leave it. Just in case.

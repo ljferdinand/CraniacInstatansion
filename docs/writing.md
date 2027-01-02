@@ -13,6 +13,19 @@ Every night is dealt from pieces, so a line can't know what was said before it. 
   them in talk, don't drop them.
 - **Signs were put up by somebody**, after something happened.
 
+## Clues and dread
+
+Settled while rewriting Low Tide, mostly from Luke's own edits.
+
+- **Describe the thing that gives it away.** A hole that's perfectly round and smooth. Duck tracks that go right across the mud. Not "it wants something rubbery."
+- **Let a kid wonder.** "I wonder why she's got that on the shelf" is a better clue than a list of what's on the shelf.
+- **Things don't want, miss or feel.** One kid may talk to them. Nobody else does, and the thing never answers.
+- **Keep the size of it.** An ocean has disappeared. Nobody talks about that as if it was a lost glove.
+- **It may be supernatural.** Somebody always has another explanation, and it's nearly good enough.
+- **Plain fact, then one step too far.** "On Sunday the tide went out, the way it does. It kept going."
+- **Jokes can be dark,** and short, and they come right after a plain line. "He cried when the house burned down."
+- Think of American horror and pulp magazines, and of how the games of the time talked.
+
 ## Who's talking
 
 - **The kids are kids.** They ask, guess wrong, change the subject, get hungry and scared, and remember something about their aunt. They don't sum things up.
