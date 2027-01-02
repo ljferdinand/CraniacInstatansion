@@ -202,6 +202,7 @@ export function validate(game: Game): string[] {
   }
   if (game.aside && !game.talks?.some((t) => t.id === game.aside)) err(`Unknown talk ${game.aside}`);
   steps('start', game.start.do);
+  for (const [id, does] of Object.entries(game.moments ?? {})) steps(id, does);
   for (const c of game.clocks ?? []) {
     conds(c.id, c.when);
     for (const b of c.beats) steps(c.id, b);

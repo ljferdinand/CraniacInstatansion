@@ -432,7 +432,9 @@ const allTaken: BadEnding = {
         set('outOfTheWindow', 3),
         wait(120),
         ...cue(TAKEN, 16),
-        wait(180)), ...cue(TAKEN, 17, { as: 'allTaken' })],
+        wait(90),
+        ...cue(TAKEN, 17),
+        wait(180)), ...cue(TAKEN, 18, { as: 'allTaken' })],
     ],
   },
 };

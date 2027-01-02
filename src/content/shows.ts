@@ -6,7 +6,7 @@ import type { Scenario } from '../generator/catalog.ts';
 import type { Demo } from './demos.ts';
 import { scenario as afraid } from './afraid/catalog/index.ts';
 import afraidDemos from './afraid/demos.json' with { type: 'json' };
-import { NOTES, noteFound, noteLeft } from './afraid/script.ts';
+import { AGAIN, NOTES, noteFound, noteLeft } from './afraid/script.ts';
 import { smallTalk as afraidTalk } from './afraid/smalltalk.ts';
 import { scenario as chiaroscuro } from './chiaroscuro/catalog/index.ts';
 import chiaroscuroDemos from './chiaroscuro/demos.json' with { type: 'json' };
@@ -70,7 +70,7 @@ export const shows: Show[] = [
     curtain: 'Counting the plates...',
   },
   {
-    scenario: afraid, smallTalk: afraidTalk, demos: afraidDemos as Demo[], hidden: true, keeps: NOTES.map((verb) => [noteLeft(verb), noteFound(verb)]),
+    scenario: afraid, smallTalk: afraidTalk, demos: afraidDemos as Demo[], hidden: true, keeps: NOTES.flatMap((verb): [string, string][] => [[noteLeft(verb), noteFound(verb)], [noteLeft(verb), AGAIN]]),
     blurb: 'You typed HELLO on a computer in a shop, in 1987. It would only be polite to stay for the answer.',
     curtain: 'HELLO. BE NOT AFRAID.',
   },

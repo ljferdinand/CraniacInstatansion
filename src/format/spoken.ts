@@ -29,7 +29,7 @@ export function spokenLines(game: Game): { who: string; pages: string[] }[] {
     }
     Object.values(value).forEach(walk);
   };
-  walk([game.rules, game.start, game.clocks]);
+  walk([game.rules, game.start, game.clocks, game.moments]);
   for (const p of game.pieces ?? []) for (const who of p.by ? [p.by] : game.actors.map((a) => a.id)) add(who, p.line);
   return [...all.values()];
 }

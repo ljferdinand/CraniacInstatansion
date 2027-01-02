@@ -3,7 +3,7 @@
  * Movement and camera follow ScummVM's SCUMM v6 engine step for step, so a run ends up
  * looking the same in both players. No browser APIs here; tests run it directly.
  */
-import type { Facing, Game, Line, Point, Room, Step, Image } from '../format/types.ts';
+import type { Facing, Game, Line, Moment, Point, Room, Step, Image } from '../format/types.ts';
 import {
   COLOR, INV_ARROW_X, INV_COLS, INV_COL_W, INV_SLOTS, INV_Y, KID_GAP, ROOM_H, ROOM_TOP, TALK_BASE, TALK_PER_CHAR,
   TICKS_PER_FRAME, VERB_COLS, VERB_COL_W, VERB_Y, WALK_SPEED,
@@ -242,6 +242,12 @@ export class World {
       this.lookAtEgo();
       this.selectVerb('walk');
     }
+  }
+
+  /** Something happened to the game instead of in it. Any click cuts it short, and it changes nothing but what has been said. */
+  moment(id: Moment): void {
+    const steps = this.ix.game.moments?.[id];
+    if (steps && this.idle && !this.locked && !this.wantsSecond) this.script = this.run(steps);
   }
 
   /** Skip the line being spoken. */

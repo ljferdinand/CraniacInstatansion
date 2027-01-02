@@ -143,6 +143,9 @@ A scenario there can be `hidden`. Then it isn't among the others until somebody 
 `keeps`: pairs of flags, where winning with the first one set starts the next night in that browser with the second one set. Nothing that
 a night needs should depend on one, since the solver and ScummVM start every night without them.
 
+A game can also have `moments`: what the kid being played says when something happens to the game instead of in it. `lull` is for when nobody has clicked for about a minute, `cameBack` for a saved game
+that's picked up again, and `tookBack` for a choice that was taken back. Any click cuts one short. They should only talk, turn and wait. The solver never sees them, and ScummVM leaves them out.
+
 A seed always deals the same night, until pieces are added or changed. After that, old seeds deal something else.
 
 ## The cast
