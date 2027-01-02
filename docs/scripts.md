@@ -53,6 +53,8 @@ npm run build:words     # looks up how to pronounce new words
 npm run build           # puts it in the game
 ```
 
+Or do all three, and have the remastered games' voices record the new lines too: `npm run voices -- update`. [voices.md](voices.md) has more about that.
+
 If something doesn't fit, both say where and why, and the game is never built with it:
 
 ```

@@ -94,28 +94,11 @@ It lives in `src/web/remaster`:
 
 The remasters can play recordings of the lines, from an actor or from anything else that talks. Lines without one are still spoken by the modeled throat.
 
-1. `npm run voices -- sheet drivein` writes a sheet for each character to `build/sheets/drivein`: every line, and what to call its recording.
-2. Put recordings in `recordings/drivein/<character>/`, as `.wav`, `.mp3`, `.flac` or another usual kind.
-3. After `npm run build`, `npm run voices -- pack drivein` compresses them, evens out how loud they are, and puts them next to the page. It needs ffmpeg and
-   [Velvet](https://github.com/marcoarment/velvet-mp3), a public domain MP3 encoder (`brew install marcoarment/tap/velvetmp3` or `cargo install velvetmp3`). `KBPS=64` before
-   the command makes larger files that sound better; it's 48 otherwise. Recordings of lines that were rewritten since are left out.
+After changing what somebody says, `npm run voices -- update` records the lines that changed, packs them, and builds the game. [docs/voices.md](docs/voices.md) explains how to set that up, how to
+have a line said differently, and how to use an actor.
 
-The page only fetches the lines that can be said on the night being played.
-
-Until there are actors, `tools/voices/record.py` records the lines with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache License 2.0). It copies the voices in
-`tools/voices/cast`, three moods for each character, and `tools/voices/casting.json` says who has which. It needs Python with `pip install qwen-tts sherpa-onnx`, and the
-speech recognizer from `sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2` (sherpa-onnx's `asr-models` release on GitHub) unpacked in `vendor/parakeet`:
-
-```sh
-npm run voices -- sheet drivein
-python tools/voices/record.py drivein           # every line without a name in it
-python tools/voices/record.py drivein --named   # and then those with names
-```
-
-It can be stopped at any time and carries on where it was. To recast somebody, replace their three clips and the words in `cast/lines.json`, and delete their recordings.
-
-A recording belongs to the exact words of a line. Change the line, and it goes back to the modeled voice until somebody records it again. Run `sheet` again to
-see how many are done. Browsers only let a page fetch its recordings from a server, so a page opened from disk plays without them.
+The page only fetches the lines that can be said on the night being played. Browsers only let a page do that from a server, so a page opened from disk plays without recordings.
+`npm run voices -- listen` is such a server.
 
 The lettering was turned into dots by `tools/build-letters.ts` from Jersey 10, Jersey 15, Tiny5, Creepster, Oleo Script, New Rocker, Piedra, Black Ops One and Cinzel Decorative, all under the SIL Open Font
 License, from [Fontsource](https://fontsource.org).

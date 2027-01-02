@@ -1,0 +1,9 @@
+# How the recorded voices say names and odd words that they get wrong. One for each line:
+#
+#   word = the way it sounds, and then, if you like, other ways the recognizer may write it down
+#
+# A change here only counts for what is recorded from then on. To hear it in a line that is done already, mark that line on the listening page.
+
+lupe = Loopay, loopy
+rafi = Rahfee, raffi, raffie
+pell = Pell

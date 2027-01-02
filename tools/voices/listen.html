@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Recordings</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d8d4ca, #3a3832); --dim: light-dark(#6a655a, #a19b8d); --mark: light-dark(#9a4a00, #ffb066); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; background: light-dark(#fbfaf6, #1b1a17); color: light-dark(#22201b, #ece8dd); }
+  h1 { font-size: 1.5rem; margin: 0; }
+  p { margin: .4rem 0 1rem; color: var(--dim); }
+  form { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; position: sticky; top: 0; padding: .75rem 0; background: inherit; border-bottom: 1px solid var(--line); }
+  input[type=search] { flex: 1 1 16rem; font: inherit; padding: .4rem .6rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  li .who { color: var(--dim); font-size: .875rem; }
+  li .text { margin: .1rem 0 .5rem; }
+  li .heard, li .waiting { color: var(--mark); font-size: .875rem; margin: 0 0 .5rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  audio { height: 2.25rem; max-width: 100%; }
+  button { font: inherit; font-size: .875rem; padding: .3rem .7rem; }
+</style>
+<h1>Recordings</h1>
+<p>Newest first. Send back what sounds wrong, then run the update again to have it recorded again. <a href="/">Play the game</a></p>
+<form>
+  <input type="search" placeholder="Find a line, a character or a game" aria-label="Find a line, a character or a game">
+  <label><input type="checkbox"> Only what was hard to make out</label>
+</form>
+<p id="count" role="status"></p>
+<ul></ul>
+<script>
+  const $ = (q) => document.querySelector(q);
+  const [search, only, list, count] = [$('input[type=search]'), $('input[type=checkbox]'), $('ul'), $('#count')];
+  const make = (tag, text, name) => Object.assign(document.createElement(tag), { textContent: text ?? '', className: name ?? '' });
+  const button = (text, press) => { const b = make('button', text); b.type = 'button'; b.addEventListener('click', press); return b; };
+  let lines = [];
+
+  async function send(line, more) {
+    const name = line.pages.find((p) => p.name).name;
+    const got = await fetch('/again', { method: 'POST', body: JSON.stringify({ game: line.game, who: line.who, name, ...more }) });
+    if (!got.ok) return void (count.textContent = `That didn't work: ${await got.text()}`);
+    await load();
+  }
+  function draw() {
+    const shown = lines.filter((l) => !only.checked || l.heard);
+    const waiting = lines.filter((l) => l.waiting).length;
+    count.textContent = `${shown.length} lines${waiting ? `, ${waiting} sent back. Run npm run voices -- update to record them again.` : ''}`;
+    list.replaceChildren(...shown.map((line) => {
+      const row = make('li');
+      row.append(make('div', `${line.game}, ${line.who}`, 'who'), make('div', line.pages.map((p) => p.text).join(' / '), 'text'));
+      if (line.heard && !line.waiting) row.append(make('div', `Hard to make out. It sounded like: ${line.heard}`, 'heard'));
+      const tools = make('div', '', 'tools');
+      if (line.waiting) {
+        row.append(make('div', 'Sent back, to be recorded again', 'waiting'));
+        tools.append(button('Keep the old one after all', () => send(line, { undo: true })));
+      } else {
+        for (const p of line.pages) if (p.file) tools.append(Object.assign(document.createElement('audio'), { controls: true, preload: 'none', src: '/' + p.file.split('/').map(encodeURIComponent).join('/') }));
+        tools.append(button('Again', () => send(line)), button('Again, calmer', () => send(line, { mood: 'plain' })), button('Again, bigger', () => send(line, { mood: 'big' })), button('Again, hushed', () => send(line, { mood: 'hushed' })));
+      }
+      row.append(tools);
+      return row;
+    }));
+  }
+  let asked = 0;
+  async function load() {
+    const mine = ++asked;
+    const got = await (await fetch(`/lines?q=${encodeURIComponent(search.value)}`)).json();
+    if (mine === asked) { lines = got; draw(); }
+  }
+  let wait;
+  search.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(load, 200); });
+  only.addEventListener('change', draw);
+  $('form').addEventListener('submit', (e) => e.preventDefault());
+  load();
+</script>
+</html>
