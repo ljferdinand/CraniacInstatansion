@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 const file = (font: string, weight = 400) => readFileSync(`node_modules/@fontsource/${font}/files/${font}-latin-${weight}-normal.woff2`).toString('base64');
 const TEXT = `${Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')}“”‘’–—…¢éñü°½`;
 /** Whole alphabets: what they're called here, the font, and the size at which it fits the grid. */
-const FONTS = { big: ['jersey-15', 400, 27], say: ['jersey-10', 400, 18.7], tiny: ['tiny5', 400, 8], scream: ['creepster', 400, 30], shriek: ['creepster', 400, 44] } as const;
+const FONTS = { big: ['jersey-15', 400, 27], say: ['jersey-10', 400, 18.7], tiny: ['tiny5', 400, 8], scream: ['creepster', 400, 30], shriek: ['creepster', 400, 44], vow: ['uncial-antiqua', 400, 25], verse: ['uncial-antiqua', 400, 35] } as const;
 /** Signs, traced as they stand. */
 const SIGNS = {
   driveIn: ['Drive-In', 'oleo-script', 700, 92], ofThe: ['of the', 'oleo-script', 700, 32], damned: ['DAMNED', 'creepster', 400, 118], snackBar: ['Snack Bar', 'oleo-script', 700, 28], tickets: ['Tickets', 'oleo-script', 700, 21],
@@ -21,6 +21,7 @@ const SIGNS = {
   low: ['LOW', 'piedra', 400, 138], tide: ['TIDE', 'piedra', 400, 138], slack: ['Slack', 'oleo-script', 700, 34], harbor: ['Harbor', 'oleo-script', 700, 34], ferry: ['FERRY', 'black-ops-one', 400, 21],
   chowder: ['Chowder House', 'oleo-script', 700, 21], office: ['HARBOR OFFICE', 'cinzel-decorative', 700, 15], gifts: ['Gifts of', 'oleo-script', 700, 22], theSea: ['the Sea', 'oleo-script', 700, 22], arcade: ['ARCADE', 'black-ops-one', 400, 18],
   slackBig: ['Slack', 'oleo-script', 700, 62], harborBig: ['Harbor', 'oleo-script', 700, 62],
+  chiaroscuro: ['Chiaroscuro', 'uncial-antiqua', 400, 58], livingLight: ['The Living Light', 'cinzel-decorative', 700, 28],
   perseverance: ['PERSEVERANCE', 'cinzel-decorative', 700, 25], hope: ['HOPE', 'cinzel-decorative', 700, 17],
 } as const;
 

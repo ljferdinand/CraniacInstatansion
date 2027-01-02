@@ -6,8 +6,8 @@ import { FONTS, type Font, S, glyph, measure } from './paint.ts';
 export const [WIDE, TALL] = [320 * S, 136 * S];
 const INK = '#120a1e';
 /** From one line to the next. */
-const LINE = { big: 21, say: 14, tiny: 7, scream: 27, shriek: 40 } as const;
-const CAP = { big: 15, say: 10, tiny: 5, scream: 22, shriek: 33 } as const;
+const LINE = { big: 21, say: 14, tiny: 7, scream: 27, shriek: 40, vow: 29, verse: 42 } as const;
+const CAP = { big: 15, say: 10, tiny: 5, scream: 22, shriek: 33, vow: 19, verse: 27 } as const;
 
 const hex = (c: readonly number[]) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
 export const mix = (a: string, b: string, t: number): string => hex(blend(rgb(a), rgb(b), t));
@@ -204,20 +204,28 @@ export function caption(g: CanvasRenderingContext2D, text: string, age: number, 
 }
 
 /** Where the last words go, in rooms with something at the end that nobody should miss. Everywhere else they're in the middle. */
-const ASIDE: Record<string, 'top' | 'bottom'> = { lot: 'bottom', ride: 'bottom', behind: 'bottom', bedroom: 'bottom', highway: 'top', hall: 'top', gallery: 'bottom', slot: 'bottom', wellUp: 'bottom', lineUp: 'bottom', overlook: 'bottom' };
+const ASIDE: Record<string, 'top' | 'bottom'> = { lot: 'bottom', ride: 'bottom', behind: 'bottom', bedroom: 'bottom', highway: 'top', hall: 'top', gallery: 'bottom', slot: 'bottom', wellUp: 'bottom', lineUp: 'bottom', overlook: 'bottom', ashLook: 'top', paneStage: 'bottom', glassStage: 'bottom', seaStage: 'bottom', oathStage: 'bottom', mothStage: 'bottom', choirStage: 'bottom', ecStage: 'bottom', cloister: 'top', sanctum: 'bottom' };
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
+/** How the last words are lettered: the big way, the one for when there's something to see, and the colors from top to bottom. Most nights end like a film that's bad for you. */
+interface Hand { big: Font; small: Font; upper: boolean; won: string[]; lost: string[]; edge: [won: string, lost: string] }
+const SCREAM: Hand = { big: 'shriek', small: 'scream', upper: true, won: ['#fffbe0', '#fff0b0', '#ffd878', '#ffb852', '#fb8c40', '#e0603c', '#b83c44'], lost: ['#ffe0c0', '#ffb090', '#ff7a5c', '#f04838', '#cc2c34', '#a01c34', '#741434'], edge: ['#54182c', '#2c0618'] };
+/** The Abbey's were written by somebody with a good pen and all evening. */
+const HANDS: Record<string, Hand> = { chiaroscuro: { big: 'verse', small: 'vow', upper: false, won: ['#fffdf0', '#fff4c8', '#ffe49a', '#fccc70', '#eca84c', '#cc7c3c'], lost: ['#ffffff', '#eef0ff', '#d4d4f8', '#b4b0ea', '#9088d0', '#6c62b0'], edge: ['#4c1c38', '#1c1040'] } };
+
 /** The last words of a night. */
-export function finale(g: CanvasRenderingContext2D, text: string, good: boolean, age: number, room: string): void {
+export function finale(g: CanvasRenderingContext2D, text: string, good: boolean, age: number, room: string, game = ''): void {
+  const hand = HANDS[game] ?? SCREAM;
   const aside = ASIDE[room];
   // On white, they're cut out of the dark instead.
   const bare = room === 'white';
   // The screen behind them already says "The End".
-  const words = (good ? text.replace(/^THE END\.\s*/i, '') : text).toUpperCase();
-  const k = once(`${words} ${good} ${aside} ${bare}`, () => {
-    let font: Font = aside ? 'scream' : 'shriek';
+  const said = good ? text.replace(/^THE END\.\s*/i, '') : text;
+  const words = hand.upper ? said.toUpperCase() : said;
+  const k = once(`${words} ${good} ${aside} ${bare} ${hand.big}`, () => {
+    let font: Font = aside ? hand.small : hand.big;
     let page = lay(words, font, 590);
-    if (page.h > 200) page = lay(words, (font = 'scream'), 600);
+    if (page.h > 200) page = lay(words, (font = hand.small), 600);
     const { lines, h } = page;
     const tall = h + 72;
     const slip = new Slip(WIDE, tall);
@@ -226,12 +234,12 @@ export function finale(g: CanvasRenderingContext2D, text: string, good: boolean,
       const v = Math.min(1, Math.min(y, tall - 1 - y) / 34) * (aside ? 0.86 : 0.7 * Math.min(1, Math.min(x, WIDE - x) / 150));
       if (v * 16 > BAYER[(y & 3) * 4 + (x & 3)] + 0.5) slip.px(x, y, '#0c0618');
     }
-    const ramp = bare ? ['#1a0a1c', '#2a0c20', '#4a1024', '#741428', '#9c1c2c', '#741428', '#4a1024'] : good ? ['#fffbe0', '#fff0b0', '#ffd878', '#ffb852', '#fb8c40', '#e0603c', '#b83c44'] : ['#ffe0c0', '#ffb090', '#ff7a5c', '#f04838', '#cc2c34', '#a01c34', '#741434'];
+    const ramp = bare ? ['#1a0a1c', '#2a0c20', '#4a1024', '#741428', '#9c1c2c', '#741428', '#4a1024'] : good ? hand.won : hand.lost;
     const to = CAP[font];
     lines.forEach((s, i) => {
       const [x, y] = [Math.round(WIDE / 2 - measure(s, font) / 2), 36 + to + i * LINE[font]];
       if (!bare) for (const [a, b] of [[4, 5], [3, 4], [2, 3]]) slip.text(s, x + a, y + b, font, '#07030f');
-      if (!bare) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (Math.abs(a) + Math.abs(b) < 4) slip.text(s, x + a, y + b, font, good ? '#54182c' : '#2c0618');
+      if (!bare) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (Math.abs(a) + Math.abs(b) < 4) slip.text(s, x + a, y + b, font, hand.edge[good ? 0 : 1]);
       if (!bare) slip.text(s, x, y - 1, font, '#fff8e8');
       slip.text(s, x, y, font, (v) => { const f = Math.max(0, Math.min(ramp.length - 1.01, (v / to) * (ramp.length - 1))); return ramp[Math.floor(f)]; });
     });

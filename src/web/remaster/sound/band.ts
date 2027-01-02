@@ -265,6 +265,90 @@ export const arrangements: Record<string, Arrangement> = {
     { part: 2, kit: I.parade, loud: 0.45, wet: 0.2 },
   ] },
 };
+/** The Abbey. Nobody there has lessons: each of them has one thing, and has had a long evening to get good at it. */
+const vespers: Player[] = [
+  { part: 0, play: I.tubes, loud: 0.34, pan: 0.25, wet: 0.5 },
+  { part: 0, play: I.musicBox, loud: 0.14, pan: -0.35, wet: 0.5 },
+  { part: 1, play: I.harp, loud: 0.6, pan: -0.15, wet: 0.35 },
+  { part: 1, play: I.glasses, loud: 0.2, up: 1, pan: 0.4, wet: 0.7 },
+  { part: 2, play: I.bourdon, loud: 0.34, wet: 0.3 },
+  { part: 2, play: I.choir, loud: 0.26, up: 1, pan: -0.2, wet: 0.9 },
+];
+Object.assign(arrangements, {
+  chiaroscuro: { level: 0.4, echo: 'hall', players: vespers },
+  cloisterAir: { level: 0.64, echo: 'hall', players: [
+    { part: 0, play: I.bell, loud: 0.3, pan: 0.4, wet: 0.8 },
+    { part: 0, play: I.harp, loud: 0.34, up: -1, pan: -0.3, wet: 0.5 },
+    { part: 1, play: I.cellos, loud: 0.26, pan: -0.1, wet: 0.6 },
+    { part: 1, play: I.choir, loud: 0.2, up: 1, pan: 0.2, wet: 0.9 },
+  ] },
+  naveAir: { level: 0.58, echo: 'hall', players: [
+    { part: 0, play: I.choir, loud: 0.09, wet: 0.9 },
+    { part: 0, play: I.pipes, loud: 0.07, pan: 0.3, wet: 0.7 },
+    { part: 1, play: I.harp, loud: 0.5, pan: -0.25, wet: 0.45 },
+    { part: 2, play: I.bourdon, loud: 0.26, wet: 0.4 },
+  ] },
+  gardenAir: { level: 0.78, echo: 'hall', players: [
+    { part: 0, play: I.glockenspiel, loud: 0.2, up: -1, pan: 0.35, wet: 0.6 },
+    { part: 0, play: I.harp, loud: 0.3, up: -1, pan: -0.35, wet: 0.5 },
+    { part: 1, play: I.glasses, loud: 0.2, pan: -0.1, wet: 0.7, strum: 0.16 },
+    { part: 1, play: I.cellos, loud: 0.12, pan: 0.2, wet: 0.5 },
+  ] },
+  belfryAir: { level: 0.71, echo: 'hall', players: [
+    { part: 0, play: I.harp, loud: 0.5, pan: 0.3, wet: 0.5 },
+    { part: 0, play: I.windHarp, loud: 0.2, pan: 0.45, wet: 0.8 },
+    { part: 1, play: I.tubes, loud: 0.26, pan: -0.4, wet: 0.6 },
+    { part: 2, play: I.windHarp, loud: 0.5, pan: -0.1, wet: 0.7 },
+    { part: 2, play: I.cellos, loud: 0.16, pan: 0.1, wet: 0.5 },
+  ] },
+  /** The loom keeps it company, on two strings at a time. */
+  scriptoriumAir: { level: 0.93, echo: 'hall', players: [
+    { part: 0, play: I.lute, loud: 0.5, pan: -0.2, wet: 0.2 },
+    { part: 0, play: I.pizzicato, loud: 0.26, up: -1, pan: 0.3, wet: 0.25 },
+    { part: 1, play: I.violins, loud: 0.1, pan: 0.15, wet: 0.5 },
+    { part: 1, play: I.glasses, loud: 0.12, pan: -0.4, wet: 0.6, strum: 0.2 },
+  ] },
+  sanctumAir: { level: 0.48, echo: 'hall', players: [
+    { part: 0, play: I.bourdon, loud: 0.4, up: 1, wet: 0.4 },
+    { part: 0, play: I.choir, loud: 0.18, up: 2, pan: -0.25, wet: 1 },
+    { part: 1, play: I.glasses, loud: 0.36, pan: 0.3, wet: 1 },
+    { part: 1, play: I.tubes, loud: 0.16, pan: -0.35, wet: 0.9 },
+  ] },
+  /** Everybody, for once. */
+  dawn: { level: 0.46, echo: 'hall', players: [
+    { part: 0, play: I.tubes, loud: 0.34, pan: 0.3, wet: 0.45 },
+    { part: 0, play: I.violins, loud: 0.16, pan: -0.35, wet: 0.5 },
+    { part: 0, play: I.glockenspiel, loud: 0.08, pan: 0.5, wet: 0.5 },
+    { part: 1, play: I.harp, loud: 0.6, pan: -0.15, wet: 0.35 },
+    { part: 2, play: I.choir, loud: 0.11, wet: 0.8 },
+    { part: 2, play: I.harp, loud: 0.3, up: 1, pan: 0.15, wet: 0.4, strum: 0.09 },
+    { part: 3, play: I.cellos, loud: 0.34, pan: 0.1, wet: 0.4 },
+    { part: 3, play: I.pipes, loud: 0.12, wet: 0.5 },
+  ] },
+  chimeWarn: { level: 0.88, echo: 'hall', players: [
+    { part: 0, play: I.tubes, loud: 0.4, pan: 0.2, wet: 0.5 },
+    { part: 0, play: I.pizzicato, loud: 0.3, pan: -0.3, wet: 0.3 },
+    { part: 1, play: I.shivers, loud: 0.4, up: 1, wet: 0.4 },
+  ] },
+  /** Faster, and the fire has joined in. */
+  ashRoar: { level: 0.67, echo: 'hall', players: [
+    { part: 0, play: I.tenor, loud: 0.22, pan: 0.15, wet: 0.5 },
+    { part: 0, play: I.brass, loud: 0.2, pan: -0.3, wet: 0.4 },
+    { part: 1, play: I.shivers, loud: 0.5, up: 1, pan: 0.2, wet: 0.4 },
+    { part: 1, play: I.ground, loud: 0.5, wet: 0.2 },
+    { part: 1, play: I.choir, loud: 0.3, up: 2, pan: -0.1, wet: 0.8 },
+  ] },
+  mirrorSong: { level: 0.62, echo: 'hall', players: [
+    { part: 0, play: I.glasses, loud: 0.4, pan: 0.2, wet: 0.8 },
+    { part: 0, play: I.musicBox, loud: 0.16, pan: -0.3, wet: 0.7 },
+    { part: 1, play: I.choir, loud: 0.1, pan: -0.1, wet: 1 },
+  ] },
+  toll: { level: 0.54, echo: 'hall', players: [
+    { part: 0, play: I.tenor, loud: 0.7, up: 1, wet: 0.5 },
+    { part: 1, play: I.cellos, loud: 0.26, up: 1, pan: -0.2, wet: 0.5 },
+    { part: 1, play: I.choir, loud: 0.24, up: 2, pan: 0.2, wet: 1 },
+  ] },
+} satisfies Record<string, Arrangement>);
 /** For a tune nobody has arranged yet. */
 function unrehearsed(tune: Tune): Arrangement {
   return { level: 1, echo: 'hall', players: tune.parts.map((p, part) => (/kick|snare|hat|dum|tek/.test(p.notes) ? { part, kit: I.garage, loud: 0.5 } : { part, play: (p.attack ?? 0) > 0.3 ? I.shivers : part ? I.organ : I.vibes, loud: 0.3, wet: 0.3 })) };
