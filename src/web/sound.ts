@@ -77,6 +77,9 @@ export class Sound {
     setTimeout(() => this.prepare());
   }
 
+  /** Hears which night it is, so that whatever can be said in it is at hand. */
+  expect(_night: Game): void {}
+
   /** Music goes on or off, and talking to the next of its three ways. */
   toggle(kind: Kind): void {
     if (kind === 'music') this.music = !this.music;
@@ -94,7 +97,7 @@ export class Sound {
 
   /** Music makes room for speech. */
   protected balance(): void {
-    this.volume?.music.gain.setTargetAtTime(!this.music ? 0 : this.line ? UNDER_SPEECH : 1, this.context!.currentTime, DUCK);
+    this.volume?.music.gain.setTargetAtTime(!this.music ? 0 : this.speaking ? UNDER_SPEECH : 1, this.context!.currentTime, DUCK);
   }
 
   /** Somebody is speaking, so nobody has to babble. */

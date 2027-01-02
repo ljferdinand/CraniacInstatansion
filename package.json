@@ -14,6 +14,7 @@
     "build:demos": "node tools/build-demos.ts",
     "build:words": "node tools/build-words.ts",
     "build:web": "node tools/build-web.ts",
+    "voices": "node tools/voices.ts",
     "scummc": "bash tools/get-scummc.sh",
     "build:scumm": "node tools/build-scumm.ts",
     "compare": "node tools/compare-scummvm.ts"

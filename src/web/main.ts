@@ -108,6 +108,7 @@ function begin(next: Night, uncast: Game, save?: Save, before?: Save | null, dea
   const game = next.seed ? recast(uncast, next.seed) : fill(uncast, show.handmade!.originals);
   edition = editionOf(uncast);
   world = new World(game, save, warn ?? 'tell');
+  sound.expect(game);
   world.before = before ?? null;
   if (!save) handOn();
   $('#cast').textContent = `Tonight: ${castOf(game)}.${next.seed ? ` Night ${next.seed}${next.handmade ? ', handmade' : ''}.` : ''}`;
@@ -299,6 +300,7 @@ function present(id: string | null): void {
     sound.play(undefined);
     heard.match(sound);
     heard.perform(show.scenario.base);
+    if (world) heard.expect(world.ix.game);
     sound = heard;
     if (loud) {
       sound.unlock();
@@ -510,6 +512,7 @@ function caption(line: string): void {
 function roll(shot: Demo, uncast: Game): void {
   const game = recast(uncast, shot.seed);
   world = new World(game, undefined, 'tell');
+  sound.expect(game);
   demo = { shot, script: perform(shot) };
   caption(`${castOf(game)}, night ${shot.seed}.`);
   curtain(null);

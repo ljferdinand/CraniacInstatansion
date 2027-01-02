@@ -13,12 +13,13 @@ export function heard(who: string, line: string, aloud = false): string[] {
   return who !== 'narrator' ? pages : aloud ? quoted(pages) : pages.map(() => '');
 }
 
-/** Everything that can be heard in a game that has its cast, once each. */
-export function spoken(game: Game): Spoken[] {
+/** Every line that can be heard in a game that has its cast, once each, as the pages it is shown in. A page nobody says anything on is empty. */
+export function spokenLines(game: Game): { who: string; pages: string[] }[] {
   const kids = game.actors.filter((a) => a.kid).map((a) => a.id);
-  const all = new Map<string, Spoken>();
+  const all = new Map<string, { who: string; pages: string[] }>();
   const add = (who: string, line: string, aloud?: boolean) => {
-    for (const text of heard(who, line, aloud)) if (text) all.set(`${who}: ${text}`, { who, text });
+    const pages = heard(who, line, aloud);
+    if (pages.some(Boolean)) all.set(`${who}: ${pages.join('|')}`, { who, pages });
   };
   const walk = (value: unknown): void => {
     if (!value || typeof value !== 'object') return;
@@ -30,5 +31,12 @@ export function spoken(game: Game): Spoken[] {
   };
   walk([game.rules, game.start, game.clocks]);
   for (const p of game.pieces ?? []) for (const who of p.by ? [p.by] : game.actors.map((a) => a.id)) add(who, p.line);
+  return [...all.values()];
+}
+
+/** The same, page by page. */
+export function spoken(game: Game): Spoken[] {
+  const all = new Map<string, Spoken>();
+  for (const { who, pages } of spokenLines(game)) for (const text of pages) if (text) all.set(`${who}: ${text}`, { who, text });
   return [...all.values()];
 }
